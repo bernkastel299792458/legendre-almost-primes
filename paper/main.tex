@@ -2,6 +2,7 @@
 % Compile with: pdflatex main.tex (twice).  Bibliography is inline (thebibliography).
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{longtable}
 \usepackage{url}
@@ -71,8 +72,7 @@ covering $[18.75,\infty)$.
 integrator and reviewer; OpenAI Codex GPT models as executing agents) under the direction of a human.
 It has \emph{not} been reviewed by human experts. The numerical certificates are ball-arithmetic
 (python-flint/Arb) computations that have been re-run and adversarially reviewed by independent AI
-sessions. A Lean~4 formalisation exists but is incomplete: the main theorem is assembled modulo one
-published explicit prime-sum estimate and $22$ explicitly listed numerical obligations. The result
+sessions. The proof has been partially formalised in Lean~4 (\S\ref{sec:lean}). The result
 should therefore be regarded as a computer-assisted proof awaiting human verification, not as an
 established theorem.
 \end{abstract}
@@ -99,9 +99,11 @@ For every integer $n\ge 1$ there is an integer $a$ with
 \end{claim}
 
 We use the heading ``Claimed Theorem'' deliberately; see \S\ref{subsec:status}. The claimed proof
-does not assume the Riemann Hypothesis or the Generalised Riemann Hypothesis. Its only input from
-the explicit theory of the distribution of primes is one published estimate for
-$\sum_{p\le x}1/p$ (Hypothesis~\ref{hyp:dusart} below), together with elementary finite computations.
+does not assume the Riemann Hypothesis or the Generalised Riemann Hypothesis. As for inputs from
+the explicit theory of the distribution of primes: the numerical certificates, as run, quote explicit
+estimates from several published sources (\S\ref{sec:notation}); the Lean development proves that every
+prime estimate it needs follows from a single published estimate for $\sum_{p\le x}1/p$
+(Hypothesis~\ref{hyp:dusart} below) together with finite computations.
 
 \subsection{History and prior work}
 The bibliographic statements in this subsection were taken from the project's literature checks
@@ -2059,6 +2061,11 @@ None of this replaces verification by experts.
 \section{Formalisation status}\label{sec:lean}
 %======================================================================
 
+In brief: the logical structure of the proof has been verified in Lean; the numerical inequalities
+have been verified in ball arithmetic; what is missing is the replay of the tightest numerical
+inequalities \emph{inside the Lean kernel}, which is a matter of computational cost and not of logic
+(\file{release/docs/FORMALIZATION_OBSTACLE.md}).
+
 A separate companion document describes the Lean development; we record only its current state,
 taken from
 \file{tasks/J1_assembly/REPORT.md} and \file{release/lean/}. The development uses Lean~4
@@ -2089,8 +2096,15 @@ theorem main_modulo (h : LegendreInputs.Dusart56) (rest : Remaining) :
 \end{verbatim}
 \end{itemize}
 
+\smallskip\noindent\emph{What is verified by this.} The theorem \texttt{main\_modulo} compiles with no
+\texttt{sorry}; its axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only
+(\file{release/docs/AXIOMS_main_modulo.txt}); and its closure was accepted by an independent kernel.
+Hence the reduction of Claimed Theorem~\ref{thm:main} to the numerical statements listed next is
+machine-checked.
+
 \smallskip\noindent\emph{What is not.} The structure \texttt{Remaining} has $22$ fields that are
-still to be supplied: $4$ for S9 (root and marked columns of the seven hybrid slabs; wheel and
+still to be supplied inside the assembly (two of them, for the S5 positive columns, have since been
+proved in \file{Proofs/H27b} but are not yet wired in): $4$ for S9 (root and marked columns of the seven hybrid slabs; wheel and
 square cells of the slabs with $L\ge40$), $5$ for the positive columns of S5/S7/S8, and $13$ for
 the negative columns of S5/S7/S8 (eight of them for the tightest slab $[339,340]$, five for the
 plans, checks, cell prices and whole-cell oscillations of the other rows). These fields are

@@ -5,3 +5,8 @@ __pycache__/
 *.ilean
 *.log.tmp
 docs/_scratch/
+
+*.aux
+*.out
+*.toc
+paper/*.log

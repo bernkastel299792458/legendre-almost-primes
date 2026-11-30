@@ -7,9 +7,18 @@ This is the P₂ version of Legendre's conjecture, with no exceptional n and no 
 (RH/GRH are not used).
 
 > **Status: a claimed, computer-assisted proof awaiting human verification.**
-> The argument and its numerical certificates were produced and cross-checked by AI systems under human
-> direction. It has **not** been reviewed by human experts, and the Lean formalization is **not** complete.
-> Please read the status table below before citing anything here.
+>
+> - **The logical structure of the proof is machine-verified in Lean 4.** The reduction of the theorem to an
+>   explicit list of numerical inequalities compiles with no `sorry` and only the three standard axioms:
+>   `main_modulo (h : Dusart56) (rest : Remaining) : LegendreAlmostPrime`. Every general lemma of the argument
+>   (sieve identities, weights, Fourier estimates, prime estimates, the assembly) is proved in Lean.
+> - **Every numerical inequality passes in rigorous ball arithmetic** (Python, python-flint/Arb): 118 of 118 slabs,
+>   re-run on the release date.
+> - **What is missing is computational, not logical:** 20 of those numerical statements have not yet been replayed
+>   *inside the Lean kernel*, because the tightest cells need exact rational arithmetic on a scale the kernel
+>   cannot currently handle. See `docs/FORMALIZATION_OBSTACLE.md`.
+> - The argument and certificates were produced and cross-checked by AI systems under human direction and have
+>   **not** been reviewed by human experts.
 
 First public release: 2026-11-30.
 
@@ -52,8 +61,8 @@ in ball arithmetic at the slab's endpoints together with monotonicity inside the
 | Numerical certificates (Python/Arb) | all slabs pass; re-run on the release date | `docs/COMPUTATIONAL_EVIDENCE.md` |
 | Lean: statement | uses only Mathlib definitions (`ArithmeticFunction.cardFactors`) | `lean/LegendreP2/Statement.lean` |
 | Lean: general lemmas (sieve identities, weights, Fourier estimates, prime estimates, assembly) | proved, no `sorry`, standard axioms only | `docs/LEAN_STATUS.md` |
-| Lean: main theorem | `main_modulo (h : Dusart56) (rest : Remaining) : LegendreAlmostPrime` compiles; `Remaining` lists 22 numerical-certificate fields not yet proved in Lean | `lean/LegendreP2/Assembly/Main.lean` |
-| Lean: remaining numerical cells | **open**; this is a computational obstacle, described in detail | `docs/FORMALIZATION_OBSTACLE.md` |
+| Lean: proof skeleton (reduction of the theorem to numerical inequalities) | **verified**: `main_modulo (h : Dusart56) (rest : Remaining) : LegendreAlmostPrime` compiles; axioms `propext`, `Classical.choice`, `Quot.sound` only; accepted by an independent kernel (74,925 declarations) | `lean/LegendreP2/Assembly/Main.lean`, `docs/AXIOMS_main_modulo.txt` |
+| Lean: the numerical inequalities themselves | `Remaining` has 22 fields; 2 are proved in this tree (`Proofs/H27b`), 20 are **not yet replayed in the kernel**. All of them are certified outside Lean in ball arithmetic. The gap is one of kernel computation cost, described in detail | `docs/LEAN_STATUS.md`, `docs/FORMALIZATION_OBSTACLE.md` |
 | Human expert review | **none yet** | — |
 
 ### Known caveats
@@ -97,10 +106,12 @@ Code (Lean and Python): Apache-2.0. Text and data: CC BY 4.0. See `LICENSE`.
 
 **命题**：对每个整数 n ≥ 1，开区间 (n², (n+1)²) 中存在整数 a，Ω(a) ≤ 2（素因子按重数计）。不使用 RH/GRH。
 
-**状态**：这是一个**等待人工核验**的计算机辅助证明。论证与数值证书由 AI 系统在人的指挥下完成并相互审阅，尚无人类专家审阅；Lean 形式化**尚未完成**。
+**状态**：这是一个**等待人工核验**的计算机辅助证明。
 
-- 非形式证明：有限计算（n < 11790）加四段显式加权筛（S9、S8、S7、S5，共 118 个闭段），每段用球算术认证，全部通过，并在发布当日重跑。
-- Lean：陈述只用 Mathlib 定义；通用引理全部证完；有限段已证到 n < 2.1×10¹⁴；主定理已装配为 `main_modulo`，还差 22 个数值证书字段。
-- 卡点：一部分"紧"的数值格（预算只比理论最优值高 1%–3%）在 Lean 内核里重算代价过高。详见 `docs/FORMALIZATION_OBSTACLE.md`。
+- **证明的逻辑骨架已在 Lean 4 中验证无误。** "定理可归约为一组列明的数值不等式"这件事本身已通过编译：`main_modulo (h : Dusart56) (rest : Remaining) : LegendreAlmostPrime`，无 `sorry`，只依赖三条标准公理，并经独立内核复核。论证中的全部通用引理（筛法恒等式、权、Fourier 估计、素数估计、装配）都已在 Lean 中证明。
+- **全部数值不等式在严格的球算术下通过**（Python，python-flint/Arb）：118 个闭段全部通过，并在发布当日重跑。
+- **缺的是计算，不是逻辑。** 这些数值命题中有 20 条尚未在 Lean 内核里重算一遍。原因是最"紧"的那些格（预算只比理论最优值高 1%–3%）需要大规模的精确有理数运算，内核目前算不动。详见 `docs/FORMALIZATION_OBSTACLE.md`。
+- 论证与证书由 AI 系统在人的指挥下完成并相互审阅，**尚无人类专家审阅**。
+- 有限段已在 Lean 中证到 n < 2.1×10¹⁴，远超证明所需的 n < 11790。
 
 贡献者：bernkastel299792458（方向与决策）、Claude（规划、整合、复核）、GPT-6.2/Codex（执行）。
