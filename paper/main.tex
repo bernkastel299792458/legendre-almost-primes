@@ -52,7 +52,7 @@ consecutive squares:\\ a computer-assisted claimed proof awaiting human verifica
 \thanks{The second and third ``authors'' are AI systems. They are listed solely for transparency
 about who produced which part of this work; the listing is not a claim that an AI system can bear
 the responsibilities of authorship. The first author is the human who directed the project.
-\emph{No part of this manuscript or of the underlying argument has been reviewed by a human expert.}}
+\emph{Neither this manuscript nor the underlying argument has undergone formal peer review.}}
 
 \date{30 November 2026}
 
@@ -70,7 +70,7 @@ covering $[18.75,\infty)$.
 
 \textbf{Status.} This proof was produced and checked by AI systems (Anthropic's Claude as planner,
 integrator and reviewer; OpenAI Codex GPT models as executing agents) under the direction of a human.
-It has \emph{not} been reviewed by human experts. The numerical certificates are ball-arithmetic
+It has \emph{not} undergone formal peer review. The numerical certificates are ball-arithmetic
 (python-flint/Arb) computations that have been re-run and adversarially reviewed by independent AI
 sessions. The proof has been partially formalised in Lean~4 (\S\ref{sec:lean}). The result
 should therefore be regarded as a computer-assisted proof awaiting human verification, not as an
@@ -119,7 +119,8 @@ exact endpoints, and whether any threshold is effective are \emph{unverified}. W
 the restatement in Iwaniec--Laborde \cite[p.~37, (1)--(2)]{IwaniecLaborde1981}: there is $x_0$ such
 that for $x>x_0$ the interval $(x-x^{1/2},x]$ contains a $P_2$. Taking $x=n^2+2n$ (so that
 $\sqrt{x}<2n$) gives $(x-\sqrt{x},x]\subset(n^2,(n+1)^2)$, hence Claimed Theorem~\ref{thm:main} for
-all sufficiently large $n$, with no explicit threshold. Later work on shorter intervals is not
+all sufficiently large $n$, with no explicit threshold. Much shorter intervals are known to contain a $P_2$ for
+large $x$; the current record we are aware of is Wu's $(x-x^{101/232},x]$ \cite{Wu2010}. That line of work is not
 pursued here and was not surveyed by the project.
 
 \smallskip\noindent\emph{All $n$, weaker almost primes.}
@@ -179,7 +180,7 @@ We state the following plainly.
 manuscript were produced by AI systems: Anthropic's Claude acted as planner, integrator and
 reviewer; OpenAI Codex GPT models acted as executing agents. A human directed the project, set its
 goals and acceptance criteria, and made the decisions about what to release.
-\item \textbf{No human expert has reviewed the proof.} All ``reviews'' mentioned in this paper
+\item \textbf{The proof has not undergone formal peer review.} All ``reviews'' mentioned in this paper
 (tasks V1--V10) are adversarial reviews by independent AI sessions. They re-ran the certificates,
 rebuilt parts of them independently and audited the written derivations, but they are not peer
 review and their coverage is partial; their limits are described in
@@ -894,7 +895,12 @@ main-term coefficients are
    \ell\,V(D^{\beta})\,f_*(s)\ \ge\ \frac{\e^{-\gamma}}{\beta}\Bigl(1-\frac{1}{2(\beta\ell_-)^2}\Bigr)f_*(s),\qquad
    \ell\,V(D^{\beta})\,F^*(s)\ \le\ \frac{\e^{-\gamma}}{\beta}\Bigl(1+\frac{1}{2(\beta\ell_-)^2}\Bigr)F^*(s),
 \end{equation}
-for a sifting limit $D^\beta$ with $\beta\ell_->\log B$. Stages S8 and S9 replace the factor
+for a sifting limit $D^\beta$ with $\beta\ell_->\log B$. \emph{The first inequality requires
+$f_*(s)\ge0$}: it multiplies a lower bound for the Euler product by $f_*(s)$ and keeps the direction.
+This is not automatic, since $K>1$ can make $f_*(s)$ negative near $s=2$. Whenever $f_*(s)$ has not been certified positive, the lower sieve coefficient
+is taken to be $0$, which is legitimate because the true sifted sum is non-negative
+(Corollary~\ref{cor:rossermain}); this is what every certificate does (e.g.\ the function
+\texttt{\_rosser} in \file{certificate\_s5.py} returns $0$ in that case). Stages S8 and S9 replace the factor
 $1-1/(2\log^2)$ by the larger of it and $\exp(-\sup|E_-|)$, using \eqref{eq:logF}.
 
 \subsection{Support and number of moduli}
@@ -1914,6 +1920,16 @@ each witness is verified by trial division (strict endpoints and primality). In 
 theorem \texttt{LegendreP2.Finite.prime\_range}, with the weaker corollary
 \texttt{small\_range} (task F2), proved without any hypothesis.
 
+\begin{remark}[A shorter route through the literature]
+A reader willing to quote Campbell's computation \cite[Lemma~2.1]{Campbell} ($P_2$ for
+$n^2\le10^{31}$, i.e.\ $L\le 31\log 10\approx 71.38$; a preprint, not rebuilt by us) may start the
+sieve at the slab $[70,74]$ and discard the first $24$ slabs of stage S9. We keep the self-contained
+version as the main line. Independently, a Lean proof of the finite range up to
+$L=70$ ($n<1\,586\,013\,452\,313\,431$), without any hypothesis, has been compiled in the project
+(task F2b); its $1.6$\,GB of generated data are not part of this release, whose assembly uses the
+seam $L=40$.
+\end{remark}
+
 \subsection{What was verified beyond that}
 Much more than the necessary range has been verified computationally; none of it is needed for
 Claimed Theorem~\ref{thm:main}, but it provides overlap between the sieve and the computation.
@@ -2061,10 +2077,16 @@ None of this replaces verification by experts.
 \section{Formalisation status}\label{sec:lean}
 %======================================================================
 
-In brief: the logical structure of the proof has been verified in Lean; the numerical inequalities
-have been verified in ball arithmetic; what is missing is the replay of the tightest numerical
-inequalities \emph{inside the Lean kernel}, which is a matter of computational cost and not of logic
-(\file{release/docs/FORMALIZATION_OBSTACLE.md}).
+In brief, there are three layers. (i) The logical structure of the proof --- the reduction of the
+theorem to slab-specific numerical statements --- and all general lemmas are verified in Lean.
+(ii) The numbers computed by the certificates are positive, verified in ball arithmetic.
+(iii) That each certificate expression really bounds the corresponding sifting sum for every $n$ in
+its slab (weights, blocks, endpoints and normalisations all matching what the program computes) is,
+at present, supported by AI review only; it is exactly the content of the unproved fields of
+\texttt{Remaining} below, and it will be machine-checked only when those fields are proved.
+The attempt to prove them has so far been stopped by the cost of replaying the tightest numerical
+inequalities inside the Lean kernel (\file{release/docs/FORMALIZATION_OBSTACLE.md}); no logical
+obstruction has been found, but layer (iii) should not be regarded as settled.
 
 A separate companion document describes the Lean development; we record only its current state,
 taken from
@@ -2313,6 +2335,10 @@ files we consulted.)
 J.~D.~Vaaler,
 \emph{Some extremal functions in Fourier analysis},
 Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{12} (1985), no.~2, 183--216$^\dagger$.
+
+\bibitem{Wu2010}
+J.~Wu, \emph{Almost primes in short intervals}, Sci.\ China Math.\ \textbf{53} (2010)$^\dagger$,
+doi:10.1007/s11425-010-4039-y. (Only the abstract and preview were read; volume and year unverified.)
 
 \bibitem{Vanlalngaia}
 R.~Vanlalngaia,

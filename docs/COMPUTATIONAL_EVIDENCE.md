@@ -234,7 +234,7 @@ Since S9 reaches down to `n₀ = 11790` and carries its own prefix, the theorem 
 - **Correctness of the mathematics the code instantiates.** The lemmas behind each ledger line (pointwise weight inequality, tagged Rosser sieve, joint Selberg square, bilinear and Fourier remainder bounds, the slab-uniformity arguments) are written proofs produced and checked by AI systems. The stage reports themselves classify parts of this chain as "written proof, not independently re-verified".
 - **Independence of the reviews.** The reviewers are AI agents working from the authors' reports and code. Their "independent" recomputations cover a minority of slabs (9 of 9 for S5; 2 of 17 for S7; 3 of 54 for S8; 3 of 38 for S9) and share python-flint/Arb with the originals.
 - **External papers.** The certificates trust the statements listed in Section 1. Their internal computations were not rebuilt. One of them (input C) rests on a preprint. The project's reading of all cited statements has not been confirmed by their authors.
-- **Human review.** No human expert has reviewed the argument, the code or these documents.
+- **Peer review.** The argument, the code and these documents have not undergone formal peer review.
 - **Formal verification.** The Lean development does not yet replay these numerical certificates in the kernel (`docs/FORMALIZATION_OBSTACLE.md`). What Lean has proved independently of Python is listed in `docs/LEAN_STATUS.md`.
 - **Optimality or necessity.** A negative margin (such as the recorded one on `[467,468]` for the S5 weights) only shows where one sufficient certificate stops.
 

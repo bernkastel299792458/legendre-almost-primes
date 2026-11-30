@@ -14,11 +14,15 @@ This is the P₂ version of Legendre's conjecture, with no exceptional n and no 
 >   (sieve identities, weights, Fourier estimates, prime estimates, the assembly) is proved in Lean.
 > - **Every numerical inequality passes in rigorous ball arithmetic** (Python, python-flint/Arb): 118 of 118 slabs,
 >   re-run on the release date.
-> - **What is missing is computational, not logical:** 20 of those numerical statements have not yet been replayed
->   *inside the Lean kernel*, because the tightest cells need exact rational arithmetic on a scale the kernel
->   cannot currently handle. See `docs/FORMALIZATION_OBSTACLE.md`.
+> - **What is not yet machine-checked:** that each certificate expression really bounds the corresponding
+>   sifting sum for every n in its slab (weights, blocks, endpoints and normalisations matching what the program
+>   computes). This link is supported by AI review only. It is exactly the content of the 20 unproved fields of
+>   `Remaining`. Our attempt to prove them in Lean has so far been stopped by computational cost: the tightest cells
+>   need exact rational arithmetic on a scale the kernel cannot currently handle
+>   (`docs/FORMALIZATION_OBSTACLE.md`). No logical obstruction has been found, but this layer should not be
+>   regarded as settled.
 > - The argument and certificates were produced and cross-checked by AI systems under human direction and have
->   **not** been reviewed by human experts.
+>   **not** undergone formal peer review.
 
 First public release: 2026-11-30.
 
@@ -63,7 +67,7 @@ in ball arithmetic at the slab's endpoints together with monotonicity inside the
 | Lean: general lemmas (sieve identities, weights, Fourier estimates, prime estimates, assembly) | proved, no `sorry`, standard axioms only | `docs/LEAN_STATUS.md` |
 | Lean: proof skeleton (reduction of the theorem to numerical inequalities) | **verified**: `main_modulo (h : Dusart56) (rest : Remaining) : LegendreAlmostPrime` compiles; axioms `propext`, `Classical.choice`, `Quot.sound` only; accepted by an independent kernel (74,925 declarations) | `lean/LegendreP2/Assembly/Main.lean`, `docs/AXIOMS_main_modulo.txt` |
 | Lean: the numerical inequalities themselves | `Remaining` has 22 fields; 2 are proved in this tree (`Proofs/H27b`), 20 are **not yet replayed in the kernel**. All of them are certified outside Lean in ball arithmetic. The gap is one of kernel computation cost, described in detail | `docs/LEAN_STATUS.md`, `docs/FORMALIZATION_OBSTACLE.md` |
-| Human expert review | **none yet** | — |
+| Formal peer review | **none yet** | — |
 
 ### Known caveats
 
@@ -110,8 +114,8 @@ Code (Lean and Python): Apache-2.0. Text and data: CC BY 4.0. See `LICENSE`.
 
 - **证明的逻辑骨架已在 Lean 4 中验证无误。** "定理可归约为一组列明的数值不等式"这件事本身已通过编译：`main_modulo (h : Dusart56) (rest : Remaining) : LegendreAlmostPrime`，无 `sorry`，只依赖三条标准公理，并经独立内核复核。论证中的全部通用引理（筛法恒等式、权、Fourier 估计、素数估计、装配）都已在 Lean 中证明。
 - **全部数值不等式在严格的球算术下通过**（Python，python-flint/Arb）：118 个闭段全部通过，并在发布当日重跑。
-- **缺的是计算，不是逻辑。** 这些数值命题中有 20 条尚未在 Lean 内核里重算一遍。原因是最"紧"的那些格（预算只比理论最优值高 1%–3%）需要大规模的精确有理数运算，内核目前算不动。详见 `docs/FORMALIZATION_OBSTACLE.md`。
-- 论证与证书由 AI 系统在人的指挥下完成并相互审阅，**尚无人类专家审阅**。
+- **尚未机器检验的一环**："各段证书里的每个表达式确实约束了该段内每个 n 的真实筛和"（权、分块、端点、归一化都与程序计算的对象一致）。这一环目前只有 AI 审阅支撑，它正是 `Remaining` 中 20 个未证字段的内容。我们在 Lean 中证明它们的尝试目前卡在计算成本上：最"紧"的那些格（预算只比理论最优值高 1%–3%）需要大规模精确有理数运算，内核算不动（详见 `docs/FORMALIZATION_OBSTACLE.md`）。没有发现逻辑障碍，但这一环不应视为已解决。
+- 论证与证书由 AI 系统在人的指挥下完成并相互审阅，**尚未经过正式的同行评审**。
 - 有限段已在 Lean 中证到 n < 2.1×10¹⁴，远超证明所需的 n < 11790。
 
 贡献者：bernkastel299792458（方向与决策）、Claude（规划、整合、复核）、GPT-6.2/Codex（执行）。

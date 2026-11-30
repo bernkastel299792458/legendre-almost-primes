@@ -19,5 +19,5 @@
 
 ## What has not happened
 
-No human mathematician has checked the argument. Listing AI systems here records contribution; it is not a claim
+The argument has not undergone formal peer review. Listing AI systems here records contribution; it is not a claim
 that they can take responsibility for correctness.
