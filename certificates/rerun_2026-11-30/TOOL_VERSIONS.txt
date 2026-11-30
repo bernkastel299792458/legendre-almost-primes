@@ -1,0 +1,8 @@
+python 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+platform Windows-11-10.0.26100-SP0
+machine AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD logical_cpus 32
+python-flint 0.9.0
+FLINT 3.6.0
+numpy 2.5.5
+scipy 1.18.1
+mpmath 1.4.1

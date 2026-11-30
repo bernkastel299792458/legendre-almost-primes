@@ -1,0 +1,182 @@
+strict interval for C0 with explicit prime tail
+[1.332532345631273502789883666869822227134 +/- 3.17e-40] [1.333077547268982194626749970081992617324 +/- 6.56e-40]
+strict upper coefficient of T^(-1/3) [11.02760553681304510496059932500360124394 +/- 3.90e-39]
+strict upper of sup(G(T)-log(T)) for 1<=T<=10^6 [1.47075651761135336185043450255295478609824 +/- 4.00e-42]
+DOMAIN 75/4 19 family small z_left [24.28690946382 +/- 3.30e-12] Zb_left [25.28123699890 +/- 1.07e-12] degree_slack 1/10000
+positive 75/4 19 107/200 159/500 161/500 19/100 [1.02404618266 +/- 2.06e-12] -1/2 zero
+slab 75/4 19 params 107/200 159/500 161/500 19/100 grid 160 room [0.010499039981813 +/- 2.46e-16] fee 0 margin [0.0104990399818128 +/- 4.53e-17] methods {'wheel': 757}
+VERIFIED slab 75/4 19 margin > 0.010499039981
+DOMAIN 19 77/4 family small z_left [24.08634301506 +/- 3.46e-12] Zb_left [25.08587653698 +/- 3.94e-12] degree_slack 1/10000
+positive 19 77/4 107/200 313/1000 317/1000 19/100 [1.06034753033 +/- 3.11e-12] -1/2 zero
+slab 19 77/4 params 107/200 313/1000 317/1000 19/100 grid 160 room [0.023658637870172 +/- 2.05e-16] fee 0 margin [0.0236586378701718 +/- 4.73e-18] methods {'wheel': 764}
+VERIFIED slab 19 77/4 margin > 0.023658637870
+DOMAIN 77/4 39/2 family small z_left [24.91624499047 +/- 2.12e-12] Zb_left [25.93812774721 +/- 3.08e-12] degree_slack 1/10000
+positive 77/4 39/2 261/500 8/25 81/250 3/20 [1.09773709484 +/- 4.57e-12] -1/4 zero
+slab 77/4 39/2 params 261/500 8/25 81/250 3/20 grid 160 room [0.032901938989497 +/- 1.28e-16] fee 0 margin [0.0329019389894969 +/- 2.76e-17] methods {'wheel': 795}
+VERIFIED slab 77/4 39/2 margin > 0.032901938989
+DOMAIN 39/2 20 family small z_left [24.68967154230 +/- 1.71e-12] Zb_left [25.71568199072 +/- 4.22e-12] degree_slack 1/10000
+positive 39/2 20 261/500 63/200 319/1000 3/20 [1.13451833499 +/- 2.86e-12] -1/4 zero
+slab 39/2 20 params 261/500 63/200 319/1000 3/20 grid 160 room [0.028576671058207 +/- 3.66e-16] fee 0 margin [0.0285766710582074 +/- 3.50e-17] methods {'wheel': 801}
+VERIFIED slab 39/2 20 margin > 0.028576671058
+DOMAIN 20 21 family small z_left [24.14796230659 +/- 8.47e-13] Zb_left [24.91624499047 +/- 2.12e-12] degree_slack 1/10000
+positive 20 21 261/500 61/200 77/250 3/20 [1.20624396695 +/- 2.28e-12] -1/4 zero
+slab 20 21 params 261/500 61/200 77/250 3/20 grid 160 room [0.012206126881799 +/- 2.02e-16] fee 0 margin [0.0122061268817992 +/- 1.80e-18] methods {'wheel': 815}
+VERIFIED slab 20 21 margin > 0.012206126881
+DOMAIN 21 22 family small z_left [24.28701875516 +/- 4.80e-12] Zb_left [27.70148439432 +/- 2.60e-12] degree_slack 1/10000
+positive 21 22 261/500 291/1000 303/1000 3/20 [1.25023442681 +/- 2.41e-12] -1/4 zero
+slab 21 22 params 261/500 291/1000 303/1000 3/20 grid 160 room [0.011381218357256 +/- 2.38e-17] fee 0 margin [0.0113812183572560 +/- 2.38e-17] methods {'wheel': 822}
+VERIFIED slab 21 22 margin > 0.011381218357
+DOMAIN 22 23 family small z_left [24.87024228931 +/- 3.38e-12] Zb_left [32.69349080051 +/- 4.51e-12] degree_slack 1/10000
+positive 22 23 259/500 141/500 153/500 11/50 [1.30798907604 +/- 1.92e-12] -1/4 -1/4
+slab 22 23 params 259/500 141/500 153/500 11/50 grid 160 room [0.056030555426596 +/- 5.75e-17] fee 0 margin [0.0560305554265959 +/- 4.26e-17] methods {'wheel': 830}
+VERIFIED slab 22 23 margin > 0.056030555426
+DOMAIN 23 24 family small z_left [24.94765924598 +/- 7.45e-13] Zb_left [37.40693069677 +/- 2.28e-12] degree_slack 1/10000
+positive 23 24 259/500 27/100 38/125 11/50 [1.33505111439 +/- 1.54e-13] -1/4 -1/4
+slab 23 24 params 259/500 27/100 38/125 11/50 grid 160 room [0.070223963021517 +/- 1.73e-16] fee 0 margin [0.0702239630215168 +/- 2.79e-17] methods {'wheel': 833}
+VERIFIED slab 23 24 margin > 0.070223963021
+DOMAIN 24 25 family small z_left [22.37624712415 +/- 3.87e-12] Zb_left [39.15154949226 +/- 1.17e-12] degree_slack 1/10000
+positive 24 25 259/500 1/4 59/200 11/50 [1.42605617853 +/- 4.79e-12] -1/4 -1/4
+slab 24 25 params 259/500 1/4 59/200 11/50 grid 160 room [0.077346573965398 +/- 1.27e-16] fee 0 margin [0.0773465739653981 +/- 2.62e-17] methods {'wheel': 843}
+VERIFIED slab 24 25 margin > 0.077346573965
+DOMAIN 25 26 family small z_left [25.46996716941 +/- 1.08e-12] Zb_left [48.66694245949 +/- 4.18e-13] degree_slack 1/10000
+positive 25 26 259/500 1/4 3/10 11/50 [1.42187839846 +/- 2.97e-13] -1/4 -1/4
+slab 25 26 params 259/500 1/4 3/10 11/50 grid 160 room [0.085802070425184 +/- 2.65e-16] fee 0 margin [0.0858020704251837 +/- 3.59e-17] methods {'wheel': 837}
+VERIFIED slab 25 26 margin > 0.085802070425
+DOMAIN 26 28 family small z_left [28.99142219924 +/- 1.53e-13] Zb_left [56.84907788930 +/- 4.85e-12] degree_slack 1/10000
+positive 26 28 259/500 1/4 3/10 11/50 [1.43067118355 +/- 1.66e-12] -1/4 -1/4
+slab 26 28 params 259/500 1/4 3/10 11/50 grid 160 room [0.030400348678276 +/- 5.58e-18] fee [0.0033455346852365 +/- 4.57e-17] margin [0.0270548139930395 +/- 4.01e-17] methods {'wheel': 819, 'square': 18}
+VERIFIED slab 26 28 margin > 0.027054813993
+DOMAIN 28 30 family small z_left [37.56226665138 +/- 2.14e-12] Zb_left [72.14514553470 +/- 4.39e-12] degree_slack 1/10000
+positive 28 30 259/500 1/4 59/200 11/50 [1.49662423234 +/- 3.03e-12] -1/2 -1/2
+slab 28 30 params 259/500 1/4 59/200 11/50 grid 160 room [0.029582881258345 +/- 4.07e-17] fee [0.0038066722179719 +/- 1.89e-17] margin [0.0257762090403731 +/- 2.18e-17] methods {'wheel': 798, 'square': 45}
+VERIFIED slab 28 30 margin > 0.025776209040
+DOMAIN 30 32 family small z_left [48.66694245949 +/- 4.18e-13] Zb_left [97.93460891629 +/- 1.45e-12] degree_slack 1/10000
+positive 30 32 259/500 1/4 59/200 11/50 [1.51590389963 +/- 3.10e-12] -1/2 -1/2
+slab 30 32 params 259/500 1/4 59/200 11/50 grid 160 room [0.021782240369788 +/- 7.32e-17] fee [0.0047477590576678 +/- 4.23e-17] margin [0.0170344813121201 +/- 1.55e-17] methods {'wheel': 772, 'square': 71}
+VERIFIED slab 30 32 margin > 0.017034481312
+DOMAIN 32 35 family small z_left [63.05453582814 +/- 2.74e-12] Zb_left [112.6358445156 +/- 2.12e-11] degree_slack 1/10000
+positive 32 35 259/500 1/4 57/200 11/50 [1.60317675384 +/- 1.78e-12] -1/2 -1/2
+slab 32 35 params 259/500 1/4 57/200 11/50 grid 160 room [0.035423895458747 +/- 1.73e-16] fee 0 margin [0.0354238954587472 +/- 2.73e-17] methods {'wheel': 856}
+VERIFIED slab 32 35 margin > 0.035423895458
+DOMAIN 35 37 family small z_left [64.70898088576 +/- 1.23e-12] Zb_left [122.0523437683 +/- 7.64e-12] degree_slack 1/10000
+positive 35 37 259/500 23/100 53/200 11/50 [1.85138613484 +/- 4.17e-12] -1/2 -1/2
+slab 35 37 params 259/500 23/100 53/200 11/50 grid 160 room [0.12444741387679 +/- 2.63e-15] fee [0.0014503379529197 +/- 3.42e-17] margin [0.122997075923868 +/- 3.64e-16] methods {'wheel': 850, 'square': 32}
+VERIFIED slab 35 37 margin > 0.122997075923
+DOMAIN 37 40 family small z_left [67.79713924299 +/- 2.65e-12] Zb_left [160.6117561073 +/- 2.60e-11] degree_slack 1/10000
+positive 37 40 259/500 11/50 53/200 11/50 [1.86805713038 +/- 1.38e-12] -1/2 -1/2
+slab 37 40 params 259/500 11/50 53/200 11/50 grid 160 room [0.083490851946072 +/- 3.64e-16] fee [0.0034726446202057 +/- 2.02e-17] margin [0.0800182073258666 +/- 4.30e-17] methods {'wheel': 763, 'square': 119}
+VERIFIED slab 37 40 margin > 0.080018207325
+DOMAIN 40 43 family finite z_left [65.72241241720 +/- 4.73e-12] Zb_left [237.4791903365 +/- 1.95e-11] degree_slack 1/100000000
+positive 40 43 259/500 101/500 33/125 11/50 [1.86145860356 +/- 1.26e-12] -1/2 -1/2
+slab 40 43 params 259/500 101/500 33/125 11/50 grid 160 room [0.025707951403945 +/- 4.44e-16] fee [0.0045365434758157 +/- 1.22e-17] margin [0.0211714079281298 +/- 4.47e-17] methods {'wheel': 692, 'square': 192}
+VERIFIED slab 40 43 margin > 0.021171407928
+DOMAIN 43 46 family finite z_left [68.85893557652 +/- 1.71e-12] Zb_left [299.5088600732 +/- 2.28e-11] degree_slack 1/100000000
+positive 43 46 259/500 19/100 32/125 11/50 [1.97417959389 +/- 6.61e-13] -1/2 -1/2
+slab 43 46 params 259/500 19/100 32/125 11/50 grid 160 room [0.035262140310468 +/- 2.82e-16] fee [0.0054632157385121 +/- 4.52e-17] margin [0.0297989245719561 +/- 3.59e-17] methods {'wheel': 643, 'square': 251}
+VERIFIED slab 43 46 margin > 0.029798924571
+DOMAIN 46 50 family finite z_left [69.50397881022 +/- 3.65e-13] Zb_left [415.0852828659 +/- 1.20e-11] degree_slack 1/100000000
+positive 46 50 259/500 89/500 253/1000 11/50 [2.03358624586 +/- 4.14e-12] -1/2 -1/2
+slab 46 50 params 259/500 89/500 253/1000 11/50 grid 160 room [0.013854449355806 +/- 1.17e-16] fee [0.0068361460216369 +/- 1.23e-18] margin [0.00701830333416922 +/- 2.48e-18] methods {'wheel': 586, 'square': 312}
+VERIFIED slab 46 50 margin > 0.007018303334
+DOMAIN 50 54 family finite z_left [71.77239992543 +/- 3.86e-12] Zb_left [555.3508076943 +/- 3.62e-11] degree_slack 1/100000000
+positive 50 54 259/500 33/200 61/250 11/50 [2.16300733142 +/- 4.83e-12] -1/2 -1/4
+slab 50 54 params 259/500 33/200 61/250 11/50 grid 160 room [0.023672131956810 +/- 7.26e-17] fee [0.0077078239766144 +/- 3.93e-17] margin [0.0159643079801955 +/- 1.19e-17] methods {'wheel': 557, 'square': 352}
+VERIFIED slab 50 54 margin > 0.015964307980
+DOMAIN 54 58 family finite z_left [66.40683580141 +/- 4.12e-12] Zb_left [823.2665299916 +/- 4.18e-11] degree_slack 1/100000000
+positive 54 58 259/500 3/20 6/25 11/50 [2.23782521015 +/- 4.61e-12] -1/2 -1/2
+slab 54 58 params 259/500 3/20 6/25 11/50 grid 160 room [0.035052616237736 +/- 5.72e-18] fee [0.0082592453007711 +/- 2.25e-17] margin [0.0267933709369649 +/- 2.82e-17] methods {'wheel': 506, 'square': 408}
+VERIFIED slab 54 58 margin > 0.026793370936
+DOMAIN 58 62 family finite z_left [67.09838666850 +/- 3.86e-12] Zb_left [1353.650099217 +/- 9.76e-11] degree_slack 1/100000000
+positive 58 62 259/500 7/50 6/25 11/50 [2.26251808344 +/- 3.54e-12] -1/2 -1/4
+slab 58 62 params 259/500 7/50 6/25 11/50 grid 160 room [0.11181268760523 +/- 7.34e-16] fee [0.038456410152039 +/- 2.38e-16] margin [0.0733562774531915 +/- 4.03e-18] methods {'square': 470, 'wheel': 444}
+VERIFIED slab 58 62 margin > 0.073356277453
+DOMAIN 62 66 family finite z_left [65.04504305632 +/- 2.89e-12] Zb_left [1614.337605293 +/- 4.09e-10] degree_slack 1/100000000
+positive 62 66 259/500 13/100 23/100 11/50 [2.38608272773 +/- 2.55e-12] -1/2 -1/4
+slab 62 66 params 259/500 13/100 23/100 11/50 grid 160 room [0.11488620296853 +/- 6.40e-16] fee [0.039084929479737 +/- 1.10e-17] margin [0.0758012734887923 +/- 4.94e-17] methods {'square': 510, 'wheel': 417}
+VERIFIED slab 62 66 margin > 0.075801273488
+DOMAIN 66 70 family finite z_left [69.36011565982 +/- 1.36e-12] Zb_left [1847.077612203 +/- 3.84e-10] degree_slack 1/100000000
+positive 66 70 259/500 31/250 11/50 11/50 [2.51091089845 +/- 4.15e-13] -1/2 -1/2
+slab 66 70 params 259/500 31/250 11/50 11/50 grid 160 room [0.11727813949565 +/- 3.92e-15] fee [0.040636799291677 +/- 4.09e-16] margin [0.0766413402039773 +/- 2.42e-17] methods {'square': 548, 'wheel': 391}
+VERIFIED slab 66 70 margin > 0.076641340203
+DOMAIN 70 74 family finite z_left [77.57149288758 +/- 4.98e-12] Zb_left [2913.761100389 +/- 7.18e-11] degree_slack 1/100000000
+positive 70 74 259/500 3/25 11/50 11/50 [2.52296544730 +/- 2.09e-12] -1/2 -1/4
+slab 70 74 params 259/500 3/25 11/50 11/50 grid 160 room [0.11756364432650 +/- 4.02e-16] fee [0.042054305970048 +/- 4.13e-16] margin [0.0755093383564520 +/- 1.09e-17] methods {'square': 570, 'wheel': 369}
+VERIFIED slab 70 74 margin > 0.075509338356
+DOMAIN 74 78 family finite z_left [99.46839942476 +/- 2.43e-12] Zb_left [4596.452089534 +/- 2.67e-10] degree_slack 1/100000000
+positive 74 78 259/500 3/25 11/50 11/50 [2.52879954603 +/- 7.56e-13] -1/2 -1/4
+slab 74 78 params 259/500 3/25 11/50 11/50 grid 160 room [0.11850263538346 +/- 3.77e-15] fee [0.044025715187890 +/- 3.88e-16] margin [0.0744769201955742 +/- 4.43e-17] methods {'square': 578, 'wheel': 361}
+VERIFIED slab 74 78 margin > 0.074476920195
+DOMAIN 78 83 family finite z_left [69.57602224432 +/- 2.96e-12] Zb_left [6168.827090229 +/- 1.27e-11] degree_slack 1/100000000
+positive 78 83 259/500 21/200 27/125 11/50 [2.59365548142 +/- 3.59e-12] -1/4 -1/4
+slab 78 83 params 259/500 21/200 27/125 11/50 grid 160 room [0.10760107357667 +/- 4.44e-15] fee [0.042539678742250 +/- 6.26e-17] margin [0.0650613948344244 +/- 3.06e-17] methods {'square': 617, 'wheel': 328}
+VERIFIED slab 78 83 margin > 0.065061394834
+DOMAIN 83 88 family finite z_left [73.65558708669 +/- 3.90e-12] Zb_left [8339.345374451 +/- 4.22e-10] degree_slack 1/100000000
+positive 83 88 259/500 1/10 21/100 11/50 [2.67321508913 +/- 4.49e-12] -1/4 0
+slab 83 88 params 259/500 1/10 21/100 11/50 grid 160 room [0.10453877613074 +/- 1.16e-15] fee [0.042746222967098 +/- 4.77e-16] margin [0.0617925531636404 +/- 3.58e-17] methods {'square': 644, 'wheel': 308}
+VERIFIED slab 83 88 margin > 0.061792553163
+DOMAIN 88 94 family finite z_left [69.36011565982 +/- 1.36e-12] Zb_left [9107.012498748 +/- 4.54e-10] degree_slack 1/100000000
+positive 88 94 259/500 93/1000 1/5 11/50 [2.80414570048 +/- 4.04e-12] 0 0
+slab 88 94 params 259/500 93/1000 1/5 11/50 grid 160 room [0.088606723615040 +/- 3.20e-16] fee [0.042446020612156 +/- 1.56e-16] margin [0.0461607030028835 +/- 2.50e-17] methods {'square': 677, 'wheel': 288}
+VERIFIED slab 88 94 margin > 0.046160703002
+DOMAIN 94 100 family finite z_left [69.14487907127 +/- 4.07e-12] Zb_left [16956.38944187 +/- 1.94e-9] degree_slack 1/100000000
+positive 94 100 259/500 87/1000 1/5 11/50 [2.81532655658 +/- 5.33e-13] -1/4 -1/4
+slab 94 100 params 259/500 87/1000 1/5 11/50 grid 160 room [0.086152919964436 +/- 3.03e-16] fee [0.042673881352842 +/- 2.73e-16] margin [0.0434790386115946 +/- 2.49e-17] methods {'square': 696, 'wheel': 269}
+VERIFIED slab 94 100 margin > 0.043479038611
+DOMAIN 100 105 family finite z_left [77.57149288758 +/- 4.98e-12] Zb_left [31571.18132250 +/- 3.68e-9] degree_slack 1/100000000
+positive 100 105 259/500 21/250 1/5 11/50 [2.82337030076 +/- 1.01e-12] -1/4 -1/4
+slab 100 105 params 259/500 21/250 1/5 11/50 grid 160 room [0.088424623374469 +/- 4.75e-16] fee [0.042273746028097 +/- 2.32e-16] margin [0.0461508773463722 +/- 4.32e-17] methods {'square': 709, 'wheel': 256}
+VERIFIED slab 100 105 margin > 0.046150877346
+DOMAIN 105 108 family S8 z_left [110.4458107257 +/- 3.62e-11] Zb_left [482217.2414998 +/- 1.15e-8] degree_slack 1/1000000000000000000000000
+positive 105 108 103/200 87/1000 121/500 23/100 [2.37843627614 +/- 1.99e-13] 0 0
+slab 105 108 params 103/200 87/1000 121/500 23/100 grid 240 room [0.080793205682972 +/- 4.81e-16] fee [0.041326279891504 +/- 4.84e-16] margin [0.0394669257914690 +/- 3.55e-17] methods {'square': 885, 'wheel': 381}
+VERIFIED slab 105 108 margin > 0.039466925791
+DOMAIN 108 112 family S8 z_left [119.5004336219 +/- 1.54e-11] Zb_left [474824.2430914 +/- 4.02e-8] degree_slack 1/1000000000000000000000000
+positive 108 112 103/200 43/500 47/200 23/100 [2.45551315643 +/- 7.07e-13] 0 0
+slab 108 112 params 103/200 43/500 47/200 23/100 grid 240 room [0.080134887204621 +/- 2.22e-16] fee [0.041196608047192 +/- 8.55e-17] margin [0.0389382791574293 +/- 6.52e-18] methods {'square': 913, 'wheel': 365}
+VERIFIED slab 108 112 margin > 0.038938279157
+DOMAIN 112 114 family S8 z_left [127.1185353028 +/- 4.37e-11] Zb_left [485706.5918030 +/- 1.35e-8] degree_slack 1/1000000000000000000000000
+positive 112 114 103/200 21/250 227/1000 23/100 [2.54906507384 +/- 1.96e-12] 0 0
+slab 112 114 params 103/200 21/250 227/1000 23/100 grid 240 room [0.094473315401735 +/- 2.88e-16] fee [0.040094691638973 +/- 1.20e-16] margin [0.0543786237627624 +/- 6.94e-18] methods {'square': 932, 'wheel': 361}
+VERIFIED slab 112 114 margin > 0.054378623762
+DOMAIN 114 118 family S8 z_left [130.7033171257 +/- 2.91e-11] Zb_left [485206.5715681 +/- 4.36e-8] degree_slack 1/1000000000000000000000000
+positive 114 118 103/200 83/1000 223/1000 23/100 [2.59432437341 +/- 4.63e-13] 0 0
+slab 114 118 params 103/200 83/1000 223/1000 23/100 grid 240 room [0.084008937209932 +/- 3.30e-16] fee [0.040596526553013 +/- 8.28e-17] margin [0.0434124106569194 +/- 1.21e-17] methods {'square': 954, 'wheel': 346}
+VERIFIED slab 114 118 margin > 0.043412410656
+DOMAIN 118 122 family S8 z_left [114.4410679382 +/- 4.52e-11] Zb_left [472385.1842069 +/- 7.31e-9] degree_slack 1/1000000000000000000000000
+positive 118 122 103/200 39/500 43/200 23/100 [2.69055637751 +/- 1.28e-12] 0 0
+slab 118 122 params 103/200 39/500 43/200 23/100 grid 240 room [0.080815235371126 +/- 3.65e-16] fee [0.039754827477641 +/- 1.54e-16] margin [0.0410604078934855 +/- 1.80e-17] methods {'square': 980, 'wheel': 334}
+VERIFIED slab 118 122 margin > 0.041060407893
+DOMAIN 122 125 family S8 z_left [126.2053068081 +/- 4.31e-11] Zb_left [473847.1119412 +/- 2.24e-8] degree_slack 1/1000000000000000000000000
+positive 122 125 103/200 77/1000 26/125 23/100 [2.77546866392 +/- 2.58e-12] 0 0
+slab 122 125 params 103/200 77/1000 26/125 23/100 grid 240 room [0.079041617044325 +/- 2.32e-16] fee [0.038824840922228 +/- 4.04e-16] margin [0.0402167761220972 +/- 2.81e-17] methods {'square': 1000, 'wheel': 327}
+VERIFIED slab 122 125 margin > 0.040216776122
+DOMAIN 125 130 family S8 z_left [124.9764100634 +/- 3.29e-11] Zb_left [505094.0860934 +/- 2.32e-8] degree_slack 1/1000000000000000000000000
+positive 125 130 103/200 3/40 51/250 23/100 [2.82650690737 +/- 7.48e-13] 0 0
+slab 125 130 params 103/200 3/40 51/250 23/100 grid 240 room [0.066719553477296 +/- 2.13e-17] fee [0.039012460323480 +/- 2.80e-16] margin [0.0277070931538157 +/- 4.72e-19] methods {'square': 1023, 'wheel': 311}
+VERIFIED slab 125 130 margin > 0.027707093153
+VERIFIED contiguous S9 closed slabs 38 from 75/4 to 130 min margin > 0.007018303334
+VERIFIED n0 = 11790 N3 endpoint 3200000000000000000000000 2 log(N3) [112.8503860833255545589999281 +/- 3.01e-26]
+VERIFIED k=0 suffices using N3 prefix and S8 ray
+prefix direct prime in every square window 1.. 4095
+prefix block 4096 8192 coarse max gap 6 fine nprimes/maxgap 14974 100 limit 192 span 205157
+prefix block 8192 16384 coarse max gap 14 fine nprimes/maxgap 13983 126 limit 192 span 200792
+prefix block 16384 32768 coarse max gap 14 fine nprimes/maxgap 25953 110 limit 192 span 389737
+prefix block 32768 65536 coarse max gap 18 fine nprimes/maxgap 24169 136 limit 192 span 379385
+prefix block 65536 131072 coarse max gap 18 fine nprimes/maxgap 88947 156 limit 384 span 1517538
+prefix block 131072 262144 coarse max gap 34 fine nprimes/maxgap 97689 146 limit 384 span 1732256
+prefix block 262144 524288 coarse max gap 34 fine nprimes/maxgap 140000 178 limit 384 span 2579166
+prefix block 524288 1048576 coarse max gap 30 fine nprimes/maxgap 151351 216 limit 384 span 2895050
+prefix block 1048576 2097152 coarse max gap 36 fine nprimes/maxgap 191684 202 limit 384 span 3794780
+prefix block 2097152 4194304 coarse max gap 52 fine nprimes/maxgap 224969 192 limit 384 span 4609159
+prefix block 4194304 8388608 coarse max gap 72 fine nprimes/maxgap 219973 238 limit 384 span 4663275
+prefix block 8388608 16777216 coarse max gap 72 fine nprimes/maxgap 337355 210 limit 384 span 7386956
+prefix block 16777216 33554432 coarse max gap 86 fine nprimes/maxgap 373835 258 limit 384 span 8436145
+prefix block 33554432 67108864 coarse max gap 86 fine nprimes/maxgap 394931 294 limit 384 span 9194369
+prefix block 67108864 134217728 coarse max gap 114 fine nprimes/maxgap 445991 282 limit 384 span 10690079
+prefix block 134217728 268435456 coarse max gap 132 fine nprimes/maxgap 631756 306 limit 384 span 15590182
+prefix block 268435456 536870912 coarse max gap 148 fine nprimes/maxgap 869803 290 limit 512 span 22297003
+prefix block 536870912 1073741824 coarse max gap 148 fine nprimes/maxgap 1014701 316 limit 512 span 26734348
+prefix block 1073741824 2147483648 coarse max gap 154 fine nprimes/maxgap 1014481 314 limit 512 span 27395229
+prefix block 2147483648 4294967296 coarse max gap 154 fine nprimes/maxgap 1313779 366 limit 512 span 36395517
+VERIFIED elementary prime-product prefix 1 <= n <= 4294967296
+VERIFIED all integer n >= 1 using elementary prefix, S9 slabs and the S8 ray

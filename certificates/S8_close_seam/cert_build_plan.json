@@ -1,0 +1,994 @@
+{
+  "low": [
+    {
+      "ends": [
+        130,
+        135
+      ],
+      "params": [
+        ".515",
+        ".068",
+        ".196",
+        ".23"
+      ],
+      "options": {
+        "grid": 320,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        135,
+        140
+      ],
+      "params": [
+        ".515",
+        ".068",
+        ".196",
+        ".23"
+      ],
+      "options": {
+        "grid": 320,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        140,
+        145
+      ],
+      "params": [
+        ".515",
+        ".068",
+        ".196",
+        ".23"
+      ],
+      "options": {
+        "grid": 320,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        145,
+        149
+      ],
+      "params": [
+        ".515",
+        ".068",
+        ".196",
+        ".23"
+      ],
+      "options": {
+        "grid": 320,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        149,
+        154
+      ],
+      "params": [
+        ".519",
+        ".065",
+        ".201",
+        ".36"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        154,
+        158
+      ],
+      "params": [
+        ".519",
+        ".065",
+        ".201",
+        ".36"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        158,
+        160
+      ],
+      "params": [
+        ".519",
+        ".065",
+        ".201",
+        ".36"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        160,
+        161
+      ],
+      "params": [
+        ".517",
+        ".066",
+        ".201",
+        ".34"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        161,
+        163
+      ],
+      "params": [
+        ".519",
+        ".065",
+        ".201",
+        ".36"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        163,
+        165
+      ],
+      "params": [
+        ".519",
+        ".065",
+        ".201",
+        ".36"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400
+      }
+    },
+    {
+      "ends": [
+        165,
+        171
+      ],
+      "params": [
+        ".519",
+        ".065",
+        ".201",
+        ".33"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        171,
+        175
+      ],
+      "params": [
+        ".519",
+        ".065",
+        ".201",
+        ".33"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        175,
+        177
+      ],
+      "params": [
+        ".517",
+        ".068",
+        ".197",
+        ".32"
+      ],
+      "options": {
+        "grid": 960,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        177,
+        180
+      ],
+      "params": [
+        ".520",
+        ".062",
+        ".200",
+        ".33"
+      ],
+      "options": {
+        "grid": 1000,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        180,
+        184
+      ],
+      "params": [
+        ".521",
+        ".059",
+        ".199",
+        ".34"
+      ],
+      "options": {
+        "grid": 960,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        184,
+        187
+      ],
+      "params": [
+        ".521",
+        ".059",
+        ".199",
+        ".34"
+      ],
+      "options": {
+        "grid": 960,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        187,
+        190
+      ],
+      "params": [
+        ".521",
+        ".059",
+        ".199",
+        ".34"
+      ],
+      "options": {
+        "grid": 960,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        189,
+        192
+      ],
+      "params": [
+        ".520",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        192,
+        194
+      ],
+      "params": [
+        ".520",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        194,
+        198
+      ],
+      "params": [
+        ".520",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        198,
+        199
+      ],
+      "params": [
+        ".520",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        199,
+        200
+      ],
+      "params": [
+        ".520",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      }
+    },
+    {
+      "ends": [
+        200,
+        203
+      ],
+      "params": [
+        ".520",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "options": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      }
+    }
+  ],
+  "upper": [
+    {
+      "ends": [
+        200,
+        204
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_central200.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true,
+      "scale": "1.3"
+    },
+    {
+      "ends": [
+        204,
+        207
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_central204.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true,
+      "scale": "1.3"
+    },
+    {
+      "ends": [
+        207,
+        210
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_central207.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true,
+      "scale": "1.3"
+    },
+    {
+      "ends": [
+        210,
+        212
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_phase210.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        212,
+        214
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_phase212.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        214,
+        216
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_phase214.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        216,
+        218
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_phase216.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        218,
+        220
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_phase218.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        220,
+        222
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_phase220.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        222,
+        224
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_mid222.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        224,
+        226
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_mid224.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        226,
+        228
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_mid226.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        228,
+        230
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_mid228.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        230,
+        232
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_mid230.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        232,
+        234
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_mid232.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        234,
+        236
+      ],
+      "params": [
+        ".52",
+        ".068",
+        ".201",
+        ".32"
+      ],
+      "witness": "cert_build_mid234.json",
+      "mix": {
+        "grid": 800,
+        "step": 1,
+        "fine": 3200,
+        "tilt": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        236,
+        237
+      ],
+      "params": [
+        ".52",
+        ".062",
+        ".195",
+        ".25"
+      ],
+      "witness": "cert_build_mpath236.json",
+      "mix": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true,
+        "singletons": true
+      }
+    },
+    {
+      "ends": [
+        237,
+        240
+      ],
+      "params": [
+        ".52",
+        ".062",
+        ".195",
+        ".25"
+      ],
+      "witness": "cert_build_mpath237.json",
+      "mix": {
+        "grid": 800,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true,
+        "singletons": true
+      }
+    },
+    {
+      "ends": [
+        240,
+        244
+      ],
+      "params": [
+        ".52",
+        ".062",
+        ".195",
+        ".25"
+      ],
+      "witness": "cert_build_mpath240.json",
+      "mix": {
+        "grid": 400,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true,
+        "singletons": true
+      }
+    },
+    {
+      "ends": [
+        244,
+        247
+      ],
+      "params": [
+        ".52",
+        ".062",
+        ".195",
+        ".25"
+      ],
+      "witness": "cert_build_mpath244c.json",
+      "mix": {
+        "grid": 400,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true,
+        "singletons": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        247,
+        250
+      ],
+      "params": [
+        ".52",
+        ".062",
+        ".195",
+        ".25"
+      ],
+      "witness": "cert_build_mpath247c.json",
+      "mix": {
+        "grid": 400,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true,
+        "singletons": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        250,
+        254
+      ],
+      "params": [
+        ".52",
+        ".062",
+        ".195",
+        ".25"
+      ],
+      "witness": "cert_build_mpath250b.json",
+      "mix": {
+        "grid": 400,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true,
+        "singletons": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        254,
+        258
+      ],
+      "params": [
+        ".52",
+        ".062",
+        ".195",
+        ".25"
+      ],
+      "witness": "cert_build_mpath254b.json",
+      "mix": {
+        "grid": 400,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true,
+        "singletons": true
+      },
+      "vector": true
+    },
+    {
+      "ends": [
+        258,
+        265
+      ],
+      "params": [
+        ".52",
+        ".062",
+        ".195",
+        ".25"
+      ],
+      "witness": "cert_build_mpath258.json",
+      "mix": {
+        "grid": 400,
+        "step": 2,
+        "fine": 2400,
+        "tilt": true,
+        "singletons": true
+      }
+    },
+    {
+      "ends": [
+        265,
+        268
+      ],
+      "params": [
+        ".52",
+        ".067",
+        ".19",
+        ".2"
+      ],
+      "witness": "cert_build_path265.json"
+    },
+    {
+      "ends": [
+        268,
+        272
+      ],
+      "params": [
+        ".52",
+        ".065",
+        ".19",
+        ".19"
+      ],
+      "witness": "cert_build_path268.json"
+    },
+    {
+      "ends": [
+        272,
+        279
+      ],
+      "params": [
+        ".52",
+        ".065",
+        ".19",
+        ".19"
+      ],
+      "witness": "cert_build_path272.json"
+    },
+    {
+      "ends": [
+        279,
+        290
+      ],
+      "params": [
+        ".52",
+        ".065",
+        ".19",
+        ".19"
+      ],
+      "witness": "cert_build_path279.json"
+    },
+    {
+      "ends": [
+        290,
+        306
+      ],
+      "params": [
+        ".52",
+        ".065",
+        ".19",
+        ".19"
+      ],
+      "witness": "cert_build_path290.json"
+    },
+    {
+      "ends": [
+        306,
+        325
+      ],
+      "params": [
+        ".52",
+        ".065",
+        ".19",
+        ".19"
+      ],
+      "witness": "cert_build_path306.json"
+    },
+    {
+      "ends": [
+        325,
+        339
+      ],
+      "params": [
+        ".52",
+        ".065",
+        ".19",
+        ".19"
+      ],
+      "witness": "cert_build_path325.json"
+    }
+  ],
+  "components": [
+    [
+      130,
+      339
+    ]
+  ]
+}

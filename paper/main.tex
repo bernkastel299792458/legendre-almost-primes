@@ -1,0 +1,2315 @@
+% main.tex -- single-file amsart manuscript.
+% Compile with: pdflatex main.tex (twice).  Bibliography is inline (thebibliography).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\textwidth}{6.3in}
+\setlength{\oddsidemargin}{0.1in}
+\setlength{\evensidemargin}{0.1in}
+\setlength{\textheight}{8.9in}
+\setlength{\topmargin}{-0.2in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claimed Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\bone}{\mathbf{1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\file}[1]{\path{#1}}
+
+\begin{document}
+
+\title[Almost primes between consecutive squares]{An integer with at most two prime factors between any two
+consecutive squares:\\ a computer-assisted claimed proof awaiting human verification}
+
+\author{bernkastel299792458 (GitHub)}
+\author{Claude (Anthropic)}
+\author{GPT-6.2 via Codex (OpenAI)}
+
+\thanks{The second and third ``authors'' are AI systems. They are listed solely for transparency
+about who produced which part of this work; the listing is not a claim that an AI system can bear
+the responsibilities of authorship. The first author is the human who directed the project.
+\emph{No part of this manuscript or of the underlying argument has been reviewed by a human expert.}}
+
+\date{30 November 2026}
+
+\begin{abstract}
+We present a \emph{claimed}, computer-assisted proof of the following statement: for every integer
+$n\ge 1$ the open interval $(n^2,(n+1)^2)$ contains an integer $a$ with $\Omega(a)\le 2$, where
+$\Omega$ counts prime factors with multiplicity. The argument is unconditional (it does not use the
+Riemann Hypothesis or any generalisation). It consists of a finite verification for $n<11790$ and an
+explicit weighted sieve for $n\ge 11790$: Greaves-type weights, a Rosser linear sieve whose small
+primes carry random logarithmic tags, a joint Selberg $\Lambda^2$ square for the subtracted terms, and
+bilinear estimates for sawtooth sums (Vaaler's approximation, a truncated Poisson formula, discrete
+van der Corput spacing bounds, and an averaging of the window). The resulting inequalities are
+certified in ball arithmetic on $118$ closed ``slabs'' of $L=\log(n^2)$ (the last one a ray)
+covering $[18.75,\infty)$.
+
+\textbf{Status.} This proof was produced and checked by AI systems (Anthropic's Claude as planner,
+integrator and reviewer; OpenAI Codex GPT models as executing agents) under the direction of a human.
+It has \emph{not} been reviewed by human experts. The numerical certificates are ball-arithmetic
+(python-flint/Arb) computations that have been re-run and adversarially reviewed by independent AI
+sessions. A Lean~4 formalisation exists but is incomplete: the main theorem is assembled modulo one
+published explicit prime-sum estimate and $22$ explicitly listed numerical obligations. The result
+should therefore be regarded as a computer-assisted proof awaiting human verification, not as an
+established theorem.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{The statement}
+Legendre's conjecture asserts that there is a prime between any two consecutive squares. It is open,
+and it is well known that sieve methods alone cannot reach it. The natural sieve-theoretic
+approximation replaces primes by \emph{almost primes}. Write $\Omega(a)$ for the number of prime
+factors of $a$ counted with multiplicity, and call $a$ a $P_r$ if $\Omega(a)\le r$.
+
+\begin{claim}\label{thm:main}
+For every integer $n\ge 1$ there is an integer $a$ with
+\[
+   n^2<a<(n+1)^2\qquad\text{and}\qquad \Omega(a)\le 2 .
+\]
+\end{claim}
+
+We use the heading ``Claimed Theorem'' deliberately; see \S\ref{subsec:status}. The claimed proof
+does not assume the Riemann Hypothesis or the Generalised Riemann Hypothesis. Its only input from
+the explicit theory of the distribution of primes is one published estimate for
+$\sum_{p\le x}1/p$ (Hypothesis~\ref{hyp:dusart} below), together with elementary finite computations.
+
+\subsection{History and prior work}
+The bibliographic statements in this subsection were taken from the project's literature checks
+(task reports T4 and R4 and the note \file{release/docs/EXTERNAL_INPUT.md}), which compared them
+against the authors' texts where these could be obtained. Items that could \emph{not} be checked
+against the original are marked as such. The phrase ``our reading'' below means: the project's
+reading of the cited text, not confirmed by its authors.
+
+\smallskip\noindent\emph{Large $n$.}
+Chen \cite{Chen1975} proved in 1975 that short intervals of length about $x^{1/2}$ contain a $P_2$
+for sufficiently large $x$. We could not obtain the text of \cite{Chen1975}; the theorem number, the
+exact endpoints, and whether any threshold is effective are \emph{unverified}. What we did verify is
+the restatement in Iwaniec--Laborde \cite[p.~37, (1)--(2)]{IwaniecLaborde1981}: there is $x_0$ such
+that for $x>x_0$ the interval $(x-x^{1/2},x]$ contains a $P_2$. Taking $x=n^2+2n$ (so that
+$\sqrt{x}<2n$) gives $(x-\sqrt{x},x]\subset(n^2,(n+1)^2)$, hence Claimed Theorem~\ref{thm:main} for
+all sufficiently large $n$, with no explicit threshold. Later work on shorter intervals is not
+pursued here and was not surveyed by the project.
+
+\smallskip\noindent\emph{All $n$, weaker almost primes.}
+Dudek and Johnston \cite[Theorem~1.2]{DudekJohnston} proved that for every $n\ge 1$ the interval
+$(n^2,(n+1)^2)$ contains an integer with $\Omega\le 4$. Campbell \cite[Theorem~1.1]{Campbell} improved
+this to $\Omega\le 3$ for every $n\ge1$; moreover \cite[Lemma~2.1]{Campbell} establishes, by
+computation, the $P_2$ statement in the finite range $n^2\le 10^{31}$. According to our reading,
+Campbell remarks that $P_2$ for all $n$ lies outside his framework, writing ``We are not aware of an
+explicit version of this form of the linear sieve that is suitable for the present problem.'' For the
+longer intervals between cubes, Johnston, Sorenson, Thomas and Webster
+\cite[Theorem~1.4]{JSTW} proved that $(n^3,(n+1)^3)$ contains a $P_2$ for every $n\ge1$, and
+they note, in the context of detecting primes between cubes, that an explicit version of
+Iwaniec's linear sieve with a well-factorable
+remainder has not been established in the literature \cite[\S1.1]{JSTW}. The preprints
+\cite{Campbell,JSTW} were read in their arXiv versions (v2 in both cases); journal versions, if any,
+were not compared.
+
+\smallskip\noindent\emph{Weighted sieves.}
+The asymptotically most economical known weights for detecting $P_2$'s with a one-dimensional
+sieve are those of Greaves \cite{Greaves1986}. In our normalisation they require a level of
+distribution $D=x^{\tau}$ with $\tau>0.511393\ldots$ for a window of length $x^{1/2}$ (this figure is
+taken from the project's notes on \cite{Greaves1986} and from the certificate of task S4, which
+proves a positive main term at $\tau=0.511393$; we have not re-derived it here). In all cases
+$\tau>1/2$: the moduli exceed the length of the window, and the trivial bound for the divisor
+remainders is useless. This is the well-known reason why $P_2$ in intervals of length $x^{1/2}$
+needs a bilinear treatment of the remainder (Chen, Iwaniec--Laborde), and it is the main source of
+difficulty in making the result explicit.
+
+\subsection{What is new}
+\begin{enumerate}
+\item \emph{Explicit Greaves-type weights with a self-contained pointwise lemma}
+(\S\ref{sec:weights}). The lemma is proved directly, with multiplicities, bad squares and the
+endpoint condition $a<D^{g}$ all accounted for; we do not quote \cite{Greaves1986} as a black box.
+\item \emph{A linear sieve with random logarithmic tags} (\S\ref{sec:rosser}). Instead of citing an
+explicit linear sieve theorem, we construct the Rosser weights directly and certify the main term
+by a rigorous numerical envelope for the first-failure boundary masses. Assigning each small odd
+prime a random ``tag'' in place of $\log p$ restores the dimension inequality
+$W(u)/W(v)\le K\,v/u$ at \emph{all} sub-endpoints, with $K=1.00027$ above $B=463181$, where it
+fails for the true primes.
+\item \emph{No well-factorable remainder is needed.} The remainder is controlled on the actual
+window $(n^2,n^2+2n]$ by bilinear sawtooth estimates which exploit that one variable is a prime
+$q$ (the ``outer'' prime of the weight) and that the other carries either a fixed Rosser tree or
+a Selberg square with an exact gcd/lcm decomposition (\S\S\ref{sec:selberg}--\ref{sec:remainder}).
+\item \emph{Slab certification} (\S\S\ref{sec:assembly}--\ref{sec:stages}). All inequalities are
+proved uniformly for $L=\log(n^2)$ in a closed interval (or a ray) and their numerical instances
+are verified in ball arithmetic. Different slabs use different sieve parameters, and below
+$L=339$ a trapezoidal average over sub-windows.
+\item \emph{A low sieve threshold.} The sieve argument is pushed down to $L\ge 18.75$, i.e.\
+$n\ge 11790$, so that the finite part of the proof is tiny ($11789$ windows, each containing a
+prime).
+\end{enumerate}
+
+\subsection{Status of the proof: please read}\label{subsec:status}
+We state the following plainly.
+\begin{itemize}
+\item The mathematical argument, the certificate programs, the adversarial reviews and this
+manuscript were produced by AI systems: Anthropic's Claude acted as planner, integrator and
+reviewer; OpenAI Codex GPT models acted as executing agents. A human directed the project, set its
+goals and acceptance criteria, and made the decisions about what to release.
+\item \textbf{No human expert has reviewed the proof.} All ``reviews'' mentioned in this paper
+(tasks V1--V10) are adversarial reviews by independent AI sessions. They re-ran the certificates,
+rebuilt parts of them independently and audited the written derivations, but they are not peer
+review and their coverage is partial; their limits are described in
+\S\ref{sec:certificates}.
+\item The numerical certificates are ball-arithmetic computations (python-flint~0.9.0, i.e.\ Arb)
+supplemented by exact integer and rational arithmetic. They have been re-run from frozen
+single-file packages by independent AI sessions. Their \emph{interpretation} --- that the numbers
+printed bound the quantities in the written lemmas --- rests on the written proofs and on the
+correctness of more than twenty thousand lines of Python in the release directory (including
+exploratory scripts), neither of which has been checked by a human.
+\item A Lean~4 formalisation (with Mathlib) is \emph{incomplete}. The finite range and the
+general-purpose lemmas are proved in Lean; the main theorem is assembled as a statement
+\texttt{main\_modulo} which still takes as explicit arguments one published explicit estimate
+(Dusart's bound for $\sum_{p\le x}1/p$) and $22$ fields of numerical, slab-specific obligations
+(\S\ref{sec:lean}).
+\item Several margins are small (the smallest is about $6.0\times10^{-5}$ in normalised units, on
+the slab $L\in[339,340]$). A single mis-stated lemma or a wrong rounding direction could invalidate
+the claim.
+\end{itemize}
+For these reasons the statement above is a \emph{claimed theorem}. We release the complete
+material so that it can be verified, corrected or refuted.
+
+\subsection{How the threshold came down}
+For orientation we record the sequence of thresholds obtained during the project (all in terms
+of $L_0=\log(n_0^2)$): a conservative first version with $n_0=\lceil \e^{10000}\rceil$; a Richert-weight
+version with $n_0=\lceil \e^{645}\rceil$ ($L_0=1290$; the earlier manuscript
+\file{release/certificates/earlier_manuscripts/MANUSCRIPT_v2.md}); then, with Greaves-type weights,
+$L_0=468$ (stage S5), $L_0=339$ (S7), $L_0=130$ (S8) and finally $L_0=18.75$ (S9). The four stages
+S5, S7, S8, S9 are \emph{all} used in the final argument, each on its own range of $L$:
+\begin{equation}\label{eq:stages}
+\underbrace{[18.75,130]}_{\text{S9, 38 slabs}}\ \cup\
+\underbrace{[130,339]}_{\text{S8, 54 slabs}}\ \cup\
+\underbrace{[339,468]}_{\text{S7, 17 slabs}}\ \cup\
+\underbrace{[468,\infty)}_{\text{S5, 9 slabs}} .
+\end{equation}
+
+\subsection{Organisation; relation to the repository}
+Section~\ref{sec:overview} gives an overview. Section~\ref{sec:notation} fixes notation and lists
+the explicit prime-number inputs. Sections~\ref{sec:weights}--\ref{sec:remainder} contain the
+lemmas: the weights, the tagged linear sieve, the Selberg square, and the remainder estimates.
+Section~\ref{sec:assembly} explains how a slab is certified, Section~\ref{sec:stages} lists the
+slabs with their parameters and certified margins, and Section~\ref{sec:finite} treats the finite
+range. Sections~\ref{sec:certificates}--\ref{sec:discussion} discuss reproducibility, the
+formalisation, and open ends.
+
+This paper is a guide to, and a consolidated statement of, an argument whose complete details are
+spread over proof notes in the repository (mostly written in Chinese). Wherever a step is only
+sketched here we give the name of the file containing the full derivation. We have tried not to
+state anything more precisely than the sources support; \S\ref{subsec:inconsistencies} lists
+places where the sources disagree with each other or with this summary.
+
+%======================================================================
+\section{Overview of the method}\label{sec:overview}
+%======================================================================
+
+\subsection{Set-up}
+Let $n\ge1$, $x=n^2$, $h=2n$ and $L=\log x$. The integers of the open interval $(n^2,(n+1)^2)$ are
+exactly the integers of
+\[
+   \cA=(x,x+h]\cap\Z .
+\]
+Fix a level $D=x^{\tau}$ with $\tau$ slightly larger than $1/2$ (between $0.515$ and $0.535$ in all
+our slabs), and put $\ell=\log D=\tau L$. A weighted sieve assigns to each $a\in\cA$ a real number
+$H_{\mathrm{corr}}(a)$ such that
+\begin{equation}\label{eq:pointwise-intro}
+   H_{\mathrm{corr}}(a)\le W\cdot\bone_{\Omega(a)\le 2}\qquad(a\in\cA)
+\end{equation}
+for a constant $W>0$. If $\omega\ge0$ is any weight on $\cA$ and
+$\sum_a\omega(a)H_{\mathrm{corr}}(a)>0$, then some $a\in\cA$ has $\Omega(a)\le2$. The sum on the left
+is expanded into sifting functions $S(\cA_d,z)$ of the subsequences $\cA_d=\{a/d:\ a\in\cA,\ d\mid a\}$;
+those entering with a positive sign are bounded below by a lower-bound sieve and those entering
+with a negative sign are bounded above by an upper-bound sieve. Each sieve produces a main term
+proportional to $h/\ell$ and a remainder made of the quantities
+\begin{equation}\label{eq:E}
+   E(d)=\#\{a\in\cA:\ d\mid a\}-\frac hd
+       =\psi\!\Big(\frac{x}{d}\Big)-\psi\!\Big(\frac{x+h}{d}\Big),\qquad \psi(t)=t-\lfloor t\rfloor-\tfrac12 .
+\end{equation}
+
+\subsection{Why the parity barrier is not in play}
+The parity phenomenon says that a sieve which only uses information of the type
+``$\#\cA_d=X/d+{}$small'' cannot distinguish integers with an even number of prime factors from
+integers with an odd number; in particular it cannot produce primes. The target here is different:
+the set $\{\Omega\le2\}$ contains integers of both parities ($\Omega=1$ and $\Omega=2$), and
+\eqref{eq:pointwise-intro} detects their union without saying which occurs. Weighted linear sieves
+of level $D=x^{\tau}$ are known to detect $P_2$'s in a sequence of size $X\approx x^{1/2}$ as soon
+as $\tau$ exceeds a constant slightly larger than $1/2$, and no parity-breaking (Type~II
+information about \emph{primes}) is required. Accordingly, nothing in this paper says anything
+about the number of primes in $(n^2,(n+1)^2)$ for large $n$.
+
+What \emph{is} required is the level: moduli $d\le x^{\tau}$ with $\tau>1/2$ are longer than the
+window, so $|E(d)|\le1$ summed trivially over $d\le D$ gives $D\gg h$ and is useless. One must
+show cancellation in
+\begin{equation}\label{eq:remainder-intro}
+   \sum_{d\le D}\lambda_d\,E(d)
+\end{equation}
+for the specific sieve coefficients $\lambda_d$ that occur. This is where the bilinear structure
+enters. Our coefficients are never ``well-factorable'' in Iwaniec's sense; instead each family of
+moduli has one of the shapes
+\[
+   d=q\cdot d'\quad(q\ \text{prime},\ d'\ \text{from a fixed Rosser tree}),\qquad
+   d=q\,[d_1,d_2]\quad(d_1,d_2\ \text{from a Selberg square}),
+\]
+and the sum over the outer prime $q$ against the inner variable is estimated by exponential-sum
+methods for the phase $kX/(qd')$ (\S\ref{sec:remainder}).
+
+\subsection{The weights and the ledger}
+The weights are of Greaves type: besides the classical Richert-type subtraction
+$W-\sum_{q\mid a}C_q$ over prime divisors $q$ of $a$ in a middle range, there is a correction for
+pairs of prime divisors $p<q$ with $p^2q<D$ (\S\ref{sec:weights}). After two applications of
+Buchstab's identity the weighted sum takes the form
+\begin{equation}\label{eq:ledger-intro}
+  W\,N_2\ \ge\ \underbrace{W\,S(\cA,Z)}_{\text{root}}
+   +\underbrace{\sum_{z\le p<Z}w(p)\,S(\cA_p,Z)}_{\text{marked}}
+   -\underbrace{\sum_{Z\le q<y}\ \sum_{m\in\cA_q}T_q(m)}_{\text{outer prime }q}
+   -\ (\text{bad squares}),
+\end{equation}
+where $N_2=\#\{a\in\cA:\Omega(a)\le2\}$, $z=D^{a_0}<Z=D^{b}<y=D^{U}$ are three sifting limits, and
+$T_q\ge0$ is an explicit function supported on integers with at most one prime factor below a
+limit $m(q)$. The two positive terms are bounded below by the tagged Rosser lower sieve
+(\S\ref{sec:rosser}). For each outer prime $q$ the negative term is bounded above either by a
+\emph{joint} Selberg square (one square paying simultaneously for the two disjoint events that make
+up $T_q$), or by a tagged Rosser upper sieve, or, at small heights, by an exactly computed wheel
+sieve (\S\ref{sec:selberg}). A second-order negative term (pairs $pq$) left unpaid by the joint
+square is bounded by a second Selberg square.
+
+Dividing by $h/\ell$ we obtain a \emph{ledger}: a list of certified lower bounds for the positive
+columns (main terms minus their remainders) and certified upper bounds for the negative columns
+(main terms plus remainders). The \emph{margin} of a slab is the certified lower bound for
+\[
+   \frac{\ell}{h}\Big(\text{right-hand side of \eqref{eq:ledger-intro}}\Big),
+\]
+valid for every real $L$ in the slab. A positive margin proves $N_2>0$ for every $n$ with
+$\log(n^2)$ in the slab.
+
+\subsection{The $L$-slab strategy}
+In a classical asymptotic argument one chooses parameters once and lets $x\to\infty$. Here, for
+finite $L$, the main terms carry errors of relative size $1/\log^2 z$ or $1/\log^3 z$ from the
+prime sums, the remainders decay only like $L^{k}\e^{-\Delta L}$ with tiny exponents
+$\Delta\in[10^{-3},3\cdot10^{-2}]$, and the best choice of level, sifting limits and estimates
+changes with $L$. We therefore cover $[18.75,\infty)$ by closed intervals
+$[L_-,L_+]$ (and one ray $[950,\infty)$). On each slab:
+\begin{itemize}
+\item the parameters $(\tau,a_0,b,\ldots)$, the grid of outer-prime cells, and for each cell the
+method used (which sieve, which bilinear estimate, which truncation) are \emph{frozen};
+\item every term of the ledger is bounded by an expression which is monotone in $L$, or which is
+evaluated at the unfavourable endpoint, so that a finite number of ball-arithmetic evaluations
+proves the inequality for all real $L\in[L_-,L_+]$;
+\item on the ray, each remainder term is of the form $C\,L^{k}\e^{-\Delta L}$ with
+$\Delta L_-\ge k$, hence decreasing.
+\end{itemize}
+Adjacent slabs share an endpoint (or overlap), and each slab proves the statement for the original
+window; no compatibility between the weights of different slabs is needed.
+
+As $L$ decreases, exponential savings disappear and are replaced by finite information:
+exact Euler products and prime sums below the sifting limit, exact Gram sums of the Selberg square
+for small radius, complete-period counts for small moduli, and (below $L=339$) an average over
+shifted sub-windows which damps $E(d)$ for $d\ll \delta h$. Table~\ref{tab:overview} summarises the
+four stages.
+
+\begin{table}[ht]
+\caption{The four stages. ``Window'' refers to the weight $\omega$ on $\cA$; margins are in units of
+(effective window length)$/\log D$.}\label{tab:overview}
+\begin{tabular}{llllll}
+\hline
+Stage & Range of $L$ & Slabs & Window & Tightest slab & Margin $>$ \\
+\hline
+S9 & $[18.75,130]$ & 38 & trapezoid & $[46,50]$ & $0.007018303334$\\
+S8 & $[130,339]$ & 54 & trapezoid & $[226,228]$ & $0.00120339317916$\\
+S7 & $[339,468]$ & 17 & hard & $[339,340]$ & $0.0000600829829966$\\
+S5 & $[468,\infty)$ & 9 & hard & $[468,469]$ & $0.00012243111404$\\
+\hline
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Notation and explicit prime inputs}\label{sec:notation}
+%======================================================================
+
+\subsection{Notation}\label{subsec:notation}
+Throughout, $\log$ is the natural logarithm, $\gamma$ is Euler's constant, $p,q$ denote primes,
+$\mu,\varphi,\sigma$ are the M\"obius, Euler and sum-of-divisors functions, $\omega(d)$ is the
+number of distinct prime factors, $P^+(d)$ and $P^-(d)$ are the largest and smallest prime factor,
+$e(t)=\exp(2\pi i t)$, and $\psi(t)=\{t\}-\tfrac12$ (so $\psi(j)=-\tfrac12$ for $j\in\Z$).
+
+For an integer $n\ge1$:
+\[
+  x=n^2,\quad h=2n=2\sqrt x,\quad L=\log x,\quad \cA=(x,x+h]\cap\Z,\quad
+  N_2=\#\{a\in\cA:\Omega(a)\le 2\}.
+\]
+For a slab we fix rationals $\tau,a_0,b,\eps$ and, in the trapezoidal case, $\delta$; then
+\[
+  D=x^{\tau},\qquad \ell=\log D=\tau L,\qquad z=D^{a_0},\qquad Z=D^{b},
+\]
+\begin{equation}\label{eq:gUVW}
+  g=\frac{1+\eps}{\tau},\qquad U=\frac{2g-1}{3},\qquad V=\frac{1-U}{2},\qquad W=U-V,\qquad y=D^{U}.
+\end{equation}
+These satisfy $g=2U+V$, $U+2V=1$ and $W+g=3U$. For a prime $p$ write $t_p=\log p/\log D$.
+Slab endpoints are $L_-\le L\le L_+$, and $\ell_\pm=\tau L_\pm$.
+
+For an integer $m\ge1$ and a real $w>1$ let $I(m,w)=1$ if $m$ has no prime factor $<w$ and
+$I(m,w)=0$ otherwise ($I(1,w)=1$). For $d\ge1$,
+\[
+  \cA_d=\{a/d:\ a\in\cA,\ d\mid a\},\qquad S(\cA_d,w)=\sum_{m\in\cA_d}I(m,w).
+\]
+With a non-negative weight $\omega$ on $\cA$ we write $S_\omega(\cA_d,w)=\sum_{a\in\cA,\,d\mid a}
+\omega(a)I(a/d,w)$. Exact divisor counts are
+\begin{equation}\label{eq:Ed}
+  \#\{a\in\cA:d\mid a\}=\Big\lfloor\frac{x+h}{d}\Big\rfloor-\Big\lfloor\frac xd\Big\rfloor
+   =\frac hd+E(d),\qquad E(d)=\psi\Big(\frac xd\Big)-\psi\Big(\frac{x+h}d\Big),\quad |E(d)|\le1 .
+\end{equation}
+
+Prime sums and products:
+\[
+  H_+(t)=\sum_{p\le t}\frac1p,\qquad H_-(t)=\sum_{p<t}\frac1p,\qquad
+  V(t)=\prod_{p<t}\Big(1-\frac1p\Big),\qquad V_o(t)=\prod_{3\le p<t}\Big(1-\frac1p\Big),
+\]
+\[
+  M=\gamma+\sum_p\Big(\log\big(1-\tfrac1p\big)+\tfrac1p\Big),\qquad
+  E_\pm(t)=H_\pm(t)-\log\log t-M,\qquad F(t)=\e^{\gamma}V(t)\log t .
+\]
+
+\subsection{The single external hypothesis}
+\begin{hypothesis}[Dusart {\cite[Theorem~5.6]{Dusart2018}}]\label{hyp:dusart}
+For every real $x\ge 2\,278\,383$,
+\[
+   \Big|\sum_{p\le x}\frac1p-\log\log x-M\Big|\le\frac{0.2}{\log^3x}.
+\]
+\end{hypothesis}
+
+This is a published theorem (Ramanujan J.\ \textbf{45} (2018), p.~243 in our copy), and the Lean
+development takes exactly this statement as its hypothesis \texttt{Dusart56}. We nevertheless
+list it as a hypothesis for two reasons.
+
+\begin{remark}[Caveat on the source]\label{rem:bklnw}
+According to our reading, Broadbent, Kadiri, Lumley, Ng and Wilk \cite{BKLNW} point out that the
+chain of proofs in \cite{Dusart2018} relies on a zero-density constant (taken from earlier work)
+which is incorrect, and they give an independent proof of bounds for Chebyshev's $\theta$ function,
+including the line $|\theta(x)-x|<0.5\,x/\log^3x$ for $x\ge 767\,135\,587$ of
+\cite[Theorem~4.2]{Dusart2018}. Our note \file{release/docs/EXTERNAL_INPUT.md} shows by partial
+summation that this $\theta$ bound gives $|E_+(x)|<0.197217/\log^3x$ for $x\ge767\,135\,587$, and a
+sieve computation over $[2\,278\,383,\ 3.6\cdot10^9]$ gives a constant $<0.199926$ there; together
+these re-derive Hypothesis~\ref{hyp:dusart} from the repaired $\theta$ bound. This re-derivation is
+part of the project's Python checks but \emph{not} of the Lean development, and it has not been
+checked by a human. A further alternative with the same downstream constants is
+Vanlalngaia~\cite[Corollary~20]{Vanlalngaia}, whose last displayed bound has constant $0.210$ for
+$x\ge2\cdot10^6$, $x\notin[10^8,\e^{22}]$; the certificate programs of stages S5--S9 were in fact
+written against Vanlalngaia's Corollaries~1 and~20, and the reduction to a single input was made
+afterwards (task L0b). We have not re-verified the internal computations of any of these papers.
+\end{remark}
+
+\subsection{The estimates actually used}
+All explicit prime-number estimates consumed by the sieve argument are collected in the following
+proposition. Its proof is a finite computation up to $T_{\mathrm D}=2\,278\,383$ combined with
+Hypothesis~\ref{hyp:dusart}; the details are in \file{release/docs/EXTERNAL_INPUT.md}, \S3, and the
+Lean versions are in \file{release/lean/LegendreP2/Inputs.lean} and
+\file{release/lean/LegendreP2/Primes/} (task F8).
+
+\begin{proposition}[Prime inputs]\label{prop:inputs}
+Assume Hypothesis~\ref{hyp:dusart}. Then:
+\begin{enumerate}
+\item[\textup{(P1)}] \emph{One-sided reciprocal sums.} For real $t$ with $u=\log t$,
+\[
+   |E_-(t)|\le \frac{c}{u^3}\qquad\text{with}\quad c=2.5\ (u\ge7),\quad c=1\ (u\ge11),\quad c=0.21\ (u\ge23).
+\]
+Consequently, for a half-open interval, $\big|\sum_{a\le p<b}1/p-\log(\log b/\log a)\big|\le 2c/\log^3a$
+with $2c=5,\,2,\,0.42$ in the three ranges. For endpoints with $\log t<7$ the certificates use a
+finite table anchored at $t=60001$, whose reference error is at most $1/11^3$, with the error
+checked on both sides of every prime jump.
+\item[\textup{(P2)}] \emph{Euler products.} $F(t)\le 1+\dfrac{1}{2\log^2t}$ for $t>1$ and
+$F(t)\ge 1-\dfrac{1}{2\log^2t}$ for $t\ge285$. Moreover
+\begin{equation}\label{eq:logF}
+  \log F(t)=-E_-(t)+Q(t),\qquad 0\le Q(t)=\sum_{p\ge t}\sum_{j\ge2}\frac1{jp^j}\le\frac1{2(t-1)} .
+\end{equation}
+\item[\textup{(P3)}] \emph{Dimension ratio.} For all real $3\le u\le v$ with $v\ge B:=463181$,
+\[
+   \frac{F(u)}{F(v)}=\frac{\log u}{\log v}\prod_{u\le p<v}\Big(1-\frac1p\Big)^{-1}<K:=1.00027 .
+\]
+\item[\textup{(P4)}] \emph{Counting.} $\pi(t)<1.26\,t/\log t$ for $t>1$; and if
+$b_0\le\log(U/2)$ with $b_0>23$, the number of primes in $[U/2,U)$ is at most
+$U\big(\tfrac1{2b_0}+\tfrac{0.42}{b_0^3}\big)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Sketch, with the recorded numerical facts]
+The finite part enumerates the primes up to $T_{\mathrm D}$ and checks the two one-sided limits of
+$E_\pm$ at every prime; between jumps the comparison curves $\log\log t+M\pm c/\log^3t$ are
+increasing (for $t\ge1000$), so checking jump points covers all real $t$. The recorded maxima of
+$\log^3 t\,|E_\pm(t)|$ on the finite range, starting from $t=1000$, $24284$, $2\cdot10^6$ and $T_{\mathrm D}$,
+are $<2.246530$, $<0.999441$, $<0.208743$ and $<0.199917$; this gives (P1) below $T_{\mathrm D}$, and
+Hypothesis~\ref{hyp:dusart} with left limits gives it above. Identity \eqref{eq:logF} follows
+from the series definition of $M$, and the tail bound from $1/j\le\tfrac12$ and a telescoping sum
+over integers; (P2) follows from (P1) and \eqref{eq:logF} above $T_{\mathrm D}$ and from enumeration below.
+For (P3) one tracks the running maximum of $F$ just before each prime against its value just
+after later primes: for $u\le v\le T_{\mathrm D}$ and $v\ge 463181$ the ratio is $<1.000113026$; for
+$u\le T_{\mathrm D}<v$ it is $<1.000080$; for $T_{\mathrm D}\le u\le v$ it is at most
+$\exp(2\cdot0.2/\log^3T_{\mathrm D}+1/(2(T_{\mathrm D}-1)))
+<1.000127733$. For (P4), $\pi(T_{\mathrm D})=168064$, and partial summation of $t\,dH_+(t)$ with (P1) gives
+$\pi(t)<1.25506\,t/\log t$ for $t\ge T_{\mathrm D}$ (the finite maximum of $\pi(t)\log t/t$ is $<1.255058713$);
+the half-box count is obtained by the same partial summation on $[U/2,U)$, the main integral being
+at most $U/(2b_0)$ and the three boundary/integral error coefficients summing to $2U$.
+\end{proof}
+
+\begin{remark}
+The constants in (P1)--(P4) originate in the literature: the three tiers of (P1) correspond to
+Vanlalngaia \cite[Corollaries~1 and~20]{Vanlalngaia}; (P2) and the constant $1.25506$ are
+Rosser--Schoenfeld \cite[Theorem~7 and (3.6)]{RosserSchoenfeld}; (P3) refines
+\cite[Lemma~3.4]{JSTW} and \cite[Proposition~A.2]{DudekJohnston}. In the final chain none of
+these is quoted: all four are consequences of Hypothesis~\ref{hyp:dusart} and finite computation.
+The condition $u\le v$ in (P3) matters: according to our reading the statement of
+\cite[Lemma~3.4]{JSTW} omits it, while its proof covers exactly $3\le u\le v$.
+\end{remark}
+
+\begin{remark}[Why $B=463181$]\label{rem:whyB}
+(P3) is false without the restriction $v\ge B$: for $[u,v)=[3,5)$ the ratio is
+$\tfrac32\log3/\log5>1.02$. A Rosser sieve iterates the sifting limit down to every prime below the
+initial one, so it needs the dimension inequality at \emph{all} sub-endpoints. This is the reason
+for the tagging device of \S\ref{sec:rosser}.
+\end{remark}
+
+%======================================================================
+\section{The weights}\label{sec:weights}
+%======================================================================
+
+The construction below is our version of the weights of Greaves \cite[\S2]{Greaves1986}; it is the
+project's reading of that paper, not confirmed by its author, and everything used is proved
+directly. The source for this section is the note \file{tasks/S1_greaves_explicit/WEIGHTS.md}
+(reviewed in task V5; Lean version in \file{release/lean/LegendreP2/Greaves/}, task F3).
+
+\subsection{Parameters and the degree condition}
+Fix $\tau,a_0,b,\eps$ and define $g,U,V,W,y$ by \eqref{eq:gUVW}. We require
+\begin{equation}\label{eq:param-conds}
+  0<V<a_0<b<\tfrac13<U<1,\qquad \tau U<\tfrac12,\qquad 2\e^{-L_-/2}<\eps L_- .
+\end{equation}
+The last condition is the \emph{endpoint (degree) condition}: since
+$\log(1+h/x)\le 2/n=2\e^{-L/2}$ and $L\,\e^{L/2}$ is increasing, it gives
+\begin{equation}\label{eq:degree}
+   a\le x+h<x^{1+\eps}=D^{g}\qquad\text{for every }a\in\cA .
+\end{equation}
+
+\begin{definition}[Weight function]\label{def:w}
+Let $\varkappa\ge1$ be a ``curvature'' parameter ($\varkappa=1$ except on three slabs where
+$\varkappa=1.3$). For $a_0\le t\le U$ put
+\[
+   w(t)=\min\bigl\{\,t-V,\ 9\varkappa\,(U-\tfrac13)\,t^{2},\ W\bigr\},
+\]
+and for a prime $p$ with $z\le p<y$ put $w(p)=w(t_p)$ and $C_p=W-w(p)$.
+\end{definition}
+
+The only properties of $w$ used in the pointwise lemma are
+\begin{equation}\label{eq:w-props}
+   0\le w(p)\le t_p-V,\qquad C_p\ge0,\qquad w\ \text{non-decreasing}.
+\end{equation}
+In particular $C_q\ge W-(t_q-V)=U-t_q$ for $z\le q<y$. The quadratic cap makes $w(p)$ small for small
+$p$; it is what makes the joint Selberg square of \S\ref{sec:selberg} efficient.
+
+\begin{definition}[The detecting function]\label{def:H}
+For $a\in\cA$ with $I(a,z)=1$ put
+\begin{equation}\label{eq:H2}
+  H(a)=W-\sum_{\substack{q\mid a\\ z\le q<y}}C_q
+   +\sum_{\substack{pq\mid a\\ z\le p<q<y\\ p^2q<D}}
+     \Bigl\{C_q\,I\bigl(a/(pq),p\bigr)-w(p)\,I\bigl(a/(pq),q\bigr)\Bigr\},
+\end{equation}
+and put $H(a)=0$ if $I(a,z)=0$. Each prime $q$ and each ordered pair of primes $p<q$ is counted
+once, irrespective of multiplicity; the boundary case $p^2q=D$ is excluded. Let
+\[
+  B(a)=\bone\bigl[\exists\,p:\ z\le p<y,\ p^2\mid a\bigr],\qquad
+  H_{\mathrm{corr}}(a)=H(a)-W\,I(a,z)\,B(a).
+\]
+\end{definition}
+
+\subsection{An equivalent expansion}
+Put $m(q)=\max\{z,\min(q,\sqrt{D/q})\}$.
+
+\begin{lemma}\label{lem:expansion}
+For every $a\in\cA$,
+\begin{equation}\label{eq:H3}
+  H(a)=W\,I(a,z)-\sum_{\substack{q\mid a\\ z\le q<y}}C_q\,I\bigl(a/q,m(q)\bigr)
+     -\sum_{\substack{pq\mid a\\ z\le p<q<y\\ p^2q<D}}w(p)\,I\bigl(a/(pq),q\bigr).
+\end{equation}
+In particular $H(a)\le W\,I(a,z)$.
+\end{lemma}
+
+\begin{proof}
+Fix $q$. Classifying by the least prime factor,
+$I(a/q,z)-I(a/q,m(q))=\sum_{p\mid a/q,\ z\le p<m(q)}I(a/(pq),p)$ pointwise: if the left side is $1$
+only the least prime factor of $a/q$ contributes, and otherwise the sum is empty. This remains
+true if $p^2\mid a/q$, because $I(\cdot,p)$ sifts only by primes strictly below $p$. Since $q\ge z$,
+the range $z\le p<m(q)$ is exactly $z\le p<q$, $p^2q<D$. Substituting into \eqref{eq:H2} gives
+\eqref{eq:H3}; if $I(a,z)=0$ all sifting indicators on the right vanish.
+\end{proof}
+
+\subsection{The pointwise lemma}
+
+\begin{proposition}[Pointwise detection]\label{prop:pointwise}
+Assume \eqref{eq:param-conds} and \eqref{eq:w-props}. Then for every $a\in\cA$,
+\[
+   H_{\mathrm{corr}}(a)\le W\cdot\bone_{\Omega(a)\le2}.
+\]
+\end{proposition}
+
+\begin{proof}
+If $I(a,z)=0$ then $H_{\mathrm{corr}}(a)=0$. If $I(a,z)=1$ and $B(a)=1$, Lemma~\ref{lem:expansion}
+gives $H(a)\le W$, so $H_{\mathrm{corr}}(a)\le0$. Assume henceforth $I(a,z)=1$ and $B(a)=0$; then
+every prime factor of $a$ below $y$ occurs exactly once. Let $J$ be the set of primes in $[z,y)$
+dividing $a$.
+
+\emph{Case 1: no pair $p<q$ in $J$ has $p^2q<D$.} The second sum in \eqref{eq:H2} is empty. Every
+$q\in J$ has $C_q\ge U-t_q$, and every prime factor $r\ge y$ of $a$ has $U-t_r\le0$. Counting the
+large prime factors with their true multiplicities,
+\[
+  \sum_{q\in J}C_q\ \ge\ \sum_{r^{k}\,\|\,a}k\,(U-t_r)=U\,\Omega(a)-\frac{\log a}{\log D}.
+\]
+By \eqref{eq:degree} and $W+g=3U$ we get $H(a)<W-U\Omega(a)+g=U(3-\Omega(a))$, so $H(a)<0$ if
+$\Omega(a)\ge3$, and $H(a)\le W$ always.
+
+\emph{Case 2: some pair in $J$ has $p^2q<D$.} Then the two smallest elements $p_0<q_0$ of $J$
+satisfy $p_0^2q_0<D$. Let $H_{\mathrm{all}}$ be the expression \eqref{eq:H2} with the condition
+$p^2q<D$ dropped, i.e.\ summed over all pairs $p<q$ in $J$. For fixed $q\in J\setminus\{p_0\}$, among
+the $p\in J$ below $q$ only $p=p_0$ has $I(a/(pq),p)=1$ (using $B(a)=0$ and that all prime factors
+of $a$ are $\ge z$); so the positive terms sum to $\sum_{q\in J\setminus\{p_0\}}C_q$. The
+indicator $I(a/(pq),q)$ equals $1$ only if, after removing $p$ and $q$, no prime factor below $q$
+remains; as small primes are not repeated, this forces $(p,q)=(p_0,q_0)$. Hence
+\[
+   H_{\mathrm{all}}=W-C_{p_0}-w(p_0)=0 .
+\]
+Passing from $H_{\mathrm{all}}$ back to $H$ removes the terms with $p^2q\ge D$. For these the second
+indicator vanishes (the only pair with non-zero second indicator is $(p_0,q_0)$, which satisfies
+$p_0^2q_0<D$), so the removed terms are $C_qI(\cdot)\ge0$ and $H(a)\le H_{\mathrm{all}}=0$.
+
+In both cases $H(a)\le W\bone_{\Omega(a)\le2}$, and $H_{\mathrm{corr}}=H$ here.
+\end{proof}
+
+Summing over $\cA$ with any weight $\omega\ge0$ gives
+\begin{equation}\label{eq:N2-basic}
+   W\sum_{a\in\cA}\omega(a)\bone_{\Omega(a)\le2}\ \ge\ \sum_{a\in\cA}\omega(a)H(a)
+     -W\sum_{a\in\cA}\omega(a)I(a,z)B(a).
+\end{equation}
+
+\begin{remark}[The endpoint condition cannot be dropped]\label{rem:counterexample}
+The proof uses \eqref{eq:degree} in Case~1, and this is not a formality. The review V7 found a
+genuine counterexample to the pointwise inequality when the degree slack $\eps=10^{-24}$ (which is
+ample for $L\ge130$) is transplanted to a small window: for $n=10^6$ and the parameters of the
+first S8 slab, the integer
+\[
+    10^{12}+9=29\cdot 66413\cdot 519217
+\]
+has $\Omega=3$ and $H_{\mathrm{corr}}>6.32\cdot10^{-13}>0$ (as reported in
+\file{release/docs/task_reports/V7_review_S8.md}; ``first slab'' is that report's wording). All
+three prime factors lie on the linear
+part of the weight, no pair satisfies $p^2q<D$, and the positive value is exactly
+$\log(a/D^{g})/\log D$. For this reason the slabs with $L<105$ use $\eps=10^{-8}$ or $\eps=10^{-4}$,
+all of $g,U,V,W,w$ are recomputed from $\eps$, and each slab certificate verifies
+$2\e^{-L_-/2}<\eps L_-$ in ball arithmetic.
+\end{remark}
+
+\begin{remark}[Refined charge for bad squares]\label{rem:bad-refined}
+If $I(a,z)B(a)=1$, let $p_0$ be the least prime factor of $a$; then $z\le p_0<y$, the term $q=p_0$ of
+\eqref{eq:H3} equals $C_{p_0}$ (because $m(p_0)\le p_0$), and all other subtracted terms are
+non-negative, so $H(a)\le W-C_{p_0}=w(p_0)$. Hence in \eqref{eq:N2-basic} the charge $W$ may be
+replaced by $w(p_0)$, and for any bad square $p^2\mid a$ with $z\le p<y$ monotonicity gives
+$w(p_0)\le w(p)\le 9\varkappa(U-\tfrac13)t_p^2$.
+\end{remark}
+
+\subsection{Two applications of Buchstab's identity}
+Summing \eqref{eq:H3} over $a$ gives
+\begin{equation}\label{eq:H4}
+  \sum_{a\in\cA}H(a)=W\,S(\cA,z)-\sum_{z\le q<y}C_q\,S(\cA_q,m(q))
+      -\sum_{\substack{z\le p<q<y\\ p^2q<D}}w(p)\,S(\cA_{pq},q),
+\end{equation}
+and the same with $\omega$-weighted sifting functions. Recall Buchstab's identity
+$S(\mathcal B,u)-S(\mathcal B,v)=\sum_{u\le r<v}S(\mathcal B_r,r)$, valid for any integer sequence.
+
+\begin{lemma}[Root and marked terms]\label{lem:buchstab}
+Let $a_0<b<\frac13$ and $Z=D^{b}$. For $z\le q<Z$ one has $m(q)=q$ and every $z\le p<q$ satisfies
+$p^2q<D$. The part of \eqref{eq:H4} consisting of the leading term and the two subtracted sums
+restricted to $q<Z$ equals
+\begin{equation}\label{eq:H4a}
+   W\,S(\cA,Z)+\sum_{z\le p<Z}w(p)\Bigl[S(\cA_p,Z)+S(\cA_{p^2},p)\Bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $Z^3<D$, the first two assertions are clear. Apply Buchstab to $\cA$ between $z$ and $Z$ and
+combine with the first subtracted sum ($C_q=W-w(q)$): this gives
+$W S(\cA,Z)+\sum_{z\le p<Z}w(p)S(\cA_p,p)$. Apply Buchstab to each $\cA_p$ between $p$ and $Z$; the
+terms with $q>p$ cancel the second subtracted sum exactly, and the term $q=p$ is
+$+w(p)S(\cA_{p^2},p)$.
+\end{proof}
+
+The term $S(\cA_{p^2},p)\ge0$ is discarded. For $q\ge Z$ and $v=a/q$ the function still to be
+subtracted is
+\begin{equation}\label{eq:Tq}
+   T_q(v)=C_q\,I\bigl(v,m(q)\bigr)+\sum_{\substack{p\mid v\\ z\le p<m(q)}}w(p)\,I(v/p,q).
+\end{equation}
+The first indicator and the sum are mutually exclusive, and the sum has at most one non-zero
+term: $I(v/p,q)=1$ with $p<q$ forces $p$ to be the unique prime factor of $v$ below $q$, with
+multiplicity one.
+
+\begin{corollary}[Fundamental inequality]\label{cor:fundamental}
+For every weight $\omega\ge0$ on $\cA$,
+\begin{multline}\label{eq:fundamental}
+  W\sum_{a\in\cA}\omega(a)\bone_{\Omega(a)\le2}\ \ge\
+   W\,S_\omega(\cA,Z)+\sum_{z\le p<Z}w(p)\,S_\omega(\cA_p,Z)\\
+   -\sum_{Z\le q<y}\ \sum_{\substack{a\in\cA\\ q\mid a}}\omega(a)\,T_q(a/q)
+   \ -\ \sum_{\substack{a\in\cA\\ I(a,z)B(a)=1}}\omega(a)\,w(P^-(a)) .
+\end{multline}
+\end{corollary}
+
+Two lower-bound sieves are needed for the positive terms, of levels at most about $D$ and $D/p$;
+all remaining terms are subtracted and need upper bounds.
+
+\subsection{The trapezoidal window}\label{subsec:trapezoid}
+For $0\le\delta\le\frac12$ put $A=(1-\delta)h$ and let $\omega(a)$ be the average over
+$s\in[0,\delta h]$ of the indicator of $(x+s,x+s+A]$:
+\begin{equation}\label{eq:omega}
+   \omega(a)=\frac1{\delta h}\int_0^{\delta h}\bone_{(x+s,\,x+s+A]}(a)\,ds\qquad(\delta>0),
+\end{equation}
+and $\omega=\bone_{\cA}$ for $\delta=0$ (the ``hard window''). Then $0\le\omega\le1$, $\omega$ is
+supported in $\cA$, and its continuous mass is $A$. The sifting limits, the level $D$ and the
+tags are always defined from $x$ itself; only the set of integers being weighted is averaged.
+All columns of the ledger of a slab use the same $\omega$ and the same unit $A/\ell$.
+
+%======================================================================
+\section{The linear sieve with random logarithmic tags}\label{sec:rosser}
+%======================================================================
+
+Sources: the repair note of task R1 (\file{tasks/R1_review_repair/audit_hybrid.md},
+\file{audit_rosser_envelope.md}), the kernel note \file{tasks/S1_greaves_explicit/KERNELS.md},
+\S4 of the earlier manuscript \file{MANUSCRIPT_v2.md}, and for the all-tag variant
+\file{release/certificates/S9_below_130/PROOF.md}, \S\S3--4. Lean: tasks F7, G08--G11.
+
+\subsection{Why an explicit linear sieve theorem is not quoted}
+An explicit version of the Jurkat--Richert/Rosser--Iwaniec linear sieve is available in the
+literature (Bordignon--Johnston--Starichkova \cite{BJS}, building on Nathanson
+\cite[Chapter~9]{Nathanson}). Its hypothesis is a one-sided dimension inequality of the shape (P3).
+The project's task V1 examined this result and reports, as \emph{our reading, not confirmed by the
+authors}, the following issue: read literally, with the dimension condition imposed only for the
+initial sifting limit $z$ and all $1<u<z$, two auxiliary statements of \cite{BJS} (the third layer
+of Lemma~11 and the Rosser upper weights of Proposition~13) fail for an explicit example with seven
+primes, and the proof of the constant table contains a mis-stated coefficient and a divergent
+geometric series for one parameter choice. The same report concludes that the main theorems of
+\cite{BJS} and of the papers applying it \cite{DudekJohnston,Campbell,JSTW} are \emph{not}
+invalidated, because in those applications the sifting density is independent of $n$ and the
+needed bounds can be re-proved with the original constants. We express no opinion beyond this; we
+simply do not use \cite{BJS}. Instead the Rosser weights are constructed directly and their main
+term is certified numerically, which also yields sharper constants.
+
+\subsection{Tagged Rosser trees}
+Let $z_*>2$ be a sifting limit, $P_o(z_*)=\prod_{3\le p<z_*}p$, and let $Y>1$ be a level. The sieve
+is applied to \emph{odd} quotients: the condition ``$m$ odd'' is built into the counting, see
+\eqref{eq:oddcount} below, and the odd-number density $\frac12$ times $V_o(z_*)$ equals $V(z_*)$.
+
+\begin{definition}[Tags]\label{def:tags}
+A \emph{tag assignment} gives every odd prime $p<z_*$ a real number $\vartheta_p\ge\log p$,
+strictly increasing in $p$. For $d=p_1p_2\cdots p_r\mid P_o(z_*)$ with $p_1>\dots>p_r$ say that
+position $i$ \emph{passes} if
+\begin{equation}\label{eq:cubic}
+   \vartheta_{p_1}+\dots+\vartheta_{p_{i-1}}+3\,\vartheta_{p_i}<\log Y .
+\end{equation}
+Let $\cD^+$ (resp.\ $\cD^-$) be the set of $d$ all of whose odd (resp.\ even) positions pass;
+both contain $d=1$. Put $\lambda^\pm(d)=\mu(d)\bone_{d\in\cD^\pm}$.
+\end{definition}
+
+With $\vartheta_p=\log p$ this is the classical Rosser--Iwaniec $\beta=2$ construction (condition
+$p_1\cdots p_{i-1}p_i^3<Y$), cf.\ \cite[Theorem~9.3]{Nathanson}.
+
+\begin{lemma}[First failure]\label{lem:firstfailure}
+For every tag assignment and every integer $m\ge1$,
+\begin{equation}\label{eq:rosser-pointwise}
+   \sum_{d\mid m}\lambda^-(d)\ \le\ \bone_{(m,P_o(z_*))=1}\ \le\ \sum_{d\mid m}\lambda^+(d).
+\end{equation}
+Every $d\in\cD^\pm$, $d>1$, satisfies $d<Y$ (for $\cD^-$ assuming $z_*\le\sqrt Y$). Moreover, if
+$\partial\cD^\pm$ denotes the set of chains $\mathfrak b=p_1\cdots p_i$ whose last position is the first
+failing position of the relevant parity, then
+\begin{equation}\label{eq:boundary}
+   \sum_{d}\frac{\lambda^\pm(d)}{d}=V_o(z_*)-\sum_{\mathfrak b\in\partial\cD^\pm}(-1)^{\omega(\mathfrak b)}\,\frac{V_o(P^-(\mathfrak b))}{\mathfrak b}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Every divisor $d$ of $(m,P_o(z_*))$ not in the tree has a unique shortest prefix $\mathfrak b$ at which the
+relevant test first fails; the remaining factors of $d$ range over the divisors of
+$(m/\mathfrak b,P_o(P^-(\mathfrak b)))$. Hence full inclusion--exclusion equals
+$\sum_{d\mid m}\lambda^\pm(d)+\sum_{\mathfrak b\in\partial\cD^\pm,\,\mathfrak b\mid m}(-1)^{\omega(\mathfrak b)}\bone_{(m/\mathfrak b,P_o(P^-(\mathfrak b)))=1}$,
+and the boundary terms are $\le0$ for the upper tree (odd $\omega(\mathfrak b)$) and $\ge0$ for the lower
+tree. Applying the same identity to a random squarefree $m$ in which each prime is included
+independently with probability $1/p$ gives \eqref{eq:boundary}. The support bound follows from
+\eqref{eq:cubic} and $\vartheta_p\ge\log p$. Details: \file{MANUSCRIPT_v2.md}, Lemma~4.1; Lean task
+F7.
+\end{proof}
+
+The point of Definition~\ref{def:tags} is that \eqref{eq:rosser-pointwise} holds for \emph{every}
+tag assignment. We may therefore choose the tags at random, estimate everything for each fixed
+sample, and take expectations: the averaged weights
+$\bar\lambda^\pm(d)=\mathbb E\,\lambda^\pm(d)\in[-1,1]$ are again upper/lower sieve weights. The
+randomness is a device for proving an integral inequality; nothing is sampled in the computations.
+
+\subsection{The hybrid tag distribution and its potential}
+Let $B=463181$ (a prime) and
+\[
+    c=(\log B)\,V_o(B).
+\]
+An enumeration of the $38683$ odd primes below $B$, with strict ball comparisons, shows
+\begin{equation}\label{eq:record}
+   c-\max_{3\le p<B}(\log p)\,V_o(p)>9.89544\cdot10^{-7},
+\end{equation}
+the maximum being attained at $p=302831$; numerically $c=1.12288287526\ldots$\,.
+
+\begin{definition}[Hybrid tags]\label{def:hybrid}
+For odd $p<B$ let $u_p=c/V_o(p)$, $v_p=u_p\,p/(p-1)$, and let $\vartheta_p$ be independent random
+variables with density
+\[
+    dP_p(t)=p\,u_p\,t^{-2}\,\bone_{[u_p,v_p)}(t)\,dt .
+\]
+For $p\ge B$ put $\vartheta_p=\log p$.
+\end{definition}
+
+Each $P_p$ is a probability measure; $u_p\ge\log p$ by \eqref{eq:record}; consecutive intervals
+$[u_p,v_p)$ abut and tile $[c,\log B)$; hence tags are strictly increasing in $p$ for every sample.
+On the tagged range one has, for the measures that occur in the expectation of \eqref{eq:boundary},
+\begin{equation}\label{eq:tagmeasure}
+   \frac1p\,dP_p(t)=\frac{u_p}{t}\,\frac{dt}{t}\le\frac{dt}{t},\qquad
+   \frac{V_o(p)}{p}\,dP_p(t)=c\,\frac{dt}{t^{2}} .
+\end{equation}
+
+\begin{lemma}[Hybrid potential]\label{lem:potential}
+Define on logarithmic scale
+\[
+   \mathcal W(t)=\begin{cases}1,&0<t\le c,\\ c/t,&c<t<\log B,\\ V_o(\e^{t}),&t\ge\log B.\end{cases}
+\]
+Then $\mathcal W$ is non-increasing and left-continuous, and for all $0<u<v$
+\begin{equation}\label{eq:dimension}
+    \frac{\mathcal W(u)}{\mathcal W(v)}\le K\,\frac vu,\qquad K=1.00027 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $v\le\log B$ the ratio is at most $v/u$ directly. For $\log B\le u<v$ this is (P3). For
+$u<\log B\le v$ multiply the two bounds, using $\mathcal W(\log B)=V_o(B)=c/\log B$.
+\end{proof}
+
+By \eqref{eq:tagmeasure}, the expected boundary mass of depth $r$ in \eqref{eq:boundary} is
+bounded by an $r$-fold integral $U_r(\log Y,\log z_*)$ over decreasing chains
+$\log z_*>t_1>\dots>t_r>0$ against $d\vartheta=d\nu/\mathcal W$ (first $r-1$ variables) and
+$d\nu=-d\mathcal W$ (last variable), subject to the pass/fail conditions \eqref{eq:cubic}:
+different chains of real primes occupy disjoint regions, and dropping the constraint ``each tag
+interval is used at most once'' only adds non-negative mass. This is \file{MANUSCRIPT_v2.md},
+Lemma~4.2, and \file{audit_hybrid.md}.
+
+\subsection{The envelope recursion}
+\begin{lemma}[One-dimensional envelope]\label{lem:envelope}
+Assume \eqref{eq:dimension}. For odd $r$ and $s\ge1$, and for even $r$ and $s\ge2$, where
+$s=\log Y/\log z_*$,
+\[
+     U_r(\log Y,\log z_*)\le \mathcal W(\log z_*)\,B_r(s),
+\]
+where
+\begin{align*}
+  B_1(s)&=\bone_{[1,3)}(s)\Bigl(\frac{3K}{s}-1\Bigr),\qquad
+  (\mathcal R b)(s)=(K-1)\,b(s-1)+\frac Ks\int_s^\infty b(t-1)\,dt,\\
+  B_r(s)&=(\mathcal R B_{r-1})(s)\quad(r\text{ even, or }r\ge3\text{ odd and }s\ge3),\\
+  B_r(s)&=\frac{3K}{s}\,(\mathcal R B_{r-1})(3)\quad(r\ge3\text{ odd},\ 1\le s<3).
+\end{align*}
+Each $B_r$ is non-negative, non-increasing, and vanishes for $s\ge r+2$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Peel off the largest tag $t$. For even $r$ the first position is unconstrained and $t<\log z_*$;
+for odd $r$ one needs $3t<\log Y$. By Tonelli,
+$U_r(d_*,v)=\int_{0<t<b_0}U_{r-1}(d_*-t,t)\,d\vartheta(t)$ with $b_0=v$ or $\min(v,d_*/3)$. In the
+variable $y=d_*/t$, \eqref{eq:dimension} bounds the cumulative mass of $d\nu/\mathcal W(b_0)$ on
+$(s_0,Y]$ by $KY/s_0-1$; for a non-negative non-increasing test function this allows the measure to
+be replaced by an atom $K-1$ at $s_0$ plus the density $K/s_0$ to its right. Induction gives the
+recursion; the short branch carries the extra factor $\mathcal W(b_0)/\mathcal W(v)\le 3K/s$.
+\end{proof}
+
+\begin{corollary}[Main terms]\label{cor:rossermain}
+Let $f_*(s)=1-\sum_{r\text{ even}}B_r(s)$ and $F^*(s)=1+\sum_{r\text{ odd}}B_r(s)$. Then
+\[
+   \mathbb E\sum_d\frac{\lambda^-(d)}{d}\ \ge\ V_o(z_*)\,f_*(s)\quad(s\ge2),\qquad
+   \mathbb E\sum_d\frac{\lambda^+(d)}{d}\ \le\ V_o(z_*)\,F^*(s)\quad(s\ge1),
+\]
+provided $z_*\ge B$. Since the true sifted sum is non-negative, the lower bound may always be
+replaced by $0$.
+\end{corollary}
+
+\subsection{Certification of the envelope}\label{subsec:envcert}
+The functions $B_r$ are not evaluated in closed form. The certificates compute rigorous upper
+bounds as follows (\file{KERNELS.md}; implementation
+\file{tasks/R1_review_repair/lemma_rosser_envelope.py}, rebuilt inside every single-file
+certificate):
+\begin{itemize}
+\item grid of width $1/2048$ in $s$; integrals of the non-increasing integrands are bounded by
+left Riemann sums; all node values are rounded up to multiples of $2^{-180}$; each layer is
+propagated to its true support endpoint $s=r+2$; queries round $2048\,s$ down, which is safe
+because the bounds decrease in $s$;
+\item layers $r\le64$ are computed explicitly;
+\item for the remaining layers, with $h_0(s)=\e^{-2}$ $(s\le2)$, $\e^{-s}$ $(2\le s\le3)$,
+$3\e^{-s}/s$ $(s\ge3)$ and the norm $\|b\|=\sup b/h_0$, both branches of the recursion have operator
+norm below $q_*=0.99$ (the written proof gives $<0.981$ and $<0.961$ for $K=1.00027$, via
+$H(s)=\int_s^\infty h_0(t-1)\,dt\le (1-\tfrac1{18\e})\,s\,h_0(s)$ for $s\ge2$ and
+$H(3)\le(1-\tfrac1{9\e})\,s\,h_0(s)$ for $1\le s\le3$); with
+$N=\max_{2\le i\le65}B_{64}(i)/h_0(i+1)$ the omitted even layers contribute at most
+$N h_0(s)q_*^2/(1-q_*^2)$ and the omitted odd layers at most $N h_0(s)q_*/(1-q_*^2)$;
+\item the table is used for $1\le s\le16$ (upper) and $2\le s\le16$ (lower); for larger $s$ the
+level is lowered to $z_*^{16}$.
+\end{itemize}
+The earlier manuscript used a finer grid ($1/4096$), $72$ layers and rounding to $2^{-240}$; the
+frozen certificates of stages S5--S9 use the parameters listed above. With (P2), the normalised
+main-term coefficients are
+\begin{equation}\label{eq:rosser-coeff}
+   \ell\,V(D^{\beta})\,f_*(s)\ \ge\ \frac{\e^{-\gamma}}{\beta}\Bigl(1-\frac{1}{2(\beta\ell_-)^2}\Bigr)f_*(s),\qquad
+   \ell\,V(D^{\beta})\,F^*(s)\ \le\ \frac{\e^{-\gamma}}{\beta}\Bigl(1+\frac{1}{2(\beta\ell_-)^2}\Bigr)F^*(s),
+\end{equation}
+for a sifting limit $D^\beta$ with $\beta\ell_->\log B$. Stages S8 and S9 replace the factor
+$1-1/(2\log^2)$ by the larger of it and $\exp(-\sup|E_-|)$, using \eqref{eq:logF}.
+
+\subsection{Support and number of moduli}
+\begin{lemma}[Support constant]\label{lem:support}
+Let $Y\ge10^5$ and $z_*\le\sqrt Y$ for the lower tree. For every tag sample of
+Definition~\ref{def:hybrid}, every $d$ with $\lambda^\pm(d)\ne0$ is odd, squarefree, has
+$P^+(d)<z_*$ and satisfies
+\[
+    d<A_*\,Y,\qquad A_*=0.10331 .
+\]
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+If the last prime $p_k$ of the chain is constrained, \eqref{eq:cubic} gives
+$d/Y<p_k\e^{-3\vartheta_{p_k}}$; if it is free and the chain has length $\ge2$, the constraint on
+the previous position gives $d/Y<p_{k-1}p_k\e^{-3\vartheta_{p_{k-1}}}$. Using the left endpoints of
+the tag intervals for the primes $3,5,7$ and $\vartheta_p\ge\log p$ otherwise, the six cases are
+bounded by
+\[
+   3\e^{-3c},\quad 15\,\e^{-9c/2},\quad 35\,\e^{-45c/8},\quad \tfrac1{25},\quad \tfrac1{11},\quad Y^{-1/2},
+\]
+all of which are $<A_*$ (the first is the largest, about $0.10330$); a single free prime
+$p<z_*\le\sqrt Y$ gives $Y^{-1/2}$. The certificates recompute the six numbers.
+\end{proof}
+
+\begin{lemma}[Counting moduli]\label{lem:count}
+For $Y\ge Y_*$ the number of $d$ with $\lambda^\pm(d)\ne0$ is at most $C(Y_*)\,Y$, where
+\[
+   C(Y_*)=\min\Bigl\{\frac{A_*+Y_*^{-1}}2,\ \delta_0A_*+\frac{22050}{2Y_*}\Bigr\},\qquad
+   \delta_0=\frac{8\cdot24\cdot48}{22050},
+\]
+$\delta_0$ being the density of odd integers divisible by none of $9,25,49$.
+\end{lemma}
+
+Stages S8 and S9 use, in addition, the constraint $P^+(d)<z_*$: with $\Psi_{z_*}(y)$ the number of
+odd squarefree $z_*$-smooth integers up to $y$, the inequality
+$\Psi(y)\log y\le\sum_{3\le p<z_*}(\log p)\Psi(y/p)+\int_1^y\Psi(t)\,dt/t$ yields a recursively
+computed table of constants $C_i$ with $\Psi(y)\le C_iy$ for $\log y\ge i/2$
+(\file{SMOOTH_PROOF.md}, last section).
+
+\subsection{The all-tag variant for small $L$}\label{subsec:alltag}
+For $L\le105$ the sifting limit $Z=D^{b}$ drops below $B$ and (P3) is unavailable. On these slabs
+\emph{every} odd prime $p<Z$ is tagged. Take $c=1.123$; an Eratosthenes sieve up to an integer bound
+exceeding the largest $Z$ of the slab verifies $(\log p)V_o(p)<c$ for all those primes, and the tags
+are distributed as in Definition~\ref{def:hybrid} with this $c$. The tag intervals tile
+$[c,v_*)$ with
+\[
+   v_*=\frac{c}{V_o(Z)} ,
+\]
+the potential is $\mathcal W_0(t)=\min(1,c/t)$, which satisfies \eqref{eq:dimension} with $K=1$ and
+$\mathcal W_0(v_*)=V_o(Z)$, and the sieving ratio is $s=\log Y/v_*$ (not $\log Y/\log Z$). The
+envelope of Lemma~\ref{lem:envelope} is rebuilt with $K=1$; the three norm bounds become
+$1-\frac1{18\e}$, $1-\frac1{9\e}$ and $\e/3$. The support lemma holds with the same $A_*$ under the
+weaker condition $Y\ge100$. The Euler product $V(Z)$ and the reciprocal sums over the marked primes
+are computed exactly from the enumerated primes (fixed-point prefix sums with explicit rounding
+intervals), on sub-intervals of $L$ of length at most $1/32$, with the moving endpoints $D^{t}$
+handled by monotonicity. On the first slab $[18.75,19]$ the tree involves only the eight odd primes
+$3,\dots,23$, and an independent exact enumeration of all $256$ divisor masks gives the odd-grid
+main density $\ge 829936/3187041>0.2604095$, while the formal recursion claims less than
+$0.259683826661$ (a consistency check of the direction of the new main term).
+
+%======================================================================
+\section{The joint Selberg square and the bad-square terms}\label{sec:selberg}
+%======================================================================
+
+Sources: \file{tasks/S1_greaves_explicit/WEIGHTS.md} \S4, \file{SINGLETON.md}, \file{MAIN_TERM.md};
+\file{release/certificates/S5_greaves_end_to_end/ASSEMBLY.md}, \file{PAIR_S5.md},
+\file{DIRECT_ROSSER_S5.md}; for the finite refinements
+\file{S7_close_to_130/EXTENSION_PROOF.md}, \file{S8_close_seam/SMOOTH_PROOF.md},
+\file{FINITE8.md}, and \file{S9_below_130/audit9.md}. Lean: tasks F6, G12--G15.
+
+\subsection{Selberg's square on a divisor-closed support}
+Let $R>1$ and $z_1>1$, and let $\cD=\{d<R:\ \mu^2(d)=1,\ P^+(d)<z_1\}$ (containing $1$; the prime $2$ is
+allowed). Put
+\[
+   G=G(R,z_1)=\sum_{k\in\cD}\frac1{\varphi(k)},\qquad
+   \lambda_d=\frac{\mu(d)\,d}{G}\sum_{\substack{k\in\cD\\ d\mid k}}\frac1{\varphi(k)}\quad(d\in\cD),
+\]
+and $\lambda_d=0$ otherwise.
+
+\begin{lemma}\label{lem:selberg}
+\textup{(i)} $\lambda_1=1$, $|\lambda_d|\le1$, and $Q(m)=\bigl(\sum_{d\mid m}\lambda_d\bigr)^2$ satisfies
+$Q\ge0$ and $Q(m)=1$ whenever $m$ has no prime factor below $z_1$.\\
+\textup{(ii)} $\displaystyle\sum_{d_1,d_2}\frac{\lambda_{d_1}\lambda_{d_2}}{[d_1,d_2]}=\frac1G$.\\
+\textup{(iii)} $\displaystyle G\sum_d|\lambda_d|=\sum_{k\in\cD}\frac{\sigma(k)}{\varphi(k)}\le K_\sigma(R)\,R$ with
+$K_\sigma(R)=\min\{3.335677,\ 1.599904+38.15809/\sqrt R\}$.\\
+\textup{(iv)} For a prime $p$, $\displaystyle 1+\lambda_p=1-\frac pG\sum_{k\in\cD,\,p\mid k}\frac1{\varphi(k)}$, and
+$\lambda_p=0$ if $p\ge z_1$ or $p\ge R$.
+\end{lemma}
+
+Parts (i), (ii), (iv) are the standard diagonalisation; the bound $|\lambda_d|\le1$ uses that $\cD$
+is closed under divisors. Part (iii) follows by interchanging finite sums, dropping the smoothness
+restriction and using a periodicity estimate for $\sum_{k<R}\mu^2(k)\sigma(k)/\varphi(k)$
+(\file{tasks/R3_lower_n0/selberg_proof.md}; the two constants are rebuilt by the certificates from
+$44100$ periodic terms and an Euler-product tail).
+
+\begin{lemma}[Bounds for $G$]\label{lem:G}
+For the unrestricted sum $G(R)=\sum_{d<R}\mu^2(d)/\varphi(d)$ and all $R\ge1$,
+\[
+    \log R+1.332-12R^{-1/3}\le G(R)\le\log R+1.48 .
+\]
+If $R=D^{r}$, $z_1=D^{c_1}$ with $r>c_1$ and $c_1\ell_-\ge7$, then
+\begin{equation}\label{eq:Grestricted}
+   \frac{G(R,z_1)}{\ell}\ \ge\ \max\Bigl\{c_1,\ 2r-c_1-\bigl(r+\tfrac1{\ell_-}\bigr)\log\frac r{c_1}
+          -\mathcal E\,\bigl(r-c_1+\tfrac1{\ell_-}\bigr)\Bigr\},\qquad
+   \mathcal E=\frac{2c}{(c_1\ell_-)^3},
+\end{equation}
+with $2c\in\{5,2,0.42\}$ as in \textup{(P1)}. If $r\le c_1$, $G(R,z_1)=G(R)$.
+\end{lemma}
+
+The second bound subtracts from the full harmonic mass, for each prime $p\ge z_1$, at most
+$(1+\log(R/p))/p$, and sums over $p$ by partial summation with (P1). For small radii the
+certificates replace the analytic bounds by exact prefix sums: with integers
+$A_k=\sum_{d\le k}\mu^2(d)\lfloor 2^{48}/\varphi(d)\rfloor$ for $k<2^{18}$ one has
+$G(R)-\log R\ge A_k/2^{48}-\log(k+1)$ for $k<R\le k+1$. On a finite slab the resulting lower bound
+has the form $G\ge g_1\ell+d_1$ with $g_1>0$, $d_1\ge0$, and the positive intercept $d_1$ is kept
+(evaluated at the right endpoint of the slab); on the ray it is discarded.
+
+\subsection{One square pays for both events}
+Fix a cell of outer primes $q\in[D^{t},D^{t_1})\subset[Z,y)$ and recall the function $T_q$ of
+\eqref{eq:Tq}. Choose a \emph{total modulus exponent} $T$ (to base $x$), a radius $R=D^{r}$ with
+$2r=T/\tau-t_1$, so that $qR^2\le x^{T}$ for all $q$ in the cell, and a frozen sifting limit
+$z_1=D^{c_1}$ with
+\begin{equation}\label{eq:cellconds}
+   0<c_1\le\min\bigl\{t,\ r,\ \tfrac{1-t_1}{2}\bigr\}.
+\end{equation}
+Then $z_1\le m(q)$ for every $q$ in the cell.
+
+\begin{lemma}[Joint payment]\label{lem:joint}
+With $Q$ the Selberg square for $(R,z_1)$ and any $K_q\ge C_q$,
+\begin{equation}\label{eq:joint}
+   T_q(v)\ \le\ K_q\,Q(v)+\sum_{\substack{p\mid v\\ z\le p<z_1}}
+       \Bigl[w(p)-K_q(1+\lambda_p)^2\Bigr]_+\,I(v/p,q)\qquad(v\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $I(v,m(q))=1$ then $Q(v)=1$ and the sum in \eqref{eq:Tq} is empty. If the unique term $p$ of the
+sum in \eqref{eq:Tq} is present, the only divisors of $v$ in $\cD$ are $1$ and possibly $p$, so
+$Q(v)=(1+\lambda_p)^2$. Otherwise use $Q\ge0$. For $p\ge z_1$ we have $\lambda_p=0$ and the
+bracket is $w(p)-K_q\le w(p)-C_q<0$, because for every pair with $p^2q<D$,
+\begin{equation}\label{eq:halfC}
+    w(p)\le t_p-V<\frac{1-t_q}{2}-V=\frac{U-t_q}{2}\le\frac{C_q}{2}
+\end{equation}
+by $U+2V=1$.
+\end{proof}
+
+Thus one upper-bound sieve of level about $D/q$ pays for the term with coefficient $C_q$
+\emph{and} for most of the pair term, which in \eqref{eq:H4} appeared with the unfavourable
+structure $S(\cA_{pq},q)$. Note that $T$ only governs the size of the moduli that enter the
+remainder; the pointwise conditions ($p^2q<D$, the weights) are defined by $D$. This decoupling
+allows $T>\tau$ on cells where the remainder estimate tolerates it (in the first S5 slab,
+$20$ of $258$ cells have $T>0.535$, the largest being $0.549$).
+
+The main term of $\sum_{m\in\cA_q}Q(m)$ is $h/(qG)$ by Lemma~\ref{lem:selberg}(ii), i.e.\
+$1/(q\,G/\ell)$ in units $h/\ell$, and its remainder is
+\begin{equation}\label{eq:squarerem}
+    \sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}\,E\bigl(q[d_1,d_2]\bigr)
+      =\sum_m\beta_m\,E(qm),\qquad \beta_m=\sum_{[d_1,d_2]=m}\lambda_{d_1}\lambda_{d_2},
+\end{equation}
+which is the central object of \S\ref{sec:remainder}.
+
+\subsection{The residual pair term}
+For $p\in[D^{u},D^{v})$ with $v\le c_1$ and $q$ in the cell, let $\Lambda_*(u)\ge0$ be a certified
+lower bound for $1+\lambda_p$ (from Lemma~\ref{lem:selberg}(iv) and Lemma~\ref{lem:G}). The
+bracket in \eqref{eq:joint} is then at most
+\[
+     b_{u,t}=\max\bigl\{0,\ w(v)-(W-w(t_1))\,\Lambda_*(u)^2\bigr\}.
+\]
+If $b_{u,t}=0$ the cell is fully paid. Otherwise choose a pair level $x^{T_{pq}}$ (in S5 always
+$T_{pq}\le\frac12$), $s=(T_{pq}/\tau-t_1-v)/2$, $R'=D^{s}$, $z'=D^{\min(t,s)}$, and a second Selberg square
+(including the prime $2$) with Gram sum $G'$:
+\begin{equation}\label{eq:pair}
+   S(\cA_{pq},q)\le S(\cA_{pq},z')\le\frac{h}{pq\,G'}+\Bigl(\sum_d|\lambda'_d|\Bigr)^2
+     \le\frac{h}{pq\,G'}+\Bigl(\frac{K_\sigma(R')R'}{G'}\Bigr)^2 ,
+\end{equation}
+using only $|E|\le1$ for each modulus $pq[d,e]\le x^{T_{pq}}$. The sums over $p$ and $q$ are then carried
+out by Abel summation (\S\ref{subsec:abel}). In the first S5 slab there are $1782$ such $(p,q)$
+rectangles; their total cost is $0.0451$ (main) plus $0.00011$ (remainder) in units $h/\ell$.
+
+\subsection{Alternatives for the outer cell}
+For each outer cell the certificate may choose, instead of Lemma~\ref{lem:joint}:
+
+\smallskip\noindent\emph{(a) A tagged Rosser upper tree} (\file{DIRECT_ROSSER_S5.md}). Let
+$Y=D^{s}$ with $s=T/\tau-t_1$, sifting limit $D^{c}$, and $c_*=\min(c,s/3)$. With
+$\rho(v)=\bone_{2\nmid v}\sum_{d\mid v}\lambda^+(d)$ for the upper tree of level $Y$,
+\[
+   T_q(v)\le C_q\,\rho(v)+\sum_{\substack{p\mid v\\ z\le p<D^{c_*}}}w(p)\,I(v/p,q),
+\]
+because the first test of the tree gives $\rho(pm)=1$ exactly for single small primes $p$ with
+$3\vartheta_p\ge\log Y$, and \eqref{eq:halfC} applies. The remainder is a sum over a prime $q$ and
+an odd $d<A_*Y$ with coefficients that separate for each tag sample.
+
+\smallskip\noindent\emph{(b) Whole payment by a wheel} (\file{EXTENSION_PROOF.md}, \S1). Both
+events in \eqref{eq:Tq} imply $I(v,z)=1$ and, by \eqref{eq:halfC}, $T_q(v)\le C_q\,I(v,z)\le
+C_q\bone_{(v,M)=1}$ for any product $M$ of primes below $z$. The number of integers coprime to $M$
+in a half-open real interval of length $H$ differs from $\varphi(M)H/M$ by at most an exactly
+computable amplitude $\Delta_M$ (enumeration of a full period). This costs a larger main term
+but no bilinear remainder. Refinements used in S7--S9: a wheel combined with a small
+Selberg-type square on primes outside the wheel; shortest spans containing a given number of
+survivors (e.g.\ for $M=510510$ and $9699690$ the shortest spans containing $601$ survivors are
+$3286$ and $3450$); and for short quotient intervals $h/q\le 10^5$ finite upper-bound sieves found
+by linear programming, each certified by an exhaustive rational check of all divisor masks
+(\file{FINITE8.md}; the LP solver only proposes weights, and optimality is not needed).
+
+\smallskip\noindent\emph{(c) Mixed and tilted squares} (S8 only; \file{SMOOTH_PROOF.md},
+\file{CERT_S8.md}). If $\Lambda_1,\Lambda_0$ are the optimal divisor polynomials of two nested
+Selberg supports, then for $0\le\alpha\le1$ the square of $(1-\alpha)\Lambda_1+\alpha\Lambda_0$ has
+main density exactly $(1-\alpha^2)/G_1+\alpha^2/G_0$ (orthogonality of the minimiser), and its value
+on a marked prime outside the smaller support increases from $1+\lambda_{1,p}$ to
+$(1-\alpha)(1+\lambda_{1,p})+\alpha$. A second variant adds a correction $\Lambda_0\cdot\sum_p\eta_p\bone_{p\mid\cdot}$
+with coefficients $\eta_p$ chosen cell by cell.
+
+\smallskip
+In every case the chosen candidate is an upper bound for the full $T_q$ on the whole cell and for
+all $L$ in the slab; the choice between candidates is made by floating-point search and is not
+part of the proof.
+
+\subsection{Bad squares}\label{subsec:bad}
+The last term of \eqref{eq:fundamental} is bounded as follows (hard window; for the trapezoid the
+same bound is divided by $1-\delta$).
+
+\begin{lemma}\label{lem:bad}
+Assume $z-1\ge\e$. Then
+\[
+  \frac1h\sum_{\substack{a\in\cA\\ I(a,z)B(a)=1}}w(P^-(a))\ \le\ \min\bigl\{\mathcal B_1,\mathcal B_2\bigr\},
+\]
+\begin{align*}
+ \mathcal B_1&=W\Bigl[\frac1{z-1}+\bigl(1+x^{-1/2}\bigr)x^{-1/6}\Bigr],\\
+ \mathcal B_2&=\frac{9\varkappa\,(U-\tfrac13)}{(\log D)^2}\cdot\frac{\log^2(z-1)+2\log(z-1)+2}{z-1}
+       +W\bigl(1+x^{-1/2}\bigr)x^{-1/6}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For $z\le p\le x^{1/3}$ use $\#\{a\in\cA:p^2\mid a\}\le h/p^2+1$ and Remark~\ref{rem:bad-refined}:
+the part $h/p^2$ is charged $\min(W,9\varkappa(U-\frac13)t_p^2)$ and summed over all integers
+$j\ge\lceil z\rceil$ by comparison with $\int_{z-1}^\infty$; the ``$+1$'' is charged $W$ for at most
+$x^{1/3}$ primes. For $p>x^{1/3}$ write $a=kp^2$ with $k\le(x+h)x^{-2/3}$; for each $k$ the admissible
+$p$ lie in an interval of length $(\sqrt{x+h}-\sqrt x)/\sqrt k<1$, so there is at most one.
+\end{proof}
+
+At $L\ge468$ this cost is negligible ($1.9\cdot10^{-9}$ in the first S5 slab). At small heights it
+is not: on the $16$ slabs with $L\le40$ the sifting limit $z$ is between about $24$ and $62$, and
+the bound is replaced by an exact treatment of the quotients (\file{audit9.md}): for $p\le P_0$ the
+actual primes are enumerated and the quotient window of real length $h/p^2$ is bounded by a wheel
+of modulus at most $2310$; for $p>P_0$ each $k\ge2$ admits at most one $p$, only $k$ with
+$P^-(k)\ge z$ can occur, and the charge is $\min(W,\log_DP^-(k)-V)$. The cut $P_0$ is optimised over
+integers on each small sub-interval of $L$.
+
+%======================================================================
+\section{Remainder terms}\label{sec:remainder}
+%======================================================================
+
+After the sieves of \S\S\ref{sec:rosser}--\ref{sec:selberg} are inserted in
+\eqref{eq:fundamental}, the following remainder sums must be bounded, uniformly on the slab, by
+small multiples of $A/\ell$:
+\begin{align}
+ \mathcal R_{\mathrm{root}}&=\sum_{d}\bar\lambda^-(d)\,E_{\mathrm{odd}}(d),
+   &\mathcal R_{\mathrm{mark}}&=\sum_{z\le p<Z}w(p)\sum_d\bar\lambda^-_{p}(d)\,E_{\mathrm{odd}}(pd),\label{eq:R1}\\
+ \mathcal R_{\square}&=\sum_{q}C_q\sum_m\beta_m\,E(qm),
+   &\mathcal R_{\mathrm{tree}}&=\sum_qC_q\sum_d\bar\lambda^+(d)\,E_{\mathrm{odd}}(qd),\label{eq:R2}
+\end{align}
+(over the cells where the respective method is chosen), where for odd $m$
+\begin{equation}\label{eq:oddcount}
+  \#\{a\in\cA:\ a/m\in\Z\ \text{odd}\}=\Big\lfloor\frac{x+h}{2m}+\frac12\Big\rfloor-\Big\lfloor\frac{x}{2m}+\frac12\Big\rfloor
+   =\frac h{2m}+E_{\mathrm{odd}}(m),\quad |E_{\mathrm{odd}}(m)|\le1 .
+\end{equation}
+For the trapezoidal window $E$ is replaced by its average $\bar E$ over the shift. The estimates
+come in three kinds: \emph{absolute} (each modulus pays at most $1$, or its averaged analogue),
+\emph{bilinear} (Fourier expansion of the sawtooth and exponential sums over the two variables),
+and \emph{exact} (complete periods). Each cell uses whichever certified bound is smallest.
+
+Sources: \S6 of \file{MANUSCRIPT_v2.md}; \file{tasks/S2_bilinear_upgrade/TYPE_II.md},
+\file{PRIME.md}, \file{LEMMA_B_PLUS.md}; \file{S5_greaves_end_to_end/LEDGER_S5.md};
+\file{S7_close_to_130/FOURIER_PROOF.md}, \file{JOINT_PROOF.md};
+\file{S8_close_seam/SMOOTH_PROOF.md}, \file{CERT_S8.md}, \file{PHASE8.md}.
+Lean: tasks F5, G16--G20.
+
+\subsection{Vaaler's approximation}
+
+\begin{lemma}[Vaaler]\label{lem:vaaler}
+For every integer $\mathsf K\ge1$, with $J=\mathsf K+1$, there is a real trigonometric polynomial
+$P(t)=\sum_{1\le|k|\le\mathsf K}a_k\,e(kt)$ such that for all real $t$
+\[
+   a_k=-\frac{\Phi(|k|/J)}{2\pi i k},\quad \Phi(s)=\pi s(1-s)\cot(\pi s)+s\in[0,1],\qquad
+   |\psi(t)-P(t)|\le\frac1{2J}\sum_{|k|<J}\Bigl(1-\frac{|k|}{J}\Bigr)e(kt).
+\]
+\end{lemma}
+
+This is due to Vaaler \cite{Vaaler1985}; see also \cite[Appendix]{GrahamKolesnik}. We were unable
+to obtain the relevant pages of either source (only a restatement in Spiegelhofer
+\cite[Lemma~12]{Spiegelhofer} citing \cite[Theorem~A.6]{GrahamKolesnik}), so the project supplies a
+self-contained proof by trigonometric interpolation and zero counting, valid for all $\mathsf K\ge1$ and
+including the integer points where $\psi=-\frac12$ and the error equals $\frac12$
+(\file{tasks/R4_vaaler_sources/VAALER_PROOF.md}; \file{MANUSCRIPT_v2.md}, Lemma~V; Lean task F5).
+The Fej\'er kernel on the right is non-negative, so it may be multiplied by $|a_ub_v|$ before
+expansion. For a sum of $\psi$ over a bilinear family this produces a \emph{constant-frequency
+(``DC'') term} $1/(2J)$ times the $\ell^1$ mass of the coefficients, and for each $k\ge1$ a pair
+of frequencies $\pm k$ with total weight at most
+\begin{equation}\label{eq:wk}
+   \mathsf w_k=\frac{\Phi(k/J)}{\pi k}+\frac{1-k/J}{J}\ \le\ \frac1{\pi k}+\frac1J .
+\end{equation}
+
+\subsection{A discrete van der Corput bound for the reciprocal phase}
+
+\begin{lemma}[Spacing]\label{lem:spacing}
+Let $U>0$, $R=rU$ with $r\ge2$, $G>0$, and $\alpha=G/R^2$, $\beta=G/U^2$, $\lambda=2G/R^3$. Then
+\[
+   \Bigl|\sum_{U<n\le R}e(-G/n)\Bigr|\le\frac52+\min\Bigl\{\frac1{\pi\alpha},\frac{2}{\sqrt{\pi\lambda}}\Bigr\}
+     +\frac{5\beta}{\sqrt\lambda}.
+\]
+The same bound holds for $\sum e(-G/(n+\xi))$ over any run of consecutive $n$ with
+$U<n+\xi\le R$ and at most $R$ terms.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+The increments $g(n)=G/(n(n+1))$ of the phase lie in $[\alpha,\beta]$, decrease, and consecutive
+ones differ by at least $\lambda$. On a run where $g(n)\bmod1\in[\delta,\frac12]$, summation by
+parts with $(1-e(g))^{-1}=\frac12+\frac i2\cot(\pi g)$ gives a bound $\frac12+1/(\pi\delta)$
+(Kusmin--Landau). Split the range according to the nearest integer to $g(n)$: the band nearest
+$0$ contributes $\frac32+\min(1/(\pi\alpha),2/\sqrt{\pi\lambda})$, each of the at most $2\beta$
+bands around positive integers contributes at most $2+4/\sqrt{\pi\lambda}\le\frac52\lambda^{-1/2}$
+(with $\delta=\sqrt{\lambda/\pi}$, for $\sqrt\lambda<\frac1{10}$; otherwise the bound is trivial),
+and the last term contributes $1$. Full proof: \file{TYPE_II.md}, Lemma~1.
+\end{proof}
+
+\begin{lemma}[Bilinear single-frequency bound]\label{lem:bilinear}
+On a box $(U,r_uU]\times(V,r_vV]$ with $r_u,r_v\ge2$, let $U_1=r_uU$, $V_1=r_vV$, let $n_u,n_v$ be
+the numbers of integers on the two sides, and assume $1+\log n_v\le L$. For complex $|a_u|,|b_v|\le1$,
+$X>0$ and $k\ge1$ let $S_k(X)=\sum_{u,v}a_ub_v\,e(kX/(uv))$. Then
+\[
+  |S_k|^2\le n_u\Bigl[n_un_v+\tfrac52n_v^2+\min(\mathsf A_k,\mathsf D_k)+\mathsf P_k\Bigr],
+\]
+\[
+  \mathsf A_k=\frac{2n_vU_1^2V_1^2L}{\pi kX},\qquad
+  \mathsf D_k=\frac{4\sqrt2}{\sqrt\pi}\,\frac{U_1^{3/2}V_1n_v^{3/2}}{\sqrt{kX}},\qquad
+  \mathsf P_k=\frac{4\sqrt2}{3}\,\frac{U_1^{3/2}\sqrt{kX}\,n_v^{5/2}}{U^2V}.
+\]
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Cauchy--Schwarz in $u$, expand the square over pairs $v_1,v_2$; the diagonal gives $n_un_v$ and each
+off-diagonal pair gives a sum $\sum_ue(\mp G/u)$ with $G=kX|v_1-v_2|/(v_1v_2)$, to which
+Lemma~\ref{lem:spacing} applies. There are $2(n_v-\Delta)$ ordered pairs at distance $\Delta$; the
+three sums over $\Delta$ are bounded with $\sum_{\Delta<n_v}\Delta^{-1}\le L$,
+$\sum\Delta^{-1/2}\le2\sqrt{n_v}$ and $\sum(n_v-\Delta)\sqrt\Delta\le\frac4{15}n_v^{5/2}$.
+\end{proof}
+
+The five terms are called \emph{DC} (from Lemma~\ref{lem:vaaler}), \emph{diagonal}, \emph{spacing
+constant}, \emph{zero frequency} and \emph{positive resonance} (stationary phase). Combining
+Lemmas~\ref{lem:vaaler} and~\ref{lem:bilinear} with $\mathsf K=\lceil x^{\kappa}\rceil$ ($\kappa\ge0$) one
+needs the weighted sums $\mathsf W_\theta=\sum_{k\le\mathsf K}\mathsf w_kk^{\theta}$ for
+$\theta\in\{0,-\frac12,\frac14\}$; with $\eps_0=\e^{-\kappa L_-}$ and $\kappa>0$,
+\begin{equation}\label{eq:Wtheta}
+  \mathsf W_0\le\tfrac12+\frac{1+\log(1+\eps_0)+\kappa L}{\pi},\qquad
+  \mathsf W_{-1/2}\le\frac{\zeta(3/2)}{\pi}+\min\bigl(\tfrac12,2\sqrt{\eps_0}\bigr),\qquad
+  \mathsf W_{1/4}\le(1+\eps_0)^{1/4}\bigl(\tfrac4\pi+\tfrac12\bigr)x^{\kappa/4},
+\end{equation}
+and for $\kappa=0$ ($\mathsf K=1$) each equals $\frac1{2\pi}+\frac14$.
+
+\begin{remark}
+The earlier manuscript used instead a truncated Poisson formula for every off-diagonal pair
+(``Lemma~B''), which costs a factor $\log$ per pair and the constant $1.344$; the spacing lemma
+(``Lemma~B+'', task S2) removes both. A double large sieve variant (\file{TYPE_II.md}, \S3) is
+proved in the notes but is not used by any frozen slab.
+\end{remark}
+
+\subsection{Truncated Poisson summation for the odd grid}
+For the Rosser remainders $\mathcal R_{\mathrm{tree}},\mathcal R_{\mathrm{mark}}$ the inner
+variable runs over odd integers and the phase is $kX/(2qd)$ shifted by $\frac12$. Here the
+certificates use the following input.
+
+\begin{lemma}[Patel--Yang {\cite[Lemma~2.1]{PatelYang}}]\label{lem:poisson}
+Let $f$ be real with $f'$ continuous and strictly decreasing on $[a,b]$, $f'(b)=\alpha_f$,
+$f'(a)=\beta_f$. Then
+\[
+  \Bigl|\sum_{a<n\le b}e(f(n))-\sum_{\alpha_f-\frac12<m<\beta_f+\frac12}\int_a^be(f(t)-mt)\,dt\Bigr|
+    \le\frac3\pi\log(\beta_f-\alpha_f+2)+4 .
+\]
+\end{lemma}
+
+The integrals are bounded by the elementary first- and second-derivative tests with explicit
+constants, proved in the notes: if $g'$ is monotone and $|g'|\ge s>0$ then
+$|\int e(g)|\le1/(\pi s)$; if $|g''|\ge\lambda>0$ then $|\int e(g)|\le4/\sqrt{\pi\lambda}$.
+(According to our reading, the first-derivative bound quoted in \cite[(2.1)]{PatelYang} needs the
+monotonicity of $f'$ assumed in its source; our phases satisfy it. The numerical Kershner constant
+$1.343$ mentioned there is \emph{not} used.)
+
+\begin{lemma}[Odd dyadic boxes]\label{lem:oddbox}
+Let the two variables range over odd integers in $[U/2,U)$ and $[V/2,V)$, with coefficients of
+modulus $\le1$ supported on at most $\mathsf aU$ and $\mathsf bV$ points, at most $\eta U$ odd
+integers in the first box, and $1+\log V\le L$. Let $\mathsf P$ bound the Poisson error of
+Lemma~\ref{lem:poisson} for every pair. Then for $X>0$, $k\ge1$,
+\begin{multline*}
+  \Bigl|\sum_{u,v}A_uB_v\,e\Bigl(\frac{kX}{uv}\Bigr)\Bigr|\le
+   \sqrt{\mathsf a\eta\mathsf b}\;UV^{1/2}+\mathsf b\sqrt{\mathsf a\mathsf P}\;U^{1/2}V\\
+   +\sqrt{\frac{\mathsf a\mathsf bL}{2\pi}}\,\frac{(UV)^{3/2}}{(kX)^{1/2}}
+   +4\Bigl(\frac2\pi\Bigr)^{1/4}\sqrt{\mathsf a}\,\mathsf b\;U^{1/4}V^{3/4}(kX)^{1/4}.
+\end{multline*}
+\end{lemma}
+
+In the applications $\eta=33/128$ (boxes with upper end $\ge128$), $A_*=0.10331$ bounds the inner
+support, $\mathsf P=4+\frac3\pi\bigl((1+\kappa)L+\log34\bigr)$ on a ray, and inner boxes with upper end
+below $128$ are paid by $|E_{\mathrm{odd}}|\le1$. Proof: \file{PRIME.md}, \S P1.
+
+\subsection{Sparsity of the prime variable}
+The outer variable $q$ is prime, and the density of primes enters through (P4): a dyadic box
+$[Q/2,Q)$ with $\log(Q/2)\ge b_0>23$ contains at most $\delta_qQ$ primes,
+$\delta_q=\frac1{2b_0}+\frac{0.42}{b_0^3}$; alternatively the whole cell has
+$\sum_q1/q\le\log(t_1/t_0)+2c/(t_0L_-)^3$, and $\pi(Q)\le1.26Q/\log Q$. In
+Lemmas~\ref{lem:bilinear} and~\ref{lem:oddbox} the prime axis may be placed as the outer or the
+inner Cauchy--Schwarz variable; the resulting gains are listed in Table~\ref{tab:sparsity}. No
+independence or equidistribution property of the primes is used, only their number in intervals.
+
+\begin{table}[ht]
+\caption{Sparsity factors for a prime axis of density $\varrho$ (earlier manuscript, Lemma~6.1;
+S5 ledger note, \S5).}\label{tab:sparsity}
+\begin{tabular}{lcc}
+\hline
+term & prime axis outer & prime axis inner\\
+\hline
+DC / trivial count & $\varrho$ & $\varrho$\\
+diagonal & $\sqrt\varrho$ & $\sqrt\varrho$\\
+spacing constant (or Poisson error) & $\sqrt\varrho$ & $\varrho$\\
+zero frequency & $\sqrt\varrho$ & $\sqrt\varrho$\\
+positive resonance & $\sqrt\varrho$ & $\min(1,\sqrt{15/8}\,\varrho)$\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Bilinear forms for the Selberg square}\label{subsec:squarebilinear}
+The remainder \eqref{eq:squarerem} involves three variables $q,d_1,d_2$ through $q[d_1,d_2]$.
+Two exact rearrangements reduce it to two-variable forms with controlled coefficients.
+
+\smallskip\noindent\textbf{(i) The gcd decomposition (``$g$--$e$'').}
+Write $g=(d_1,d_2)$ and remove the coprimality of $d_1/g,d_2/g$ by M\"obius inversion: with
+$d_1=gea$, $d_2=geb$,
+\begin{equation}\label{eq:ge}
+  \sum_qw_q\sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}E(q[d_1,d_2])
+    =\sum_{g,e}\mu(e)\sum_{q,a,b}w_q\lambda_{gea}\lambda_{geb}\,E(q\,g\,e^2ab),
+\end{equation}
+where $g,e$ run over coprime squarefree integers. For fixed $(g,e)$ put $m=qa$, $n=b$: since
+$P^+(a)<z_1\le q$, the prime $q$ is the largest prime factor of $m$, so $m\mapsto(q,a)$ is
+single-valued and the coefficient $w_q\lambda_{gea}$ is a function of $m$ alone. One obtains a
+genuinely bilinear form in $(m,n)$ with phase $kX/(ge^2mn)$, axis lengths $x^{t_1}R/(ge)$ and
+$R/(ge)$, and the scaling in $(g,e)$ converges because every term carries
+$g^{-A_1}e^{-A_2}$ with $A_1,A_2>1$.
+
+\smallskip\noindent\textbf{(ii) Grouping by the lcm (``$q$--lcm'').}
+Alternatively keep $q$ and $m=[d_1,d_2]$ as the two variables, with coefficient $\beta_m$, which
+may exceed $1$ in modulus (for example $\beta_{21}=9072/9025$ when $R=17$, $z_1=11$). One then
+needs second moments of $\beta_m$ on dyadic blocks:
+\begin{equation}\label{eq:lcm-moment}
+   \sum_{N/2<m\le N}|\beta_m|^2\le \mathsf w_j^4\sum_{m\le N}9^{\omega(m)}\le\mathsf w_j^4\,N\,\mathsf M(Y)^2,\qquad
+   N=R^2/2^{j},\quad Y=2rL,
+\end{equation}
+where $\mathsf w_j$ bounds $|\lambda_d|$ for $d>R/2^{j+1}$ and
+$\mathsf M(Y)^2\le\sum_{i=0}^8\binom8i Y^i/i!$ (each squarefree $m$ has at most $3^{\omega(m)}$
+representations); refinements keep track of the size of the gcd and of the residue type modulo
+$210$ (\file{LEDGER_S5.md}, \S5; \file{JOINT_PROOF.md}, \S5). With weighted coefficients the
+resonance term of Lemma~\ref{lem:bilinear} acquires an extra factor $\sqrt{15/8}$.
+
+\smallskip\noindent\textbf{(iii) Amplitudes of the Selberg weights.}
+From Lemma~\ref{lem:selberg} one has, for $d>R/2^{j+1}$,
+\[
+   |\lambda_d|\le\min\Bigl\{1,\ \frac{d}{\varphi(d)}\cdot\frac{1}{G}\sum_{k<2^{j+1}}\frac{\mu^2(k)}{\varphi(k)}\Bigr\},
+\]
+so weights near the top of the support are small; the first $12$ dyadic layers use this bound
+(with $d/\varphi(d)$ controlled by primorials) and deeper layers use $1$.
+
+\smallskip\noindent\textbf{(iv) The signed $\ell^1$ norm.}
+For absolute estimates and for the DC term one needs $\sum_m|\beta_m|$. Collecting equal lcm's
+\emph{before} taking absolute values gives (\file{JOINT_PROOF.md}, \S1)
+\begin{equation}\label{eq:signed}
+   G^2\sum_m|\beta_m|\le\sum_{u,v\in\cD}f(u)f(v)\prod_{p\mid(u,v)}\frac{(p-1)^2}{(p+1)^2},\qquad
+   f(k)=\mu^2(k)\frac{\sigma(k)}{\varphi(k)},
+\end{equation}
+which is evaluated by keeping the common-divisibility pattern for $p\in\{2,3,5,7\}$ exactly and
+bounding the rest; asymptotically the right side is about $1.4212\,R^2$, against
+$K_\sigma(R)^2R^2$ for the unsigned sum.
+
+\smallskip\noindent\emph{About ``rank separation''.}
+The earlier versions of the argument (up to $n_0=\lceil\e^{645}\rceil$) rounded the Rosser trees to
+boxes and separated the resulting conditions by an exact finite Fourier (rank) expansion, at the
+cost of large multiplicative factors. This device has been \emph{removed}: from stage S5 on the
+trees use the true tags, coefficients separate for each tag sample, and the box-type and
+rank-separation factors are identically $1$. The only exact separations in the final chain are
+the M\"obius identity \eqref{eq:ge} and the lcm grouping.
+
+\subsection{The resulting charges on a ray}
+For the $g$--$e$ decomposition on a ray $L\ge L_-$, with exponents to base $x$
+($q\in[x^{t_0},x^{t_1})$, $R=x^{r}$), each of the five terms yields a charge, in units $h/L$, of the
+form
+\begin{equation}\label{eq:charge}
+   \tfrac12\,\mathsf C\;\mathsf B_{\alpha_1}\mathsf B_{\alpha_2}\,\mathsf H\,s_\varrho\;L^{1+j}\,\e^{-\Delta L},\qquad
+   \Delta=\tfrac12-\alpha_1(t_1+r)-\alpha_2r-\mathsf b,
+\end{equation}
+with the data of Table~\ref{tab:five}. Here $\mathsf B_\alpha$ is the geometric sum over dyadic
+boxes weighted by the amplitudes $\mathsf w_j$, $\mathsf H$ bounds the Euler product
+$\prod_\ell(1+\ell^{-A_1}+\ell^{-A_2})$ with $A_1=\alpha_1+\alpha_2+\phi$,
+$A_2=\alpha_1+\alpha_2+2\phi$, and $s_\varrho\in\{\varrho,\sqrt\varrho\}$ is the sparsity factor of Table~\ref{tab:sparsity}.
+
+\begin{table}[ht]
+\caption{The five terms for the joint square (both endpoints included). $\phi$ is the exponent of
+the phase scale; $Z_0=(1+2\e^{-L_-/2})^{1/4}$.}\label{tab:five}
+\begin{tabular}{llcccc}
+\hline
+term & $\mathsf C$ & $(\alpha_1,\alpha_2)$ & $\phi$ & $\mathsf b$ & $j$\\
+\hline
+Fej\'er DC & $4$ ($2$ if $\kappa=0$) & $(1,1)$ & $0$ & $-\kappa$ & $0$\\
+diagonal & $4\sqrt2\,\mathsf W_0$ & $(1,\frac12)$ & $0$ & $0$ & $0$\\
+spacing constant & $4\sqrt5\,\mathsf W_0$ & $(\frac12,1)$ & $0$ & $0$ & $0$\\
+zero frequency & $16\sqrt{2/\pi}\,\mathsf W_{-1/2}$ & $(\frac32,\frac32)$ & $-\frac12$ & $-\frac12$ & $\frac12$\\
+positive resonance & $2\,\mathsf W_{1/4}'\sqrt{\tfrac{4\sqrt2}{3}}\,4^{5/4}Z_0$ & $(\frac14,\frac34)$ & $\frac14$ & $\frac{1+\kappa}4$ & $0$\\
+\hline
+\end{tabular}
+
+\smallskip
+{\footnotesize $\mathsf W'_{1/4}=(1+\eps_0)^{1/4}(\frac4\pi+\frac12)$ is $\mathsf W_{1/4}$ without its factor $x^{\kappa/4}$.}
+\end{table}
+
+A term is admitted on a ray only if $\Delta>0$ and $\Delta L_-\ge1+j+\bone[\mathsf W_0\text{ occurs},\kappa>0]$,
+which makes \eqref{eq:charge} non-increasing for $L\ge L_-$; if one term of a candidate
+$(\kappa,\text{direction})$ fails, the whole candidate is discarded. In the first S5 slab the
+smallest admitted exponents $\Delta$ range from about $0.0026$ to $0.0316$ depending on the
+method. Three further devices:
+\begin{itemize}
+\item \emph{DC on the original support.} Applying Lemma~\ref{lem:vaaler} to the triple sum before
+any rearrangement, the DC term is $1/(\mathsf K+1)$ times
+$\#\{q\}\cdot(\sum|\lambda_d|)^2$ (or $\#\{q\}\sum|\beta_m|$), giving in units $h/L$ at most
+$\dfrac{\delta_qK_\sigma^2}{2d_0^2L}\e^{-\Delta_0L}$ with $\Delta_0=\frac12-t_1-2r+\kappa\ge0$ and
+$G\ge d_0L$; this carries no $(g,e)$ or moment loss.
+\item \emph{Low-frequency differencing.} The difference of the two endpoints of a single frequency
+can also be bounded by integrating the derivative in $X$, which multiplies the one-endpoint bound
+by $\pi kh/(ge^2UV)$; taking the minimum frequency by frequency replaces $\mathsf W_0$ in the two
+terms without a power of $k$ by a smaller expression (\file{LEMMA_B_PLUS.md};
+\file{LEDGER_S5.md}, \S4). The review V5 checked that the whole S5 ray remains positive
+\emph{without} this device (smallest margin then $>0.00007075$).
+\item \emph{Absolute charging.} For $T\le\frac12$ one may simply use $|E|\le1$:
+$(\sum|\lambda_d|)^2\le R^2K_*^2/(g_1\ell+d')^2$, giving for $q\in[D^{u},D^{v})$ the charge
+$\dfrac{C_q}{q}\dfrac{K_*^2}{2\ell_-(g_1+d'/\ell_-)^2}\exp\bigl[-(\tfrac12-T)L_--\tau(t_1-v)L_-\bigr]$ in units
+$h/\ell$.
+\end{itemize}
+
+\subsection{Finite slabs: a fixed integer truncation}
+On a bounded slab $[L_-,L_+]$ (stage S7 and the Fourier cells of S8) the truncation $\mathsf K$ is a fixed
+integer, the sums $\mathsf W_\theta$ are evaluated directly (for $\mathsf K\le128$ term by term, otherwise on
+$32$ sub-intervals of $k/J$), every factor $\exp[(\cdot)L]$ is evaluated at the endpoint dictated
+by the sign of its exponent, positive powers of $L$ are bounded by $L_+$, and the dyadic sums over
+the prime axis are truncated to the at most $1+\lfloor(t_1-t_0)L_+/\log2\rfloor$ non-empty boxes.
+No derivative test is needed, and a candidate with a slightly \emph{negative} nominal exponent can
+still give a finite, usable charge. Details: \file{FOURIER_PROOF.md}.
+
+\subsection{The averaged window}\label{subsec:smooth}
+For $\delta>0$ let $\bar E(d)$ denote the average of the divisor remainder over the shifted
+windows $(x+s,x+s+A]$, $0\le s\le\delta h$.
+
+\begin{lemma}[Averaged remainder]\label{lem:avg}
+$\displaystyle|\bar E(d)|\le\min\Bigl\{1,\ \frac{d}{4\delta h}\Bigr\}$; for odd quotients the step is
+$2pd$ and the bound is $\min\{1,2pd/(4\delta h)\}$.
+\end{lemma}
+
+\begin{proof}
+A continuous periodic antiderivative of $\psi$ is $(\{u\}^2-\{u\})/2$, whose range has length
+$\frac18$. Averaging $\psi((x+s)/d)$ over $s\in[0,\delta h]$ gives $d/(\delta h)$ times a
+difference of two values of the antiderivative, at most $d/(8\delta h)$; there are two endpoints.
+\end{proof}
+
+Consequences used in S8 and S9:
+
+\smallskip\noindent\emph{(a) First moments instead of counts.} For the Selberg square the
+absolute charge $\sum_m|\beta_m|$ is replaced by $\sum_mm|\beta_m|/(4\delta h)$, and
+\begin{equation}\label{eq:firstmoment}
+   G^2\sum_mm|\beta_m|\le\sum_{u,v<R}F(u)F(v)\prod_{p\mid(u,v)}\frac{1+p^2(p-2)}{(1+p^2)^2},\qquad
+   F(k)=\mu^2(k)\prod_{p\mid k}\frac{1+p^2}{p-1}.
+\end{equation}
+With $\mathsf e\ge qR^2/h$ and $g_*\le G/\ell$ the joint remainder for a given $q$ is at most
+\begin{equation}\label{eq:smoothcharge}
+   \frac{\mathsf e}{(1-\delta)\,\ell_-\,g_*^2}\min\Bigl\{K_0,\ \frac{\mathsf eK_1}{4\delta}\Bigr\}
+   \quad\text{in units }\frac{A}{\ell q},
+\end{equation}
+where $K_0$ is a certified constant for the hard-window error and $K_1$ one for the first moment;
+for the Rosser trees the count $C(Y)$ of Lemma~\ref{lem:count} is multiplied by
+$\min(1,A_*\e^{(T-1/2)L}/(4\delta))/(1-\delta)$. This permits total levels $T$ up to and slightly
+above $\frac12$ with absolute charging only. \emph{All $38$ slabs of S9 and the $23$ lower slabs of
+S8 use no bilinear (Fourier) estimate at all}: their negative columns consist of wheels and
+squares with periodic-phase and first-moment charges.
+
+\smallskip\noindent\emph{(b) Synchronised small-prime phases.} For the residue pattern of $u,v$
+modulo $210$ the error of the lcm-grouped square is, exactly, a difference of two values of a
+periodic function $D(\cdot)$ of period dividing $210$; its oscillation (hard window) or the
+oscillation of its centred antiderivative (averaged window) replaces the product of trivial
+bounds, giving $256$ rational kernel values $K_{S,T}$ (\file{PHASE8.md}).
+
+\smallskip\noindent\emph{(c) Absolutely convergent Fourier charges.} For the Fourier cells of the
+upper S8 slabs the average over the shift is carried out inside the Fourier expansion: the $k$-th
+frequency on a dyadic box with moduli $m_-\le m\le m_+$ acquires the discount
+\begin{equation}\label{eq:discount}
+    d_k=\min\Bigl\{1,\ \frac{\pi kA}{m_-},\ \frac{m_+}{\pi k\,\delta h}\Bigr\},
+\end{equation}
+the second entry from differencing the two endpoints at low frequency and the third from
+integrating over the shift at high frequency. Both preserve the product structure of the two
+axes, so Lemmas~\ref{lem:bilinear} and~\ref{lem:oddbox} still apply. The series over $k$ then
+converges absolutely, no Vaaler truncation is needed and there is no DC term; e.g.\ the zero-power
+moment is at most $(2+\log R_*)/\pi$ with $R_*=4(1-\delta)/\delta$. Details: \file{CERT_S8.md},
+\S\S1--2.
+
+%======================================================================
+\section{Assembly of the ledger on a slab}\label{sec:assembly}
+%======================================================================
+
+Sources: \file{S5_greaves_end_to_end/ASSEMBLY.md}, \file{MAIN_S5.md};
+\file{S8_close_seam/SMOOTH_PROOF.md}; \file{S9_below_130/PROOF.md}; the formalisation-oriented
+summary \file{release/docs/FORMAL_PROOF_PLAN.md}. Lean: tasks G21--G28.
+
+\subsection{The inequality to be certified}
+Fix a slab $[L_-,L_+]$ (or $[L_-,\infty)$) with its frozen data. Insert into
+\eqref{eq:fundamental}: the tagged lower sieve for the root and marked terms; for each outer cell
+one of the upper bounds of \S\ref{sec:selberg}; the second square \eqref{eq:pair} for unpaid pairs;
+and Lemma~\ref{lem:bad}. With $N_2^\omega=\sum_a\omega(a)\bone_{\Omega(a)\le2}$ and $A=(1-\delta)h$ the
+result has the form
+\begin{equation}\label{eq:ledger}
+   W\,N_2^{\omega}\ \ge\ \frac{A}{\ell}\Bigl[\underbrace{B_0+B_{\mathrm p}}_{\text{positive main}}
+     -\underbrace{(J_q+J_{pq})}_{\text{negative main}}-C_{\mathrm{bad}}
+     -\underbrace{(R_0+R_{0}'+R_{\mathrm p}+R_q+R_{pq})}_{\text{remainders}}\Bigr],
+\end{equation}
+where every symbol on the right is a real number certified to bound the corresponding quantity for
+\emph{all} $L$ in the slab ($B$'s from below, the others from above). The slab is \emph{verified}
+if the bracket is certified positive; then $N_2^\omega>0$, and since $\omega$ is supported on
+$\cA$ this gives an integer $a\in(n^2,(n+1)^2)$ with $\Omega(a)\le2$ for every $n$ with
+$\log(n^2)$ in the slab.
+
+\subsection{Positive columns}
+\emph{Root.} $W S_\omega(\cA,Z)$ is bounded below by the lower tree of level $Y_0=x^{T_0}$ on odd
+integers: main term $W\cdot\ell V(Z)f_*(s_0)$ with $s_0=\log Y_0/\log Z$ (or $s_0=\log Y_0/v_*$ for
+all-tag slabs), evaluated through \eqref{eq:rosser-coeff}. Optionally (S5, S7, upper S8) the root
+is first re-expanded by an exact Buchstab identity
+\[
+   W S(\cA,D^{b})=W S(\cA,D^{c_0})-W\!\!\sum_{D^{c_0}\le p<D^{b}}\!\!S(\cA_p,p),\qquad S(\cA_p,p)\le S(\cA_p,D^{t}),
+\]
+the first term being sieved from below with the more favourable ratio $T_0/(\tau c_0)$ and the
+second from above, cell by cell, by tagged upper trees (in the first S5 slab: $c_0=257/1600$ and
+$51$ such cells). The remainder with absolute charging is, by Lemma~\ref{lem:count} and
+$|E_{\mathrm{odd}}|\le1$,
+\begin{equation}\label{eq:R0}
+   R_0\le\frac{\ell}{2}\,\e^{-(\frac12-T_0)L}\,W\,C\bigl(\e^{T_0L_-}\bigr),
+\end{equation}
+which is non-increasing in $L$ once $(\frac12-T_0)L_-\ge1$. In the first S5 design the root level is $T_0=441/922$;
+with the averaged window (Lemma~\ref{lem:avg}) levels up to $\tau$ become usable.
+
+\smallskip\noindent\emph{Marked primes.} Partition $[a_0,b)$ into cells $[u,v)$. On a cell, first
+lower the weight on the true non-negative sifted sums, $w(p)S_\omega(\cA_p,Z)\ge w(u)S_\omega(\cA_p,Z)$,
+and only then apply a lower tree of level $Y_p=x^{T_p}D^{-v}$, frozen on the cell (so that
+$pY_p\le x^{T_p}$). The divisibility condition for the quotient $a/p$ by $d$ is $pd\mid a$ even if
+$p\mid d$. Main term: $\sum_{\text{cells}}w(u)\,\ell V(Z)f_*(s_p)\sum_{p\in\text{cell}}1/p$; remainder
+either absolute, as in \eqref{eq:R0} with $C(\e^{(T_p-b\tau)L_-})$, or (S5) bilinear in $p\times d$
+via Lemma~\ref{lem:oddbox}. Root and marked terms may use different total levels, and each may be
+replaced by the trivial lower bound $0$ (``zero tree'').
+
+\subsection{Negative columns and outer cells}
+The range $[b,U)$ of $t_q$ is partitioned into rational half-open \emph{outer cells}
+$[t_i,t_{i+1})$, in general of unequal width (the first S5 slab has $258$ cells of widths between
+$1.2\cdot10^{-5}$ and $1.04\cdot10^{-2}$). On each cell the method and its parameters
+$(T,r,c_1,\kappa,\ldots)$ are frozen. A method yields
+\begin{itemize}
+\item a \emph{height} $\mathsf h_i$: an upper bound, valid for every prime $q$ in the cell and
+every $L$ in the slab, for $q\ell/A$ times the main term (and, for per-$q$ methods such as wheels,
+absolute squares and first-moment charges, also the remainder) of $\sum_a\omega(a)T_q(a/q)$;
+\item possibly a \emph{whole-cell fee}: an upper bound for the bilinear remainder summed over all
+$q$ in the cell (Fourier methods), which cannot be attributed to individual $q$.
+\end{itemize}
+Per-$q$ bounds may be minimised over on a fine sub-grid; whole-cell Fourier bounds may only
+replace complete outer cells, with their own DC term.
+
+\subsection{Abel summation over the outer prime}\label{subsec:abel}
+
+\begin{lemma}[Step functions against $1/p$]\label{lem:abel}
+Let $e_0<e_1<\dots<e_s$ be exponents with $e_0\ell_-\ge7$, and let $\mathsf h_0,\dots,\mathsf h_{s-1}$ be
+real heights. Then for every $L$ in the slab
+\[
+  \Bigl|\sum_{i=0}^{s-1}\mathsf h_i\!\!\sum_{D^{e_i}\le p<D^{e_{i+1}}}\frac1p
+      -\sum_{i=0}^{s-1}\mathsf h_i\log\frac{e_{i+1}}{e_i}\Bigr|
+   \le|\mathsf h_0|\,\delta_0+|\mathsf h_{s-1}|\,\delta_s+\sum_{i=1}^{s-1}|\mathsf h_i-\mathsf h_{i-1}|\,\delta_i,
+\]
+where $\delta_i=c/(e_i\ell_-)^3$ is the one-sided error of \textup{(P1)} at $D^{e_i}$.
+\end{lemma}
+
+\begin{proof}
+Write $\sum_{D^{e_i}\le p<D^{e_{i+1}}}1/p=H_-(D^{e_{i+1}})-H_-(D^{e_i})$, insert
+$H_-(t)=\log\log t+M+E_-(t)$ and collect the errors at each common endpoint.
+\end{proof}
+
+Thus the certificate pays one-sided errors weighted by the total variation of the height
+function, rather than a two-sided error per cell. All heights of a slab (from the inner sums over
+$p$ in the pair term, then the outer sum over $q$) are collected on a common grid before the lemma
+is applied once. For endpoints below $\e^7$ the finite table of (P1) is used; in the all-tag slabs
+the sums over enumerated primes are exact.
+
+\subsection{Uniformity in $L$}
+Each ingredient is bounded uniformly on the slab by one of three mechanisms.
+\begin{itemize}
+\item \emph{Scale-invariant main terms.} Sieving ratios such as $s=\log Y/\log Z$ are constants of
+the cell; envelope values depend only on them; prime-sum errors $c/(e\ell)^3$ and
+$1/(2(\beta\ell)^2)$ decrease in $L$ and are frozen at $\ell_-$.
+\item \emph{Monotone remainders.} On the ray every remainder is $C L^{k}\e^{-\Delta L}$ with
+$\Delta L_-\ge k$ (or, when $\Delta=0$, carries an inverse power of $\log$ that is proved
+separately), hence bounded by its value at $L_-$. Positive Gram intercepts ($G\ge g_1\ell+d_1$)
+are favourable terms that decay; on a finite slab they are taken at $L_+$, on the ray they are
+dropped.
+\item \emph{Endpoint evaluation.} On finite slabs each factor $\e^{sL}$ is evaluated at $L_-$ or
+$L_+$ according to the sign of $s$, sifting limits that move with $L$ are enclosed
+(e.g.\ $Z_-\le Z\le Z_+$, with exact prime tables re-enumerated on sub-intervals), and quantities
+such as $u\,V(\e^{bv})\le\ell V(Z)$ for $\ell\in[u,v]$ are bounded by monotonicity.
+\end{itemize}
+The slab verifier finally checks, with exact rationals, that consecutive slabs abut or overlap
+(S8 has overlaps $[189,190]$ and $[200,203]$) and that the last slab is a ray.
+
+\subsection{What is and is not part of the proof}
+The parameters of a slab are found by floating-point search (shortest-path selection of outer
+cells with additive costs, local re-tuning of levels and radii, linear programming for finite
+sieves). None of this enters the proof: the frozen plan lists rational parameters and the chosen
+method per cell, and the verifier recomputes every chosen bound from scratch in ball or exact
+arithmetic, including all domain conditions of the lemmas used (for instance $c_1\ell_-\ge7$ for
+\eqref{eq:Grestricted}, $b_0>23$ for (P4), $Y\ge10^5$ and $\beta\ell_->\log B$ for the hybrid
+trees, $2\e^{-L_-/2}<\eps L_-$). A slab with a negative computed margin proves nothing in either
+direction.
+
+\subsection{An example: the first slab of S5}
+Table~\ref{tab:s5ledger} shows the certified ledger for $L\in[468,469]$ ($\tau=0.535$, $a_0=0.09$,
+$b=0.192$, hard window, $\eps=10^{-24}$); entries are rounded, the signs are certified from the
+unrounded balls. The four families of joint-square/tree remainders are: tagged Rosser with axes
+$q\times d$ ($44$ cells, $0.00950$); Selberg with the $g$--$e$ decomposition ($129$ cells,
+$0.01447$); Selberg with $q\times\mathrm{lcm}$ second moments ($39$ cells, $0.00149$); Selberg with
+absolute charging ($46$ cells at $T\approx0.498$, $0.00523$).
+
+\begin{table}[ht]
+\caption{Ledger of the slab $L\in[468,469]$, units $h/\log D$ (source: the S5 report).}\label{tab:s5ledger}
+\begin{tabular}{lr}
+\hline
+root lower main term, incl.\ Buchstab re-expansion ($B_0$) & $+2.534619219089$\\
+marked-prime lower main term ($B_{\mathrm p}$) & $+0.195038081500$\\
+joint upper main term, Rosser or Selberg per cell ($J_q$) & $-2.653133731833$\\
+unpaid pair term, second square ($J_{pq}$) & $-0.045124702626$\\
+bad squares ($C_{\mathrm{bad}}$) & $-0.000000001890$\\
+\hline
+net main term & $0.031398864240$\\
+\hline
+root: absolute count; Buchstab re-expansion cells & $-0.000183254772$,\ $-0.000187833806$\\
+marked primes: absolute; bilinear & $-0.000001038862$,\ $-0.000100526965$\\
+pair term (absolute) & $-0.000110614381$\\
+joint $q$-cells, four families & $-0.030693164340$\\
+\hline
+all remainders & $-0.031276433126$\\
+\hline
+margin & $+0.000122431114$\\
+\hline
+\end{tabular}
+\end{table}
+
+The table illustrates the nature of the problem: the main terms nearly cancel
+($2.7297-2.6983\approx0.0314$), and the remainders consume $99.6\%$ of what is left.
+
+%======================================================================
+\section{The four stages}\label{sec:stages}
+%======================================================================
+
+All margins below are certified lower bounds, truncated (not rounded) from the balls printed by
+the verifiers; they are in units of $A/\log D$ for the slab's own $\tau$ and $\delta$ and are not
+comparable across slabs with different parameters. Sources: \file{certificate_s9.log},
+\file{slabs9.json}; \file{cert_s8.log}, \file{cert_build_plan.json}; \file{full_ray.log},
+\file{extension_plan.json}; \file{certificate_s5.log}, \file{certificate_plan.json}.
+
+\subsection{Stage S5: $L\ge468$}
+Hard window, hybrid tags ($B=463181$, $K=1.00027$), $\eps=10^{-24}$. Four parameter designs are
+used; in the notation $(\tau,a_0,b;T_0,T_{\mathrm p},T_{pq})$ with $T_0,T_{\mathrm p}$ the root and marked
+levels and $T_{pq}$ the pair level:
+\begin{align*}
+\text{C}&:\ (0.535,\,0.09,\,0.192;\ \tfrac{441}{922},\tfrac{441}{922},\tfrac{457}{922}),&
+\text{M}&:\ (0.534,\,0.095,\,0.185;\ \tfrac{97}{202},\tfrac{97}{202},\tfrac{499}{1010}),\\
+\text{H}_1&:\ (0.534,\,0.095,\,0.186;\ \tfrac{121}{250},\tfrac{121}{250},\tfrac{619}{1250}),&
+\text{H}_2&:\ (0.534,\,0.095,\,0.186;\ \tfrac{93}{190},\tfrac{93}{190},\tfrac{236}{475}),
+\end{align*}
+with $258$, $196$, $180$ and $118$ outer cells respectively.
+
+\begin{table}[ht]
+\caption{Stage S5 (9 slabs).}\label{tab:s5}
+\begin{tabular}{lcl@{\qquad}lcl}
+\hline
+slab & design & margin $>$ & slab & design & margin $>$\\
+\hline
+$[468,469]$ & C & $0.00012243111404$ & $[515,565]$ & M & $0.01517388733342$\\
+$[469,472]$ & C & $0.00052624423221$ & $[565,625]$ & M & $0.02718745036521$\\
+$[472,479]$ & C & $0.00180773272659$ & $[625,950]$ & H$_1$ & $0.05780387755070$\\
+$[479,495]$ & C & $0.00437329842739$ & $[950,\infty)$ & H$_2$ & $0.12588862867808$\\
+$[495,515]$ & C & $0.00957716726336$ &&&\\
+\hline
+\end{tabular}
+\end{table}
+
+With the same design the certified ledger at the single point $L=467$ is negative
+($<-0.00038410$); this locates the edge of this particular certificate and says nothing about the
+truth of the statement there. In the last slab the outer cells use $43$ Rosser, $14$
+$q\times\mathrm{lcm}$, $57$ $g$--$e$ and $4$ absolute methods. Review: V5.
+
+\subsection{Stage S7: $339\le L\le468$}
+Hard window, hybrid tags, $\eps=10^{-24}$, two parameter families: $(\tau,a_0,b)=(0.520,0.070,0.185)$
+for $L\in[339,365]$ and $(0.520,0.085,0.200)$ for $L\in[365,468]$. New relative to S5: signed
+$\ell^1$ norms \eqref{eq:signed}, mean-square amplitudes on both axes, fixed integer Vaaler
+truncations on finite slabs, exact prime sums and Gram sums where the sifting limit is small, and
+wheel cells. In the first slab the positive part minus its own fees is $>3.029523537721$ and the
+negative part is $<3.029463454738$; its outer cells use $14$ finite-Fourier Rosser, $14$ free-level
+Rosser, $27$ lcm-outer, $50$ $g$--$e$, $7$ $q$-outer, $10$ absolute and $53$ wheel methods.
+
+\begin{table}[ht]
+\caption{Stage S7 (17 slabs).}\label{tab:s7}
+\begin{tabular}{ll@{\qquad}ll@{\qquad}ll}
+\hline
+slab & margin $>$ & slab & margin $>$ & slab & margin $>$\\
+\hline
+$[339,340]$ & $0.0000600829$ & $[348,352]$ & $0.0036123648$ & $[380,390]$ & $0.0173817236$\\
+$[340,341]$ & $0.0007089739$ & $[352,358]$ & $0.0050881166$ & $[390,403]$ & $0.0223579990$\\
+$[341,342]$ & $0.0013708622$ & $[358,365]$ & $0.0082324373$ & $[403,420]$ & $0.0285742936$\\
+$[342,343]$ & $0.0019943841$ & $[365,368]$ & $0.0119925782$ & $[420,440]$ & $0.0378899918$\\
+$[343,345]$ & $0.0018021513$ & $[368,373]$ & $0.0120626027$ & $[440,468]$ & $0.0452074509$\\
+$[345,348]$ & $0.0022823061$ & $[373,380]$ & $0.0143406878$ &&\\
+\hline
+\end{tabular}
+\end{table}
+
+The slab $[339,340]$, with margin $>0.0000600829829966$, is the tightest of the entire proof. With
+the same family, the adjacent interval $[338,339]$ gives a negative ledger ($-0.00059$), and the
+wider interval $[340,342]$ is negative while its two halves are positive: the subdivision into
+slabs is essential. Review: V6.
+
+\subsection{Stage S8: $130\le L\le339$}
+Trapezoidal window, hybrid tags, $\eps=10^{-24}$. The $54$ slabs form two groups.
+\begin{itemize}
+\item \emph{Lower group} ($23$ slabs, $[130,203]$): positive columns with smooth-support counts and
+levels up to $\tau$; negative columns from squares with periodic-phase and first-moment charges
+(\S\ref{subsec:smooth}(a),(b)), mixed squares, and wheels/finite sieves; no Fourier estimate.
+For example on $[130,135]$ the fine outer grid has $1548$ square cells and $412$ wheel cells; the
+budget left by the positive columns after per-$q$ payments is $>0.0614917$ and the remaining fee
+is $<0.0403022$.
+\item \emph{Upper group} ($31$ slabs, $[200,339]$): the same pointwise methods combined with
+whole-cell Fourier charges with the discount \eqref{eq:discount} (``Fourier-square'' and
+``Fourier--Rosser'' cells). On $[226,228]$, the tightest slab, pointwise methods alone would give a
+\emph{negative} ledger ($-0.0169124$); with $17$ Fourier-square outer cells (and $92$ pointwise
+ones) the certified margin is $>0.00120339317916$. On $[325,339]$ the choice is $23$
+Fourier--Rosser, $90$ Fourier-square and $54$ pointwise cells.
+\item On the three slabs $[200,204]$, $[204,207]$, $[207,210]$ the curvature of the weight is
+$\varkappa=1.3$ (Definition~\ref{def:w}), which changes positive and negative columns and the
+bad-square charge simultaneously.
+\end{itemize}
+
+\begin{longtable}{lllllll}
+\caption{Stage S8 (54 slabs). L = lower group, U = upper group; $^\ast$ marks $\varkappa=1.3$.}\label{tab:s8}\\
+\hline
+slab & grp & $\tau$ & $a_0$ & $b$ & $\delta$ & margin $>$\\
+\hline
+\endfirsthead
+\hline
+slab & grp & $\tau$ & $a_0$ & $b$ & $\delta$ & margin $>$\\
+\hline
+\endhead
+\hline
+\endfoot
+$[130,135]$ & L & .515 & .068 & .196 & .23 & $0.0211895443$\\
+$[135,140]$ & L & .515 & .068 & .196 & .23 & $0.0176105741$\\
+$[140,145]$ & L & .515 & .068 & .196 & .23 & $0.0134206487$\\
+$[145,149]$ & L & .515 & .068 & .196 & .23 & $0.0120042755$\\
+$[149,154]$ & L & .519 & .065 & .201 & .36 & $0.0144304844$\\
+$[154,158]$ & L & .519 & .065 & .201 & .36 & $0.0123429635$\\
+$[158,160]$ & L & .519 & .065 & .201 & .36 & $0.0140085066$\\
+$[160,161]$ & L & .517 & .066 & .201 & .34 & $0.0151707276$\\
+$[161,163]$ & L & .519 & .065 & .201 & .36 & $0.0110940296$\\
+$[163,165]$ & L & .519 & .065 & .201 & .36 & $0.0092183738$\\
+$[165,171]$ & L & .519 & .065 & .201 & .33 & $0.0256312827$\\
+$[171,175]$ & L & .519 & .065 & .201 & .33 & $0.0245063307$\\
+$[175,177]$ & L & .517 & .068 & .197 & .32 & $0.0262668662$\\
+$[177,180]$ & L & .520 & .062 & .200 & .33 & $0.0214821638$\\
+$[180,184]$ & L & .521 & .059 & .199 & .34 & $0.0162968350$\\
+$[184,187]$ & L & .521 & .059 & .199 & .34 & $0.0148838544$\\
+$[187,190]$ & L & .521 & .059 & .199 & .34 & $0.0122519898$\\
+$[189,192]$ & L & .520 & .068 & .201 & .32 & $0.0091262860$\\
+$[192,194]$ & L & .520 & .068 & .201 & .32 & $0.0085153234$\\
+$[194,198]$ & L & .520 & .068 & .201 & .32 & $0.0026554250$\\
+$[198,199]$ & L & .520 & .068 & .201 & .32 & $0.0075884913$\\
+$[199,200]$ & L & .520 & .068 & .201 & .32 & $0.0066423155$\\
+$[200,203]$ & L & .520 & .068 & .201 & .32 & $0.0016225813$\\
+$[200,204]^\ast$ & U & .520 & .068 & .201 & .32 & $0.0100276689$\\
+$[204,207]^\ast$ & U & .520 & .068 & .201 & .32 & $0.0111036391$\\
+$[207,210]^\ast$ & U & .520 & .068 & .201 & .32 & $0.0111059248$\\
+$[210,212]$ & U & .520 & .068 & .201 & .32 & $0.0026439767$\\
+$[212,214]$ & U & .520 & .068 & .201 & .32 & $0.0025521411$\\
+$[214,216]$ & U & .520 & .068 & .201 & .32 & $0.0022255623$\\
+$[216,218]$ & U & .520 & .068 & .201 & .32 & $0.0021496310$\\
+$[218,220]$ & U & .520 & .068 & .201 & .32 & $0.0020785160$\\
+$[220,222]$ & U & .520 & .068 & .201 & .32 & $0.0017983571$\\
+$[222,224]$ & U & .520 & .068 & .201 & .32 & $0.0020119977$\\
+$[224,226]$ & U & .520 & .068 & .201 & .32 & $0.0015886920$\\
+$[226,228]$ & U & .520 & .068 & .201 & .32 & $0.0012033931$\\
+$[228,230]$ & U & .520 & .068 & .201 & .32 & $0.0019960825$\\
+$[230,232]$ & U & .520 & .068 & .201 & .32 & $0.0028936116$\\
+$[232,234]$ & U & .520 & .068 & .201 & .32 & $0.0037749953$\\
+$[234,236]$ & U & .520 & .068 & .201 & .32 & $0.0043995675$\\
+$[236,237]$ & U & .520 & .062 & .195 & .25 & $0.0092070481$\\
+$[237,240]$ & U & .520 & .062 & .195 & .25 & $0.0065323974$\\
+$[240,244]$ & U & .520 & .062 & .195 & .25 & $0.0054878510$\\
+$[244,247]$ & U & .520 & .062 & .195 & .25 & $0.0074698445$\\
+$[247,250]$ & U & .520 & .062 & .195 & .25 & $0.0080965129$\\
+$[250,254]$ & U & .520 & .062 & .195 & .25 & $0.0084252553$\\
+$[254,258]$ & U & .520 & .062 & .195 & .25 & $0.0120545580$\\
+$[258,265]$ & U & .520 & .062 & .195 & .25 & $0.0032396852$\\
+$[265,268]$ & U & .520 & .067 & .190 & .20 & $0.0057420611$\\
+$[268,272]$ & U & .520 & .065 & .190 & .19 & $0.0071297375$\\
+$[272,279]$ & U & .520 & .065 & .190 & .19 & $0.0063580975$\\
+$[279,290]$ & U & .520 & .065 & .190 & .19 & $0.0082292643$\\
+$[290,306]$ & U & .520 & .065 & .190 & .19 & $0.0146631517$\\
+$[306,325]$ & U & .520 & .065 & .190 & .19 & $0.0263273581$\\
+$[325,339]$ & U & .520 & .065 & .190 & .19 & $0.0426470564$\\
+\end{longtable}
+
+Review: V7, which rebuilt both sides of three slabs independently and audited the domain
+conditions of $919$ Fourier-square, $227$ Fourier--Rosser and $2869$ other frozen rows.
+
+\subsection{Stage S9: $18.75\le L\le130$}
+Trapezoidal window; only wheels and squares with periodic-phase/first-moment charges in the negative
+columns (no bilinear estimates). Three groups:
+\begin{itemize}
+\item \emph{``small''} ($16$ slabs, $[18.75,40]$): all-tag lower sieve (\S\ref{subsec:alltag});
+wheels built from the actual primes below the small sifting limit ($z$ between about $24$ and
+$68$); exact bad-square treatment (\S\ref{subsec:bad}); $\eps=10^{-4}$. On the first slab the
+marked range contains no prime at all, all $757$ fine cells are paid by wheels, and no residual
+fee remains.
+\item \emph{``finite''} ($15$ slabs, $[40,105]$): all-tag lower sieve with the sifting limit moving
+with $L$ and enumerated with directed rounding; S8-type squares and wheels; $\eps=10^{-8}$.
+\item \emph{``hybrid''} ($7$ slabs, $[105,130]$): the S8 lower-group method with hybrid tags; each
+slab verifies $Z_->463181$ and $Y>10^5$ for all trees used; $\eps=10^{-24}$.
+\end{itemize}
+
+\begin{longtable}{llllllll}
+\caption{Stage S9 (38 slabs). s = small, f = finite, h = hybrid.}\label{tab:s9}\\
+\hline
+slab & grp & $\tau$ & $a_0$ & $b$ & $\delta$ & $\eps$ & margin $>$\\
+\hline
+\endfirsthead
+\hline
+slab & grp & $\tau$ & $a_0$ & $b$ & $\delta$ & $\eps$ & margin $>$\\
+\hline
+\endhead
+\hline
+\endfoot
+$[18.75,19]$ & s & .535 & .318 & .322 & .19 & $10^{-4}$ & $0.010499039981$\\
+$[19,19.25]$ & s & .535 & .313 & .317 & .19 & $10^{-4}$ & $0.023658637870$\\
+$[19.25,19.5]$ & s & .522 & .320 & .324 & .15 & $10^{-4}$ & $0.032901938989$\\
+$[19.5,20]$ & s & .522 & .315 & .319 & .15 & $10^{-4}$ & $0.028576671058$\\
+$[20,21]$ & s & .522 & .305 & .308 & .15 & $10^{-4}$ & $0.012206126881$\\
+$[21,22]$ & s & .522 & .291 & .303 & .15 & $10^{-4}$ & $0.011381218357$\\
+$[22,23]$ & s & .518 & .282 & .306 & .22 & $10^{-4}$ & $0.056030555426$\\
+$[23,24]$ & s & .518 & .270 & .304 & .22 & $10^{-4}$ & $0.070223963021$\\
+$[24,25]$ & s & .518 & .250 & .295 & .22 & $10^{-4}$ & $0.077346573965$\\
+$[25,26]$ & s & .518 & .250 & .300 & .22 & $10^{-4}$ & $0.085802070425$\\
+$[26,28]$ & s & .518 & .250 & .300 & .22 & $10^{-4}$ & $0.027054813993$\\
+$[28,30]$ & s & .518 & .250 & .295 & .22 & $10^{-4}$ & $0.025776209040$\\
+$[30,32]$ & s & .518 & .250 & .295 & .22 & $10^{-4}$ & $0.017034481312$\\
+$[32,35]$ & s & .518 & .250 & .285 & .22 & $10^{-4}$ & $0.035423895458$\\
+$[35,37]$ & s & .518 & .230 & .265 & .22 & $10^{-4}$ & $0.122997075923$\\
+$[37,40]$ & s & .518 & .220 & .265 & .22 & $10^{-4}$ & $0.080018207325$\\
+$[40,43]$ & f & .518 & .202 & .264 & .22 & $10^{-8}$ & $0.021171407928$\\
+$[43,46]$ & f & .518 & .190 & .256 & .22 & $10^{-8}$ & $0.029798924571$\\
+$[46,50]$ & f & .518 & .178 & .253 & .22 & $10^{-8}$ & $0.007018303334$\\
+$[50,54]$ & f & .518 & .165 & .244 & .22 & $10^{-8}$ & $0.015964307980$\\
+$[54,58]$ & f & .518 & .150 & .240 & .22 & $10^{-8}$ & $0.026793370936$\\
+$[58,62]$ & f & .518 & .140 & .240 & .22 & $10^{-8}$ & $0.073356277453$\\
+$[62,66]$ & f & .518 & .130 & .230 & .22 & $10^{-8}$ & $0.075801273488$\\
+$[66,70]$ & f & .518 & .124 & .220 & .22 & $10^{-8}$ & $0.076641340203$\\
+$[70,74]$ & f & .518 & .120 & .220 & .22 & $10^{-8}$ & $0.075509338356$\\
+$[74,78]$ & f & .518 & .120 & .220 & .22 & $10^{-8}$ & $0.074476920195$\\
+$[78,83]$ & f & .518 & .105 & .216 & .22 & $10^{-8}$ & $0.065061394834$\\
+$[83,88]$ & f & .518 & .100 & .210 & .22 & $10^{-8}$ & $0.061792553163$\\
+$[88,94]$ & f & .518 & .093 & .200 & .22 & $10^{-8}$ & $0.046160703002$\\
+$[94,100]$ & f & .518 & .087 & .200 & .22 & $10^{-8}$ & $0.043479038611$\\
+$[100,105]$ & f & .518 & .084 & .200 & .22 & $10^{-8}$ & $0.046150877346$\\
+$[105,108]$ & h & .515 & .087 & .242 & .23 & $10^{-24}$ & $0.039466925791$\\
+$[108,112]$ & h & .515 & .086 & .235 & .23 & $10^{-24}$ & $0.038938279157$\\
+$[112,114]$ & h & .515 & .084 & .227 & .23 & $10^{-24}$ & $0.054378623762$\\
+$[114,118]$ & h & .515 & .083 & .223 & .23 & $10^{-24}$ & $0.043412410656$\\
+$[118,122]$ & h & .515 & .078 & .215 & .23 & $10^{-24}$ & $0.041060407893$\\
+$[122,125]$ & h & .515 & .077 & .208 & .23 & $10^{-24}$ & $0.040216776122$\\
+$[125,130]$ & h & .515 & .075 & .204 & .23 & $10^{-24}$ & $0.027707093153$\\
+\end{longtable}
+
+The minimum over S9 is $>0.007018303334$ on $[46,50]$; the minima of the three groups are
+$>0.010499039981$ on $[18.75,19]$, $>0.007018303334$ on $[46,50]$ and $>0.027707093153$ on
+$[125,130]$. The threshold $L_0=75/4$ was not optimised: on the adjacent quarter
+$[18.5,18.75]$ three parameter sets were tried and the best one misses (paid negative terms
+exceed the positive part by a factor about $1.0129$). Reviews: V8 and V9 (two independent
+sessions).
+
+\begin{corollary}[Sieve range]\label{cor:sieverange}
+Assume Hypothesis~\ref{hyp:dusart} and the correctness of the certificates. Then for every integer
+$n\ge11790$ the interval $(n^2,(n+1)^2)$ contains an integer with $\Omega\le2$.
+\end{corollary}
+
+Indeed $2\log11789<18.75<2\log11790$, so $n\ge11790$ implies $L\ge18.75$, and \eqref{eq:stages}
+covers $[18.75,\infty)$.
+
+%======================================================================
+\section{The finite range}\label{sec:finite}
+%======================================================================
+
+\subsection{What is needed}
+By Corollary~\ref{cor:sieverange} only $1\le n\le11789$ remains. For each such $n$ the interval
+$(n^2,(n+1)^2)$ contains a \emph{prime}; a list of $11789$ offsets was produced in review V8, and
+each witness is verified by trial division (strict endpoints and primality). In Lean this is the
+theorem \texttt{LegendreP2.Finite.prime\_range}, with the weaker corollary
+\texttt{small\_range} (task F2), proved without any hypothesis.
+
+\subsection{What was verified beyond that}
+Much more than the necessary range has been verified computationally; none of it is needed for
+Claimed Theorem~\ref{thm:main}, but it provides overlap between the sieve and the computation.
+
+\begin{lemma}[Double prime chain]\label{lem:chain}
+Let $l\le u$ and $k\ge1$ be integers, $T=ku$. Suppose $q_0<q_1<\dots$ are primes with
+$q_0\le l^2/T$ and last element $>u^2/T$, put $\mathsf D=\max_i\lceil T(q_{i+1}-q_i)/q_i\rceil$, and
+suppose $p_0<\dots<p_m$ are primes with $p_0\le T$, $p_m>T+\mathsf D$ and all consecutive
+differences at most $2k$. Then for every integer $n\in[l,u]$ there are indices with
+$0<p_jq_i-n^2\le2n$; in particular $(n^2,(n+1)^2)$ contains a product of two primes.
+\end{lemma}
+
+\begin{proof}
+Choose $i$ with $q_i\le n^2/T<q_{i+1}$ and put $Y=n^2/q_i$; then $T\le Y<T+\mathsf D$. Let $p_j$
+be the first chain element exceeding $Y$; then $0<p_j-Y\le2k$ and
+$0<p_jq_i-n^2\le2kq_i\le2kn^2/T=2n^2/u\le 2n$.
+\end{proof}
+
+The lists need not consist of \emph{consecutive} primes; only primality of the listed numbers and
+the step bounds are checked.
+\begin{itemize}
+\item \emph{Self-contained Python prefix} (\file{S9_below_130/prefix9.py},
+\file{PREFIX9_PROOF.md}): windows with $n<4096$ contain a prime (sieve of Eratosthenes); $20$
+doubling blocks $[l,2l]$ from $l=4096$ to $2^{32}$ are covered by Lemma~\ref{lem:chain} with
+$k\in\{96,192,256\}$, both prime tables being generated on the spot by segmented sieves. Thus
+$1\le n\le2^{32}$ is covered using integer arithmetic only.
+\item \emph{Lean}: task F2 extends the kernel-checked range to all $n<485\,165\,196=\lceil\e^{20}\rceil$
+(the seam $L=40$) by two-prime chains; this is the finite part used by the assembled Lean
+statement (\S\ref{sec:lean}). Task report F2b states a further extension to
+$n<1\,586\,013\,452\,313\,431=\lceil\e^{35}\rceil$ (the seam $L=70$), compiled by Lean, with an
+independent-kernel replay recorded up to the seam $L=66$; that extension is not part of the
+released assembly.
+\item \emph{Earlier computations} (tasks G1, X2, N3, C1): $1\le n\le2^{72}$ using two published
+computations as input (Sorenson--Webster \cite{SorensonWebster} on primes in half-windows up to
+$n=7.05\cdot10^{13}$, and
+the maximal prime gaps below $4\cdot10^{18}$ of Oliveira e Silva, Herzog and Pardi
+\cite{OHP2014}), and $1\le n\le3.2\cdot10^{24}$ if in addition the completeness of the Prime Gap
+Searches project's gap tables is accepted (this completeness was \emph{not} independently
+verified). These ranges overlap the sieve range by many orders of magnitude but are logically
+superseded by S9.
+\end{itemize}
+
+\subsection{Empirical cross-checks of the weights}
+As a consistency test of the pointwise lemma and of the direction of the certified bounds, review
+V8 completely factored $2235$ distinct windows with $L\le46$, comprising $510\,903\,321\,332$
+integers, and found no integer with $\Omega\ge3$ and positive corrected weight. On the first slab,
+the smallest true normalised weighted sum over all $1570$ windows was $>0.86858$, while the
+certificate claims only $0.010499$; the certified margins are thus far from the truth at small
+heights, as expected from the crude treatment of remainders there. These experiments are not part
+of the proof.
+
+%======================================================================
+\section{Certificates and reproducibility}\label{sec:certificates}
+%======================================================================
+
+A separate companion document describes the certificates in detail; here we only summarise what
+they check and how to re-run them.
+
+\subsection{What the programs check}
+Each stage has a frozen single-file verifier in \file{release/certificates/}:
+\begin{center}
+\begin{tabular}{lll}
+\hline
+stage & entry point & frozen data\\
+\hline
+S5 & \file{S5_greaves_end_to_end/certificate_s5.py} & \file{certificate_plan.json} and four design files\\
+S7 & \file{S7_close_to_130/certificate_s7.py} & \file{extension_plan.json}\\
+S8 & \file{S8_close_seam/certificate_s8.py} & \file{cert_build_plan.json} (embedded)\\
+S9 & \file{S9_below_130/certificate_s9.py} & \file{slabs9.json} (embedded)\\
+\hline
+\end{tabular}
+\end{center}
+A verifier contains, or embeds in compressed form, the rational slab plan and all code needed to
+recompute, for each slab: the parameter and domain conditions; the tag record \eqref{eq:record}
+and the six support constants; the envelope tables of \S\ref{subsec:envcert}; the constants of
+Lemmas~\ref{lem:selberg}--\ref{lem:G} and the Gram prefix tables; every cell's main term and
+remainder for the frozen method; the Abel sums; and finally the strict positivity of the bracket
+in \eqref{eq:ledger} and the adjacency of consecutive slabs. The S9 verifier also checks
+$n_0=\lceil\e^{75/8}\rceil=11790$ and runs the integer prefix of \S\ref{sec:finite}. With the option
+\texttt{--full-ray}, the S8 and S9 verifiers also re-run the embedded S7 and S5 verifiers.
+
+They do \emph{not} check the mathematical lemmas themselves: that the computed numbers bound the
+true sifting functions is the content of
+Sections~\ref{sec:weights}--\ref{sec:assembly} and of the proof notes.
+
+\subsection{Arithmetic}
+Real quantities are represented by Arb balls (python-flint $0.9.0$; the working precision is set
+per module, e.g.\ $144$ bits in the S5 kernel), with strict comparisons of ball endpoints; slab
+parameters, grids and levels are exact rationals; prefix sums over primes or squarefree integers
+are accumulated as integers in fixed point with explicit bounds on the number of rounded terms
+(e.g.\ $\lfloor2^{56}/p\rfloor$, $\lfloor2^{48}/\varphi(d)\rfloor$); envelope tables are integers
+scaled by $2^{180}$ with upward rounding; wheel amplitudes, phase kernels and LP certificates are
+exact rationals. Floating point (including NumPy and, for the LP proposals, SciPy) is used only to
+select candidates, never to certify an inequality.
+
+\subsection{Re-running}
+With Python~3, NumPy and python-flint installed, each verifier runs from an empty writable
+directory, e.g.
+\begin{verbatim}
+  python -I -B -X utf8 certificate_s9.py              (38 slabs, n0, prefix)
+  python -I -B -X utf8 certificate_s9.py --full-ray   (also S8, S7, S5)
+  python -B -X utf8 certificate_s8.py --jobs 12       (54 slabs)
+  python -I -B -X utf8 certificate_s5.py              (9 slabs and the ray)
+\end{verbatim}
+The reports record: S9 default run $213.3$\,s; S8 about $6$ minutes with $12$ worker processes;
+SHA-256 of the frozen S9 file
+\texttt{75901cc238e8490f896a32cb427a0f467f4e574c59acebb7e86ce687da4469a3} and of the frozen S8 file
+\texttt{ab99374822be24aa6d96c8cfd6fb2090fe253f52ed22f745a98ee05e4b5dc074}. (We have not
+recomputed these hashes while writing this paper.) The expected final lines are of the form
+\texttt{VERIFIED full ray L >= 468}, \texttt{VERIFIED complete S7 ray L >= 339 with seam 468},
+\texttt{VERIFIED S8 ray L >= 130 using S7 seam 339 and S5 seam 468}, and
+\texttt{VERIFIED all integer n >= 1 using elementary prefix, S9 slabs and the S8 ray}.
+
+\subsection{The adversarial AI reviews and their limits}
+Each stage was reviewed by a separate AI session instructed to refute it
+(\file{release/docs/task_reports/V5_review_greaves.md} to \file{V10_review_skeleton.md}).
+In summary:
+\begin{itemize}
+\item \textbf{V5} (weights and S5): recomputed the nine slabs from the rational witnesses; audited
+axes and DC terms; found a comparison in the S5 library that tested ``not provably $\le23$''
+where ``provably $>23$'' was intended for (P4) (harmless for the frozen slabs, where the relevant
+quantity exceeds $24.34$), and two statements liable to misuse; verified positivity of the whole
+ray with the low-frequency differencing switched off.
+\item \textbf{V6} (S7): replayed the $17$ slabs and checked the domains of all prime-sum and
+bilinear lemmas at the smaller sifting limits.
+\item \textbf{V7} (S8): replayed the $54$ slabs, rebuilt three slabs independently on both sides,
+tested three real windows pointwise, and found the counterexample of
+Remark~\ref{rem:counterexample}.
+\item \textbf{V8, V9} (S9): two independent sessions; isolated replay of all $38$ slabs, audit of
+the all-tag construction, of supports and of every charge; the window experiments of
+\S\ref{sec:finite}; independent reconstruction of the finite prefix.
+\item \textbf{V10} (Lean skeleton): reviewed the \emph{statements} of the $67$ skeleton leaves
+($60$ passed, $7$ could not be decided for the universal conclusion at the time) and found no path
+by which false antecedents or empty tables could yield the main theorem.
+\item \textbf{V1} examined the cited explicit linear sieve (see \S\ref{sec:rosser}); T4 and R4
+checked the literature.
+\end{itemize}
+The limits are substantial. The reviewers are AI systems of the same families as the authors of
+the material and may share blind spots. Independent recomputation covered selected slabs and
+windows, not everything; most ``independent'' checks share the Arb kernel and substantial code
+with the originals. The written derivations exist mainly as notes in Chinese of varying polish.
+None of this replaces verification by experts.
+
+%======================================================================
+\section{Formalisation status}\label{sec:lean}
+%======================================================================
+
+A separate companion document describes the Lean development; we record only its current state,
+taken from
+\file{tasks/J1_assembly/REPORT.md} and \file{release/lean/}. The development uses Lean~4
+(toolchain v4.35.0) and Mathlib only.
+
+\smallskip\noindent\emph{Statement.} The target is stated with Mathlib definitions
+(\file{release/lean/LegendreP2/Statement.lean}):
+\begin{verbatim}
+def LegendreAlmostPrime : Prop :=
+  forall n : Nat, 1 <= n ->
+    exists a : Nat, n ^ 2 < a /\ a < (n + 1) ^ 2 /\ cardFactors a <= 2
+\end{verbatim}
+(with Unicode symbols in the source), where \texttt{cardFactors} is Mathlib's $\Omega$.
+
+\smallskip\noindent\emph{What is proved in Lean.}
+\begin{itemize}
+\item The finite range $1\le n<485\,165\,196$ (\texttt{Finite.seam\_range}), without hypotheses.
+\item General lemmas: the pointwise Greaves inequality and the Buchstab expansion (F3, G06, G07);
+verified rational interval arithmetic for $\exp$, $\log$ etc.\ (F4); Vaaler's lemma (F5);
+the optimal Selberg square (F6); the pointwise properties of tagged Rosser trees (F7); the prime
+estimates of Proposition~\ref{prop:inputs} from the hypothesis \texttt{Dusart56}, including the
+kernel-checked finite verification below $2\,278\,383$ (F8); and the group-by-group proofs of the
+skeleton leaves (G01--G28, H23, H25, H27, H28) to the extent described in the task reports.
+\item The assembly (\file{release/lean/LegendreP2/Assembly/Main.lean}):
+\begin{verbatim}
+theorem main_modulo (h : LegendreInputs.Dusart56) (rest : Remaining) :
+    LegendreAlmostPrime
+\end{verbatim}
+\end{itemize}
+
+\smallskip\noindent\emph{What is not.} The structure \texttt{Remaining} has $22$ fields that are
+still to be supplied: $4$ for S9 (root and marked columns of the seven hybrid slabs; wheel and
+square cells of the slabs with $L\ge40$), $5$ for the positive columns of S5/S7/S8, and $13$ for
+the negative columns of S5/S7/S8 (eight of them for the tightest slab $[339,340]$, five for the
+plans, checks, cell prices and whole-cell oscillations of the other rows). These fields are
+\emph{numerical, slab-specific statements} --- that particular certified tables bound particular
+sifting sums --- i.e.\ exactly the content of the Python certificates of \S\ref{sec:stages}. Until
+they are proved in Lean, the formal result is the implication
+\[
+   \texttt{Dusart56}\ \wedge\ (\text{22 listed obligations})\ \Longrightarrow\ \texttt{LegendreAlmostPrime},
+\]
+and nothing more. Note also that the Lean assembly starts the sieve at the seam $L=40$ (row index
+$16$ of S9) rather than at $L=18.75$, because the Lean finite range is larger than necessary; the
+$16$ ``small'' slabs are therefore not needed in the formal route.
+
+\smallskip\noindent\emph{Audit.} According to the J1 report, the three main entry points depend
+only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; an audit of
+$130$ declarations passed; and an independent kernel (``con-ron'') accepted the exported closure
+of $74\,925$ declarations. One caveat recorded there: some imported modules of the frozen skeleton
+still \emph{contain} placeholder (\texttt{sorry}) declarations for historical reasons; the audit
+checks that the transitive dependencies of the main theorems do not use them.
+
+%======================================================================
+\section{Discussion and open ends}\label{sec:discussion}
+%======================================================================
+
+\subsection{What would constitute verification}
+In our view the claim should be considered established only after (i) human experts have checked
+the lemmas of Sections~\ref{sec:weights}--\ref{sec:assembly} against the proof notes, in
+particular the tagged envelope (Lemmas~\ref{lem:potential}--\ref{lem:envelope}), the joint payment
+(Lemma~\ref{lem:joint}), the bilinear lemmas with their constants, and the uniformity arguments of
+\S\ref{sec:assembly}; and (ii) either the certificate programs have been independently
+re-implemented, or the Lean development has been completed so that the $22$ remaining fields are
+discharged. The most delicate places, in our own assessment, are:
+\begin{itemize}
+\item the slabs with tiny margins: $[339,340]$ ($6.0\cdot10^{-5}$), $[468,469]$
+($1.2\cdot10^{-4}$) and the upper S8 slabs around $[226,228]$ ($1.2\cdot10^{-3}$); since the main
+terms are of size about $3$, a relative error between $10^{-5}$ and $10^{-3}$ in a main term would
+be fatal there;
+\item the correspondence between whole-cell Fourier fees and per-prime heights when both are
+combined in one slab (S5, S7 and upper S8); the V10 review singles out the corresponding Lean leaf
+as the one carrying the actual sieve proof of the negative part for the $80$ rows with
+$L\ge130$;
+\item the rounding directions for moving sifting limits and the left/right limits at primes in the
+exact prime sums of S9;
+\item the endpoint condition \eqref{eq:degree} whenever parameters are reused at lower heights.
+\end{itemize}
+
+\subsection{Possible simplifications}
+The argument was found by successive descent and is far from minimal. The formal plan
+(\file{FORMAL_PROOF_PLAN.md}, \S\S4--5) records several simplifications that have been tested but
+not adopted: raising the finite seam to $L=32$, $35$ or $40$ removes $13$ to $16$ of the small S9
+slabs (the Lean route already does this); a uniform bound
+$(\log p)V_o(p)\le 2\e^{-\gamma}\exp\bigl(\tfrac{1}{5\log^3T_{\mathrm D}}+\tfrac1{2(T_{\mathrm D}-1)}\bigr)<1.122990804857<1.123$
+for all odd $p$ (with $T_{\mathrm D}=2\,278\,383$) would allow the all-tag construction with $K=1$ at every
+height, at the price of recomputing every positive column; and the S5 ray survives without the
+low-frequency differencing. Whether the bilinear machinery of S5 and S7 can be replaced
+throughout by the averaged-window technique of S8 has not been tested.
+
+\subsection{Limits of the method}
+We make no claim of optimality anywhere: thresholds such as $L_0=18.75$, the slab boundaries and all
+parameters are merely those for which a certificate was found. The method does not approach
+Legendre's conjecture itself, for the reason explained in \S\ref{sec:overview}. Nor does it give a
+lower bound of the expected order for the number of $P_2$'s in the window with a useful constant
+at small heights: the certified weighted sums are positive but tiny compared with the truth
+(\S\ref{sec:finite}). Shorter windows (length $x^{\theta}$ with $\theta<\frac12$) would need
+different remainder estimates and are not addressed.
+
+\subsection{Discrepancies between sources}\label{subsec:inconsistencies}
+While compiling this paper from the repository we noticed the following inconsistencies. None
+appears to affect the mathematical content, but we list them for the reader who consults the
+sources.
+\begin{enumerate}
+\item \emph{External input.} The Python certificates of S5--S9 and their reports cite
+Vanlalngaia's Corollaries~1 and~20, Rosser--Schoenfeld, and lemmas of \cite{JSTW,DudekJohnston}
+for (P1)--(P4); the task report L0b recommends Vanlalngaia's Corollary~20 as the single input;
+the project overview, the formal plan and the Lean code use Dusart's Theorem~5.6 instead. The note
+\file{EXTERNAL_INPUT.md} shows that each choice yields the constants of
+Proposition~\ref{prop:inputs}; we followed the Lean choice.
+\item \emph{Finite cut-off.} Mathematically $n<11790$ suffices and all $38$ S9 slabs are used; the
+released Lean assembly uses the cut-off $485\,165\,196$ and only the S9 slabs with $L\ge40$; task
+F2b reports a further extension that is not in the released assembly.
+\item \emph{Envelope parameters.} The earlier manuscript describes $72$ layers, grid $1/4096$,
+scale $2^{240}$ and norm bound $<0.980806$; the stage certificates use $64$ layers, grid
+$1/2048$, scale $2^{180}$ and the norm bound $0.99$.
+\item \emph{``Rank separation''.} Early reports (and the brief for this paper) mention an exact
+finite-Fourier rank separation among the remainder tools. The S5 report states that all box and
+rank separations were removed from the final chain; we described the tools actually used.
+\item \emph{Stale status tables.} The project overview \file{README.md} still lists the range
+$3.2\cdot10^{24}<n<1.7\cdot10^{28}$ as open and stages S9/C1 as in progress, and the S7, S8 and S9
+reports each describe later reviews as pending; these are snapshots predating S9 and the reviews
+V8--V9.
+\item \emph{Lean counts.} The skeleton index lists $103$ named theorems of which $67$ were
+placeholders; the V10 review counts $63$ reachable placeholders at its time; the J1 report states
+the present form (all $67$ leaves replaced, $22$ remaining fields). These are successive
+snapshots.
+\item \emph{Demonstration slabs.} The S8 report discusses illustrative ledgers on $[130,131]$ with
+$\delta=\frac15$; the frozen plan covers that range by the slab $[130,135]$ with $\delta=0.23$. The
+tables in \S\ref{sec:stages} follow the frozen plans and logs.
+\item \emph{Weights of the Vaaler sums.} Different notes use different valid bounds for
+$\mathsf W_{-1/2}$ ($1+3/\pi$ in the earlier manuscript, $\zeta(3/2)/\pi+\min(\frac12,2\sqrt{\eps_0})$
+in the S5 ledger); we quoted the latter.
+\end{enumerate}
+
+\subsection{Items we could not verify from the sources}
+The following statements in this paper rest on something other than the project files we read:
+the titles and page ranges of bibliography entries marked $\dagger$; the content of
+\cite{Chen1975}, \cite{Vaaler1985} and of \cite[Theorem~A.6]{GrahamKolesnik} (texts not obtained by
+the project); the journal versions of \cite{Campbell} and \cite{JSTW}; the internal computations
+of \cite{Dusart2018,BKLNW,Vanlalngaia,RosserSchoenfeld}; and the figure $0.511393$ for Greaves'
+weights, which we took from task reports without re-deriving it. We also did not re-run any
+certificate or Lean build while writing; all numbers are transcribed from the logs and reports in
+the repository.
+
+\subsection*{Acknowledgements}
+The human author thanks the developers of Arb/python-flint, Lean and Mathlib. The AI systems have
+no acknowledgements to make.
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BJS}
+M.~Bordignon, D.~R.~Johnston and V.~Starichkova,
+\emph{An explicit version of Chen's theorem and the linear sieve},
+preprint, arXiv:2207.09452v6 (25 June 2025).
+
+\bibitem{BKLNW}
+S.~Broadbent, H.~Kadiri, A.~Lumley, N.~Ng and K.~Wilk,
+\emph{Sharper bounds for the Chebyshev function $\theta(x)$}$^\dagger$,
+Math.\ Comp.\ \textbf{90} (2021), no.~331, 2281--2315; arXiv:2002.11068.
+
+\bibitem{Campbell}
+P.~J.~Campbell,
+\emph{On the existence of integers with at most $3$ prime factors between every pair of consecutive squares},
+preprint, arXiv:2603.10356v2 (19 May 2026). (Our notes record a journal version with
+doi:10.1016/j.jnt.2026.07.014; it was not compared with the preprint.)
+
+\bibitem{Chen1975}
+J.-R.~Chen,
+\emph{On the distribution of almost primes in an interval},
+Sci.\ Sinica \textbf{18} (1975), no.~5, 611--627. (Text not obtained by the project.)
+
+\bibitem{DudekJohnston}
+A.~W.~Dudek and D.~R.~Johnston,
+\emph{Almost primes between all squares},
+J.\ Number Theory \textbf{278} (2026), 726--745; arXiv:2501.18048v3. (Theorem numbers refer to the
+arXiv version.)
+
+\bibitem{Dusart2018}
+P.~Dusart,
+\emph{Explicit estimates of some functions over primes}$^\dagger$,
+Ramanujan J.\ \textbf{45} (2018), no.~1, 227--251.
+
+\bibitem{GrahamKolesnik}
+S.~W.~Graham and G.~Kolesnik,
+\emph{Van der Corput's Method of Exponential Sums},
+Cambridge University Press, 1991.
+
+\bibitem{Greaves1986}
+G.~Greaves,
+\emph{The weighted linear sieve and Selberg's $\lambda^2$-method}$^\dagger$,
+Acta Arith.\ \textbf{47} (1986), 71--96$^\dagger$.
+
+\bibitem{IwaniecLaborde1981}
+H.~Iwaniec and M.~Laborde,
+\emph{$P_2$ in short intervals}$^\dagger$,
+Ann.\ Inst.\ Fourier (Grenoble) \textbf{31} (1981), no.~4$^\dagger$, 37--56$^\dagger$.
+
+\bibitem{JSTW}
+D.~R.~Johnston, J.~P.~Sorenson, S.~N.~Thomas and J.~E.~Webster,
+\emph{Primes and almost primes between cubes},
+preprint, arXiv:2601.15564v2 (16 March 2026).
+
+\bibitem{Nathanson}
+M.~B.~Nathanson,
+\emph{Additive Number Theory: The Classical Bases},
+Springer, 1996$^\dagger$.
+
+\bibitem{OHP2014}
+T.~Oliveira e Silva, S.~Herzog and S.~Pardi,
+\emph{Empirical verification of the even Goldbach conjecture and computation of prime gaps up to
+$4\cdot10^{18}$}$^\dagger$,
+Math.\ Comp.\ \textbf{83} (2014), 2033--2060$^\dagger$.
+
+\bibitem{PatelYang}
+D.~Patel and A.~Yang,
+\emph{An explicit sub-Weyl bound for $\zeta(1/2+it)$},
+J.\ Number Theory \textbf{262} (2024), 301--334; arXiv:2302.13444v1. (Lemma numbers refer to the
+arXiv version.)
+
+\bibitem{RosserSchoenfeld}
+J.~B.~Rosser and L.~Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers}$^\dagger$,
+Illinois J.\ Math.\ \textbf{6} (1962), no.~1, 64--94.
+
+\bibitem{SorensonWebster}
+J.~P.~Sorenson and J.~E.~Webster,
+article in Res.\ Number Theory \textbf{11} (2025), article no.~4. (Title not recorded in the
+project files we consulted.)
+
+\bibitem{Spiegelhofer}
+L.~Spiegelhofer$^\dagger$,
+paper of 2014 published by the Institute of Mathematics of the Polish Academy of Sciences,
+containing Lemma~12 and equation~(45) cited above. (Title and journal not recorded in the project
+files we consulted.)
+
+\bibitem{Vaaler1985}
+J.~D.~Vaaler,
+\emph{Some extremal functions in Fourier analysis},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{12} (1985), no.~2, 183--216$^\dagger$.
+
+\bibitem{Vanlalngaia}
+R.~Vanlalngaia,
+\emph{Explicit Mertens sums},
+Integers \textbf{17} (2017), Paper~A11.
+
+\end{thebibliography}
+
+\medskip
+\noindent{\footnotesize $^\dagger$\,Bibliographic detail supplied from the general knowledge of the
+drafting AI system and not checked against the project's source files or the original
+publication.}
+
+\end{document}

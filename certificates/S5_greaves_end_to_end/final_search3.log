@@ -1,0 +1,24 @@
+range 130 131 tau,a,b 27/50 21/200 1/5 Tbase,Tpos,H 57/130 11/26 31/65
+base=[2.33998271210 +/- 4.74e-12] positive=[0.149890139638 +/- 9.13e-14] rem_base=[0.000433103373897 +/- 1.11e-16] rem_positive=[4.37522204161e-6 +/- 2.64e-18] square=[0.00325820654890 +/- 1.75e-15] joint_main=[2.69970615993 +/- 1.22e-12] pair_main=[0.0116600070820 +/- 4.30e-14] joint_direct=[0.0944074529472 +/- 4.79e-14] pair_rem=[3.94176914739e-5 +/- 2.59e-17] joint_B=0 rosser_B=0
+root cut 1/5 positive types Counter({'abs': 12})
+types Counter({'abs': 85}) main [-0.224751521826374 +/- 1.07e-16] remainder [0.0948843492345645 +/- 3.75e-17] net [-0.3196358710609384 +/- 3.11e-17]
+range 130 131 tau,a,b 27/50 21/200 1/5 Tbase,Tpos,H 57/130 11/26 31/65
+base=[2.33998271210 +/- 4.74e-12] positive=[0.149890139638 +/- 9.13e-14] rem_base=[0.000433103373897 +/- 1.11e-16] rem_positive=[4.37522204161e-6 +/- 2.64e-18] square=[0.00325820654890 +/- 1.75e-15] joint_main=[2.68380862930 +/- 3.40e-12] pair_main=[0.0115794125727 +/- 1.48e-14] joint_direct=[0.104651436651 +/- 1.12e-13] pair_rem=[3.89447737701e-5 +/- 1.69e-17] joint_B=0 rosser_B=0
+root cut 1/5 positive types Counter({'abs': 12})
+types Counter({'abs': 169}) main [-0.208773396684836 +/- 4.56e-16] remainder [0.105127860020597 +/- 2.20e-16] net [-0.3139012567054337 +/- 2.54e-17]
+L 130 to 131 tau,a,b,Tbase,Tpos,H 27/50 21/200 1/5 57/130 11/26 31/65 rows {'abs': 146} root 1/5
+  base [2.3399827120952656 +/- 3.16e-18]
+  positive [0.14989013963809119 +/- 7.25e-19]
+  bad_square [0.0032582065489017496 +/- 2.45e-20]
+  joint [2.6889875949780743 +/- 3.57e-17]
+  pairs [0.011660007082042934 +/- 4.41e-19]
+  abs_error [0.10254536414050391 +/- 1.07e-18]
+  pair_error [3.9417691473874142e-5 +/- 2.37e-22]
+  root_abs [0.00043310337389688961 +/- 2.46e-21]
+  root_extra 0
+  positive_abs [4.3752220416073663e-6 +/- 2.60e-24]
+  positive_B 0
+  osc_abs 0
+oscillation terms excluding the positive families {}
+min power gap for each q method {'abs': '0'}
+net main [-0.2140329568756622322 +/- 3.15e-20] total remainder [0.1030222604279162801 +/- 4.12e-20] margin [-0.317055217303578512227 +/- 3.87e-22]

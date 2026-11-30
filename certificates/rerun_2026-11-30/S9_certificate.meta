@@ -1,0 +1,6 @@
+start_utc=2026-11-30T11:12:19Z
+cwd=/d/UGit/AI4S/legendre-almost-primes/release/certificates/rerun_2026-11-30/S9
+command=/d/UGit/AI4S/.venv/Scripts/python.exe -I -B -X utf8 D:\UGit\AI4S\legendre-almost-primes\release\certificates\S9_below_130\certificate_s9.py
+end_utc=2026-11-30T11:16:57Z
+wall_seconds=278.0
+exit_code=0

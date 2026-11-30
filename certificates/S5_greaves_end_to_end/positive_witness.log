@@ -1,0 +1,5 @@
+Buchstab chosen split 127/800 full rows 55 Counter({'B+': 55})
+marked rows 24 Counter({'B+': 19, 'abs': 5})
+600 and 599 root lower after extra remainder [2.4916047203945 +/- 5.48e-15] [2.4915988314534 +/- 4.32e-14]
+600 and 599 marked lower after remainder [0.22550179417421 +/- 3.40e-15] [0.22549956897493 +/- 8.93e-16]
+130 low-cap fallback (Fraction(1, 5), {'c': '1/5', 'levels': []})

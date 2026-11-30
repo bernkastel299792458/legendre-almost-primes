@@ -1,0 +1,12 @@
+L=1000 tau=13/25 H=12/25 profile=True qgrid=200 pgrid=120 main<=0.069402023 remainder<=0.000000001
+L=1000 tau=13/25 H=49/100 profile=True qgrid=200 pgrid=120 main<=0.067199210 remainder<=0.000000028
+L=1000 tau=13/25 H=99/200 profile=True qgrid=200 pgrid=120 main<=0.066171042 remainder<=0.000003985
+L=1000 tau=13/25 H=499/1000 profile=True qgrid=200 pgrid=120 main<=0.065381269 remainder<=0.000212358
+L=1000 tau=53/100 H=12/25 profile=True qgrid=200 pgrid=120 main<=0.058342632 remainder<=0.000000001
+L=1000 tau=53/100 H=49/100 profile=True qgrid=200 pgrid=120 main<=0.056448729 remainder<=0.000000024
+L=1000 tau=53/100 H=99/200 profile=True qgrid=200 pgrid=120 main<=0.055564206 remainder<=0.000003359
+L=1000 tau=53/100 H=499/1000 profile=True qgrid=200 pgrid=120 main<=0.054884515 remainder<=0.000178885
+L=1000 tau=27/50 H=12/25 profile=True qgrid=200 pgrid=120 main<=0.036826184 remainder<=0.000000001
+L=1000 tau=27/50 H=49/100 profile=True qgrid=200 pgrid=120 main<=0.035645942 remainder<=0.000000015
+L=1000 tau=27/50 H=99/200 profile=True qgrid=200 pgrid=120 main<=0.035094936 remainder<=0.000002101
+L=1000 tau=27/50 H=499/1000 profile=True qgrid=200 pgrid=120 main<=0.034671625 remainder<=0.000111944

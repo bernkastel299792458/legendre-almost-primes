@@ -1,0 +1,71 @@
+def run_certificate():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dump',action='store_true')
+    parser.add_argument('--rows',metavar='CSV')
+    parser.add_argument('--positive-rows',metavar='CSV')
+    parser.add_argument('--pairs',metavar='CSV.GZ')
+    parser.add_argument('--adjacent',action='store_true')
+    parser.add_argument('--target130',action='store_true')
+    args=parser.parse_args()
+    data=json.loads(zlib.decompress(base64.b85decode(PAYLOAD)))
+    if args.dump:
+        print(json.dumps(data,indent=2))
+        return
+    verify_gram_constants()
+    c0,c1,c2=constants(ctx.prec)
+    assert c0<arb('3.335677') and c1<arb('1.599904') and c2<arb('38.15809')
+    print('R3 absolute norm constants',c0.str(14),c1.str(14),c2.str(14))
+    L0=data['L0']
+    samples=data['segments']
+    out=pout=zout=None
+    try:
+        writer=pw=zw=None
+        if args.positive_rows:
+            zout=open(args.positive_rows,"w",encoding="utf8",newline="")
+            zw=csv.writer(zout)
+            zw.writerow(["L","Lstop","family","main_sign","t","t1","method","T","cap","local_main","local_error"])
+        if args.pairs:
+            import gzip
+            pout=gzip.open(args.pairs,"wt",encoding="utf8",newline="")
+            pw=csv.writer(pout)
+            pw.writerow(PAIR_HEADER)
+        if args.rows:
+            out=open(args.rows,'w',encoding='utf8',newline='')
+            writer=csv.writer(out)
+            writer.writerow(ROW_HEADER)
+        if args.target130:
+            margin=replay(data['designs'][data['target']],130,131,writer,pair_writer=pw,positive_writer=zw)
+            assert margin<0
+            print('TARGET-130 DIAGNOSTIC VERIFIED')
+            return
+        bad=replay(data['designs'][samples[0][2]],L0-1,L0,writer,pair_writer=pw,positive_writer=zw)
+        assert bad<0
+        print('ADJACENT NEGATIVE',L0-1,bad.str(22),flush=True)
+        point=replay(data['designs'][samples[0][2]],L0-1,L0-1,verbose=False)
+        assert point<0
+        print('SINGLETON NEGATIVE',L0-1,point.str(22),flush=True)
+        if args.adjacent:
+            return
+        next_left=L0
+        margins=[]
+        for left,right,design in samples:
+            assert left==next_left and (right is None or right>left)
+            margin=replay(data['designs'][design],left,right,writer,pair_writer=pw,positive_writer=zw)
+            assert margin>0,(left,right,margin)
+            next_left=right
+            margins.append(margin)
+        assert next_left is None and margins
+        certified=margins[0]
+        for m in margins[1:]:
+            certified=certified.min(m)
+        print('VERIFIED full ray L >=',L0,'margin in h/log(D) units',certified.str(23))
+    finally:
+        if zout is not None:
+            zout.close()
+        if pout is not None:
+            pout.close()
+        if out is not None:
+            out.close()
+
+if __name__=='__main__':
+    run_certificate()

@@ -1,0 +1,4 @@
+Rankin and polynomial at 8192 integer prefixes passed.
+log R 8/3 lcm coefficients 31 dyadic cells 8 exact Gram, gcd-sensitive envelopes for both Selberg and unsigned counts passed.
+log R 7/2 lcm coefficients 134 dyadic cells 11 exact Gram, gcd-sensitive envelopes for both Selberg and unsigned counts passed.
+log R 9/2 lcm coefficients 930 dyadic cells 13 exact Gram, gcd-sensitive envelopes for both Selberg and unsigned counts passed.

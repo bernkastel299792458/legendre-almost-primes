@@ -1,0 +1,20 @@
+python 3.13.17 python-flint 0.9.0 numpy 2.5.5 Arb bits 240
+CUTOFF, log(CUTOFF), c, number of lower odd primes, preceding record prime, record gap 463181 [13.0458731854013475 +/- 3.93e-17] [1.12288287526428491 +/- 4.10e-19] 38683 302831 [9.89544699961925674e-7 +/- 2.99e-25]
+six support bounds [0.1033084260837300 +/- 2.37e-17] [0.04000000000000000 +/- 3e-22] [0.09585460780269403 +/- 1.36e-19] [0.06323684786613120 +/- 2.65e-18] [0.09090909090909091 +/- 9.12e-19] [0.003162277660168379 +/- 3.33e-19]
+L0, rows, boxed Rosser candidates, least log top, least log box, least inner-axis slack 1290 251 112 97035761703/4000000000 1677/100 56253245715219/100000000000
+L0, rows, boxed Rosser candidates, least log top, least log box, least inner-axis slack 1619 241 118 14175174758547/500000000000 14571/1000 700711477330161/1000000000000
+independent q, final norm, all-parity tail/h [0.98080531653488 +/- 8.90e-16] [1.0108451941847e-9 +/- 2.95e-23] [5.1651924474388e-8 +/- 1.07e-23]
+hybrid L0=1290 (lower row included): {'boxed': 14, 'direct': 139, 'Selberg': 98}
+max pattern bound 931387 min derivative slack 22116238297/4000000000
+weighted lower [0.9173324911806433911891 +/- 4.23e-23] weighted upper [0.9131543111016458996155 +/- 3.01e-23]
+shell included in main terms [0.00063048715176984638406 +/- 1.68e-24]
+total remainder [0.004121300314057690680403 +/- 2.68e-25] squares & endpoint [2.05819428547701e-64 +/- 9.37e-80]
+margin enclosure [5.68797649398008932690499e-5 +/- 4.85e-29]
+hybrid: margin > 0.0000568797 for L >= 1290; n0 = ceil(exp(645))
+pure L0=1619 (lower row included): {'boxed': 118, 'direct': 123}
+max pattern bound 303612121 min derivative slack 7782475724359/1500000000000
+weighted lower [0.9295255114577377985512 +/- 1.72e-23] weighted upper [0.9253655555705281930509 +/- 1.88e-23]
+shell included in main terms [0.0030980396889652394073 +/- 4.70e-23]
+total remainder [0.004138910789858733644575 +/- 1.01e-25] squares & endpoint [8.56717201953588e-79 +/- 4.61e-94]
+margin enclosure [2.10450973508718557610720e-5 +/- 3.71e-29]
+pure: margin > 0.0000210450 for L >= 1619; n0 = ceil(exp(1619/2))

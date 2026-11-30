@@ -1,0 +1,4 @@
+**筛法阈值已降到 \(L_0=18.75\)，对应 \(n_0=11790\)。** 单文件隔离重放通过全部 38 个闭段，连续覆盖 \([18.75,130]\)，最小归一化余量严格大于 **0.007018303334**。  
+仅沿用原 S8 标签的七段就已覆盖 \([105,130]\)。N3 的实际终点是 \(L=112.85038608\ldots\)，最优选择为 **\(k=0\)，新增计算机时为零**。  
+验证器还独立覆盖了 \(1\le n\le2^{32}\)。接上已审阅的 S8 尾段后，每个整数 \(n\ge1\) 的开平方窗内都有 \(\Omega\le2\) 的整数，无需 PGS、RH 或 GRH。S9 新证明尚待独立同行复核。  
+[报告](D:/UGit/AI4S/legendre-almost-primes/tasks/S9_below_130/REPORT.md) · [完整证明](D:/UGit/AI4S/legendre-almost-primes/tasks/S9_below_130/PROOF.md) · [单文件验证器](D:/UGit/AI4S/legendre-almost-primes/tasks/S9_below_130/certificate_s9.py) · [重放日志](D:/UGit/AI4S/legendre-almost-primes/tasks/S9_below_130/certificate_s9.log)

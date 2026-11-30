@@ -1,0 +1,4 @@
+**Greaves 端到端证书将充分阈值从 \(L_0=1290\) 降至 \(468\)**。对所有 \(n\ge\lceil e^{234}\rceil\approx4.22\times10^{101}\)，平方窗口内都有 \(\Omega\le2\) 的整数。未使用 RH 或 GRH。  
+单文件已验证整条半直线，最小余量大于 \(1.22431\times10^{-4}\)；同一账本在 \(L=467\) 的单点预算为负。[证书](D:/UGit/AI4S/legendre-almost-primes/tasks/S5_greaves_end_to_end/certificate_s5.py) · [失败日志](D:/UGit/AI4S/legendre-almost-primes/tasks/S5_greaves_end_to_end/failure_467.log)  
+Rosser 分盒与秩分离费用已全部消除。首段最大余项来自联合 Selberg 平方的公因子分解，占 46.26%。  
+在 \(130\le L\le131\) 的固定试验中，联合平方余项仍需压低约 **48.15 倍**。逐块账本、各项证明和复算命令见[报告](D:/UGit/AI4S/legendre-almost-primes/tasks/S5_greaves_end_to_end/REPORT.md)。新证明尚待独立全链审阅。

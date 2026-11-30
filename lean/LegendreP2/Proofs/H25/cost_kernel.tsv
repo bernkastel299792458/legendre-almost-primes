@@ -1,0 +1,123 @@
+row1	lo	hi	module	kind	declaration	source_line	inputs	command_ms	type_checking_ms	import_ms	module_wall_ms	unlabeled_kernel_events_ms	status	log	timing_source
+38	125	130	Row38	module					6680	15800	40901	1360,3400,1920	profile_only	Row38_1796017985583412500.log	log
+38	125	130	Row38	wheel_2310	wide_checked	14	11						profile_only	Row38_1796017985583412500.log	log
+38	125	130	Row38	prime_prefix	sieve_checked	74	57						profile_only	Row38_1796017985583412500.log	log
+38	125	130	Row38	index_union	count	78	177						profile_only	Row38_1796017985583412500.log	log
+37	122	125	Row37	module					6030	13200	33277	1060,3460,1510	timed	Row37_1796018346880174400.log	log
+37	122	125	Row37	wheel_2310	wide_checked	16	12	1062					timed	Row37_1796018346880174400.log	log
+37	122	125	Row37	prime_prefix	sieve_checked	87	67	3464					timed	Row37_1796018346880174400.log	log
+37	122	125	Row37	index_union	count	92	175	1514					timed	Row37_1796018346880174400.log	log
+36	118	122	Row36	module					6500	13800	36500		timed	Row36_1796018758853236900.log	log
+36	118	122	Row36	wheel_2310	wide_checked	16	11	934	931				timed	Row36_1796018758853236900.log	log
+36	118	122	Row36	prime_prefix	sieve_checked	83	63	3308	3310				timed	Row36_1796018758853236900.log	log
+36	118	122	Row36	index_union	count	88	185	2260	2260				timed	Row36_1796018758853236900.log	log
+35	114	118	Row35	module					9300	13800	41244		timed	Row35_1796019015536368700.log	log
+35	114	118	Row35	wheel_2310	wide_checked	15	15	1402	1400				timed	Row35_1796019015536368700.log	log
+35	114	118	Row35	prime_prefix	sieve_checked	87	68	3250	3250				timed	Row35_1796019015536368700.log	log
+35	114	118	Row35	prime_prefix_slabs	slabs_checked	121	30	2398	2390				timed	Row35_1796019015536368700.log	log
+35	114	118	Row35	index_union	count	126	191	2256	2250				timed	Row35_1796019015536368700.log	log
+34	112	114	Row34	module					9740	16700	45511		timed	Row34_1796019115716286600.log	log
+34	112	114	Row34	wheel_2310	wide_checked	15	12	1340	1340				timed	Row34_1796019115716286600.log	log
+34	112	114	Row34	prime_prefix	sieve_checked	99	80	5214	5210				timed	Row34_1796019115716286600.log	log
+34	112	114	Row34	prime_prefix_slabs	slabs_checked	116	13	783	780				timed	Row34_1796019115716286600.log	log
+34	112	114	Row34	index_union	count	121	180	2414	2410				timed	Row34_1796019115716286600.log	log
+33	108	112	Row33	module					10600	19700	47123		timed	Row33_1796019198545720200.log	log
+33	108	112	Row33	wheel_2310	wide_checked	15	12	1032	1030				timed	Row33_1796019198545720200.log	log
+33	108	112	Row33	prime_prefix	sieve_checked	87	68	3352	3350				timed	Row33_1796019198545720200.log	log
+33	108	112	Row33	prime_prefix_slabs	slabs_checked	128	37	3401	3400				timed	Row33_1796019198545720200.log	log
+33	108	112	Row33	index_union	count	133	205	2837	2830				timed	Row33_1796019198545720200.log	log
+32	105	108	Row32	module					10700	23600	56179		timed	Row32_1796019530956520000.log	log
+32	105	108	Row32	wheel_2310	wide_checked	14	14	1346	1340				timed	Row32_1796019530956520000.log	log
+32	105	108	Row32	prime_prefix	sieve_checked	89	71	5074	5070				timed	Row32_1796019530956520000.log	log
+32	105	108	Row32	prime_prefix_slabs	slabs_checked	121	28	2300	2300				timed	Row32_1796019530956520000.log	log
+32	105	108	Row32	index_union	count	126	199	1990	1990				timed	Row32_1796019530956520000.log	log
+31	100	105	Row31	module					10800	22300	57044		timed	Row31_1796019642845949600.log	log
+31	100	105	Row31	wheel_unsplit_or_subdivisions	trees_checked	84	71	5049	5050				timed	Row31_1796019642845949600.log	log
+31	100	105	Row31	wheel_2310	wide_checked	88	9	1032	1030				timed	Row31_1796019642845949600.log	log
+31	100	105	Row31	prime_prefix	sieve_checked	122	30	1149	1150				timed	Row31_1796019642845949600.log	log
+31	100	105	Row31	prime_prefix_slabs	slabs_checked	166	40	2271	2270				timed	Row31_1796019642845949600.log	log
+31	100	105	Row31	index_union	count	171	150	1342	1340				timed	Row31_1796019642845949600.log	log
+30	94	100	Row30	module					12900	14100	46677		timed	Row30_1796019731009564600.log	log
+30	94	100	Row30	wheel_unsplit_or_subdivisions	trees_checked	95	82	6547	6540				timed	Row30_1796019731009564600.log	log
+30	94	100	Row30	wheel_2310	wide_checked	99	4	414	412				timed	Row30_1796019731009564600.log	log
+30	94	100	Row30	prime_prefix	sieve_checked	118	15	607	605				timed	Row30_1796019731009564600.log	log
+30	94	100	Row30	prime_prefix_slabs	slabs_checked	180	58	3091	3090				timed	Row30_1796019731009564600.log	log
+30	94	100	Row30	index_union	count	185	159	2225	2220				timed	Row30_1796019731009564600.log	log
+29	88	94	Row29	module					16600	14700	49740		timed	Row29_1796019807263842700.log	log
+29	88	94	Row29	wheel_unsplit_or_subdivisions	trees_checked	101	88	9290	9290				timed	Row29_1796019807263842700.log	log
+29	88	94	Row29	wheel_2310	wide_checked	105	5	534	533				timed	Row29_1796019807263842700.log	log
+29	88	94	Row29	prime_prefix	sieve_checked	122	13	636	633				timed	Row29_1796019807263842700.log	log
+29	88	94	Row29	prime_prefix_slabs	slabs_checked	195	69	4568	4570				timed	Row29_1796019807263842700.log	log
+29	88	94	Row29	index_union	count	200	175	1536	1530				timed	Row29_1796019807263842700.log	log
+28	83	88	Row28	module					15200	15300	49642		timed	Row28_1796019886665428100.log	log
+28	83	88	Row28	wheel_unsplit_or_subdivisions	trees_checked	107	94	7648	7650				timed	Row28_1796019886665428100.log	log
+28	83	88	Row28	wheel_2310	wide_checked	111	5	577	575				timed	Row28_1796019886665428100.log	log
+28	83	88	Row28	prime_prefix	sieve_checked	148	33	1656	1650				timed	Row28_1796019886665428100.log	log
+28	83	88	Row28	prime_prefix_slabs	slabs_checked	205	53	3551	3550				timed	Row28_1796019886665428100.log	log
+28	83	88	Row28	index_union	count	210	185	1730	1730				timed	Row28_1796019886665428100.log	log
+27	78	83	Row27	module					14400	14500	46829		timed	Row27_1796019965291041200.log	log
+27	78	83	Row27	wheel_unsplit_or_subdivisions	trees_checked	112	99	7282	7280				timed	Row27_1796019965291041200.log	log
+27	78	83	Row27	wheel_2310	wide_checked	116	8	718	717				timed	Row27_1796019965291041200.log	log
+27	78	83	Row27	prime_prefix	sieve_checked	137	17	508	506				timed	Row27_1796019965291041200.log	log
+27	78	83	Row27	prime_prefix_slabs	slabs_checked	212	71	3835	3830				timed	Row27_1796019965291041200.log	log
+27	78	83	Row27	index_union	count	217	195	2095	2090				timed	Row27_1796019965291041200.log	log
+26	74	78	Row26	module					19200	15200	53024		timed	Row26_1796020043692830600.log	log
+26	74	78	Row26	wheel_unsplit_or_subdivisions	trees_checked	112	99	9123	9120				timed	Row26_1796020043692830600.log	log
+26	74	78	Row26	wheel_2310	wide_checked	116	11	936	934				timed	Row26_1796020043692830600.log	log
+26	74	78	Row26	prime_prefix	sieve_checked	178	58	2080	2080				timed	Row26_1796020043692830600.log	log
+26	74	78	Row26	prime_prefix_slabs	slabs_checked	248	66	4265	4260				timed	Row26_1796020043692830600.log	log
+26	74	78	Row26	index_union	count	253	234	2816	2810				timed	Row26_1796020043692830600.log	log
+25	70	74	Row25	module					16200	15300	48612		timed	Row25_1796020128604574300.log	log
+25	70	74	Row25	wheel_unsplit_or_subdivisions	trees_checked	118	105	9121	9120				timed	Row25_1796020128604574300.log	log
+25	70	74	Row25	wheel_2310	wide_checked	122	11	1005	1000				timed	Row25_1796020128604574300.log	log
+25	70	74	Row25	prime_prefix	sieve_checked	166	40	1169	1170				timed	Row25_1796020128604574300.log	log
+25	70	74	Row25	prime_prefix_slabs	slabs_checked	231	61	2746	2740				timed	Row25_1796020128604574300.log	log
+25	70	74	Row25	index_union	count	236	217	2135	2130				timed	Row25_1796020128604574300.log	log
+24	66	70	Row24	module					14700	12300	43032		timed	Row24_1796020202071587400.log	log
+24	66	70	Row24	wheel_unsplit_or_subdivisions	trees_checked	127	114	6821	6820				timed	Row24_1796020202071587400.log	log
+24	66	70	Row24	wheel_2310	wide_checked	131	9	687	685				timed	Row24_1796020202071587400.log	log
+24	66	70	Row24	prime_prefix	sieve_checked	159	24	628	626				timed	Row24_1796020202071587400.log	log
+24	66	70	Row24	prime_prefix_slabs	slabs_checked	242	79	4099	4100				timed	Row24_1796020202071587400.log	log
+24	66	70	Row24	index_union	count	247	226	2448	2450				timed	Row24_1796020202071587400.log	log
+23	62	66	Row23	module					15800	10100	40916		timed	Row23_1796020273071004900.log	log
+23	62	66	Row23	wheel_unsplit_or_subdivisions	trees_checked	137	124	7750	7750				timed	Row23_1796020273071004900.log	log
+23	62	66	Row23	wheel_2310	wide_checked	141	9	768	765				timed	Row23_1796020273071004900.log	log
+23	62	66	Row23	prime_prefix	sieve_checked	156	11	264	263				timed	Row23_1796020273071004900.log	log
+23	62	66	Row23	prime_prefix_slabs	slabs_checked	261	101	4438	4440				timed	Row23_1796020273071004900.log	log
+23	62	66	Row23	index_union	count	266	245	2625	2620				timed	Row23_1796020273071004900.log	log
+22	58	62	Row22	module					24700	11200	53416		timed	Row22_1796020453861120400.log	log
+22	58	62	Row22	wheel_unsplit_or_subdivisions	trees_checked	148	135	11544	11500				timed	Row22_1796020453861120400.log	log
+22	58	62	Row22	wheel_2310	wide_checked	152	8	882	880				timed	Row22_1796020453861120400.log	log
+22	58	62	Row22	prime_prefix	sieve_checked	183	27	816	813				timed	Row22_1796020453861120400.log	log
+22	58	62	Row22	prime_prefix_slabs	slabs_checked	291	104	7483	7480				timed	Row22_1796020453861120400.log	log
+22	58	62	Row22	index_union	count	296	274	3961	3960				timed	Row22_1796020453861120400.log	log
+21	54	58	Row21	module					30200	13700	62884		timed	Row21_1796020630553175900.log	log
+21	54	58	Row21	wheel_unsplit_or_subdivisions	trees_checked	161	148	14123	14100				timed	Row21_1796020630553175900.log	log
+21	54	58	Row21	wheel_2310	wide_checked	165	6	774	772				timed	Row21_1796020630553175900.log	log
+21	54	58	Row21	prime_prefix	sieve_checked	218	49	1215	1210				timed	Row21_1796020630553175900.log	log
+21	54	58	Row21	prime_prefix_slabs	slabs_checked	344	122	8008	8010				timed	Row21_1796020630553175900.log	log
+21	54	58	Row21	index_union	count	349	325	6071	6070				timed	Row21_1796020630553175900.log	log
+20	50	54	Row20	module					40100	18700	80718		timed	Row20_1796020833090702000.log	log
+20	50	54	Row20	wheel_unsplit_or_subdivisions	trees_checked	177	163	16112	16100				timed	Row20_1796020833090702000.log	log
+20	50	54	Row20	wheel_2310	wide_checked	181	6	995	993				timed	Row20_1796020833090702000.log	log
+20	50	54	Row20	prime_prefix	sieve_checked	263	78	2095	2090				timed	Row20_1796020833090702000.log	log
+20	50	54	Row20	prime_prefix_slabs	slabs_checked	397	130	8411	8410				timed	Row20_1796020833090702000.log	log
+20	50	54	Row20	index_union	count	405	378	12525	12500				timed	Row20_1796020833090702000.log	log
+19	46	50	Row19	module					53000	21500	106459		timed	Row19_1796021223676105400.log	log
+19	46	50	Row19	wheel_unsplit_or_subdivisions	trees_checked	54	39	7842	7840				timed	Row19_1796021223676105400.log	log
+19	46	50	Row19	wheel_2310	wide_checked	58	6	985	983				timed	Row19_1796021223676105400.log	log
+19	46	50	Row19	prime_prefix	sieve_checked	119	57	1638	1640				timed	Row19_1796021223676105400.log	log
+19	46	50	Row19	prime_prefix_slabs	slabs_checked	315	192	14562	14600				timed	Row19_1796021223676105400.log	log
+19	46	50	Row19	index_union	count	323	464	27992	28000				timed	Row19_1796021223676105400.log	log
+18	43	46	Row18	module					52500	18000	101875		timed	Row18_1796021403198737500.log	log
+18	43	46	Row18	wheel_unsplit_or_subdivisions	trees_checked	190	176	16925	16900				timed	Row18_1796021403198737500.log	log
+18	43	46	Row18	wheel_2310	wide_checked	194	11	1614	1610				timed	Row18_1796021403198737500.log	log
+18	43	46	Row18	prime_prefix	sieve_checked	277	79	2094	2090				timed	Row18_1796021403198737500.log	log
+18	43	46	Row18	prime_prefix_slabs	slabs_checked	442	161	12335	12300				timed	Row18_1796021403198737500.log	log
+18	43	46	Row18	index_union	count	450	435	19557	19600				timed	Row18_1796021403198737500.log	log
+17	40	43	Row17	module					56300	25200	110185		timed	Row17_1796021505588397500.log	log
+17	40	43	Row17	wheel_unsplit_or_subdivisions	trees_checked	211	198	19981	20000				timed	Row17_1796021505588397500.log	log
+17	40	43	Row17	wheel_2310	wide_checked	215	10	1507	1510				timed	Row17_1796021505588397500.log	log
+17	40	43	Row17	prime_prefix	sieve_checked	284	65	1402	1400				timed	Row17_1796021505588397500.log	log
+17	40	43	Row17	prime_prefix_slabs	slabs_checked	500	212	18647	18600				timed	Row17_1796021505588397500.log	log
+17	40	43	Row17	index_union	count	505	485	14771	14800				timed	Row17_1796021505588397500.log	log

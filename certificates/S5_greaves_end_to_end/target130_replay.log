@@ -1,0 +1,22 @@
+strict interval for C0 with explicit prime tail
+[1.33253234563127350278988366686982222713421627 +/- 4.22e-45] [1.33307754726898219462674997008199261732364974 +/- 7.24e-45]
+strict upper coefficient of T^(-1/3) [11.0276055368130451049605993250036012439420378 +/- 9.27e-44]
+strict upper of sup(G(T)-log(T)) for 1<=T<=10^6 [1.4707565176113533618504345025529547860982360173 +/- 1.84e-47]
+R3 absolute norm constants [3.3356764994169 +/- 7.31e-15] [1.5999038699978 +/- 2.83e-14] [38.158087658129 +/- 4.87e-13]
+L 130 to 131 tau,a,b,Tbase,Tpos,H 27/50 21/200 1/5 57/130 11/26 31/65 rows {'abs': 146} root 1/5
+  base [2.3399827120952656 +/- 3.16e-18]
+  positive [0.14989013963809119 +/- 7.25e-19]
+  bad_square [0.0032582065489017496 +/- 2.45e-20]
+  joint [2.6889875949780743 +/- 3.57e-17]
+  pairs [0.011660007082042934 +/- 4.41e-19]
+  abs_error [0.10254536414050391 +/- 1.07e-18]
+  pair_error [3.9417691473874142e-5 +/- 2.37e-22]
+  root_abs [0.00043310337389688961 +/- 2.46e-21]
+  root_extra 0
+  positive_abs [4.3752220416073663e-6 +/- 2.60e-24]
+  positive_B 0
+  osc_abs 0
+oscillation terms excluding the positive families {}
+min power gap for each q method {'abs': '0'}
+net main [-0.2140329568756622322 +/- 3.15e-20] total remainder [0.1030222604279162801 +/- 4.12e-20] margin [-0.317055217303578512227 +/- 3.87e-22]
+TARGET-130 DIAGNOSTIC VERIFIED

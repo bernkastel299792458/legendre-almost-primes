@@ -1,0 +1,15 @@
+row1	hybrid_i	branch	first_j	last_j	max_prefix	module	target
+38	6	root	0	159	67913	FutureHybrid38Root	forall j, HybridCellBound 6 j .root
+38	6	marked	0	159	67913	FutureHybrid38Marked	forall j, HybridCellBound 6 j .marked
+37	5	root	0	95	53073	FutureHybrid37Root	forall j, HybridCellBound 5 j .root
+37	5	marked	0	95	53073	FutureHybrid37Marked	forall j, HybridCellBound 5 j .marked
+36	4	root	0	127	59205	FutureHybrid36Root	forall j, HybridCellBound 4 j .root
+36	4	marked	0	127	59205	FutureHybrid36Marked	forall j, HybridCellBound 4 j .marked
+35	3	root	0	127	61590	FutureHybrid35Root	forall j, HybridCellBound 3 j .root
+35	3	marked	0	127	61590	FutureHybrid35Marked	forall j, HybridCellBound 3 j .marked
+34	2	root	0	63	50134	FutureHybrid34Root	forall j, HybridCellBound 2 j .root
+34	2	marked	0	63	50134	FutureHybrid34Marked	forall j, HybridCellBound 2 j .marked
+33	1	root	0	127	61770	FutureHybrid33Root	forall j, HybridCellBound 1 j .root
+33	1	marked	0	127	61770	FutureHybrid33Marked	forall j, HybridCellBound 1 j .marked
+32	0	root	0	95	56606	FutureHybrid32Root	forall j, HybridCellBound 0 j .root
+32	0	marked	0	95	56606	FutureHybrid32Marked	forall j, HybridCellBound 0 j .marked

@@ -1,0 +1,12 @@
+refinedC.json 466 [-0.00109812607850 +/- 4.86e-15]
+refinedC.json 472 [0.00236957161560 +/- 3.68e-15]
+refinedC.json 469 [0.000717303246105 +/- 3.12e-16]
+refinedC.json 467 [-0.000480990790700 +/- 1.20e-16]
+refinedC.json 468 [0.000122431114047 +/- 4.86e-16]
+adjacent refinedC.json 467 468
+refinedA.json 466 [-0.00282454079933 +/- 3.76e-15]
+refinedA.json 472 [0.000665835742325 +/- 3.37e-16]
+refinedA.json 469 [-0.00101047811135 +/- 4.73e-15]
+refinedA.json 470 [-0.000441068733066 +/- 7.87e-18]
+refinedA.json 471 [0.000118163387085 +/- 2.56e-16]
+adjacent refinedA.json 470 471

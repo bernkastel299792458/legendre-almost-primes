@@ -1,0 +1,3 @@
+**已认证 \(L_0=339\)**。对每个 \(n\ge\lceil e^{169.5}\rceil\approx4.10\times10^{73}\)，平方窗口中都有 \(\Omega\le2\) 的整数。17 个新增分段已接上 S5 的无穷尾段，阈值证明未用 RH 或 GRH。[证书日志](D:/UGit/AI4S/legendre-almost-primes/tasks/S7_close_to_130/full_ray.log)  
+在 \(130\le L\le131\)，最好的已核账本把收费与预算之比从 **48.14** 降到 **3.7972**：收费为 0.171284，预算为 0.045108。这一段仍未闭合。[低段证书日志](D:/UGit/AI4S/legendre-almost-primes/tasks/S7_close_to_130/finite_low_tag_current.log)  
+按 X2 模型，计算至 \(L=130\) 约需 **1.97 个 32 线程机年**，至 \(L=339\) 约需 \(5.15\times10^{45}\) 个机年。解析端与计算端尚未接上。[完整报告、证明与接缝表](D:/UGit/AI4S/legendre-almost-primes/tasks/S7_close_to_130/REPORT.md)

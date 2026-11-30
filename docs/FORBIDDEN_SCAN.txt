@@ -1,0 +1,166 @@
+Forbidden-construct scan of the release Lean tree (lean/), run on 2026-11-30.
+Scope: all 861 *.lean files under lean/ (145746 lines under LegendreP2/, plus LegendreP2.lean).
+Method: fixed-string search, grep -rnF --include=*.lean -e '<pattern>' . (matches inside comments are included).
+
+### pattern: [sorry]
+matching lines: 67
+per file:
+      1 ./LegendreP2/Skeleton/Band.lean
+      6 ./LegendreP2/Skeleton/Bands.lean
+      1 ./LegendreP2/Skeleton/BandsBranches.lean
+      3 ./LegendreP2/Skeleton/BandsLedger.lean
+      1 ./LegendreP2/Skeleton/BandsTasks.lean
+      1 ./LegendreP2/Skeleton/Core.lean
+      6 ./LegendreP2/Skeleton/Inputs.lean
+      8 ./LegendreP2/Skeleton/Low.lean
+      4 ./LegendreP2/Skeleton/Numeric.lean
+      9 ./LegendreP2/Skeleton/Oscillation.lean
+      2 ./LegendreP2/Skeleton/Prefix.lean
+      8 ./LegendreP2/Skeleton/SieveRosser.lean
+     12 ./LegendreP2/Skeleton/SieveSquare.lean
+      3 ./LegendreP2/Skeleton/SieveWeight.lean
+      2 ./LegendreP2/Skeleton/Wheel.lean
+all matching lines:
+./LegendreP2/Skeleton/Band.lean:78:    0 < r.unitMass n := by sorry
+./LegendreP2/Skeleton/Bands.lean:60:    C * L^k * Real.exp (-d*L) ≤ C * L₀^k * Real.exp (-d*L₀) := by sorry
+./LegendreP2/Skeleton/Bands.lean:78:    (tail : TailControl) (r : BandRow) (hr : r ∈ s5Rows) : RootJob r (s5Positive r) := by sorry
+./LegendreP2/Skeleton/Bands.lean:83:    (tail : TailControl) (r : BandRow) (hr : r ∈ s5Rows) : MarkedJob r (s5Positive r) := by sorry
+./LegendreP2/Skeleton/Bands.lean:88:    BadSquareJob r (s5Positive r) := by sorry
+./LegendreP2/Skeleton/Bands.lean:98:    ∃ p : PositiveReceipt, PositiveRegistration r p := by sorry
+./LegendreP2/Skeleton/Bands.lean:119:    ∃ p : OuterPlan, NegativeRegistration r p := by sorry
+./LegendreP2/Skeleton/BandsBranches.lean:62:    b.Sound r n := by sorry
+./LegendreP2/Skeleton/BandsLedger.lean:114:        ((p.blocks.map OuterBlock.oscillation).sum : ℚ)) := by sorry
+./LegendreP2/Skeleton/BandsLedger.lean:123:      (abelCharge p.lastError 0 (p.blocks.flatMap OuterBlock.steps) : ℝ) := by sorry
+./LegendreP2/Skeleton/BandsLedger.lean:151:    (hs : ∀ s ∈ b.steps, singletonPaid r n s) : b.Sound r n := by sorry
+./LegendreP2/Skeleton/BandsTasks.lean:68:    (p : OuterPlan) (ck : p.knotCheck r = true) : KnotJob r p := by sorry
+./LegendreP2/Skeleton/Core.lean:20:theorem seam_bounds : logX 11789 < 75/4 ∧ 75/4 ≤ logX 11790 := by sorry
+./LegendreP2/Skeleton/Inputs.lean:61:theorem finitePrimeChecks : FinitePrimeChecks := by sorry
+./LegendreP2/Skeleton/Inputs.lean:66:    endpointBudget 7 (5/2) ∧ endpointBudget 11 1 ∧ endpointBudget 23 (21/100) := by sorry
+./LegendreP2/Skeleton/Inputs.lean:72:    0 ≤ q ∧ q ≤ 1 / (2 * (x-1)) := by sorry
+./LegendreP2/Skeleton/Inputs.lean:82:    dimension 463181 (100027/100000) := by sorry
+./LegendreP2/Skeleton/Inputs.lean:86:theorem globalPrimeCount (h : Dusart56) (f : FinitePrimeChecks) : countUpper := by sorry
+./LegendreP2/Skeleton/Inputs.lean:90:theorem halfBoxEstimate (h : endpointBudget 23 (21/100)) : halfBoxBound := by sorry
+./LegendreP2/Skeleton/Low.lean:16:    Real.log p * oddEuler p < (1123/1000 : ℝ) := by sorry
+./LegendreP2/Skeleton/Low.lean:21:    PositiveRatio (fun t => min 1 (c/t)) 1 top := by sorry
+./LegendreP2/Skeleton/Low.lean:31:    ((Finset.range B).filter fun i => (i+s).Coprime M).card ≤ wheelCap M B := by sorry
+./LegendreP2/Skeleton/Low.lean:51:    badTotal n δ k ≤ squareSplitCap n M T k := by sorry
+./LegendreP2/Skeleton/Low.lean:75:  sorry
+./LegendreP2/Skeleton/Low.lean:84:    badTotal n s.band.delta (s.band.kernel n) ≤ s.band.unitMass n * b := by sorry
+./LegendreP2/Skeleton/Low.lean:95:  sorry
+./LegendreP2/Skeleton/Low.lean:111:  sorry
+./LegendreP2/Skeleton/Numeric.lean:27:    (expLowerSum t terms : ℝ) ≤ Real.exp (t : ℝ) := by sorry
+./LegendreP2/Skeleton/Numeric.lean:42:    (expBox q k m).Holds (Real.exp q) := by sorry
+./LegendreP2/Skeleton/Numeric.lean:74:    out.Holds (op.eval x y) := by sorry
+./LegendreP2/Skeleton/Numeric.lean:84:    n.Prime ↔ b = true := by sorry
+./LegendreP2/Skeleton/Oscillation.lean:24:theorem vaalerBound : VaalerBound := by sorry
+./LegendreP2/Skeleton/Oscillation.lean:40:theorem oddPoisson_bound : oddPoisson := by sorry
+./LegendreP2/Skeleton/Oscillation.lean:50:theorem oddStationary_bound : oddStationary := by sorry
+./LegendreP2/Skeleton/Oscillation.lean:62:theorem spacing_bound : Spacing := by sorry
+./LegendreP2/Skeleton/Oscillation.lean:79:theorem weightedSingle_bound (h : Spacing) : weightedSingle := by sorry
+./LegendreP2/Skeleton/Oscillation.lean:95:theorem oddSingle_bound (hp : oddPoisson) (hs : oddStationary) : oddSingle := by sorry
+./LegendreP2/Skeleton/Oscillation.lean:146:theorem originalHard_bound (h : VaalerBound) : OriginalHard := by sorry
+./LegendreP2/Skeleton/Oscillation.lean:151:theorem hardFourier_bound (h : VaalerBound) : HardBound := by sorry
+./LegendreP2/Skeleton/Oscillation.lean:166:theorem smoothFourier_bound : SmoothBound := by sorry
+./LegendreP2/Skeleton/Prefix.lean:38:  sorry
+./LegendreP2/Skeleton/Prefix.lean:73:  sorry
+./LegendreP2/Skeleton/SieveRosser.lean:57:  sorry
+./LegendreP2/Skeleton/SieveRosser.lean:64:  sorry
+./LegendreP2/Skeleton/SieveRosser.lean:86:  sorry
+./LegendreP2/Skeleton/SieveRosser.lean:102:  sorry
+./LegendreP2/Skeleton/SieveRosser.lean:116:  sorry
+./LegendreP2/Skeleton/SieveRosser.lean:128:  sorry
+./LegendreP2/Skeleton/SieveRosser.lean:137:  sorry
+./LegendreP2/Skeleton/SieveRosser.lean:151:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:35:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:44:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:53:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:67:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:74:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:84:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:106:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:115:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:129:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:156:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:165:  sorry
+./LegendreP2/Skeleton/SieveSquare.lean:180:  sorry
+./LegendreP2/Skeleton/SieveWeight.lean:72:  sorry
+./LegendreP2/Skeleton/SieveWeight.lean:80:  sorry
+./LegendreP2/Skeleton/SieveWeight.lean:86:  sorry
+./LegendreP2/Skeleton/Wheel.lean:49:      (r.terms.map fun t => if t.divisor ∣ m then t.coeff else 0).sum := by sorry
+./LegendreP2/Skeleton/Wheel.lean:57:    wheelCount (r.W * ∏ p ∈ r.extra, p) start r.width ≤ ⌊r.cap⌋₊ := by sorry
+
+### pattern: [native_decide]
+matching lines: 0
+
+### pattern: [axiom ]
+matching lines: 2
+per file:
+      1 ./LegendreP2/Proofs/G07/Audit.lean
+      1 ./LegendreP2/Proofs/G23/Audit.lean
+all matching lines:
+./LegendreP2/Proofs/G07/Audit.lean:4:/-! Audit the types and axiom closures of the two G07 leaves, W2 and W3. -/
+./LegendreP2/Proofs/G23/Audit.lean:3:/-! G23 signature comparisons and transitive axiom audit of the delivered theorems. -/
+
+### pattern: [implemented_by]
+matching lines: 0
+
+### pattern: [@[extern]
+matching lines: 0
+
+### pattern: [unsafe]
+matching lines: 0
+
+### Summary
+sorry:          67 lines, all under LegendreP2/Skeleton/ (15 files); none elsewhere.
+native_decide:  0
+axiom<space>:   2 lines, both inside doc comments (Proofs/G07/Audit.lean:4, Proofs/G23/Audit.lean:3); no axiom declarations.
+implemented_by: 0
+@[extern:       0
+unsafe:         0
+
+### Supplementary searches (not on the list above; same method)
+[sorryAx]: 0 lines in 0 files
+[+native]: 0 lines in 0 files
+[ofReduceBool]: 0 lines in 0 files
+[reduceBool]: 0 lines in 0 files
+[skipKernelTC]: 0 lines in 0 files
+[trustCompiler]: 0 lines in 0 files
+[bv_decide]: 0 lines in 0 files
+[csimp]: 0 lines in 0 files
+[opaque ]: 1 lines in 1 files
+    ./LegendreP2/Proofs/H25/WheelSquareChunks.lean:5:summed. Each block supplies an opaque proof of its Boolean result. -/
+[partial def]: 1 lines in 1 files
+    ./LegendreP2/Interval/Tactic.lean:15:private partial def reifyReal (parameter : TSyntax `num) (e : Lean.Expr) : TacticM (TSyntax `term) := do
+[elab ]: 3 lines in 3 files
+    ./LegendreP2/Interval/KernelBench.lean:18:elab "#time_kernel_bool " label:str " => " t:term : command => liftTermElabM do
+    ./LegendreP2/Interval/Tactic.lean:50:elab "interval_cert " bits:num terms:num : tactic => withMainContext do
+    ./LegendreP2/Proofs/G25/DataLiterals.lean:9:elab "frozenPairs%" s:str : term => do
+[macro ]: 0 lines in 0 files
+[run_cmd]: 1 lines in 1 files
+    ./LegendreP2/Proofs/G03/Audit.lean:9:run_cmd
+[decide +kernel]: 5325 lines in 341 files
+
+Note on 'decide +kernel': this is not native_decide. It asks the Lean kernel itself to evaluate the
+Decidable instance; no compiler-trust axiom (Lean.ofReduceBool / Lean.trustCompiler) is introduced,
+which is consistent with the '#print axioms' outputs in AXIOMS_main_modulo.txt. Per-directory file counts:
+      2 ./LegendreP2/Assembly
+      3 ./LegendreP2/Interval
+     25 ./LegendreP2/Primes
+      3 ./LegendreP2/Proofs/G03
+      1 ./LegendreP2/Proofs/G08
+      2 ./LegendreP2/Proofs/G11
+      5 ./LegendreP2/Proofs/G13
+     10 ./LegendreP2/Proofs/G23
+     14 ./LegendreP2/Proofs/G24
+     22 ./LegendreP2/Proofs/G25
+     39 ./LegendreP2/Proofs/G27
+     42 ./LegendreP2/Proofs/G28
+     65 ./LegendreP2/Proofs/H23
+     59 ./LegendreP2/Proofs/H25
+     47 ./LegendreP2/Proofs/H27b
+      2 ./LegendreP2/Skeleton
+
+Note on the Skeleton modules: 18 of the 19 Skeleton/*.lean files are in the import closure of
+LegendreP2.Assembly.Main (definitions and already-proved statements are reused from them), so building
+the project replays their 'declaration uses sorry' warnings. The sorried theorems themselves are not
+used by main_modulo: its axiom list contains no sorryAx (see AXIOMS_main_modulo.txt).

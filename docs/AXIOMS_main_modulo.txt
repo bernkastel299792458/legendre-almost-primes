@@ -1,0 +1,276 @@
+Axiom audit of the assembled theorem, run on 2026-11-30.
+Toolchain: leanprover/lean4:v4.35.0; Mathlib rev 56a005855ea17e0b0958f73ec801ae140b0a1679.
+Project: the working copy with prebuilt outputs (tasks/J1_assembly/lean in the original working tree).
+Its Lean sources are byte-identical to lean/ in this release, except that the release additionally
+contains LegendreP2/Proofs/H25 and LegendreP2/Proofs/H27b (checked with diff -rq, excluding .lake).
+
+== Step 1: lake build LegendreP2.Assembly.Main
+Result: 'Build completed successfully (9630 jobs).' exit code 0, wall clock 4m34.9s.
+This was not a no-op: Lake rebuilt project modules whose outputs it considered stale. Only the last
+15 lines of the build output were kept; they show 14 'Built' lines (H23 rows, G25.FixedJoin, H23.High,
+G25.LowOuter, H23.Columns40, Assembly.LowRemaining, Assembly.Low, Assembly.Main), ending with:
+  ✔ [9630/9630] Built LegendreP2.Assembly.Main (22s)
+
+== Step 2: lake env lean <scratch file>, scratch file contents:
+    import LegendreP2.Assembly.Main
+    
+    #check @LegendreP2.Assembly.main_modulo
+    #check @LegendreP2.Assembly.main_modulo_dusart
+    #print axioms LegendreP2.Assembly.main_modulo
+    #print axioms LegendreP2.Assembly.main_modulo_dusart
+
+== Raw output (stdout+stderr), wall clock 27.8s:
+LegendreP2.Assembly.main_modulo : LegendreInputs.Dusart56 →
+  ∀ (rest : LegendreP2.Assembly.Remaining), LegendreAlmostPrime
+LegendreP2.Assembly.main_modulo_dusart : LegendreP2.Dusart56 →
+  ∀ (rest : LegendreP2.Assembly.Remaining), LegendreAlmostPrime
+'LegendreP2.Assembly.main_modulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.main_modulo_dusart' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Step 3 (supplementary): the project's own audit files, re-run with
+   lake env lean LegendreP2/Assembly/AuditLeaves.lean   (exit 0)
+   lake env lean LegendreP2/Assembly/Audit.lean         (exit 0)
+AuditLeaves: 82 '#print axioms' results; Audit: 48 results.
+Distinct axiom lists over all 130 results:
+    130 depends on axioms: [propext, Classical.choice, Quot.sound]
+Occurrences of 'sorryAx' in the two outputs: 0
+
+== Raw output of AuditLeaves.lean
+'LegendreP2.Proofs.G03.seam_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G01.expLowerSum_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G01.expBox_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G01.checkOp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G02.primeBitOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G03.finitePrimeChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G03.endpointTiers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G03.productCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G03.productEstimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G03.globalPrimeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G03.halfBoxEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G02.directPrefixData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G02.primeBlock_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G06.greaves_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G07.buchstab_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G06.greaves_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G08.hybrid_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G08.hybrid_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G09.rosser_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G09.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G10.averaged_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G11.envelope_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G11.tag_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G11.smooth_support_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G12.optimal_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G13.full_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G13.restricted_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.joint_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G14.lcm_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G14.gcd_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G14.lcm_box_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G15.signed_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G16.lattice_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G16.phase_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G16.residue_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G07.bad_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G17.vaalerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G18.oddPoisson_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G18.oddStationary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G19.spacing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G19.weightedSingle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G18.oddSingle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G20.originalHard_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G20.hardFourier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G20.smoothFourier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G24.wheelMask_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G24.wheelLP_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G21.band_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G22.combineOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G22.freezeAbel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G22.block_of_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G22.block_of_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G22.highKnotSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G23.finiteTagDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G23.continuousTagRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G24.wheelCap_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G24.squareSplit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G23.allTagColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G24.allTagBadCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G25.hybridLowGrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G25.lowOuterReceipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G26.tail_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G27.s5RootPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G27.s5MarkedPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G27.s5BadPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G27.middlePositiveTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G28.registerOuterPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.window_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.directCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.score_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.chainCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.PositiveReceipt.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.upperPositiveReceipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.pointwiseOsc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.positiveParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.lowGeometryChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.lowTableChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.lowChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.upperCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.upperRowsChecked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Skeleton.s5PositiveChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G02.prefixWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Raw output of Audit.lean
+'LegendreP2.Finite.seam_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G03.dusart56_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G03.derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G11.lossLayer64_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G23.tagRow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G25.hybridRowGrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G25.hybridBad_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G25.remainingRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.G28.registerFromTariffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.H23.columns_from_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.H23.window_columns_40_105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.rosserAPI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.selbergAPI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.fourierAPI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.wheelAPI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.lower_le_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.witness_of_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.degreeOK_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.bandWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.negativeReceiptBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.upperNegativeReceipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.prefixWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.seam_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.upperSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.upperGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.upperPositiveTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.registerOuterPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.upperBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.stageWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.upperRay_of_registrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.upperRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.allTagGrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.hybridGrantsOfL7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.lowReceiptsOfJobs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.lowBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.lowChainFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.s9FromReceipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.s9From' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.s9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.main_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.main_at_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.main_modulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.main_modulo_dusart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.main_of_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.seam_bounds_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.seam_lower_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Assembly.dusart56_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Step 4 (supplementary): H27b against the two S5 fields of Remaining.
+Run with lake env lean in the H27b working copy (tasks/H27b_pos_s5/lean in the original working tree;
+its LegendreP2/Proofs/H27b sources are byte-identical to the release copy). Scratch file:
+    import LegendreP2.Proofs.H27b.Stage
+    
+    open LegendreP2 LegendreP2.Skeleton LegendreP2.Proofs.G27 in
+    example : ∀ i, LegendreInputs.PrimeEstimates → RosserAPI → FourierAPI →
+        TailControl → S5RootReplay i := LegendreP2.Proofs.H27b.rootRows
+    open LegendreP2 LegendreP2.Skeleton LegendreP2.Proofs.G27 in
+    example : ∀ i, LegendreInputs.PrimeEstimates → RosserAPI → FourierAPI →
+        TailControl → S5MarkedReplay i := LegendreP2.Proofs.H27b.markedRows
+    example : type_of% LegendreP2.Skeleton.s5RootPrices := LegendreP2.Proofs.H27b.s5RootPrices
+    example : type_of% LegendreP2.Skeleton.s5MarkedPrices := LegendreP2.Proofs.H27b.s5MarkedPrices
+    #print axioms LegendreP2.Proofs.H27b.rootRows
+    #print axioms LegendreP2.Proofs.H27b.markedRows
+    #print axioms LegendreP2.Proofs.H27b.s5RootPrices
+    #print axioms LegendreP2.Proofs.H27b.s5MarkedPrices
+Raw output (no errors; the four 'example' lines elaborate), wall clock 35.2s:
+'LegendreP2.Proofs.H27b.rootRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.H27b.markedRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.H27b.s5RootPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LegendreP2.Proofs.H27b.s5MarkedPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Step 5 (supplementary): skeleton-leaf type comparison.
+For each of the 67 skeleton leaves, one line 'example : type_of% <skeleton leaf> := <delivered theorem>'
+was elaborated in the same project (67 lines, in the order of Assembly/AuditLeaves.lean; wall clock 28.2s).
+60 lines elaborate without error. The 7 lines below fail with 'Type mismatch', i.e. the delivered
+theorem has additional explicit hypotheses and is not the skeleton statement verbatim:
+    example : type_of% LegendreP2.Skeleton.allTagColumns := LegendreP2.Proofs.G23.allTagColumns
+    example : type_of% LegendreP2.Skeleton.hybridLowGrant := LegendreP2.Proofs.G25.hybridLowGrant
+    example : type_of% LegendreP2.Skeleton.lowOuterReceipts := LegendreP2.Proofs.G25.lowOuterReceipts
+    example : type_of% LegendreP2.Skeleton.s5RootPrices := LegendreP2.Proofs.G27.s5RootPrices
+    example : type_of% LegendreP2.Skeleton.s5MarkedPrices := LegendreP2.Proofs.G27.s5MarkedPrices
+    example : type_of% LegendreP2.Skeleton.middlePositiveTable := LegendreP2.Proofs.G27.middlePositiveTable
+    example : type_of% LegendreP2.Skeleton.registerOuterPlan := LegendreP2.Proofs.G28.registerOuterPlan
+Error positions reported by Lean (file line:column):
+    LeafCheck.lean:77:56: error: Type mismatch
+    LeafCheck.lean:79:57: error: Type mismatch
+    LeafCheck.lean:80:59: error: Type mismatch
+    LeafCheck.lean:82:55: error: Type mismatch
+    LeafCheck.lean:83:57: error: Type mismatch
+    LeafCheck.lean:85:62: error: Type mismatch
+    LeafCheck.lean:86:60: error: Type mismatch
+The 60 lines that elaborate:
+    
+    example : type_of% LegendreP2.Skeleton.seam_bounds := LegendreP2.Proofs.G03.seam_bounds
+    example : type_of% LegendreP2.Skeleton.expLowerSum_sound := LegendreP2.Proofs.G01.expLowerSum_sound
+    example : type_of% LegendreP2.Skeleton.expBox_sound := LegendreP2.Proofs.G01.expBox_sound
+    example : type_of% LegendreP2.Skeleton.checkOp_sound := LegendreP2.Proofs.G01.checkOp_sound
+    example : type_of% LegendreP2.Skeleton.primeBitOK_sound := LegendreP2.Proofs.G02.primeBitOK_sound
+    example : type_of% LegendreInputs.finitePrimeChecks := LegendreP2.Proofs.G03.finitePrimeChecks
+    example : type_of% LegendreInputs.endpointTiers := LegendreP2.Proofs.G03.endpointTiers
+    example : type_of% LegendreInputs.productCorrection := LegendreP2.Proofs.G03.productCorrection
+    example : type_of% LegendreInputs.productEstimates := LegendreP2.Proofs.G03.productEstimates
+    example : type_of% LegendreInputs.globalPrimeCount := LegendreP2.Proofs.G03.globalPrimeCount
+    example : type_of% LegendreInputs.halfBoxEstimate := LegendreP2.Proofs.G03.halfBoxEstimate
+    example : type_of% LegendreP2.Skeleton.directPrefixData := LegendreP2.Proofs.G02.directPrefixData
+    example : type_of% LegendreP2.Skeleton.primeBlock_sound := LegendreP2.Proofs.G02.primeBlock_sound
+    example : type_of% LegendreP2.Skeleton.greaves_pointwise := LegendreP2.Proofs.G06.greaves_pointwise
+    example : type_of% LegendreP2.Skeleton.buchstab_diagonal := LegendreP2.Proofs.G07.buchstab_diagonal
+    example : type_of% LegendreP2.Skeleton.greaves_nonneg := LegendreP2.Proofs.G06.greaves_nonneg
+    example : type_of% LegendreP2.Skeleton.hybrid_record := LegendreP2.Proofs.G08.hybrid_record
+    example : type_of% LegendreP2.Skeleton.hybrid_ratio := LegendreP2.Proofs.G08.hybrid_ratio
+    example : type_of% LegendreP2.Skeleton.rosser_pointwise := LegendreP2.Proofs.G09.rosser_pointwise
+    example : type_of% LegendreP2.Skeleton.first_failure := LegendreP2.Proofs.G09.first_failure
+    example : type_of% LegendreP2.Skeleton.averaged_boundary := LegendreP2.Proofs.G10.averaged_boundary
+    example : type_of% LegendreP2.Skeleton.envelope_tail := LegendreP2.Proofs.G11.envelope_tail
+    example : type_of% LegendreP2.Skeleton.tag_support := LegendreP2.Proofs.G11.tag_support
+    example : type_of% LegendreP2.Skeleton.smooth_support_count := LegendreP2.Proofs.G11.smooth_support_count
+    example : type_of% LegendreP2.Skeleton.optimal_square := LegendreP2.Proofs.G12.optimal_square
+    example : type_of% LegendreP2.Skeleton.full_gram := LegendreP2.Proofs.G13.full_gram
+    example : type_of% LegendreP2.Skeleton.restricted_gram := LegendreP2.Proofs.G13.restricted_gram
+    example : type_of% LegendreP2.Skeleton.joint_singleton := LegendreP2.Assembly.joint_singleton
+    example : type_of% LegendreP2.Skeleton.lcm_group := LegendreP2.Proofs.G14.lcm_group
+    example : type_of% LegendreP2.Skeleton.gcd_separate := LegendreP2.Proofs.G14.gcd_separate
+    example : type_of% LegendreP2.Skeleton.lcm_box_L2 := LegendreP2.Proofs.G14.lcm_box_L2
+    example : type_of% LegendreP2.Skeleton.signed_moments := LegendreP2.Proofs.G15.signed_moments
+    example : type_of% LegendreP2.Skeleton.lattice_smooth := LegendreP2.Proofs.G16.lattice_smooth
+    example : type_of% LegendreP2.Skeleton.phase_block := LegendreP2.Proofs.G16.phase_block
+    example : type_of% LegendreP2.Skeleton.residue_mass := LegendreP2.Proofs.G16.residue_mass
+    example : type_of% LegendreP2.Skeleton.bad_square_bound := LegendreP2.Proofs.G07.bad_square_bound
+    example : type_of% LegendreP2.Skeleton.vaalerBound := LegendreP2.Proofs.G17.vaalerBound
+    example : type_of% LegendreP2.Skeleton.oddPoisson_bound := LegendreP2.Proofs.G18.oddPoisson_bound
+    example : type_of% LegendreP2.Skeleton.oddStationary_bound := LegendreP2.Proofs.G18.oddStationary_bound
+    example : type_of% LegendreP2.Skeleton.spacing_bound := LegendreP2.Proofs.G19.spacing_bound
+    example : type_of% LegendreP2.Skeleton.weightedSingle_bound := LegendreP2.Proofs.G19.weightedSingle_bound
+    example : type_of% LegendreP2.Skeleton.oddSingle_bound := LegendreP2.Proofs.G18.oddSingle_bound
+    example : type_of% LegendreP2.Skeleton.originalHard_bound := LegendreP2.Proofs.G20.originalHard_bound
+    example : type_of% LegendreP2.Skeleton.hardFourier_bound := LegendreP2.Proofs.G20.hardFourier_bound
+    example : type_of% LegendreP2.Skeleton.smoothFourier_bound := LegendreP2.Proofs.G20.smoothFourier_bound
+    example : type_of% LegendreP2.Skeleton.wheelMask_bound := LegendreP2.Proofs.G24.wheelMask_bound
+    example : type_of% LegendreP2.Skeleton.wheelLP_bound := LegendreP2.Proofs.G24.wheelLP_bound
+    example : type_of% LegendreP2.Skeleton.band_geometry := LegendreP2.Proofs.G21.band_geometry
+    example : type_of% LegendreP2.Skeleton.combineOuter := LegendreP2.Proofs.G22.combineOuter
+    example : type_of% LegendreP2.Skeleton.freezeAbel := LegendreP2.Proofs.G22.freezeAbel
+    example : type_of% LegendreP2.Skeleton.block_of_singletons := LegendreP2.Proofs.G22.block_of_singletons
+    example : type_of% LegendreP2.Skeleton.block_of_signed := LegendreP2.Proofs.G22.block_of_signed
+    example : type_of% LegendreP2.Skeleton.highKnotSound := LegendreP2.Proofs.G22.highKnotSound
+    example : type_of% LegendreP2.Skeleton.finiteTagDomain := LegendreP2.Proofs.G23.finiteTagDomain
+    example : type_of% LegendreP2.Skeleton.continuousTagRatio := LegendreP2.Proofs.G23.continuousTagRatio
+    example : type_of% LegendreP2.Skeleton.wheelCap_sound := LegendreP2.Proofs.G24.wheelCap_sound
+    example : type_of% LegendreP2.Skeleton.squareSplit_sound := LegendreP2.Proofs.G24.squareSplit_sound
+    example : type_of% LegendreP2.Skeleton.allTagBadCap := LegendreP2.Proofs.G24.allTagBadCap
+    example : type_of% LegendreP2.Skeleton.tail_power := LegendreP2.Proofs.G26.tail_power
+    example : type_of% LegendreP2.Skeleton.s5BadPrices := LegendreP2.Proofs.G27.s5BadPrices

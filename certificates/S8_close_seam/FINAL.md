@@ -1,0 +1,3 @@
+按题设采用 S5、S7，**筛法阈值已从 \(L_0=339\) 降到 \(130\)**，未用 RH 或 GRH。单文件重放通过全部 54 个闭段，并与无穷半线接通。最小归一化余量出现在 \([226,228]\)，大于 \(0.00120339317916\)。  
+**封口还差计算前缀。** 用 X2 的局部素数链从 \(10^{23}\) 算到 \(\lceil e^{65}\rceil-1\approx1.695\times10^{28}\)，按实测吞吐约需 **1.97 个 32 线程机年**。这段尚未实算，新筛证仍待独立同行复核。  
+[完整报告](D:/UGit/AI4S/legendre-almost-primes/tasks/S8_close_seam/REPORT.md) · [单文件证书](D:/UGit/AI4S/legendre-almost-primes/tasks/S8_close_seam/certificate_s8.py) · [54 段复算日志](D:/UGit/AI4S/legendre-almost-primes/tasks/S8_close_seam/cert_s8.log)

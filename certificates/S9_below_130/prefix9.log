@@ -1,0 +1,23 @@
+﻿prefix direct prime in every square window 1.. 4095
+prefix block 4096 8192 coarse max gap 6 fine nprimes/maxgap 14974 100 limit 192 span 205157
+prefix block 8192 16384 coarse max gap 14 fine nprimes/maxgap 13983 126 limit 192 span 200792
+prefix block 16384 32768 coarse max gap 14 fine nprimes/maxgap 25953 110 limit 192 span 389737
+prefix block 32768 65536 coarse max gap 18 fine nprimes/maxgap 24169 136 limit 192 span 379385
+prefix block 65536 131072 coarse max gap 18 fine nprimes/maxgap 88947 156 limit 384 span 1517538
+prefix block 131072 262144 coarse max gap 34 fine nprimes/maxgap 97689 146 limit 384 span 1732256
+prefix block 262144 524288 coarse max gap 34 fine nprimes/maxgap 140000 178 limit 384 span 2579166
+prefix block 524288 1048576 coarse max gap 30 fine nprimes/maxgap 151351 216 limit 384 span 2895050
+prefix block 1048576 2097152 coarse max gap 36 fine nprimes/maxgap 191684 202 limit 384 span 3794780
+prefix block 2097152 4194304 coarse max gap 52 fine nprimes/maxgap 224969 192 limit 384 span 4609159
+prefix block 4194304 8388608 coarse max gap 72 fine nprimes/maxgap 219973 238 limit 384 span 4663275
+prefix block 8388608 16777216 coarse max gap 72 fine nprimes/maxgap 337355 210 limit 384 span 7386956
+prefix block 16777216 33554432 coarse max gap 86 fine nprimes/maxgap 373835 258 limit 384 span 8436145
+prefix block 33554432 67108864 coarse max gap 86 fine nprimes/maxgap 394931 294 limit 384 span 9194369
+prefix block 67108864 134217728 coarse max gap 114 fine nprimes/maxgap 445991 282 limit 384 span 10690079
+prefix block 134217728 268435456 coarse max gap 132 fine nprimes/maxgap 631756 306 limit 384 span 15590182
+prefix block 268435456 536870912 coarse max gap 148 fine nprimes/maxgap 869803 290 limit 512 span 22297003
+prefix block 536870912 1073741824 coarse max gap 148 fine nprimes/maxgap 1014701 316 limit 512 span 26734348
+prefix block 1073741824 2147483648 coarse max gap 154 fine nprimes/maxgap 1014481 314 limit 512 span 27395229
+prefix block 2147483648 4294967296 coarse max gap 154 fine nprimes/maxgap 1313779 366 limit 512 span 36395517
+VERIFIED elementary prime-product prefix 1 <= n <= 4294967296
+Elapsed seconds 1.357
