@@ -4,7 +4,7 @@
 
 **贡献者**　[Codex](https://github.com/codex) · [Claude](https://github.com/claude) · [bernkastel299792458](https://github.com/bernkastel299792458)
 
-**任意两个相邻正整数的平方之间，都有一个数，它或者是素数，或者是两个素数的乘积。** 例如，$25 \lt 26 \lt 36$，而 $26=2\cdot13$。这就是勒让德猜想的 $P_2$ 版本。勒让德原猜想要求每个这样的区间里都有一个素数，至今仍未解决。[论文 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex)
+**任意两个相邻正整数的平方之间，都有一个数，它或者是素数，或者是两个素数的乘积。** 例如 $25 \lt 26 \lt 36$，而 $26=2\cdot13$。这就是勒让德猜想的 $P_2$ 版本。勒让德原猜想要求每个这样的区间里都有一个素数，至今仍未解决。[论文 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex)
 
 ## 已有研究做到了哪一步
 
