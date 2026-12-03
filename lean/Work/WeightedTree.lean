@@ -1,0 +1,294 @@
+import WeightedTables
+import WeightedRates
+namespace LegendreP2.Proofs.S9Weighted
+open LegendreP2.Skeleton LegendreP2.Proofs.G25 LegendreP2.Interval Finset
+open LegendreP2.Proofs.H25 LegendreP2.Proofs.K2 LegendreP2.Proofs.K2.PhaseSquareA LegendreP2.Proofs.K3
+open LegendreP2.Proofs.S9LinearCheck (sec secG secLog)
+set_option maxRecDepth 150000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private theorem phaseEstimate (r : BandRow) (n q : ℕ) (R g c : ℝ)
+    (hn : 0 < n) (hq : 0 < q) (hd : 0 < (r.delta:ℝ) ∧ (r.delta:ℝ) ≤ 1/2)
+    (hg : 0 < g) (hG : g ≤ gram (gramSupport R R)) (hc : 0 ≤ c)
+    (mom : (gram (gramSupport R R))^2 * squarePhase r n q (gramSupport R R) ≤
+      ((q:ℝ)/(4*r.delta*(2*n)))*(c*R^4)) :
+    squarePhase r n q (gramSupport R R) ≤ ((q:ℝ)/(4*r.delta*(2*n)))*(c*R^4/g^2) := by
+  have hδ := hd.1
+  have hn' : (0:ℝ) < n := Nat.cast_pos.mpr hn
+  have hG0 : 0 < gram (gramSupport R R) := hg.trans_le hG
+  have X0 : 0 ≤ ((q:ℝ)/(4*r.delta*(2*n)))*(c*R^4) := by positivity
+  have h1 : squarePhase r n q (gramSupport R R) ≤
+      ((q:ℝ)/(4*r.delta*(2*n)))*(c*R^4) / (gram (gramSupport R R))^2 := by
+    rw [le_div_iff₀ (pow_pos hG0 2), mul_comm]
+    exact mom
+  refine h1.trans ?_
+  rw [← mul_div_assoc]
+  exact div_le_div_of_nonneg_left X0 (pow_pos hg 2) (pow_le_pow_left₀ hg.le hG 2)
+
+
+private theorem outer_of_sum (r : BandRow) (e : AbelStep) (n q : ℕ) (R K g Q ellHi c F : ℝ)
+    (hc : 0 ≤ c) (hn : 0 < n) (hp : q.Prime) (hk : (r.kernel n).Valid)
+    (hz : (r.kernel n).z ≤ q) (hy : (q:ℝ) < (r.kernel n).y)
+    (hd : 0 < (r.delta:ℝ) ∧ (r.delta:ℝ) ≤ 1/2) (hR : 1 < R) (hcut : R ≤ (r.kernel n).cut q)
+    (hamp : (r.kernel n).W-(r.kernel n).w q ≤ K) (hK : 0 ≤ K)
+    (hg : 0 < g) (hG : g ≤ gram (gramSupport R R))
+    (he : 0 < (r.tau:ℝ)*logX n) (heHi : (r.tau:ℝ)*logX n ≤ ellHi)
+    (hsize : (q:ℝ)/(2*n) ≤ Q) (f0 : 0 ≤ F)
+    (small : quotientMass r n q (residualPairs (r.kernel n) q R R K) ≤ ((1-(r.delta:ℝ))*(2*n)/q)*F)
+    (mom : (gram (gramSupport R R))^2 * squarePhase r n q (gramSupport R R) ≤
+      ((q:ℝ)/(4*r.delta*(2*n)))*(c*R^4))
+    (pay : K*ellHi*(1/g+c*(R^2*Q)^2/(4*(r.delta:ℝ)*(1-r.delta)*g^2)) + ellHi*F ≤ (e.height:ℝ)) :
+    outerCharge r n q ≤ r.unitMass n*e.height/q := by
+  let core := K*ellHi*(1/g+c*(R^2*Q)^2/(4*(r.delta:ℝ)*(1-r.delta)*g^2))
+  let ell := (r.tau:ℝ)*logX n
+  let X := (1-(r.delta:ℝ))*(2*n)/q
+  have hq' : 0 < (q:ℝ) := Nat.cast_pos.mpr hp.pos
+  have hn' : 0 < (n:ℝ) := Nat.cast_pos.mpr hn
+  have hd' : 0 < 1-(r.delta:ℝ) := by linarith [hd.2]
+  have hm : 0 ≤ r.unitMass n := div_nonneg (mul_nonneg hd'.le (by positivity)) he.le
+  have hex : (r.unitMass n/q)*ell = X := by
+    let a : ℝ := (1-(r.delta:ℝ))*(2*n)
+    change (a/ell/q)*ell = a/q
+    have he0 : ell ≠ 0 := he.ne'
+    field_simp [he0,hq'.ne']
+  have big := charge_le_square_and_pairs squareAPI r n q hk ⟨hp,hz,hy⟩ R R K hR
+    ⟨zero_lt_one.trans hR,hcut⟩ hamp
+  rw [squarePart_price squareAPI r n q hn hp.pos ⟨hd.1.le,hd.2⟩ R R K hR] at big
+  have square := scalar_price hn' hq' ⟨hd.1,hd.2.trans_lt (by norm_num)⟩ he heHi hg hG hK hc hsize
+    (phaseEstimate r n q R g c hn hp.pos hd hg hG hc mom) (show core ≤ core from le_rfl)
+  change _ ≤ X*F at small
+  have sc : X*F ≤ (r.unitMass n/q)*(ellHi*F) := by
+    rw [← hex,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right heHi f0) (div_nonneg hm hq'.le)
+  have c0 : _ ≤ r.unitMass n*core/q := square
+  have budget : core+ellHi*F ≤ (e.height:ℝ) := by
+    dsimp [core]; linarith only [pay]
+  calc
+    _ ≤ _ := big
+    _ ≤ r.unitMass n*core/q+(r.unitMass n/q)*(ellHi*F) := add_le_add c0 (small.trans sc)
+    _ = (r.unitMass n/q)*(core+ellHi*F) := by ring
+    _ ≤ (r.unitMass n/q)*e.height := mul_le_mul_of_nonneg_left budget (div_nonneg hm hq'.le)
+    _ = _ := by ring
+
+
+def tariff (v : ResidualQuote) (r : BandRow) (e : AbelStep) : ℚ :=
+  ((bands v.m).map fun b => (b.count:ℚ)*cost v r e b).sum
+
+def mark (v : ResidualQuote) (r : BandRow) (e : AbelStep) : Bool :=
+  let w := v.base
+  let y := (expPoint 16 (r.tau*r.a*r.lo)).lo
+  let A := 1-w.rho*(w.logHi+37/25)/w.gram
+  let B := w.rho/w.gram
+  decide (11 < y ∧ (v.m:ℚ) ≤ y ∧ v.m ∈ starts ∧ v.P=20000 ∧
+    w.rho=20000/19999 ∧ (expPoint 16 v.logPLo).hi ≤ (v.P:ℚ)) &&
+    S9LinearCheck.box r e w v.logPLo w.logHi (A+B*v.logPLo) 0
+
+def price (v : ResidualQuote) (r : BandRow) (hi : ℚ) (e : AbelStep) : Bool :=
+  let w:=v.base
+  decide (2 ≤ sec v ∧ sec v ≤ w.R ∧ sec v+1 ≤ 10000^3 ∧ 0 < secG (sec v) ∧
+    (expPoint 16 (secLog (sec v))).hi ≤ (sec v:ℚ) ∧
+    amplitude r e*(r.tau*hi)*(1/w.gram+Q5.PhaseUniform.phaseCostU w.R*((w.R:ℚ)^2*w.ratio)^2/
+      (4*r.delta*(1-r.delta)*w.gram^2))+(r.tau*hi)*tariff v r e ≤ e.height)
+
+def check (v : ResidualQuote) (r : BandRow) (hi : ℚ) (e : AbelStep) : Bool :=
+  geometryCheck r hi e && S9LinearCheck.gramCheck4 v.base && v.base.radiusCheck r e &&
+    mark v r e && v.base.widthCheck r e && price v r hi e
+def treeCheck4 : ResidualTree → BandRow → ℚ → AbelStep → Bool
+  | .leaf v, r, hi, e => check v r hi e
+  | .split l h, r, hi, e =>
+    let m := (r.lo+hi)/2
+    treeCheck4 l (restrictWindow r r.lo m) m e && treeCheck4 h (restrictWindow r m hi) hi e
+
+def treeAt4 (t : ResidualTree) (i : Fin 38) (j : ℕ) : Bool :=
+  match (packedRow i).codes[j]?, (frozenRow i).band.hi with
+  | some code,some hi => treeCheck4 t (frozenRow i).band hi (rowStep i code)
+  | _,_ => false
+
+private theorem gram4 (w : Quote) (h : S9LinearCheck.gramCheck4 w = true) :
+    w.R ≤ 10000000000 ∧ 1 < (w.R:ℝ) ∧ 0 < (w.gram:ℝ) ∧
+    Real.log w.R ≤ (w.logHi:ℝ) ∧ (w.gram:ℝ) ≤ LegendreP2.Skeleton.gram (gramSupport (w.R:ℝ) w.R) := by
+  simp only [S9LinearCheck.gramCheck4,decide_eq_true_eq] at h
+  obtain ⟨r2,rMax,mPos,cube,gPos,_,_,lowExp,topExp,gMin⟩ := h
+  have r1 : 1 < (w.R:ℝ) := by exact_mod_cast (show 1 < w.R by omega)
+  have rp : 0 < (w.R:ℝ) := zero_lt_one.trans r1
+  have lowE := (expPoint_sound 16 w.logLo).2.trans ((Rat.cast_le (K := ℝ)).mpr lowExp)
+  have highE := ((Rat.cast_le (K := ℝ)).mpr topExp).trans (expPoint_sound 16 w.logHi).1
+  push_cast at lowE highE
+  have bl : (w.logLo:ℝ) ≤ Real.log w.R := by
+    simpa only [Real.log_exp] using Real.log_le_log (Real.exp_pos _) lowE
+  have bh : Real.log w.R ≤ (w.logHi:ℝ) := by
+    simpa only [Real.log_exp] using Real.log_le_log rp highE
+  refine ⟨rMax,r1,Rat.cast_pos.mpr gPos,bh,?_⟩
+  have gm := (Rat.cast_le (K := ℝ)).mpr gMin
+  rw [Rat.cast_add] at gm
+  exact gm.trans ((add_le_add bl le_rfl).trans (GramK3.gramBound3 w.R (by omega)))
+
+
+private theorem boxSound {r : BandRow} {e : AbelStep} {w : Quote} {l h t D : ℚ} {x weight lam : ℝ}
+    (ok : S9LinearCheck.box r e w l h t D = true) (xl : (l:ℝ) ≤ x) (xh : x ≤ (h:ℝ))
+    (kw : weight ≤ x/((r.tau:ℝ)*r.lo)-r.V) (kc : 0 ≤ (amplitude r e:ℝ))
+    (lower : (1-(w.rho:ℝ)*(w.logHi+1.48)/w.gram)+(w.rho/w.gram:ℝ)*x ≤ 1+lam) :
+    max 0 (weight-(amplitude r e:ℝ)*(1+lam)^2) ≤ (D:ℝ) := by
+  simp only [S9LinearCheck.box,decide_eq_true_eq] at ok
+  obtain ⟨t0,d0,aa,bb⟩ := ok
+  have a := (Rat.cast_le (K := ℝ)).mpr aa
+  have b := (Rat.cast_le (K := ℝ)).mpr bb
+  push_cast at a b
+  apply S9Linear.tangent xl xh kw kc (Rat.cast_nonneg.mpr t0) (Rat.cast_nonneg.mpr d0) lower
+  · simpa only [show (1.48:ℝ) = 37/25 by norm_num] using a
+  · simpa only [show (1.48:ℝ) = 37/25 by norm_num] using b
+
+theorem leafSound (v : ResidualQuote)
+    {r : BandRow} {e : AbelStep} {hi : ℚ} (hh : r.hi = some hi) (ok : check v r hi e = true)
+    (n : ℕ) (hn : 1 ≤ n) (hc : r.Contains (logX n)) (hk : (r.kernel n).Valid)
+    (domain : ∀ q, InCell r n e q → (r.kernel n).z ≤ q ∧ (q:ℝ) < (r.kernel n).y) :
+    singletonPaid r n e := by
+  classical
+  let w := v.base
+  let c := Q5.PhaseUniform.phaseCostU w.R
+  simp only [check,Bool.and_eq_true] at ok
+  obtain ⟨⟨⟨⟨⟨geo,gr⟩,radius⟩,markOk⟩,width⟩,budget⟩ := ok
+  simp only [geometryCheck,decide_eq_true_eq] at geo
+  obtain ⟨hl,_,ht,hd,hd',ha,he0,_,he1,hx,hcur,hamp⟩ := geo
+  obtain ⟨rMax,r1,gpos,logHi,gramLo⟩ := gram4 w gr
+  have hcost : 0 ≤ c := Q5.PhaseUniform.phaseCostU_nonneg w.R
+  simp only [Quote.radiusCheck,decide_eq_true_eq] at radius
+  simp only [Quote.widthCheck,decide_eq_true_eq] at width
+
+
+  simp only [mark,Bool.and_eq_true,decide_eq_true_eq] at markOk
+  obtain ⟨⟨zPos,mLo,startsOk,Peq,rho,PLo⟩,boxL⟩ := markOk
+  simp only [price,decide_eq_true_eq] at budget
+  obtain ⟨s2,sle,sK,gp,ex,pay⟩ := budget
+  have expPLo := (expPoint_sound 16 v.logPLo).2.trans ((Rat.cast_le (K := ℝ)).mpr PLo)
+  push_cast at expPLo
+  have logPLo : (v.logPLo:ℝ) ≤ Real.log v.P := by
+    simpa only [Real.log_exp] using Real.log_le_log (Real.exp_pos _) expPLo
+  have ellmin : 0 < (r.tau:ℝ)*r.lo := mul_pos (Rat.cast_pos.mpr ht) (Rat.cast_pos.mpr hl)
+  have K0 : 0 ≤ (amplitude r e:ℝ) := (Rat.cast_pos.mpr hamp).le
+  have mLo' := (Rat.cast_le (K := ℝ)).mpr mLo
+  have budget' := (Rat.cast_le (K := ℝ)).mpr pay
+  push_cast at mLo' budget'
+  have dpos : 0 < (r.delta:ℝ) ∧ (r.delta:ℝ) ≤ 1/2 := by
+    refine ⟨Rat.cast_pos.mpr hd,?_⟩
+    simpa only [Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using ((Rat.cast_le (K := ℝ)).mpr hd')
+  have zbox := (expPoint_sound 16 (r.tau*r.a*r.lo)).1
+  push_cast at zbox
+  have zExp : Real.exp ((r.tau:ℝ)*r.a*r.lo) ≤ (r.kernel n).z := by
+    change _ ≤ r.cut n r.a
+    rw [cut_exponential,mul_right_comm (r.tau:ℝ) (logX n) (r.a:ℝ)]
+    exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hc.1
+      (mul_nonneg (Rat.cast_pos.mpr ht).le (Rat.cast_nonneg.mpr ha)))
+  intro q hp hlow
+  have mem : InCell r n e q := ⟨hp,hlow⟩
+  have prime := Nat.prime_of_mem_primesBelow (show q ∈ Nat.primesBelow _ from hp)
+  obtain ⟨hz,hy⟩ := domain q mem
+  have dom := MomentDomainA.verify (R := (w.R:ℚ)) (Q := w.ratio) hh hn hc mem hl ht ha
+    he0 he1 hx hcur (Nat.cast_nonneg _) width.1.le radius.1 radius.2 width.2
+
+  have qcut : (r.kernel n).cut q ≤ (q:ℝ) := max_le hz (min_le_left _ _)
+  have sc : (sec v:ℝ) ≤ q := (Nat.cast_le.mpr sle).trans
+    ((by simpa only [Rat.cast_natCast] using dom.cut : (w.R:ℝ) ≤ (r.kernel n).cut q).trans qcut)
+  let A := pairSupport (r.kernel n) (gramSupport (w.R:ℝ) w.R) q
+  let coeff := fun p => pairCoeff (r.kernel n) (gramSupport (w.R:ℝ) w.R) (amplitude r e:ℝ) p
+  let mass := fun p => quotientMass r n (p*q) (fun u => siftIndicator u q)
+  let X := (1-(r.delta:ℝ))*(2*n)/q
+  have dd : 0 < 1-(r.delta:ℝ) := by linarith [dpos.2]
+  have xp : 0 ≤ X := by dsimp [X]; positivity
+  have pp (p : ℕ) (h : p ∈ A) : p.Prime := (Finset.mem_filter.mp h).2.1
+  have low (p : ℕ) (h : p ∈ A) : v.m ≤ p := by
+    exact (Nat.cast_le (α := ℝ)).mp (mLo'.trans (dom.prime_floor p (by simpa only [Rat.cast_natCast] using h)))
+  have tail (p : ℕ) (hp : p ∈ A) (stop : 20000 ≤ p) : coeff p*mass p=0 := by
+    have ub := dom.prime_log_hi p (by simpa only [Rat.cast_natCast] using hp)
+    have rho' : (w.rho:ℝ)=20000/19999 := by
+      have eq := congrArg (fun t : ℚ => (t:ℝ)) rho
+      simpa only [Rat.cast_div,Rat.cast_ofNat] using eq
+    have pr : (20000:ℝ) ≤ p := by exact_mod_cast stop
+    obtain ⟨weight,cf⟩ := S9Linear.facts hp ellmin dom.ell_lo rfl r1 gpos gramLo logHi
+      (by norm_num : (1:ℝ)<20000) pr (by rw [rho']; norm_num : 1≤(w.rho:ℝ))
+      (by rw [rho'];norm_num : (20000:ℝ)≤w.rho*(20000-1))
+    have bound := boxSound boxL (logPLo.trans (Real.log_le_log (by exact_mod_cast (show 0 < v.P by omega))
+      (Nat.cast_le.mpr (show v.P≤p by omega)))) ((by simpa only [Rat.cast_natCast] using ub : Real.log p ≤ Real.log w.R).trans logHi) weight K0 cf
+    have zero : coeff p=0 := le_antisymm (by simpa only [coeff,pairCoeff,Rat.cast_zero] using bound) (le_max_left _ _)
+    rw [zero,zero_mul]
+  obtain ⟨chainOk,binOk⟩ := mesh _ startsOk
+  have rates (b : Band) (hb : b ∈ bands v.m) : 0 ≤ (cost v r e b:ℝ) ∧ ∀ p ∈ A, b.a≤p → p<b.b → coeff p*mass p ≤ X*(cost v r e b:ℝ) := by
+    have ok := binOk b hb
+    have ds : 0 ≤ (density v r e b:ℝ) := Rat.cast_nonneg.mpr (le_max_left _ _)
+    have un : 0 ≤ (unitQuote v r b:ℝ) := by
+      have sg := (Rat.cast_pos (K := ℝ)).mpr gp
+      have hphi := ph_nonneg (v := v) dpos
+      unfold unitQuote
+      push_cast only [Rat.cast_add,Rat.cast_div,Rat.cast_one,Rat.cast_natCast,Rat.cast_mul]
+      positivity
+    have round := (Rat.cast_le (K := ℝ)).mpr (roundup_ge (density v r e b*unitQuote v r b))
+    rw [Rat.cast_mul] at round
+    refine ⟨(mul_nonneg ds un).trans round,?_⟩
+    intro p hp a bnd
+    have shape := dom.prime_weight p (by simpa only [Rat.cast_natCast] using hp)
+    have weak : (r.kernel n).w p ≤ (curvature r:ℝ)*(Real.log p/((r.tau:ℝ)*r.lo))^2 := by
+      simpa [curvature] using shape
+    have d := density_bound ok hp a bnd ellmin dom.ell_lo K0 (Rat.cast_nonneg.mpr hcur) r1 gpos gramLo logHi weak
+    have u := unit_bound ok a bnd s2 hn prime.pos sc sK gp ex dpos dom.quotient
+    calc
+      _ ≤ coeff p*(X*(unitQuote v r b:ℝ)) := mul_le_mul_of_nonneg_left u (le_max_left _ _)
+      _ ≤ (density v r e b:ℝ)*(X*(unitQuote v r b:ℝ)) := mul_le_mul_of_nonneg_right d (mul_nonneg xp un)
+      _ = X*((density v r e b:ℝ)*(unitQuote v r b:ℝ)) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left round xp
+  have listEq : (tariff v r e:ℝ) = ((bands v.m).map fun b => (b.count:ℝ)*(cost v r e b:ℝ)).sum := by
+    unfold tariff
+    push_cast
+    simp [Function.comp_def]
+  have cap := sum_bands (bands v.m) 20000 v.m chainOk binOk A (fun p => coeff p*mass p) (fun b => (cost v r e b:ℝ))
+    X xp pp low tail rates
+  have f0 : 0 ≤ (tariff v r e:ℝ) := by
+    rw [listEq]
+    apply List.sum_nonneg
+    intro a ha
+    obtain ⟨b,hb,rfl⟩ := List.mem_map.mp ha
+    exact mul_nonneg (Nat.cast_nonneg _) (rates b hb).1
+  apply outer_of_sum r e n q (w.R:ℝ) (amplitude r e:ℝ) (w.gram:ℝ) (w.ratio:ℝ) ((r.tau:ℝ)*hi) c (tariff v r e:ℝ)
+    (Rat.cast_nonneg.mpr hcost) hn prime hk hz hy dpos r1 (by simpa only [Rat.cast_natCast] using dom.cut) dom.amp K0 gpos gramLo
+    dom.ell_pos dom.ell_hi dom.quotient f0
+  · rw [residualPairs_price r n q prime.pos hk hy (w.R:ℝ) w.R (amplitude r e:ℝ) dom.amp,listEq]
+    exact cap
+  · exact Q5.PhaseUniform.phase_uniform w.R w.R (s2.trans sle) r n q hn prime.pos dpos
+  · exact budget'
+theorem treeSound (t : ResidualTree)
+    {r : BandRow} {e : AbelStep} {hi : ℚ}
+    (hh : r.hi = some hi) (ok : treeCheck4 t r hi e = true) (n : ℕ) (hn : 1 ≤ n)
+    (hc : r.Contains (logX n)) (hk : (r.kernel n).Valid)
+    (domain : ∀ q, InCell r n e q → (r.kernel n).z ≤ q ∧ (q:ℝ) < (r.kernel n).y) :
+    singletonPaid r n e := by
+  induction t generalizing r hi with
+  | leaf v => exact leafSound v hh ok n hn hc hk domain
+  | split l h ihl ihr =>
+    simp only [treeCheck4,Bool.and_eq_true] at ok
+    let m := (r.lo+hi)/2
+    by_cases hm : logX n ≤ (m:ℝ)
+    · exact ihl (r := restrictWindow r r.lo m) rfl ok.1
+        ⟨hc.1,by simpa [restrictWindow] using hm⟩ hk domain
+    · exact ihr (r := restrictWindow r m hi) rfl ok.2
+        ⟨le_of_not_ge hm,by simpa [restrictWindow] using hc.2 hi (by simp [hh])⟩ hk domain
+
+theorem treePaid (t : ResidualTree)
+    (i : Fin 38) (j : ℕ) (ok : treeAt4 t i j = true) : PaidIndex i j := by
+  apply paidIndex_intro
+  unfold treeAt4 at ok
+  cases hx : (packedRow i).codes[j]? with
+  | none => simp [hx] at ok
+  | some code =>
+    cases hb : (frozenRow i).band.hi with
+    | none => simp [hx,hb] at ok
+    | some hi =>
+      refine ⟨code,rfl,?_⟩
+      intro n hn hL
+      have tab := lowTableChecks (frozenRow i) (List.getElem_mem ..)
+      have hk := (G21.band_geometry _ n hn hL tab.1 (verifiedDegree _ _ tab.2.1)).1
+      apply treeSound t hb (by simpa [hx,hb] using ok) n hn hL hk
+      intro q h
+      exact cell_outer_domain _ _ n q code (frozen_check i) (List.mem_of_getElem? hx) hk h.1 h.2
+
+
+#print axioms treePaid
+end LegendreP2.Proofs.S9Weighted

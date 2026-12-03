@@ -1,0 +1,38 @@
+import TightGram
+import OddFinal
+namespace K1Next.Wide.CloseFee950_6
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final G28 K1Tail
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 400000
+set_option Elab.async false
+abbrev r := Ray.r
+def job (j : ℕ) := Ray.terminalPlan.jobs[j]?.getD job565_0
+theorem adm : r.Admissible := by decide +kernel
+structure Entry where
+  idx : ℕ
+  pick : Option (List ℕ)
+  rad : ℚ
+  cut : ℚ
+  gain : ℚ
+  alpha : ℚ
+  w : GramWitness
+def entries : List Entry := [
+  ⟨59,none,(19837/85440:ℚ),(71/320:ℚ),(-1177230697483550524622197965825269071/5000000000000000000000000000000000000000:ℚ),(193353378989/200000000000:ℚ),⟨(4537562428654363939612050744789/100000000000000000000000000000000:ℚ),(376903/9600:ℚ),(8898787/1000000000000000000000000:ℚ),42/100⟩⟩,
+  ⟨60,none,(1949/8544:ℚ),(7/32:ℚ),(-1975949433589604696607615835015984023/10000000000000000000000000000000000000000:ℚ),(967165756097/1000000000000:ℚ),⟨(1047822301299949406512065783539/25000000000000000000000000000000:ℚ),(37031/960:ℚ),(17683463/1000000000000000000000000:ℚ),42/100⟩⟩,
+  ⟨61,none,(19063/85440:ℚ),(69/320:ℚ),(-1286307157371651438564420093991038013/10000000000000000000000000000000000000000:ℚ),(241973055351/250000000000:ℚ),⟨(3414939951646771208210824391863/100000000000000000000000000000000:ℚ),(362197/9600:ℚ),(4116967/100000000000000000000000:ℚ),42/100⟩⟩,
+  ⟨62,none,(4679/21360:ℚ),(17/80:ℚ),(-500292838297839501809803248063152553/5000000000000000000000000000000000000000:ℚ),(484096704183/500000000000:ℚ),⟨(3037768840975067727136782649077/100000000000000000000000000000000:ℚ),(88901/2400:ℚ),(81814997/1000000000000000000000000:ℚ),42/100⟩⟩,
+  ⟨63,none,(6123/28480:ℚ),(67/320:ℚ),(-373539515051217276518253020615913791/5000000000000000000000000000000000000000:ℚ),(60528792811/62500000000:ℚ),⟨(165490389717803668033064861611/6250000000000000000000000000000:ℚ),(116337/3200:ℚ),(32517793/200000000000000000000000:ℚ),42/100⟩⟩,
+  ⟨64,none,(9011/42720:ℚ),(33/160:ℚ),(-527383165821485806324887692476166327/10000000000000000000000000000000000000000:ℚ),(968692371289/1000000000000:ℚ),⟨(1122255618415378029281091156539/50000000000000000000000000000000:ℚ),(171209/4800:ℚ),(323110091/1000000000000000000000000:ℚ),42/100⟩⟩]
+abbrev lo := r.tau*r.lo
+def test (c : Entry) := decide (TightGram.slabOK c.rad c.cut lo lo c.gain c.w ∧ TightGram.slopeRate c.rad c.cut lo c.gain c.w ≤ 0) && restrictedJobCheck r (job c.idx) c.pick c.rad c.cut c.gain c.alpha
+theorem checked : entries.all test=true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) (v : Entry) (hv : v∈entries) : ∀s∈partSteps (job v.idx) v.pick, PrimeHeightJob r (job v.idx) s := by
+  obtain ⟨g,fees⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp checked v hv)
+  apply restrictedJobFees r adm Ray.degree _ _ _ _ _ _ _ fees
+  obtain ⟨ok,sg⟩ := of_decide_eq_true g
+  exact TightGram.ray pe r adm v.rad v.cut v.gain v.w ok sg
+theorem priceCount : (entries.map (fun v=>(partSteps (job v.idx) v.pick).length)).sum=90 := by decide +kernel
+#print axioms paid
+end
+end K1Next.Wide.CloseFee950_6

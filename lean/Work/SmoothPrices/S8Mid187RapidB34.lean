@@ -1,0 +1,2 @@
+import SmoothPrices.S8Mid187RapidB34Wheel2
+#print axioms ClosedCusp.Mid187FullyPaid.good

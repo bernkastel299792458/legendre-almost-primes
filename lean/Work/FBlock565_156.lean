@@ -1,0 +1,26 @@
+import FreqTiles
+namespace K1Next.Wide.Tiles.FBlock565_156
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H28 K1Tail
+noncomputable section
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def job := plan565.jobs[156]?.getD job565_0
+def t0 : Tile := ⟨⟨565, 595, 267/500, 25/32, 351/448, 97/448, 107218750000000000000001/801000000000000000000000, 2, true, 1174267769/125000000, 104233101/125000000, 297417583687/200000000⟩, ⟨true, 1099511627776, 221319154844278141027032042552868472023021/50000000000000000000000000000000000000000000000000, 755400957469329625963981640300868043299791/400000000000000000000000000000000000000000000000, 2865404342798353084377602717590010228309073/250000000000000000000000000000000000000000000000⟩⟩
+private theorem fee0 : fees t0 = true := by decide +kernel
+private theorem valid0 : geometry r565 job (97/448) (97/896) t0 = true := by decide +kernel
+private def mom0 := momentSound t0 (by decide +kernel)
+def t1 : Tile := ⟨⟨595, 625, 267/500, 25/32, 351/448, 97/448, 107218750000000000000001/801000000000000000000000, 2, true, 1174267769/125000000, 104233101/125000000, 297417583687/200000000⟩, ⟨true, 1099511627776, 662503890865253542730978384391938900559889/25000000000000000000000000000000000000000000000000, 5841386698894218770859296979698608115635367/1000000000000000000000000000000000000000000000000, 869611094066075894126093297587176832958627/125000000000000000000000000000000000000000000000⟩⟩
+private theorem fee1 : fees t1 = true := by decide +kernel
+private theorem valid1 : geometry r565 job (97/448) (97/896) t1 = true := by decide +kernel
+private def mom1 := momentSound t1 (by decide +kernel)
+theorem paid (pe : LegendreInputs.PrimeEstimates) : OscillationJob r565 job := by
+  apply fromList pe r565 (by decide +kernel) degree565 job (97/448) (97/896) 625 [t0,t1] (by decide +kernel) (by decide +kernel)
+  intro s hs
+  simp only [List.mem_cons,List.not_mem_nil, or_false] at hs
+  rcases hs with rfl | rfl
+  · exact ⟨valid0,fee0,mom0⟩
+  · exact ⟨valid1,fee1,mom1⟩
+#print axioms paid
+end
+end K1Next.Wide.Tiles.FBlock565_156

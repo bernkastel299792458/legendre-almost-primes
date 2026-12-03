@@ -1,0 +1,175 @@
+import S8UnitShare226
+import Wheel226Part0
+import Wheel226Part1
+import Wheel226Part2
+import Wheel226Part3
+import Wheel226Part4
+import Wheel226Part5
+import Wheel226Part6
+namespace ClosedCusp.WheelCells
+open LegendreP2.Skeleton LegendreP2.Proofs G28
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def receipts : List (BlockJob × AbelStep) := [(job226_62,w62_6), (job226_62,w62_7), (job226_62,w62_8), (job226_62,w62_9), (job226_62,w62_10), (job226_62,w62_11), (job226_62,w62_12), (job226_62,w62_13), (job226_62,w62_14), (job226_62,w62_15), (job226_62,w62_16), (job226_62,w62_17), (job226_63,w63_0), (job226_63,w63_1), (job226_63,w63_2), (job226_63,w63_3), (job226_63,w63_4), (job226_63,w63_5), (job226_63,w63_6), (job226_63,w63_9), (job226_63,w63_10), (job226_63,w63_11), (job226_63,w63_12), (job226_63,w63_14), (job226_63,w63_16), (job226_65,w65_3), (job226_65,w65_4), (job226_66,w66_0), (job226_66,w66_1), (job226_66,w66_2), (job226_66,w66_3), (job226_66,w66_4), (job226_66,w66_5), (job226_67,w67_0), (job226_67,w67_1), (job226_67,w67_2), (job226_67,w67_3), (job226_67,w67_4), (job226_68,w68_0), (job226_68,w68_1), (job226_68,w68_2), (job226_68,w68_3), (job226_68,w68_4), (job226_69,w69_0), (job226_69,w69_1), (job226_69,w69_2), (job226_69,w69_3), (job226_69,w69_4), (job226_69,w69_5), (job226_70,w70_0), (job226_70,w70_1), (job226_70,w70_2), (job226_70,w70_3), (job226_70,w70_4), (job226_71,w71_0), (job226_71,w71_1), (job226_71,w71_2), (job226_71,w71_3), (job226_71,w71_4), (job226_72,w72_0), (job226_72,w72_1), (job226_72,w72_2), (job226_73,w73_8), (job226_74,w74_0), (job226_74,w74_1), (job226_74,w74_2), (job226_74,w74_3), (job226_74,w74_4), (job226_74,w74_5), (job226_75,w75_0), (job226_75,w75_1), (job226_75,w75_2), (job226_75,w75_3), (job226_75,w75_4), (job226_76,w76_0), (job226_76,w76_1), (job226_76,w76_2), (job226_76,w76_3), (job226_76,w76_4), (job226_77,w77_0), (job226_77,w77_1), (job226_77,w77_2), (job226_77,w77_3), (job226_77,w77_4), (job226_77,w77_5), (job226_78,w78_0), (job226_78,w78_1), (job226_78,w78_2), (job226_78,w78_3), (job226_78,w78_4), (job226_79,w79_0), (job226_79,w79_1), (job226_79,w79_2), (job226_79,w79_3), (job226_79,w79_4), (job226_80,w80_0), (job226_80,w80_1), (job226_80,w80_2), (job226_80,w80_3), (job226_80,w80_4), (job226_80,w80_5), (job226_81,w81_0), (job226_81,w81_1), (job226_81,w81_2), (job226_81,w81_3), (job226_81,w81_4), (job226_82,w82_0), (job226_82,w82_1), (job226_82,w82_2), (job226_82,w82_3), (job226_82,w82_4), (job226_83,w83_0), (job226_83,w83_1), (job226_83,w83_2), (job226_83,w83_3), (job226_83,w83_4), (job226_83,w83_5), (job226_84,w84_0), (job226_84,w84_1), (job226_84,w84_2), (job226_84,w84_3), (job226_84,w84_4), (job226_85,w85_0), (job226_85,w85_1), (job226_85,w85_2), (job226_85,w85_3), (job226_85,w85_4), (job226_86,w86_0), (job226_86,w86_1), (job226_86,w86_2), (job226_86,w86_3), (job226_86,w86_4), (job226_86,w86_5), (job226_87,w87_0), (job226_87,w87_1), (job226_87,w87_2), (job226_87,w87_3), (job226_87,w87_4), (job226_88,w88_0), (job226_88,w88_1), (job226_88,w88_2), (job226_88,w88_3), (job226_88,w88_4), (job226_89,w89_0), (job226_89,w89_1), (job226_89,w89_2), (job226_89,w89_3), (job226_89,w89_4), (job226_89,w89_5), (job226_90,w90_0), (job226_90,w90_1), (job226_90,w90_2), (job226_90,w90_3), (job226_90,w90_4), (job226_91,w91_0), (job226_91,w91_1), (job226_91,w91_2)]
+theorem paid (j : BlockJob) (s : AbelStep) (h : (j,s) ∈ receipts) : PrimeHeightJob Block16.row j s := by
+  simp only [receipts,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at h
+  rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · exact w62_6_paid
+  · exact w62_7_paid
+  · exact w62_8_paid
+  · exact w62_9_paid
+  · exact w62_10_paid
+  · exact w62_11_paid
+  · exact w62_12_paid
+  · exact w62_13_paid
+  · exact w62_14_paid
+  · exact w62_15_paid
+  · exact w62_16_paid
+  · exact w62_17_paid
+  · exact w63_0_paid
+  · exact w63_1_paid
+  · exact w63_2_paid
+  · exact w63_3_paid
+  · exact w63_4_paid
+  · exact w63_5_paid
+  · exact w63_6_paid
+  · exact w63_9_paid
+  · exact w63_10_paid
+  · exact w63_11_paid
+  · exact w63_12_paid
+  · exact w63_14_paid
+  · exact w63_16_paid
+  · exact w65_3_paid
+  · exact w65_4_paid
+  · exact w66_0_paid
+  · exact w66_1_paid
+  · exact w66_2_paid
+  · exact w66_3_paid
+  · exact w66_4_paid
+  · exact w66_5_paid
+  · exact w67_0_paid
+  · exact w67_1_paid
+  · exact w67_2_paid
+  · exact w67_3_paid
+  · exact w67_4_paid
+  · exact w68_0_paid
+  · exact w68_1_paid
+  · exact w68_2_paid
+  · exact w68_3_paid
+  · exact w68_4_paid
+  · exact w69_0_paid
+  · exact w69_1_paid
+  · exact w69_2_paid
+  · exact w69_3_paid
+  · exact w69_4_paid
+  · exact w69_5_paid
+  · exact w70_0_paid
+  · exact w70_1_paid
+  · exact w70_2_paid
+  · exact w70_3_paid
+  · exact w70_4_paid
+  · exact w71_0_paid
+  · exact w71_1_paid
+  · exact w71_2_paid
+  · exact w71_3_paid
+  · exact w71_4_paid
+  · exact w72_0_paid
+  · exact w72_1_paid
+  · exact w72_2_paid
+  · exact w73_8_paid
+  · exact w74_0_paid
+  · exact w74_1_paid
+  · exact w74_2_paid
+  · exact w74_3_paid
+  · exact w74_4_paid
+  · exact w74_5_paid
+  · exact w75_0_paid
+  · exact w75_1_paid
+  · exact w75_2_paid
+  · exact w75_3_paid
+  · exact w75_4_paid
+  · exact w76_0_paid
+  · exact w76_1_paid
+  · exact w76_2_paid
+  · exact w76_3_paid
+  · exact w76_4_paid
+  · exact w77_0_paid
+  · exact w77_1_paid
+  · exact w77_2_paid
+  · exact w77_3_paid
+  · exact w77_4_paid
+  · exact w77_5_paid
+  · exact w78_0_paid
+  · exact w78_1_paid
+  · exact w78_2_paid
+  · exact w78_3_paid
+  · exact w78_4_paid
+  · exact w79_0_paid
+  · exact w79_1_paid
+  · exact w79_2_paid
+  · exact w79_3_paid
+  · exact w79_4_paid
+  · exact w80_0_paid
+  · exact w80_1_paid
+  · exact w80_2_paid
+  · exact w80_3_paid
+  · exact w80_4_paid
+  · exact w80_5_paid
+  · exact w81_0_paid
+  · exact w81_1_paid
+  · exact w81_2_paid
+  · exact w81_3_paid
+  · exact w81_4_paid
+  · exact w82_0_paid
+  · exact w82_1_paid
+  · exact w82_2_paid
+  · exact w82_3_paid
+  · exact w82_4_paid
+  · exact w83_0_paid
+  · exact w83_1_paid
+  · exact w83_2_paid
+  · exact w83_3_paid
+  · exact w83_4_paid
+  · exact w83_5_paid
+  · exact w84_0_paid
+  · exact w84_1_paid
+  · exact w84_2_paid
+  · exact w84_3_paid
+  · exact w84_4_paid
+  · exact w85_0_paid
+  · exact w85_1_paid
+  · exact w85_2_paid
+  · exact w85_3_paid
+  · exact w85_4_paid
+  · exact w86_0_paid
+  · exact w86_1_paid
+  · exact w86_2_paid
+  · exact w86_3_paid
+  · exact w86_4_paid
+  · exact w86_5_paid
+  · exact w87_0_paid
+  · exact w87_1_paid
+  · exact w87_2_paid
+  · exact w87_3_paid
+  · exact w87_4_paid
+  · exact w88_0_paid
+  · exact w88_1_paid
+  · exact w88_2_paid
+  · exact w88_3_paid
+  · exact w88_4_paid
+  · exact w89_0_paid
+  · exact w89_1_paid
+  · exact w89_2_paid
+  · exact w89_3_paid
+  · exact w89_4_paid
+  · exact w89_5_paid
+  · exact w90_0_paid
+  · exact w90_1_paid
+  · exact w90_2_paid
+  · exact w90_3_paid
+  · exact w90_4_paid
+  · exact w91_0_paid
+  · exact w91_1_paid
+  · exact w91_2_paid
+#print axioms paid
+end ClosedCusp.WheelCells

@@ -1,0 +1,178 @@
+import S9High.Raised31Budget
+namespace S9Reprice.Row31
+open LegendreP2 LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Proofs.G25
+open LegendreP2.Proofs.K2.PhaseSquareA
+set_option maxHeartbeats 0
+set_option maxRecDepth 220000
+set_option Elab.async false
+private def vQuote24_000 : ResidualQuote :=
+  ⟨⟨84178619, 438, 170851499/10000000, 182484517/10000000, 91242257/5000000, 81633, 524288/524287, 8217103927/1000000000000000000000000000⟩, 73, 83386, 28328089/2500000, 113312359/10000000, 113099887/10000000⟩
+
+private def vQuote24_001 : ResidualQuote :=
+  ⟨⟨136459865, 514, 175035657/10000000, 187315413/10000000, 18731541/1000000, 103983, 524288/524287, 3126889249/1000000000000000000000000000⟩, 84, 110693, 116145157/10000000, 2903629/250000, 57759913/5000000⟩
+
+def vTree24 : ResidualTree :=
+  (.split
+    (.leaf vQuote24_000)
+    (.leaf vQuote24_001))
+
+private theorem raw24 (pe : LegendreInputs.PrimeEstimates) : raw 30 24 (12562329/5000000) :=
+  richPrice pe 30 24 _ (105/1) vTree24 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote25_000 : ResidualQuote :=
+  ⟨⟨82381231, 435, 85458149/5000000, 182268683/10000000, 4556717/250000, 81633, 524288/524287, 4289787993/500000000000000000000000000⟩, 73, 85205, 14191019/1250000, 22705631/2000000, 113099887/10000000⟩
+
+private def vQuote25_001 : ResidualQuote :=
+  ⟨⟨133474124, 511, 175102313/10000000, 187094183/10000000, 9354709/500000, 103983, 524288/524287, 3268347461/1000000000000000000000000000⟩, 84, 113169, 58183187/5000000, 116366377/10000000, 57759913/5000000⟩
+
+def vTree25 : ResidualTree :=
+  (.split
+    (.leaf vQuote25_000)
+    (.leaf vQuote25_001))
+
+private theorem raw25 (pe : LegendreInputs.PrimeEstimates) : raw 30 25 (12540519/5000000) :=
+  richPrice pe 30 25 _ (105/1) vTree25 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote26_000 : ResidualQuote :=
+  ⟨⟨80622220, 432, 21392191/1250000, 3641057/200000, 182052847/10000000, 81633, 524288/524287, 71664299/8000000000000000000000000⟩, 73, 88964, 113959869/10000000, 1780623/156250, 113099887/10000000⟩
+
+private def vQuote26_001 : ResidualQuote :=
+  ⟨⟨130553710, 507, 10958093/625000, 93436477/5000000, 186872951/10000000, 103983, 524288/524287, 170810257/50000000000000000000000000⟩, 84, 118289, 116808859/10000000, 58404431/5000000, 57759913/5000000⟩
+
+def vTree26 : ResidualTree :=
+  (.split
+    (.leaf vQuote26_000)
+    (.leaf vQuote26_001))
+
+private theorem raw26 (pe : LegendreInputs.PrimeEstimates) : raw 30 26 (3123433/1250000) :=
+  richPrice pe 30 26 _ (105/1) vTree26 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote27_000 : ResidualQuote :=
+  ⟨⟨78900768, 428, 171298971/10000000, 181837017/10000000, 90918507/5000000, 81633, 524288/524287, 1870638683/200000000000000000000000000⟩, 73, 92888, 14298937/1250000, 114391499/10000000, 113099887/10000000⟩
+
+private def vQuote27_001 : ResidualQuote :=
+  ⟨⟨127697195, 503, 87775887/5000000, 7466069/400000, 93325861/5000000, 119372, 524288/524287, 1785375897/500000000000000000000000000⟩, 84, 123641, 117251373/10000000, 7328211/625000, 58449999/5000000⟩
+
+def vTree27 : ResidualTree :=
+  (.split
+    (.leaf vQuote27_000)
+    (.leaf vQuote27_001))
+
+private theorem raw27 (pe : LegendreInputs.PrimeEstimates) : raw 30 27 (12447337/5000000) :=
+  richPrice pe 30 27 _ (105/1) vTree27 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote28_000 : ResidualQuote :=
+  ⟨⟨77216072, 425, 85755867/5000000, 181621183/10000000, 9081059/500000, 81633, 524288/524287, 4882890269/500000000000000000000000000⟩, 73, 96986, 57411609/5000000, 114823221/10000000, 113099887/10000000⟩
+
+private def vQuote28_001 : ResidualQuote :=
+  ⟨⟨124903180, 499, 175769121/10000000, 5825953/312500, 186430493/10000000, 119372, 524288/524287, 3732290027/1000000000000000000000000000⟩, 84, 129234, 58846899/5000000, 117693801/10000000, 58449999/5000000⟩
+
+def vTree28 : ResidualTree :=
+  (.split
+    (.leaf vQuote28_000)
+    (.leaf vQuote28_001))
+
+private theorem raw28 (pe : LegendreInputs.PrimeEstimates) : raw 30 28 (24803499/10000000) :=
+  richPrice pe 30 28 _ (105/1) vTree28 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote29_000 : ResidualQuote :=
+  ⟨⟨75567349, 422, 34343943/2000000, 3628107/200000, 181405347/10000000, 98715, 524288/524287, 10196567663/1000000000000000000000000000⟩, 73, 101264, 115254861/10000000, 7203429/625000, 1437499/125000⟩
+
+private def vQuote29_001 : ResidualQuote :=
+  ⟨⟨122170299, 496, 2199771/125000, 186209267/10000000, 11638079/625000, 119372, 524288/524287, 3901136133/1000000000000000000000000000⟩, 84, 135081, 118136297/10000000, 1181363/100000, 58449999/5000000⟩
+
+def vTree29 : ResidualTree :=
+  (.split
+    (.leaf vQuote29_000)
+    (.leaf vQuote29_001))
+
+private theorem raw29 (pe : LegendreInputs.PrimeEstimates) : raw 30 29 (12360593/5000000) :=
+  richPrice pe 30 29 _ (105/1) vTree29 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote30_000 : ResidualQuote :=
+  ⟨⟨73953828, 419, 10745189/625000, 181189517/10000000, 90594757/5000000, 103983, 524288/524287, 5323178813/500000000000000000000000000⟩, 73, 105731, 115686533/10000000, 14460817/1250000, 57759913/5000000⟩
+
+private def vQuote30_001 : ResidualQuote :=
+  ⟨⟨119497212, 492, 35237881/2000000, 185988037/10000000, 92994017/5000000, 119372, 524288/524287, 815524143/200000000000000000000000000⟩, 84, 141192, 59289379/5000000, 118578761/10000000, 58449999/5000000⟩
+
+def vTree30 : ResidualTree :=
+  (.split
+    (.leaf vQuote30_000)
+    (.leaf vQuote30_001))
+
+private theorem raw30 (pe : LegendreInputs.PrimeEstimates) : raw 30 30 (24629729/10000000) :=
+  richPrice pe 30 30 _ (105/1) vTree30 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote31_000 : ResidualQuote :=
+  ⟨⟨72374760, 416, 17212167/1000000, 180973683/10000000, 2262171/125000, 103983, 524288/524287, 5557994339/500000000000000000000000000⟩, 73, 110395, 580591/50000, 116118203/10000000, 57759913/5000000⟩
+
+private def vQuote31_001 : ResidualQuote :=
+  ⟨⟨116882613, 488, 176392337/10000000, 23220851/1250000, 37153361/2000000, 144350, 524288/524287, 4262089331/1000000000000000000000000000⟩, 84, 147579, 29755297/2500000, 119021191/10000000, 2969999/250000⟩
+
+def vTree31 : ResidualTree :=
+  (.split
+    (.leaf vQuote31_000)
+    (.leaf vQuote31_001))
+
+private theorem raw31 (pe : LegendreInputs.PrimeEstimates) : raw 30 31 (12271041/5000000) :=
+  richPrice pe 30 31 _ (105/1) vTree31 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote32_000 : ResidualQuote :=
+  ⟨⟨70829409, 413, 86157853/5000000, 3615157/200000, 180757847/10000000, 103983, 524288/524287, 725396003/62500000000000000000000000⟩, 73, 115265, 11654989/1000000, 116549893/10000000, 57759913/5000000⟩
+
+private def vQuote32_001 : ResidualQuote :=
+  ⟨⟨114325222, 485, 88295267/5000000, 185545579/10000000, 23193197/1250000, 144350, 524288/524287, 178196127/40000000000000000000000000⟩, 84, 154255, 59731811/5000000, 955709/80000, 2969999/250000⟩
+
+def vTree32 : ResidualTree :=
+  (.split
+    (.leaf vQuote32_000)
+    (.leaf vQuote32_001))
+
+private theorem raw32 (pe : LegendreInputs.PrimeEstimates) : raw 30 32 (3057449/1250000) :=
+  richPrice pe 30 32 _ (105/1) vTree32 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote33_000 : ResidualQuote :=
+  ⟨⟨69317053, 410, 172505099/10000000, 180542017/10000000, 90271007/5000000, 119372, 524288/524287, 3029578393/250000000000000000000000000⟩, 73, 120349, 11698151/1000000, 116981513/10000000, 58449999/5000000⟩
+
+private def vQuote33_001 : ResidualQuote :=
+  ⟨⟨111823786, 481, 176784067/10000000, 3706487/200000, 185324347/10000000, 144350, 524288/524287, 2328219889/500000000000000000000000000⟩, 84, 161234, 119906119/10000000, 59953061/5000000, 2969999/250000⟩
+
+def vTree33 : ResidualTree :=
+  (.split
+    (.leaf vQuote33_000)
+    (.leaf vQuote33_001))
+
+private theorem raw33 (pe : LegendreInputs.PrimeEstimates) : raw 30 33 (24382067/10000000) :=
+  richPrice pe 30 33 _ (105/1) vTree33 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote34_000 : ResidualQuote :=
+  ⟨⟨67836990, 407, 17268997/1000000, 180326183/10000000, 9016309/500000, 119372, 524288/524287, 3163218849/250000000000000000000000000⟩, 73, 125658, 117413191/10000000, 58706597/5000000, 58449999/5000000⟩
+
+private def vQuote34_001 : ResidualQuote :=
+  ⟨⟨109377082, 478, 88486447/5000000, 185103121/10000000, 92551559/5000000, 144350, 524288/524287, 608386719/125000000000000000000000000⟩, 84, 168528, 12034857/1000000, 120348573/10000000, 2969999/250000⟩
+
+def vTree34 : ResidualTree :=
+  (.split
+    (.leaf vQuote34_000)
+    (.leaf vQuote34_001))
+
+private theorem raw34 (pe : LegendreInputs.PrimeEstimates) : raw 30 34 (24304021/10000000) :=
+  richPrice pe 30 34 _ (105/1) vTree34 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def vQuote35_000 : ResidualQuote :=
+  ⟨⟨70847118, 413, 173188897/10000000, 3615207/200000, 180760347/10000000, 119372, 524288/524287, 13211017757/1000000000000000000000000000⟩, 73, 131201, 14730607/1250000, 117844859/10000000, 58449999/5000000⟩
+
+private def vQuote35_001 : ResidualQuote :=
+  ⟨⟨114168846, 485, 177476189/10000000, 46382973/2500000, 185531889/10000000, 174555, 524288/524287, 5087277559/1000000000000000000000000000⟩, 84, 176152, 7549439/625000, 120791027/10000000, 2413999/200000⟩
+
+def vTree35 : ResidualTree :=
+  (.split
+    (.leaf vQuote35_000)
+    (.leaf vQuote35_001))
+
+private theorem raw35 (pe : LegendreInputs.PrimeEstimates) : raw 30 35 (24221161/10000000) :=
+  richPrice pe 30 35 _ (105/1) vTree35 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def part2 (pe : LegendreInputs.PrimeEstimates) : List (Entry 30 prices pe) := [
+  ⟨24,window (raw24 pe) (by decide +kernel)⟩,
+  ⟨25,window (raw25 pe) (by decide +kernel)⟩,
+  ⟨26,window (raw26 pe) (by decide +kernel)⟩,
+  ⟨27,window (raw27 pe) (by decide +kernel)⟩,
+  ⟨28,window (raw28 pe) (by decide +kernel)⟩,
+  ⟨29,window (raw29 pe) (by decide +kernel)⟩,
+  ⟨30,window (raw30 pe) (by decide +kernel)⟩,
+  ⟨31,window (raw31 pe) (by decide +kernel)⟩,
+  ⟨32,window (raw32 pe) (by decide +kernel)⟩,
+  ⟨33,window (raw33 pe) (by decide +kernel)⟩,
+  ⟨34,window (raw34 pe) (by decide +kernel)⟩,
+  ⟨35,window (raw35 pe) (by decide +kernel)⟩]
+#print axioms part2
+end S9Reprice.Row31

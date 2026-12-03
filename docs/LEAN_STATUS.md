@@ -1,5 +1,64 @@
 # Status of the Lean formalization
 
+## 0. Update of 2026-12-03 (current state)
+
+The current entry point is `lean/LegendreP2/Final/Merged.lean`:
+
+```lean
+theorem main (h : LegendreInputs.Dusart56)
+    (gap161to184 : Paid 161 184) (gap190to198 : Paid 190 198) (gap200to230 : Paid 200 230)
+    (gap232to254 : Paid 232 254) (gap258to265 : Paid 258 265) : LegendreAlmostPrime
+```
+
+with
+
+```lean
+def ConsecutiveSquares.WindowUnion.Paid : ℚ → ℚ → Prop :=
+  fun a b => ∀ (n : ℕ), 1 ≤ n → ↑a ≤ Skeleton.logX n → Skeleton.logX n ≤ ↑b → Skeleton.Good n
+-- logX n = Real.log (n ^ 2);  Good n = ∃ a, n ^ 2 < a ∧ a < (n + 1) ^ 2 ∧ cardFactors a ≤ 2
+```
+
+(`Paid` in `Merged.lean` is an abbreviation of this.) Writing L = log(n²):
+
+| Range of L | In Lean |
+|---|---|
+| L ≤ 161 (finite range, S9 and the start of S8) | proved |
+| (161,184) | **open** (hypothesis `gap161to184`) |
+| [184,190] | proved |
+| (190,198) | **open** (hypothesis `gap190to198`) |
+| [198,200] | proved |
+| (200,230) | **open** (hypothesis `gap200to230`) |
+| [230,232] | proved |
+| (232,254) | **open** (hypothesis `gap232to254`) |
+| [254,258] | proved |
+| (258,265) | **open** (hypothesis `gap258to265`) |
+| [265,339] | proved |
+| L ≥ 339, including the infinite range | proved |
+
+How it is built. Every window theorem in `lean/Work/` is proved for an arbitrary
+`pe : LegendreInputs.PrimeEstimates`; `Merged.fromEstimates` joins them, and `Merged.main` instantiates
+`pe` with `Assembly.derive h`, the prime estimates derived in Lean from `Dusart56` (task F8, unchanged).
+The window proofs establish the statement on their ranges directly; they do not replay the Python
+certificates one by one, and for several ranges they use their own row tables and numerical bookkeeping.
+
+Audit (2026-12-02):
+
+- built from source: `lake build LegendreP2.Final.Merged`, about 14,500 jobs, exit 0;
+- `#print axioms LegendreP2.Merged.main`: `[propext, Classical.choice, Quot.sound]`;
+- a traversal of all 938,465 constants used by the proof of `main` found none whose name refers to RH, GRH,
+  zeta zeros or to any library outside Mathlib;
+- the sources under `lean/Work/` contain no `sorry`, `axiom`, `native_decide`, `ofReduceBool`, `unsafe`,
+  `implemented_by` or `extern`.
+
+Not done:
+
+- Lean proofs of the five windows above;
+- an independent second-kernel replay of `Merged.main`. Its closure was exported (936,763 declarations,
+  only the three standard axioms), but the replay with con-ron was stopped before completion.
+
+Everything below this section describes the state of 2026-11-30 (the reduction `main_modulo`) and is kept
+for the record.
+
 **The formalization is not complete.** The target `theorem main (h : Dusart56) : LegendreAlmostPrime` has
 not been proved in Lean. What exists, compiles and has been audited is
 

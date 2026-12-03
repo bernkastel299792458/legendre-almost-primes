@@ -1,0 +1,195 @@
+import S9High.Frozen32Suffix
+import S9High.RichGroup32_000
+import S9High.RichGroup32_001
+import S9High.RichGroup32_002
+import S9High.RichGroup32_003
+import S9High.RichGroup32_004
+import S9High.RichGroup32_005
+import S9High.RichGroup32_006
+import S9High.RichGroup32_007
+import S9High.RichGroup32_008
+import S9High.RichGroup32_009
+import S9High.RichGroup32_010
+import S9High.RichGroup32_011
+import S9High.RichGroup32_012
+import S9High.RichGroup32_013
+import S9High.RichGroup32_014
+import S9High.RichGroup32_015
+import S9High.RichGroup32_016
+import S9High.RichGroup32_017
+import S9High.RichGroup32_018
+import S9High.RichGroup32_019
+import S9High.RichGroup32_020
+import S9High.RichGroup32_021
+import S9High.RichGroup32_022
+import S9High.RichGroup32_023
+import S9High.RichGroup32_024
+import S9High.RichGroup32_025
+import S9High.Rich32Cell80
+namespace S9FrozenTable.Row32
+open LegendreP2 LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Proofs.G25
+set_option maxRecDepth 160000
+set_option maxHeartbeats 0
+set_option Elab.async false
+def wholePrefix (pe : LegendreInputs.PrimeEstimates) : List (Entry 31) := [
+  ⟨0,S9RichCert.Row32Cell0.paid pe⟩,
+  ⟨1,S9RichCert.Row32Cell1.paid pe⟩,
+  ⟨2,S9RichCert.Row32Cell2.paid pe⟩,
+  ⟨3,S9RichCert.Row32Cell3.paid pe⟩,
+  ⟨4,S9RichCert.Row32Cell4.paid pe⟩,
+  ⟨5,S9RichCert.Row32Cell5.paid pe⟩,
+  ⟨6,S9RichCert.Row32Cell6.paid pe⟩,
+  ⟨7,S9RichCert.Row32Cell7.paid pe⟩,
+  ⟨8,S9RichCert.Row32Cell8.paid pe⟩,
+  ⟨9,S9RichCert.Row32Cell9.paid pe⟩,
+  ⟨10,S9RichCert.Row32Cell10.paid pe⟩,
+  ⟨11,S9RichCert.Row32Cell11.paid pe⟩,
+  ⟨12,S9RichCert.Row32Cell12.paid pe⟩,
+  ⟨13,S9RichCert.Row32Cell13.paid pe⟩,
+  ⟨14,S9RichCert.Row32Cell14.paid pe⟩,
+  ⟨15,S9RichCert.Row32Cell15.paid pe⟩,
+  ⟨16,S9RichCert.Row32Cell16.paid pe⟩,
+  ⟨17,S9RichCert.Row32Cell17.paid pe⟩,
+  ⟨18,S9RichCert.Row32Cell18.paid pe⟩,
+  ⟨19,S9RichCert.Row32Cell19.paid pe⟩,
+  ⟨20,S9RichCert.Row32Cell20.paid pe⟩,
+  ⟨21,S9RichCert.Row32Cell21.paid pe⟩,
+  ⟨22,S9RichCert.Row32Cell22.paid pe⟩,
+  ⟨23,S9RichCert.Row32Cell23.paid pe⟩,
+  ⟨24,S9RichCert.Row32Cell24.paid pe⟩,
+  ⟨25,S9RichCert.Row32Cell25.paid pe⟩,
+  ⟨26,S9RichCert.Row32Cell26.paid pe⟩,
+  ⟨27,S9RichCert.Row32Cell27.paid pe⟩,
+  ⟨28,S9RichCert.Row32Cell28.paid pe⟩,
+  ⟨29,S9RichCert.Row32Cell29.paid pe⟩,
+  ⟨30,S9RichCert.Row32Cell30.paid pe⟩,
+  ⟨31,S9RichCert.Row32Cell31.paid pe⟩,
+  ⟨32,S9RichCert.Row32Cell32.paid pe⟩,
+  ⟨33,S9RichCert.Row32Cell33.paid pe⟩,
+  ⟨34,S9RichCert.Row32Cell34.paid pe⟩,
+  ⟨35,S9RichCert.Row32Cell35.paid pe⟩,
+  ⟨36,S9RichCert.Row32Cell36.paid pe⟩,
+  ⟨37,S9RichCert.Row32Cell37.paid pe⟩,
+  ⟨38,S9RichCert.Row32Cell38.paid pe⟩,
+  ⟨39,S9RichCert.Row32Cell39.paid pe⟩,
+  ⟨40,S9RichCert.Row32Cell40.paid pe⟩,
+  ⟨41,S9RichCert.Row32Cell41.paid pe⟩,
+  ⟨42,S9RichCert.Row32Cell42.paid pe⟩,
+  ⟨43,S9RichCert.Row32Cell43.paid pe⟩,
+  ⟨44,S9RichCert.Row32Cell44.paid pe⟩,
+  ⟨45,S9RichCert.Row32Cell45.paid pe⟩,
+  ⟨46,S9RichCert.Row32Cell46.paid pe⟩,
+  ⟨47,S9RichCert.Row32Cell47.paid pe⟩,
+  ⟨48,S9RichCert.Row32Cell48.paid pe⟩,
+  ⟨49,S9RichCert.Row32Cell49.paid pe⟩,
+  ⟨50,S9RichCert.Row32Cell50.paid pe⟩,
+  ⟨51,S9RichCert.Row32Cell51.paid pe⟩,
+  ⟨52,S9RichCert.Row32Cell52.paid pe⟩,
+  ⟨53,S9RichCert.Row32Cell53.paid pe⟩,
+  ⟨54,S9RichCert.Row32Cell54.paid pe⟩,
+  ⟨55,S9RichCert.Row32Cell55.paid pe⟩,
+  ⟨56,S9RichCert.Row32Cell56.paid pe⟩,
+  ⟨57,S9RichCert.Row32Cell57.paid pe⟩,
+  ⟨58,S9RichCert.Row32Cell58.paid pe⟩,
+  ⟨59,S9RichCert.Row32Cell59.paid pe⟩,
+  ⟨60,S9RichCert.Row32Cell60.paid pe⟩,
+  ⟨61,S9RichCert.Row32Cell61.paid pe⟩,
+  ⟨62,S9RichCert.Row32Cell62.paid pe⟩,
+  ⟨63,S9RichCert.Row32Cell63.paid pe⟩,
+  ⟨64,S9RichCert.Row32Cell64.paid pe⟩,
+  ⟨65,S9RichCert.Row32Cell65.paid pe⟩,
+  ⟨66,S9RichCert.Row32Cell66.paid pe⟩,
+  ⟨67,S9RichCert.Row32Cell67.paid pe⟩,
+  ⟨68,S9RichCert.Row32Cell68.paid pe⟩,
+  ⟨69,S9RichCert.Row32Cell69.paid pe⟩,
+  ⟨70,S9RichCert.Row32Cell70.paid pe⟩,
+  ⟨71,S9RichCert.Row32Cell71.paid pe⟩,
+  ⟨72,S9RichCert.Row32Cell72.paid pe⟩,
+  ⟨73,S9RichCert.Row32Cell73.paid pe⟩,
+  ⟨74,S9RichCert.Row32Cell74.paid pe⟩,
+  ⟨75,S9RichCert.Row32Cell75.paid pe⟩,
+  ⟨76,S9RichCert.Row32Cell76.paid pe⟩,
+  ⟨77,S9RichCert.Row32Cell77.paid pe⟩,
+  ⟨78,S9RichCert.Row32Cell78.paid pe⟩,
+  ⟨79,S9RichCert.Row32Cell79.paid pe⟩,
+  ⟨80,S9RichCert.Row32Cell80.paid pe⟩,
+  ⟨81,S9RichCert.Row32Cell81.paid pe⟩,
+  ⟨82,S9RichCert.Row32Cell82.paid pe⟩,
+  ⟨83,S9RichCert.Row32Cell83.paid pe⟩,
+  ⟨84,S9RichCert.Row32Cell84.paid pe⟩,
+  ⟨85,S9RichCert.Row32Cell85.paid pe⟩,
+  ⟨86,S9RichCert.Row32Cell86.paid pe⟩,
+  ⟨87,S9RichCert.Row32Cell87.paid pe⟩,
+  ⟨88,S9RichCert.Row32Cell88.paid pe⟩,
+  ⟨89,S9RichCert.Row32Cell89.paid pe⟩,
+  ⟨90,S9RichCert.Row32Cell90.paid pe⟩,
+  ⟨91,S9RichCert.Row32Cell91.paid pe⟩,
+  ⟨92,S9RichCert.Row32Cell92.paid pe⟩,
+  ⟨93,S9RichCert.Row32Cell93.paid pe⟩,
+  ⟨94,S9RichCert.Row32Cell94.paid pe⟩,
+  ⟨95,S9RichCert.Row32Cell95.paid pe⟩,
+  ⟨96,S9RichCert.Row32Cell96.paid pe⟩,
+  ⟨97,S9RichCert.Row32Cell97.paid pe⟩,
+  ⟨98,S9RichCert.Row32Cell98.paid pe⟩,
+  ⟨99,S9RichCert.Row32Cell99.paid pe⟩,
+  ⟨100,S9RichCert.Row32Cell100.paid pe⟩,
+  ⟨101,S9RichCert.Row32Cell101.paid pe⟩,
+  ⟨102,S9RichCert.Row32Cell102.paid pe⟩,
+  ⟨103,S9RichCert.Row32Cell103.paid pe⟩,
+  ⟨104,S9RichCert.Row32Cell104.paid pe⟩,
+  ⟨105,S9RichCert.Row32Cell105.paid pe⟩,
+  ⟨106,S9RichCert.Row32Cell106.paid pe⟩,
+  ⟨107,S9RichCert.Row32Cell107.paid pe⟩,
+  ⟨108,S9RichCert.Row32Cell108.paid pe⟩,
+  ⟨109,S9RichCert.Row32Cell109.paid pe⟩,
+  ⟨110,S9RichCert.Row32Cell110.paid pe⟩,
+  ⟨111,S9RichCert.Row32Cell111.paid pe⟩,
+  ⟨112,S9RichCert.Row32Cell112.paid pe⟩,
+  ⟨113,S9RichCert.Row32Cell113.paid pe⟩,
+  ⟨114,S9RichCert.Row32Cell114.paid pe⟩,
+  ⟨115,S9RichCert.Row32Cell115.paid pe⟩,
+  ⟨116,S9RichCert.Row32Cell116.paid pe⟩,
+  ⟨117,S9RichCert.Row32Cell117.paid pe⟩,
+  ⟨118,S9RichCert.Row32Cell118.paid pe⟩,
+  ⟨119,S9RichCert.Row32Cell119.paid pe⟩,
+  ⟨120,S9RichCert.Row32Cell120.paid pe⟩,
+  ⟨121,S9RichCert.Row32Cell121.paid pe⟩,
+  ⟨122,S9RichCert.Row32Cell122.paid pe⟩,
+  ⟨123,S9RichCert.Row32Cell123.paid pe⟩,
+  ⟨124,S9RichCert.Row32Cell124.paid pe⟩,
+  ⟨125,S9RichCert.Row32Cell125.paid pe⟩,
+  ⟨126,S9RichCert.Row32Cell126.paid pe⟩,
+  ⟨127,S9RichCert.Row32Cell127.paid pe⟩,
+  ⟨128,S9RichCert.Row32Cell128.paid pe⟩,
+  ⟨129,S9RichCert.Row32Cell129.paid pe⟩,
+  ⟨130,S9RichCert.Row32Cell130.paid pe⟩,
+  ⟨131,S9RichCert.Row32Cell131.paid pe⟩,
+  ⟨132,S9RichCert.Row32Cell132.paid pe⟩,
+  ⟨133,S9RichCert.Row32Cell133.paid pe⟩,
+  ⟨134,S9RichCert.Row32Cell134.paid pe⟩,
+  ⟨135,S9RichCert.Row32Cell135.paid pe⟩,
+  ⟨136,S9RichCert.Row32Cell136.paid pe⟩,
+  ⟨137,S9RichCert.Row32Cell137.paid pe⟩,
+  ⟨138,S9RichCert.Row32Cell138.paid pe⟩,
+  ⟨139,S9RichCert.Row32Cell139.paid pe⟩,
+  ⟨140,S9RichCert.Row32Cell140.paid pe⟩,
+  ⟨141,S9RichCert.Row32Cell141.paid pe⟩,
+  ⟨142,S9RichCert.Row32Cell142.paid pe⟩,
+  ⟨143,S9RichCert.Row32Cell143.paid pe⟩,
+  ⟨144,S9RichCert.Row32Cell144.paid pe⟩,
+  ⟨145,S9RichCert.Row32Cell145.paid pe⟩,
+  ⟨146,S9RichCert.Row32Cell146.paid pe⟩,
+  ⟨147,S9RichCert.Row32Cell147.paid pe⟩,
+  ⟨148,S9RichCert.Row32Cell148.paid pe⟩,
+  ⟨149,S9RichCert.Row32Cell149.paid pe⟩,
+  ⟨150,S9RichCert.Row32Cell150.paid pe⟩,
+  ⟨151,S9RichCert.Row32Cell151.paid pe⟩]
+theorem prefix_covers (pe : LegendreInputs.PrimeEstimates) : (wholePrefix pe).map Entry.j = List.range 152 := by rfl
+theorem good (pe : LegendreInputs.PrimeEstimates) : Extension.RowGoal 31 := by
+  apply from_prefix pe
+  intro j hj
+  have hm : j ∈ (wholePrefix pe).map Entry.j := by rw [prefix_covers]; exact List.mem_range.mpr hj
+  obtain ⟨e,_,eq⟩ := List.mem_map.mp hm
+  exact eq ▸ e.paid
+#print axioms good
+end S9FrozenTable.Row32

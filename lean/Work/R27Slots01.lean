@@ -1,0 +1,147 @@
+import R27Core
+import R27Legacy
+import S9High.AbelGroup27_019
+import S9High.AbelGroup27_020
+import S9High.AbelGroup27_021
+import S9High.AbelGroup27_022
+import S9High.Higher27Part000
+import S9High.Higher27Part001
+import S9High.Higher27Part002
+import S9High.Higher27Part003
+import S9High.Higher27Part004
+import S9High.Higher27Part005
+import S9High.Higher27Part006
+import S9High.Higher27Part007
+import S9High.Higher27Part008
+import S9High.Higher27Part009
+import S9High.Higher27Part010
+import S9High.Higher27Part011
+import Linear27
+namespace ClearedRow27
+open LegendreP2 LegendreP2.Skeleton LegendreP2.Proofs
+set_option maxRecDepth 150000
+set_option maxHeartbeats 0
+set_option Elab.async false
+def tableR27Slots01 : List Entry := [
+  ⟨120,liftOld 120 (S9AbelCert.Row27Cell120.paid) (by decide +kernel)⟩,
+  ⟨121,liftOld 121 (S9AbelCert.Row27Cell121.paid) (by decide +kernel)⟩,
+  ⟨122,liftOld 122 (S9AbelCert.Row27Cell122.paid) (by decide +kernel)⟩,
+  ⟨123,liftOld 123 (S9AbelCert.Row27Cell123.paid) (by decide +kernel)⟩,
+  ⟨124,liftOld 124 (S9AbelCert.Row27Cell124.paid) (by decide +kernel)⟩,
+  ⟨125,liftOld 125 (S9AbelCert.Row27Cell125.paid) (by decide +kernel)⟩,
+  ⟨126,liftOld 126 (S9AbelCert.Row27Cell126.paid) (by decide +kernel)⟩,
+  ⟨127,liftOld 127 (S9AbelCert.Row27Cell127.paid) (by decide +kernel)⟩,
+  ⟨128,liftOld 128 (S9AbelCert.Row27Cell128.paid) (by decide +kernel)⟩,
+  ⟨129,liftOld 129 (S9AbelCert.Row27Cell129.paid) (by decide +kernel)⟩,
+  ⟨130,liftOld 130 (S9AbelCert.Row27Cell130.paid) (by decide +kernel)⟩,
+  ⟨131,liftOld 131 (S9AbelCert.Row27Cell131.paid) (by decide +kernel)⟩,
+  ⟨132,liftOld 132 (S9AbelCert.Row27Cell132.paid) (by decide +kernel)⟩,
+  ⟨133,liftOld 133 (S9AbelCert.Row27Cell133.paid) (by decide +kernel)⟩,
+  ⟨134,liftOld 134 (S9AbelCert.Row27Cell134.paid) (by decide +kernel)⟩,
+  ⟨135,liftOld 135 (S9AbelCert.Row27Cell135.paid) (by decide +kernel)⟩,
+  ⟨136,liftOld 136 (S9AbelCert.Row27Cell136.paid) (by decide +kernel)⟩,
+  ⟨137,liftOld 137 (S9AbelCert.Row27Cell137.paid) (by decide +kernel)⟩,
+  ⟨138,liftOld 138 (S9AbelCert.Row27Cell138.paid) (by decide +kernel)⟩,
+  ⟨139,liftOld 139 (S9AbelCert.Row27Cell139.paid) (by decide +kernel)⟩,
+  ⟨140,liftOld 140 (S9Higher.Row27.paid140) (by decide +kernel)⟩,
+  ⟨141,liftOld 141 (S9Higher.Row27.paid141) (by decide +kernel)⟩,
+  ⟨142,liftOld 142 (S9Higher.Row27.paid142) (by decide +kernel)⟩,
+  ⟨143,liftOld 143 (S9Higher.Row27.paid143) (by decide +kernel)⟩,
+  ⟨144,liftOld 144 (S9Higher.Row27.paid144) (by decide +kernel)⟩,
+  ⟨145,liftOld 145 (S9Higher.Row27.paid145) (by decide +kernel)⟩,
+  ⟨146,liftOld 146 (S9Higher.Row27.paid146) (by decide +kernel)⟩,
+  ⟨147,liftOld 147 (S9Higher.Row27.paid147) (by decide +kernel)⟩,
+  ⟨148,liftOld 148 (S9Higher.Row27.paid148) (by decide +kernel)⟩,
+  ⟨149,liftOld 149 (S9Higher.Row27.paid149) (by decide +kernel)⟩,
+  ⟨150,liftOld 150 (S9Higher.Row27.paid150) (by decide +kernel)⟩,
+  ⟨151,liftOld 151 (S9Higher.Row27.paid151) (by decide +kernel)⟩,
+  ⟨152,liftOld 152 (S9Higher.Row27.paid152) (by decide +kernel)⟩,
+  ⟨153,liftOld 153 (S9Higher.Row27.paid153) (by decide +kernel)⟩,
+  ⟨154,liftOld 154 (S9Higher.Row27.paid154) (by decide +kernel)⟩,
+  ⟨155,liftOld 155 (S9Higher.Row27.paid155) (by decide +kernel)⟩,
+  ⟨156,liftOld 156 (S9Higher.Row27.paid156) (by decide +kernel)⟩,
+  ⟨157,liftOld 157 (S9Higher.Row27.paid157) (by decide +kernel)⟩,
+  ⟨158,liftOld 158 (S9Higher.Row27.paid158) (by decide +kernel)⟩,
+  ⟨159,liftOld 159 (S9Higher.Row27.paid159) (by decide +kernel)⟩,
+  ⟨160,liftOld 160 (S9Higher.Row27.paid160) (by decide +kernel)⟩,
+  ⟨161,liftOld 161 (S9Higher.Row27.paid161) (by decide +kernel)⟩,
+  ⟨162,liftOld 162 (S9Higher.Row27.paid162) (by decide +kernel)⟩,
+  ⟨163,liftOld 163 (S9Higher.Row27.paid163) (by decide +kernel)⟩,
+  ⟨164,liftOld 164 (S9Higher.Row27.paid164) (by decide +kernel)⟩,
+  ⟨165,liftOld 165 (S9Higher.Row27.paid165) (by decide +kernel)⟩,
+  ⟨166,liftOld 166 (S9Higher.Row27.paid166) (by decide +kernel)⟩,
+  ⟨167,liftOld 167 (S9Higher.Row27.paid167) (by decide +kernel)⟩,
+  ⟨168,liftOld 168 (S9Higher.Row27.paid168) (by decide +kernel)⟩,
+  ⟨169,liftOld 169 (S9Higher.Row27.paid169) (by decide +kernel)⟩,
+  ⟨170,liftOld 170 (S9Higher.Row27.paid170) (by decide +kernel)⟩,
+  ⟨171,liftOld 171 (S9Higher.Row27.paid171) (by decide +kernel)⟩,
+  ⟨172,liftOld 172 (S9Higher.Row27.paid172) (by decide +kernel)⟩,
+  ⟨173,liftOld 173 (S9Higher.Row27.paid173) (by decide +kernel)⟩,
+  ⟨174,liftOld 174 (S9Higher.Row27.paid174) (by decide +kernel)⟩,
+  ⟨175,liftOld 175 (S9Higher.Row27.paid175) (by decide +kernel)⟩,
+  ⟨176,liftOld 176 (S9Higher.Row27.paid176) (by decide +kernel)⟩,
+  ⟨177,liftOld 177 (S9Higher.Row27.paid177) (by decide +kernel)⟩,
+  ⟨178,liftOld 178 (S9Higher.Row27.paid178) (by decide +kernel)⟩,
+  ⟨179,liftOld 179 (S9Higher.Row27.paid179) (by decide +kernel)⟩,
+  ⟨180,liftOld 180 (S9Higher.Row27.paid180) (by decide +kernel)⟩,
+  ⟨181,liftOld 181 (S9Higher.Row27.paid181) (by decide +kernel)⟩,
+  ⟨182,liftOld 182 (S9Higher.Row27.paid182) (by decide +kernel)⟩,
+  ⟨183,liftOld 183 (S9Higher.Row27.paid183) (by decide +kernel)⟩,
+  ⟨184,liftOld 184 (S9Higher.Row27.paid184) (by decide +kernel)⟩,
+  ⟨185,liftOld 185 (S9Higher.Row27.paid185) (by decide +kernel)⟩,
+  ⟨186,liftOld 186 (S9Higher.Row27.paid186) (by decide +kernel)⟩,
+  ⟨187,liftOld 187 (S9Higher.Row27.paid187) (by decide +kernel)⟩,
+  ⟨188,liftOld 188 (S9Higher.Row27.paid188) (by decide +kernel)⟩,
+  ⟨189,liftOld 189 (S9Higher.Row27.paid189) (by decide +kernel)⟩,
+  ⟨190,liftOld 190 (S9Higher.Row27.paid190) (by decide +kernel)⟩,
+  ⟨191,liftOld 191 (S9Higher.Row27.paid191) (by decide +kernel)⟩,
+  ⟨192,liftOld 192 (S9Higher.Row27.paid192) (by decide +kernel)⟩,
+  ⟨193,liftOld 193 (S9Higher.Row27.paid193) (by decide +kernel)⟩,
+  ⟨194,liftOld 194 (S9Higher.Row27.paid194) (by decide +kernel)⟩,
+  ⟨195,liftOld 195 (S9Higher.Row27.paid195) (by decide +kernel)⟩,
+  ⟨196,liftOld 196 (S9Higher.Row27.paid196) (by decide +kernel)⟩,
+  ⟨197,liftOld 197 (S9Higher.Row27.paid197) (by decide +kernel)⟩,
+  ⟨198,liftOld 198 (S9Higher.Row27.paid198) (by decide +kernel)⟩,
+  ⟨199,liftOld 199 (S9Higher.Row27.paid199) (by decide +kernel)⟩,
+  ⟨200,liftOld 200 (S9Pairs.LinearRow27.paid200) (by decide +kernel)⟩,
+  ⟨201,liftOld 201 (S9Pairs.LinearRow27.paid201) (by decide +kernel)⟩,
+  ⟨202,liftOld 202 (S9Higher.Row27.paid202) (by decide +kernel)⟩,
+  ⟨203,liftOld 203 (S9Higher.Row27.paid203) (by decide +kernel)⟩,
+  ⟨204,liftOld 204 (S9Higher.Row27.paid204) (by decide +kernel)⟩,
+  ⟨205,liftOld 205 (S9Higher.Row27.paid205) (by decide +kernel)⟩,
+  ⟨206,liftOld 206 (S9Higher.Row27.paid206) (by decide +kernel)⟩,
+  ⟨207,liftOld 207 (S9Higher.Row27.paid207) (by decide +kernel)⟩,
+  ⟨208,liftOld 208 (S9Pairs.LinearRow27.paid208) (by decide +kernel)⟩,
+  ⟨209,liftOld 209 (S9Pairs.LinearRow27.paid209) (by decide +kernel)⟩,
+  ⟨210,liftOld 210 (S9Higher.Row27.paid210) (by decide +kernel)⟩,
+  ⟨211,liftOld 211 (S9Higher.Row27.paid211) (by decide +kernel)⟩,
+  ⟨212,liftOld 212 (S9Higher.Row27.paid212) (by decide +kernel)⟩,
+  ⟨213,liftOld 213 (S9Higher.Row27.paid213) (by decide +kernel)⟩,
+  ⟨214,liftOld 214 (S9Higher.Row27.paid214) (by decide +kernel)⟩,
+  ⟨215,liftOld 215 (S9Higher.Row27.paid215) (by decide +kernel)⟩,
+  ⟨216,liftOld 216 (S9Pairs.LinearRow27.paid216) (by decide +kernel)⟩,
+  ⟨217,liftOld 217 (S9Pairs.LinearRow27.paid217) (by decide +kernel)⟩,
+  ⟨218,liftOld 218 (S9Higher.Row27.paid218) (by decide +kernel)⟩,
+  ⟨219,liftOld 219 (S9Higher.Row27.paid219) (by decide +kernel)⟩,
+  ⟨220,liftOld 220 (S9Higher.Row27.paid220) (by decide +kernel)⟩,
+  ⟨221,liftOld 221 (S9Higher.Row27.paid221) (by decide +kernel)⟩,
+  ⟨222,liftOld 222 (S9Higher.Row27.paid222) (by decide +kernel)⟩,
+  ⟨223,liftOld 223 (S9Higher.Row27.paid223) (by decide +kernel)⟩,
+  ⟨224,liftOld 224 (S9Pairs.LinearRow27.paid224) (by decide +kernel)⟩,
+  ⟨225,liftOld 225 (S9Higher.Row27.paid225) (by decide +kernel)⟩,
+  ⟨226,liftOld 226 (S9Higher.Row27.paid226) (by decide +kernel)⟩,
+  ⟨227,liftOld 227 (S9Higher.Row27.paid227) (by decide +kernel)⟩,
+  ⟨228,liftOld 228 (S9Higher.Row27.paid228) (by decide +kernel)⟩,
+  ⟨229,liftOld 229 (S9Higher.Row27.paid229) (by decide +kernel)⟩,
+  ⟨230,liftOld 230 (S9Higher.Row27.paid230) (by decide +kernel)⟩,
+  ⟨231,liftOld 231 (S9Higher.Row27.paid231) (by decide +kernel)⟩,
+  ⟨232,liftOld 232 (S9Pairs.LinearRow27.paid232) (by decide +kernel)⟩,
+  ⟨233,liftOld 233 (S9Pairs.LinearRow27.paid233) (by decide +kernel)⟩,
+  ⟨234,liftOld 234 (S9Higher.Row27.paid234) (by decide +kernel)⟩,
+  ⟨235,liftOld 235 (S9Higher.Row27.paid235) (by decide +kernel)⟩,
+  ⟨236,liftOld 236 (S9Higher.Row27.paid236) (by decide +kernel)⟩,
+  ⟨237,liftOld 237 (S9Higher.Row27.paid237) (by decide +kernel)⟩,
+  ⟨238,liftOld 238 (S9Higher.Row27.paid238) (by decide +kernel)⟩,
+  ⟨239,liftOld 239 (S9Pairs.LinearRow27.paid239) (by decide +kernel)⟩]
+#print axioms tableR27Slots01
+end ClearedRow27

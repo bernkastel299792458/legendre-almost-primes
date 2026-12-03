@@ -1,0 +1,2 @@
+import SmoothPrices.S8Mid184B31Wheel4
+#print axioms ClosedCusp.Mid184Direct1852To2302.paid2010

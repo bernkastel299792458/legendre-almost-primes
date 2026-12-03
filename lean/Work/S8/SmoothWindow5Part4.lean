@@ -1,0 +1,59 @@
+import S8.SmoothOriginal
+namespace ClosedCusp.SmoothWindow5Part4
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final G28 H28 S8SmoothMoments
+set_option maxHeartbeats 0
+set_option maxRecDepth 300000
+set_option Elab.async false
+noncomputable def t4_0 : Tile := ⟨⟨537,551,13/25,Q4.job05_4.block.lo,Q4.job05_4.block.hi,(192017560333333333333333665361/240622720000000000000000416000),oddAmplitude (Q4.k1Row 5) Q4.job05_4.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check4_0 : tileCheck (Q4.k1Row 5) Q4.job05_4 (192017560333333333333333665361/240622720000000000000000416000) (375097171666666666666667314787/1924981760000000000000003328000) t4_0 160=true := by decide +kernel
+noncomputable def t4_1 : Tile := ⟨⟨551,565,13/25,Q4.job05_4.block.lo,Q4.job05_4.block.hi,(192017560333333333333333665361/240622720000000000000000416000),oddAmplitude (Q4.k1Row 5) Q4.job05_4.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check4_1 : tileCheck (Q4.k1Row 5) Q4.job05_4 (192017560333333333333333665361/240622720000000000000000416000) (375097171666666666666667314787/1924981760000000000000003328000) t4_1 160=true := by decide +kernel
+theorem paid4 (pe : LegendreInputs.PrimeEstimates) : OscillationJob (Q4.k1Row 5) Q4.job05_4 := by
+  apply SmoothOriginal.frozen pe 5 (by decide) Q4.job05_4 (192017560333333333333333665361/240622720000000000000000416000) (375097171666666666666667314787/1924981760000000000000003328000) 565 [t4_0, t4_1] 160 rfl (by decide +kernel)
+  intro s hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | hs
+  · exact check4_0
+  subst s
+  exact check4_1
+#print axioms paid4
+noncomputable def t5_0 : Tile := ⟨⟨537,551,13/25,Q4.job05_5.block.lo,Q4.job05_5.block.hi,(769133687666666666666667996719/962490880000000000000001664000),oddAmplitude (Q4.k1Row 5) Q4.job05_5.block.lo,2,true,0,0,0⟩,false⟩
+private theorem check5_0 : tileCheck (Q4.k1Row 5) Q4.job05_5 (769133687666666666666667996719/962490880000000000000001664000) (47216951666666666666666748239/240622720000000000000000416000) t5_0 160=true := by decide +kernel
+noncomputable def t5_1 : Tile := ⟨⟨551,565,13/25,Q4.job05_5.block.lo,Q4.job05_5.block.hi,(769133687666666666666667996719/962490880000000000000001664000),oddAmplitude (Q4.k1Row 5) Q4.job05_5.block.lo,2,true,0,0,0⟩,false⟩
+private theorem check5_1 : tileCheck (Q4.k1Row 5) Q4.job05_5 (769133687666666666666667996719/962490880000000000000001664000) (47216951666666666666666748239/240622720000000000000000416000) t5_1 160=true := by decide +kernel
+theorem paid5 (pe : LegendreInputs.PrimeEstimates) : OscillationJob (Q4.k1Row 5) Q4.job05_5 := by
+  apply SmoothOriginal.frozen pe 5 (by decide) Q4.job05_5 (769133687666666666666667996719/962490880000000000000001664000) (47216951666666666666666748239/240622720000000000000000416000) 565 [t5_0, t5_1] 160 rfl (by decide +kernel)
+  intro s hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | hs
+  · exact check5_0
+  subst s
+  exact check5_1
+#print axioms paid5
+noncomputable def t6_0 : Tile := ⟨⟨537,551,13/25,Q4.job05_6.block.lo,Q4.job05_6.block.hi,(1535628933666666666666669322313/1924981760000000000000003328000),oddAmplitude (Q4.k1Row 5) Q4.job05_6.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check6_0 : tileCheck (Q4.k1Row 5) Q4.job05_6 (1535628933666666666666669322313/1924981760000000000000003328000) (191506248333333333333333664081/962490880000000000000001664000) t6_0 160=true := by decide +kernel
+noncomputable def t6_1 : Tile := ⟨⟨551,565,13/25,Q4.job05_6.block.lo,Q4.job05_6.block.hi,(1535628933666666666666669322313/1924981760000000000000003328000),oddAmplitude (Q4.k1Row 5) Q4.job05_6.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check6_1 : tileCheck (Q4.k1Row 5) Q4.job05_6 (1535628933666666666666669322313/1924981760000000000000003328000) (191506248333333333333333664081/962490880000000000000001664000) t6_1 160=true := by decide +kernel
+theorem paid6 (pe : LegendreInputs.PrimeEstimates) : OscillationJob (Q4.k1Row 5) Q4.job05_6 := by
+  apply SmoothOriginal.frozen pe 5 (by decide) Q4.job05_6 (1535628933666666666666669322313/1924981760000000000000003328000) (191506248333333333333333664081/962490880000000000000001664000) 565 [t6_0, t6_1] 160 rfl (by decide +kernel)
+  intro s hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | hs
+  · exact check6_0
+  subst s
+  exact check6_1
+#print axioms paid6
+noncomputable def t7_0 : Tile := ⟨⟨537,551,13/25,Q4.job05_7.block.lo,Q4.job05_7.block.hi,(9826862128205128205128222123/12339626666666666666666688000),oddAmplitude (Q4.k1Row 5) Q4.job05_7.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check7_0 : tileCheck (Q4.k1Row 5) Q4.job05_7 (9826862128205128205128222123/12339626666666666666666688000) (385650938333333333333333999287/1924981760000000000000003328000) t7_0 160=true := by decide +kernel
+noncomputable def t7_1 : Tile := ⟨⟨551,565,13/25,Q4.job05_7.block.lo,Q4.job05_7.block.hi,(9826862128205128205128222123/12339626666666666666666688000),oddAmplitude (Q4.k1Row 5) Q4.job05_7.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check7_1 : tileCheck (Q4.k1Row 5) Q4.job05_7 (9826862128205128205128222123/12339626666666666666666688000) (385650938333333333333333999287/1924981760000000000000003328000) t7_1 160=true := by decide +kernel
+theorem paid7 (pe : LegendreInputs.PrimeEstimates) : OscillationJob (Q4.k1Row 5) Q4.job05_7 := by
+  apply SmoothOriginal.frozen pe 5 (by decide) Q4.job05_7 (9826862128205128205128222123/12339626666666666666666688000) (385650938333333333333333999287/1924981760000000000000003328000) 565 [t7_0, t7_1] 160 rfl (by decide +kernel)
+  intro s hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | hs
+  · exact check7_0
+  subst s
+  exact check7_1
+#print axioms paid7
+end ClosedCusp.SmoothWindow5Part4

@@ -6,11 +6,20 @@ Lean 4 + Mathlib development towards
 theorem main (h : Dusart56) : LegendreAlmostPrime
 ```
 
-**This formalization is not complete.** What compiles today is
-`LegendreP2.Assembly.main_modulo (h : LegendreInputs.Dusart56) (rest : Remaining) : LegendreAlmostPrime`,
-where `Remaining` lists 22 numerical-certificate fields that are not yet proved in the assembly.
-The exact statements, the field list, the axiom audit and the state of each acceptance criterion are in
-[`../docs/LEAN_STATUS.md`](../docs/LEAN_STATUS.md).
+**This formalization is not complete.** The current entry point is
+`LegendreP2/Final/Merged.lean`:
+
+```lean
+theorem main (h : LegendreInputs.Dusart56)
+    (gap161to184 : Paid 161 184) (gap190to198 : Paid 190 198) (gap200to230 : Paid 200 230)
+    (gap232to254 : Paid 232 254) (gap258to265 : Paid 258 265) : LegendreAlmostPrime
+```
+
+`Paid a b` (an abbreviation of `ConsecutiveSquares.WindowUnion.Paid`) says that every `n ≥ 1` with
+`a ≤ log(n²) ≤ b` has an integer with at most two prime factors in `(n², (n+1)²)`. The five `gap…`
+hypotheses are the windows of stage S8 not yet proved; everything else is. Axioms:
+`[propext, Classical.choice, Quot.sound]`. See [`../docs/LEAN_STATUS.md`](../docs/LEAN_STATUS.md) §0.
+The earlier reduction `LegendreP2.Assembly.main_modulo` and the rest of that document are kept for the record.
 
 ## Toolchain
 
@@ -21,6 +30,24 @@ The exact statements, the field list, the axiom audit and the state of each acce
 ## Build
 
 This directory contains sources only (no `.lake`).
+
+**Current entry point.** `LegendreP2.Final.Merged` imports the generated finite-range tables
+`LegendreP2/Finite2/` (1,162 modules, about 425 MB of source), which are too large for the repository.
+Download `LegendreP2-Finite2-src.tar.gz` from the GitHub release of 2026-12-03 and unpack it in this directory
+(it creates `LegendreP2/Finite2/`). Then
+
+```sh
+lake exe cache get
+LEAN_NUM_THREADS=4 lake build LegendreP2.Final.Merged
+```
+
+A full build from scratch took about 10 hours on a 32-core machine with 96 GB of memory; several modules
+need 10–13 GB each, so limit parallelism (Lake has no `-j`; use `LEAN_NUM_THREADS`). On Windows, too many
+concurrent processes can fail to start (exit code 0xC0000142); re-running `lake build` resumes.
+The window proofs are in `Work/` (library `P2Work` in `lakefile.toml`); their module names are flat
+(e.g. `S8Through161`, `SmoothPrices.S8Unconditional290`).
+
+**Older targets** (the reduction `main_modulo` of 2026-11-30):
 
 ```sh
 lake exe cache get                                  # prebuilt Mathlib for the pinned revision

@@ -1,0 +1,238 @@
+import PairAll
+import S9High.Abel27Cell55
+import S9High.AbelGroup27_000
+import S9High.AbelGroup27_001
+import S9High.AbelGroup27_002
+import S9High.AbelGroup27_003
+import S9High.AbelGroup27_004
+import S9High.AbelGroup27_005
+import S9High.AbelGroup27_006
+import S9High.AbelGroup27_007
+import S9High.AbelGroup27_008
+import S9High.AbelGroup27_009
+import S9High.AbelGroup27_010
+import S9High.AbelGroup27_011
+import S9High.AbelGroup27_012
+import S9High.AbelGroup27_013
+import S9High.AbelGroup28_000
+import S9High.AbelGroup28_001
+import S9High.AbelGroup28_002
+import S9High.AbelGroup28_003
+import S9High.AbelGroup28_004
+import S9High.AbelGroup28_005
+import S9High.AbelGroup28_006
+import S9High.AbelGroup28_007
+import S9High.AbelGroup28_008
+import S9High.AbelGroup28_009
+import S9High.AbelGroup28_010
+import S9High.AbelGroup28_011
+import S9High.AbelGroup28_012
+import S9High.AbelGroup28_013
+import S9High.AbelGroup28_014
+import S9High.AbelGroup30_000
+import S9High.AbelGroup30_001
+import S9High.AbelGroup30_002
+namespace S9AbelCert
+open LegendreP2.Proofs.H25
+def entries : List S9Pairs.All.Entry := [
+  ⟨26, 2, Row27Cell2.paid⟩,
+  ⟨26, 3, Row27Cell3.paid⟩,
+  ⟨26, 6, Row27Cell6.paid⟩,
+  ⟨26, 7, Row27Cell7.paid⟩,
+  ⟨26, 8, Row27Cell8.paid⟩,
+  ⟨26, 9, Row27Cell9.paid⟩,
+  ⟨26, 10, Row27Cell10.paid⟩,
+  ⟨26, 12, Row27Cell12.paid⟩,
+  ⟨26, 13, Row27Cell13.paid⟩,
+  ⟨26, 14, Row27Cell14.paid⟩,
+  ⟨26, 15, Row27Cell15.paid⟩,
+  ⟨26, 16, Row27Cell16.paid⟩,
+  ⟨26, 17, Row27Cell17.paid⟩,
+  ⟨26, 18, Row27Cell18.paid⟩,
+  ⟨26, 19, Row27Cell19.paid⟩,
+  ⟨26, 20, Row27Cell20.paid⟩,
+  ⟨26, 21, Row27Cell21.paid⟩,
+  ⟨26, 22, Row27Cell22.paid⟩,
+  ⟨26, 23, Row27Cell23.paid⟩,
+  ⟨26, 24, Row27Cell24.paid⟩,
+  ⟨26, 25, Row27Cell25.paid⟩,
+  ⟨26, 26, Row27Cell26.paid⟩,
+  ⟨26, 27, Row27Cell27.paid⟩,
+  ⟨26, 28, Row27Cell28.paid⟩,
+  ⟨26, 29, Row27Cell29.paid⟩,
+  ⟨26, 30, Row27Cell30.paid⟩,
+  ⟨26, 31, Row27Cell31.paid⟩,
+  ⟨26, 32, Row27Cell32.paid⟩,
+  ⟨26, 33, Row27Cell33.paid⟩,
+  ⟨26, 34, Row27Cell34.paid⟩,
+  ⟨26, 35, Row27Cell35.paid⟩,
+  ⟨26, 36, Row27Cell36.paid⟩,
+  ⟨26, 37, Row27Cell37.paid⟩,
+  ⟨26, 38, Row27Cell38.paid⟩,
+  ⟨26, 39, Row27Cell39.paid⟩,
+  ⟨26, 40, Row27Cell40.paid⟩,
+  ⟨26, 41, Row27Cell41.paid⟩,
+  ⟨26, 42, Row27Cell42.paid⟩,
+  ⟨26, 43, Row27Cell43.paid⟩,
+  ⟨26, 44, Row27Cell44.paid⟩,
+  ⟨26, 45, Row27Cell45.paid⟩,
+  ⟨26, 46, Row27Cell46.paid⟩,
+  ⟨26, 47, Row27Cell47.paid⟩,
+  ⟨26, 48, Row27Cell48.paid⟩,
+  ⟨26, 49, Row27Cell49.paid⟩,
+  ⟨26, 50, Row27Cell50.paid⟩,
+  ⟨26, 51, Row27Cell51.paid⟩,
+  ⟨26, 52, Row27Cell52.paid⟩,
+  ⟨26, 53, Row27Cell53.paid⟩,
+  ⟨26, 54, Row27Cell54.paid⟩,
+  ⟨26, 55, Row27Cell55.paid⟩,
+  ⟨26, 56, Row27Cell56.paid⟩,
+  ⟨26, 57, Row27Cell57.paid⟩,
+  ⟨26, 58, Row27Cell58.paid⟩,
+  ⟨26, 59, Row27Cell59.paid⟩,
+  ⟨26, 60, Row27Cell60.paid⟩,
+  ⟨26, 61, Row27Cell61.paid⟩,
+  ⟨26, 62, Row27Cell62.paid⟩,
+  ⟨26, 63, Row27Cell63.paid⟩,
+  ⟨26, 64, Row27Cell64.paid⟩,
+  ⟨26, 65, Row27Cell65.paid⟩,
+  ⟨26, 66, Row27Cell66.paid⟩,
+  ⟨26, 67, Row27Cell67.paid⟩,
+  ⟨26, 68, Row27Cell68.paid⟩,
+  ⟨26, 69, Row27Cell69.paid⟩,
+  ⟨26, 70, Row27Cell70.paid⟩,
+  ⟨26, 71, Row27Cell71.paid⟩,
+  ⟨26, 72, Row27Cell72.paid⟩,
+  ⟨26, 73, Row27Cell73.paid⟩,
+  ⟨26, 74, Row27Cell74.paid⟩,
+  ⟨26, 75, Row27Cell75.paid⟩,
+  ⟨26, 76, Row27Cell76.paid⟩,
+  ⟨26, 77, Row27Cell77.paid⟩,
+  ⟨26, 78, Row27Cell78.paid⟩,
+  ⟨26, 79, Row27Cell79.paid⟩,
+  ⟨26, 80, Row27Cell80.paid⟩,
+  ⟨26, 81, Row27Cell81.paid⟩,
+  ⟨26, 82, Row27Cell82.paid⟩,
+  ⟨26, 83, Row27Cell83.paid⟩,
+  ⟨26, 84, Row27Cell84.paid⟩,
+  ⟨26, 85, Row27Cell85.paid⟩,
+  ⟨26, 86, Row27Cell86.paid⟩,
+  ⟨26, 87, Row27Cell87.paid⟩,
+  ⟨26, 88, Row27Cell88.paid⟩,
+  ⟨26, 89, Row27Cell89.paid⟩,
+  ⟨27, 7, Row28Cell7.paid⟩,
+  ⟨27, 8, Row28Cell8.paid⟩,
+  ⟨27, 9, Row28Cell9.paid⟩,
+  ⟨27, 10, Row28Cell10.paid⟩,
+  ⟨27, 14, Row28Cell14.paid⟩,
+  ⟨27, 15, Row28Cell15.paid⟩,
+  ⟨27, 16, Row28Cell16.paid⟩,
+  ⟨27, 17, Row28Cell17.paid⟩,
+  ⟨27, 18, Row28Cell18.paid⟩,
+  ⟨27, 20, Row28Cell20.paid⟩,
+  ⟨27, 21, Row28Cell21.paid⟩,
+  ⟨27, 22, Row28Cell22.paid⟩,
+  ⟨27, 23, Row28Cell23.paid⟩,
+  ⟨27, 24, Row28Cell24.paid⟩,
+  ⟨27, 25, Row28Cell25.paid⟩,
+  ⟨27, 26, Row28Cell26.paid⟩,
+  ⟨27, 27, Row28Cell27.paid⟩,
+  ⟨27, 28, Row28Cell28.paid⟩,
+  ⟨27, 29, Row28Cell29.paid⟩,
+  ⟨27, 30, Row28Cell30.paid⟩,
+  ⟨27, 31, Row28Cell31.paid⟩,
+  ⟨27, 32, Row28Cell32.paid⟩,
+  ⟨27, 33, Row28Cell33.paid⟩,
+  ⟨27, 34, Row28Cell34.paid⟩,
+  ⟨27, 35, Row28Cell35.paid⟩,
+  ⟨27, 36, Row28Cell36.paid⟩,
+  ⟨27, 37, Row28Cell37.paid⟩,
+  ⟨27, 38, Row28Cell38.paid⟩,
+  ⟨27, 39, Row28Cell39.paid⟩,
+  ⟨27, 40, Row28Cell40.paid⟩,
+  ⟨27, 41, Row28Cell41.paid⟩,
+  ⟨27, 42, Row28Cell42.paid⟩,
+  ⟨27, 43, Row28Cell43.paid⟩,
+  ⟨27, 44, Row28Cell44.paid⟩,
+  ⟨27, 45, Row28Cell45.paid⟩,
+  ⟨27, 46, Row28Cell46.paid⟩,
+  ⟨27, 47, Row28Cell47.paid⟩,
+  ⟨27, 48, Row28Cell48.paid⟩,
+  ⟨27, 49, Row28Cell49.paid⟩,
+  ⟨27, 50, Row28Cell50.paid⟩,
+  ⟨27, 51, Row28Cell51.paid⟩,
+  ⟨27, 52, Row28Cell52.paid⟩,
+  ⟨27, 53, Row28Cell53.paid⟩,
+  ⟨27, 54, Row28Cell54.paid⟩,
+  ⟨27, 55, Row28Cell55.paid⟩,
+  ⟨27, 56, Row28Cell56.paid⟩,
+  ⟨27, 57, Row28Cell57.paid⟩,
+  ⟨27, 58, Row28Cell58.paid⟩,
+  ⟨27, 59, Row28Cell59.paid⟩,
+  ⟨27, 60, Row28Cell60.paid⟩,
+  ⟨27, 61, Row28Cell61.paid⟩,
+  ⟨27, 62, Row28Cell62.paid⟩,
+  ⟨27, 63, Row28Cell63.paid⟩,
+  ⟨27, 64, Row28Cell64.paid⟩,
+  ⟨27, 65, Row28Cell65.paid⟩,
+  ⟨27, 66, Row28Cell66.paid⟩,
+  ⟨27, 67, Row28Cell67.paid⟩,
+  ⟨27, 68, Row28Cell68.paid⟩,
+  ⟨27, 69, Row28Cell69.paid⟩,
+  ⟨27, 70, Row28Cell70.paid⟩,
+  ⟨27, 71, Row28Cell71.paid⟩,
+  ⟨27, 72, Row28Cell72.paid⟩,
+  ⟨27, 73, Row28Cell73.paid⟩,
+  ⟨27, 74, Row28Cell74.paid⟩,
+  ⟨27, 75, Row28Cell75.paid⟩,
+  ⟨27, 76, Row28Cell76.paid⟩,
+  ⟨27, 77, Row28Cell77.paid⟩,
+  ⟨27, 78, Row28Cell78.paid⟩,
+  ⟨27, 79, Row28Cell79.paid⟩,
+  ⟨27, 80, Row28Cell80.paid⟩,
+  ⟨27, 81, Row28Cell81.paid⟩,
+  ⟨27, 82, Row28Cell82.paid⟩,
+  ⟨27, 83, Row28Cell83.paid⟩,
+  ⟨27, 84, Row28Cell84.paid⟩,
+  ⟨27, 85, Row28Cell85.paid⟩,
+  ⟨27, 86, Row28Cell86.paid⟩,
+  ⟨27, 87, Row28Cell87.paid⟩,
+  ⟨27, 88, Row28Cell88.paid⟩,
+  ⟨27, 89, Row28Cell89.paid⟩,
+  ⟨27, 90, Row28Cell90.paid⟩,
+  ⟨27, 91, Row28Cell91.paid⟩,
+  ⟨27, 92, Row28Cell92.paid⟩,
+  ⟨27, 93, Row28Cell93.paid⟩,
+  ⟨27, 94, Row28Cell94.paid⟩,
+  ⟨27, 95, Row28Cell95.paid⟩,
+  ⟨27, 96, Row28Cell96.paid⟩,
+  ⟨27, 97, Row28Cell97.paid⟩,
+  ⟨27, 98, Row28Cell98.paid⟩,
+  ⟨27, 99, Row28Cell99.paid⟩,
+  ⟨27, 100, Row28Cell100.paid⟩,
+  ⟨29, 22, Row30Cell22.paid⟩,
+  ⟨29, 23, Row30Cell23.paid⟩,
+  ⟨29, 28, Row30Cell28.paid⟩,
+  ⟨29, 29, Row30Cell29.paid⟩,
+  ⟨29, 30, Row30Cell30.paid⟩,
+  ⟨29, 31, Row30Cell31.paid⟩,
+  ⟨29, 35, Row30Cell35.paid⟩,
+  ⟨29, 36, Row30Cell36.paid⟩,
+  ⟨29, 37, Row30Cell37.paid⟩,
+  ⟨29, 38, Row30Cell38.paid⟩,
+  ⟨29, 39, Row30Cell39.paid⟩,
+  ⟨29, 43, Row30Cell43.paid⟩,
+  ⟨29, 44, Row30Cell44.paid⟩,
+  ⟨29, 45, Row30Cell45.paid⟩,
+  ⟨29, 46, Row30Cell46.paid⟩,
+  ⟨29, 47, Row30Cell47.paid⟩,
+  ⟨29, 50, Row30Cell50.paid⟩,
+  ⟨29, 51, Row30Cell51.paid⟩]
+def batch (i : Fin 38) : PaidBatch i :=
+  PaidBatch.ofList (entries.filter (fun e => decide (e.i = i))) S9Pairs.All.Entry.j (by
+    intro e he
+    have eq : e.i = i := of_decide_eq_true (List.mem_filter.mp he).2
+    cases eq
+    exact e.certified)
+#print axioms batch
+end S9AbelCert

@@ -191,11 +191,11 @@ single-file packages by independent AI sessions. Their \emph{interpretation} ---
 printed bound the quantities in the written lemmas --- rests on the written proofs and on the
 correctness of more than twenty thousand lines of Python in the release directory (including
 exploratory scripts), neither of which has been checked by a human.
-\item A Lean~4 formalisation (with Mathlib) is \emph{incomplete}. The finite range and the
-general-purpose lemmas are proved in Lean; the main theorem is assembled as a statement
-\texttt{main\_modulo} which still takes as explicit arguments one published explicit estimate
-(Dusart's bound for $\sum_{p\le x}1/p$) and $22$ fields of numerical, slab-specific obligations
-(\S\ref{sec:lean}).
+\item A Lean~4 formalisation (with Mathlib) is \emph{incomplete}. As of 2026-12-03 Lean proves the
+theorem for every $n$ except those with $\log(n^2)$ in five windows of stage S8, namely $(161,184)$,
+$(190,198)$, $(200,230)$, $(232,254)$ and $(258,265)$, from one published explicit estimate (Dusart's
+bound for $\sum_{p\le x}1/p$) taken as a hypothesis; an independent second-kernel replay of this
+theorem has not been completed (\S\ref{sec:lean}).
 \item Several margins are small (the smallest is about $6.0\times10^{-5}$ in normalised units, on
 the slab $L\in[339,340]$). A single mis-stated lemma or a wrong rounding direction could invalidate
 the claim.
@@ -2077,7 +2077,27 @@ None of this replaces verification by experts.
 \section{Formalisation status}\label{sec:lean}
 %======================================================================
 
-In brief, there are three layers. (i) The logical structure of the proof --- the reduction of the
+\smallskip\noindent\emph{Update of 2026-12-03.} The current entry point is
+\file{release/lean/LegendreP2/Final/Merged.lean}:
+\begin{verbatim}
+theorem main (h : LegendreInputs.Dusart56)
+    (gap161to184 : Paid 161 184) (gap190to198 : Paid 190 198)
+    (gap200to230 : Paid 200 230) (gap232to254 : Paid 232 254)
+    (gap258to265 : Paid 258 265) : LegendreAlmostPrime
+\end{verbatim}
+where \texttt{Paid a b} states that every window $(n^2,(n+1)^2)$ with $n\ge1$ and
+$a\le\log(n^2)\le b$ contains an integer with $\Omega\le2$. Thus, writing $L=\log(n^2)$, the theorem is
+machine-checked for $L\le161$, $L\in[184,190]\cup[198,200]\cup[230,232]\cup[254,258]$ and $L\ge265$,
+conditional only on \texttt{Dusart56}; the five open windows lie in stage S8. The window proofs are
+stated for arbitrary explicit prime estimates and establish the statement directly; they do not replay
+the certificates of \S\ref{sec:stages} one by one, and for several ranges they use their own row tables.
+The theorem was built from source; its axioms are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}; none of the $938\,465$ constants of its proof refers to RH or to a library outside
+Mathlib. A second-kernel replay of its closure ($936\,763$ declarations) was started but not completed.
+For the covered ranges this supersedes layer (iii) below. The rest of this section describes the
+state of 2026-11-30 and is kept for the record.
+
+In brief, there were three layers. (i) The logical structure of the proof --- the reduction of the
 theorem to slab-specific numerical statements --- and all general lemmas are verified in Lean.
 (ii) The numbers computed by the certificates are positive, verified in ball arithmetic.
 (iii) That each certificate expression really bounds the corresponding sifting sum for every $n$ in
@@ -2157,8 +2177,8 @@ the lemmas of Sections~\ref{sec:weights}--\ref{sec:assembly} against the proof n
 particular the tagged envelope (Lemmas~\ref{lem:potential}--\ref{lem:envelope}), the joint payment
 (Lemma~\ref{lem:joint}), the bilinear lemmas with their constants, and the uniformity arguments of
 \S\ref{sec:assembly}; and (ii) either the certificate programs have been independently
-re-implemented, or the Lean development has been completed so that the $22$ remaining fields are
-discharged. The most delicate places, in our own assessment, are:
+re-implemented, or the Lean development has been completed so that the five remaining S8 windows of
+\S\ref{sec:lean} are proved (and the result replayed by a second kernel). The most delicate places, in our own assessment, are:
 \begin{itemize}
 \item the slabs with tiny margins: $[339,340]$ ($6.0\cdot10^{-5}$), $[468,469]$
 ($1.2\cdot10^{-4}$) and the upper S8 slabs around $[226,228]$ ($1.2\cdot10^{-3}$); since the main
