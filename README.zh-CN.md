@@ -4,55 +4,52 @@
 
 **贡献者**　[Codex](https://github.com/codex) · [Claude](https://github.com/claude) · [bernkastel299792458](https://github.com/bernkastel299792458)
 
-对每个正整数 $n$，开区间 $(n^2,(n+1)^2)$ 中都存在一个整数 $a$，满足 $\Omega(a)\le 2$。这里 $\Omega$ 按重数计算素因子个数。这是勒让德猜想的 $P_2$ 版本。数学证明使用无条件的素数分布估计，无需假设黎曼猜想（RH）或广义黎曼猜想（GRH）。[论文 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex)
+**任意两个相邻正整数的平方之间，都有一个数，它或者是素数，或者是两个素数的乘积。** 例如，$25<26<36$，而 $26=2\cdot13$。这就是勒让德猜想的 $P_2$ 版本。勒让德原猜想要求每个这样的区间里都有一个素数，至今仍未解决。[论文 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex)
 
-**形式化进展（2026 年 12 月 3 日）**　Lean 4 已验证，从 Dusart 已发表的第 5.6 定理可以推出上述结论对**所有正整数**成立。此前待证的五个 S8 窗口均已闭合，最终定理只保留 Dusart 估计这一个显式数学前提。项目与论文迄今由 AI 系统在人类指导下复核，仍待独立的人工同行评审。[Lean 主定理](lean/LegendreP2/Final/S8Progress.lean) · [核验记录](docs/lean-audit/README.md)
+## 已有研究做到了哪一步
 
-```lean
-import LegendreP2
+经典短区间研究已经推出，当 $n$ 充分大时，相邻平方之间必有一个 $P_2$ 数。Iwaniec 和 Laborde 的定理甚至适用于比相邻平方间距更短的区间。如果要求结论对**每个正整数** $n$ 都成立，Dudek 和 Johnston 证明了四个素因子就够，素因子按重数计。Campbell 将四个降到三个，并在 $n^2\le 10^{31}$ 的范围内证明了两个就够。[Iwaniec 与 Laborde](https://www.numdam.org/articles/10.5802/aif.848/) · [Dudek 与 Johnston，定理 1.2](https://arxiv.org/html/2501.18048v3#S1) · [Campbell，定理 1.1 与引理 2.1](https://arxiv.org/html/2603.10356v2#S2)
 
-#check LegendreP2.S8Progress.main
--- LegendreP2.S8Progress.main : LegendreInputs.Dusart56 → LegendreAlmostPrime
-```
+## 本项目证明了什么
 
-项目用 Mathlib 的 `ArithmeticFunction.cardFactors` 定义了 `LegendreAlmostPrime`。声明中可以直接核对正整数条件 $n\ge 1$、开区间两端的严格不等式，以及按重数计算素因子的约定。Lake 配置中唯一的直接外部依赖是 Mathlib。[定理陈述](lean/LegendreP2/Statement.lean) · [依赖配置](lean/lakefile.toml)
+我们的论文将**至多两个素因子**的结论推广到**每个正整数** $n$。论证使用无条件的素数分布估计，无需假设黎曼猜想（RH）或广义黎曼猜想（GRH）。论文由 AI 系统在人类指导下完成和复核，尚待独立的人工同行评审。[论文](paper/main.pdf) · [复核记录](reviews/)
+
+证明给两个平方之间的每个候选整数赋予一个权重。只要权重总和为正，区间内就一定有一个按重数计至多含两个素因子的数。困难在于区间内只有 $2n$ 个整数，必须把估计总和时的误差压到主项以下。我们构造了显式的 Greaves 型筛权，再把误差项按两个变量分组，利用其中一个变量是素数这一性质来控制总误差。结合数值证书，这给出了对每个 $n\ge 11{,}790$ 都成立的正下界。有限范围的核验程序在余下的 $11{,}789$ 个区间里逐一找到了素数。[筛法构造与证明](paper/main.tex) · [数值证书](docs/COMPUTATIONAL_EVIDENCE.md)
 
 ## Lean 验证了什么
 
-| 核验项目 | 结果 |
-|---|---|
-| 总定理 | 审计遍历了 1,423,725 个可达声明。公理报告只列出 `propext`、`Classical.choice` 和 `Quot.sound`。Dusart 估计作为参数写在定理类型中。 |
-| 五个 S8 窗口 | 以 $L=\log(n^2)$ 为坐标，$[161,184]$、$[190,198]$、$[200,230]$、$[232,254]$、$[258,265]$ 五个闭区间均已覆盖，包含两端点。每个窗口都有单独的审计日志。 |
-| S8 以外的范围 | 有限范围内逐窗给出的整数见证、其余筛法区间，以及最后延伸至无穷的区间，均已接入同一总定理。 |
-| 备选证明 | 另一个入口用 Vanlalngaia 推论 20 的第三、第四式推出相同结论。审计遍历 1,423,699 个可达声明，项目中两处 `Dusart56` 定义的引用次数均为零。 |
-| 源码构建 | 本次复用了已编译的依赖，重新编译了发布的证明入口。最终源码树从空缓存开始的全量构建仍待核验。 |
-| 独立内核复核 | 部分早期证明已有独立内核的复核记录。最终总定理仍待第二个独立内核完整重放。 |
+Lean 4 核验了 `LegendreInputs.Dusart56 → LegendreAlmostPrime` 这条推论。箭头左边是一条已发表的素数倒数和估计。右边断言，对**每个**自然数 $n\ge1$，都存在自然数 $a$ 满足
 
-[审计源码、输出与逐窗日志](docs/lean-audit/README.md) · [形式化状态](docs/LEAN_STATUS.md) · [备选证明入口](lean/LegendreP2/Final/Vanlalngaia.lean)
+$$
+n^2<a<(n+1)^2 \qquad\text{且}\qquad \Omega(a)\le 2.
+$$
 
-## 为什么采用 Dusart 第 5.6 定理
+项目用 Mathlib 的 `ArithmeticFunction.cardFactors` 定义式中的 $\Omega$，即按重数计算的素因子个数。对于一个有限的起始范围，Lean 核验了区间内确有符合条件的整数。对所有更大的 $n$，Lean 核验了覆盖整个范围的筛法估计。主定理只取 Dusart 估计这一个数论前提。另一份 Lean 证明从 Vanlalngaia 推论 20 中的两条估计出发，也得到同一结论。[定理的精确陈述](lean/LegendreP2/Statement.lean) · [两份证明的类型与公理核验](docs/lean-audit/README.md)
 
-对每个实数 $x\ge 2{,}278{,}383$，Dusart 的估计为
+Mathlib 是项目唯一的直接外部依赖。Lean 的公理报告只列出 `propext`、`Classical.choice` 和 `Quot.sound`。发布的证明入口已使用先前编译的依赖重新编译。最终源码树的空缓存全量构建，以及由第二个独立内核重放最终定理，仍待完成。[依赖配置](lean/lakefile.toml) · [构建与内核核验记录](docs/lean-audit/README.md#build-and-independent-kernel-coverage)
+
+## 为什么证明需要 Dusart 第 5.6 定理
+
+筛法用到 $1/p$，是因为对于素数 $p$，每 $p$ 个连续整数中恰有一个是它的倍数。把两个端点处的素数倒数和相减，就能估计这段范围内所有素数的总权重。Dusart 的定理给出每个端点的明确误差。将它与有限素数表结合，就能推出证明所需的素数求和、乘积和计数估计。具体地，对每个实数 $x\ge 2{,}278{,}383$，都有
 
 $$
 \left|\sum_{p\le x}\frac{1}{p}-\log\log x-B_1\right|
 \le \frac{1}{5(\log x)^3},
 $$
 
-其中 $B_1$ 是 Meissel–Mertens 常数。当 $x$ 本身是素数时，求和包含 $p=x$ 这一项。Lean 声明采用相同的起点、端点约定和常数。[Lean 中的输入定义](lean/LegendreP2/Skeleton/Inputs.lean) · [Dusart 第 5.6 定理](https://doi.org/10.1007/s11139-016-9839-4)
+其中 $B_1$ 是 Meissel–Mertens 常数。[Dusart 发表于《拉马努金期刊》的第 5.6 定理](https://doi.org/10.1007/s11139-016-9839-4) · [Lean 中的估计陈述](lean/LegendreP2/Skeleton/Inputs.lean)
 
-Dusart 原证明引用的一条估计有误。Broadbent、Kadiri、Lumley、Ng 和 Wilk 后来证明了所需的无条件切比雪夫函数界。Bayless、Kinlaw 和 Lichtman 在引理 8.2 的式 (40) 及脚注 2 中明确说明了这个问题，以及后续结果如何恢复素数倒数和的估计。[Broadbent 等人的期刊论文](https://doi.org/10.1090/mcom/3643) · [Bayless 等人的引理与脚注](https://arxiv.org/pdf/2103.09866#page=18)
+Dusart 的这条估计发表于同行评审期刊 *The Ramanujan Journal*。后续论文直接采用了本证明所需的常数和起点。Lagarias 和 Sun 在引理 4.1 中使用了同一不等式。Bayless、Kinlaw 和 Lichtman 在引理 8.2 中使用了它，并指出 Broadbent 等人证明的无条件切比雪夫函数界为这条估计提供了依据。[Lagarias 与 Sun](https://link.springer.com/article/10.1007/s11139-024-00893-8) · [Bayless 等人，式 (40) 与脚注 2](https://arxiv.org/pdf/2103.09866#page=18) · [Broadbent 等人发表于《Mathematics of Computation》的论文](https://doi.org/10.1090/mcom/3643)
 
-本项目还给出了独立于 Dusart 原证明的复核。从 $2{,}278{,}383$ 到 $767{,}135{,}587$，用分段素数筛、倒数和的整数上下界以及 Arb 区间算术，验证了区间内的每个实数。从上端点起，将已发表的切比雪夫函数界代入分部求和公式，可得误差项 $1/(\log x)^3$ 的系数严格小于 $19/96<1/5$。这两段复核均在 Lean 外完成。[推导与复现说明](docs/lean-audit/README.md) · [有限区间核验程序](docs/lean-audit/finite.py)
+我们还在 Lean 之外复核了不等式的整个适用范围。从 $2{,}278{,}383$ 到 $767{,}135{,}587$，用分段素数筛和严格区间算术核验了 18,644 个子区间，覆盖其中的每个实数 $x$，包括倒数和在素数处发生跳跃的位置。从同一端点直到无穷，将已发表的切比雪夫函数界代入分部求和公式，得到的误差系数小于 $19/96$，比 Dusart 所需的 $1/5$ 还小。[完整推导](docs/lean-audit/RECONSTRUCTION.md) · [有限区间核验程序](docs/lean-audit/finite.py) · [运行结果](docs/lean-audit/logs/finite.txt)
 
 ## 如何复现
 
-1. **构建 Lean 证明。** 使用项目锁定的 Lean 4.35.0 和 Mathlib 修订版本，先下载有限区间的生成源码，再按说明构建证明入口并运行审计。[Lean 构建指南](lean/README.md) · [审计指南](docs/lean-audit/README.md)
-2. **复核数值证书。** 原筛法分四个阶段，118 个区间的 Python/Arb 核验全部通过。仓库保留了 2026 年 11 月 30 日重跑时使用的命令、软件版本、日志和逐区间结果。[计算证据](docs/COMPUTATIONAL_EVIDENCE.md) · [证书与数据](certificates/)
-3. **阅读数学证明。** 从论文开始。工作报告记录了筛法的构造、早期使用的阈值、复核意见，以及后来放弃的证明路线。[论文](paper/main.pdf) · [工作报告](docs/task_reports/) · [复核报告](reviews/)
+- **Lean 证明。** 使用项目锁定的 Lean 和 Mathlib 版本，下载有限范围的生成源码，然后构建并运行定理核验。[构建指南](lean/README.md) · [审计指南](docs/lean-audit/README.md)
+- **数值证书。** 仓库给出了论文筛法计算中全部 118 个区间的复现命令、软件版本和运行结果。[计算证据](docs/COMPUTATIONAL_EVIDENCE.md) · [证书文件](certificates/)
 
 ## 贡献者与许可
 
 Codex 完成了数学推导、证书和 Lean 证明的主要编写工作。Claude 负责规划与整合、起草论文并交叉核验结果。bernkastel299792458 指导项目，确定研究目标和验收标准。代码采用 Apache-2.0 许可证，文字与数据采用 CC BY 4.0 许可证。[贡献说明](CONTRIBUTORS.md) · [许可证](LICENSE)
 
-姊妹项目研究[相邻同次幂之间的素数](https://github.com/bernkastel299792458/legendre-kth-powers)。
+姊妹项目研究相邻同次幂之间的素数。[姊妹项目主页](https://github.com/bernkastel299792458/legendre-kth-powers)

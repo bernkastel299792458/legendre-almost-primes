@@ -4,55 +4,52 @@
 
 **Contributors**　[Codex](https://github.com/codex) · [Claude](https://github.com/claude) · [bernkastel299792458](https://github.com/bernkastel299792458)
 
-For every integer $n\ge 1$, there is an integer $a$ in the open interval $(n^2,(n+1)^2)$ with $\Omega(a)\le 2$. Here $\Omega$ counts prime factors with multiplicity. This is the $P_2$ version of Legendre's conjecture. The argument is unconditional in the usual mathematical sense and uses neither RH nor GRH. [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+**Between the squares of any two consecutive positive integers there is a prime or a product of two primes.** For example, $25<26<36$ and $26=2\cdot13$. This is the $P_2$ version of Legendre's conjecture. The original conjecture asks for a prime in every such interval and remains open. [Manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
-**Formal result, 3 December 2026.** Lean 4 verifies the implication from Dusart's published Theorem 5.6 to the stated result for **every positive integer**. The five formerly outstanding S8 windows are proved. The final signature exposes one mathematical input. The project and paper have so far been reviewed by AI under human direction and await independent human peer review. [Main theorem](lean/LegendreP2/Final/S8Progress.lean) · [Verification record](docs/lean-audit/README.md)
+## What was known
 
-```lean
-import LegendreP2
+Classical work on short intervals already gives a $P_2$ between consecutive squares for all sufficiently large $n$. Iwaniec and Laborde proved such a result even for intervals shorter than the gap between consecutive squares. For **every** positive $n$, Dudek and Johnston proved that four prime factors suffice, counted with multiplicity. Campbell reduced four to three and also proved that two suffice whenever $n^2\le 10^{31}$. [Iwaniec and Laborde](https://www.numdam.org/articles/10.5802/aif.848/) · [Dudek and Johnston, Theorem 1.2](https://arxiv.org/html/2501.18048v3#S1) · [Campbell, Theorem 1.1 and Lemma 2.1](https://arxiv.org/html/2603.10356v2#S2)
 
-#check LegendreP2.S8Progress.main
--- LegendreP2.S8Progress.main : LegendreInputs.Dusart56 → LegendreAlmostPrime
-```
+## What this project proves
 
-The project defines `LegendreAlmostPrime` using Mathlib's `ArithmeticFunction.cardFactors`. Its two strict inequalities, quantifier over $n\ge 1$, and factor count are visible in the declaration. Mathlib is the only direct external Lake dependency. [Target declaration](lean/LegendreP2/Statement.lean) · [Package configuration](lean/lakefile.toml)
+Our manuscript gives a proof of the **two-factor bound for every positive integer** $n$. The argument uses unconditional estimates for primes and requires neither the Riemann hypothesis (RH) nor its generalized form (GRH). The manuscript was prepared and checked by AI systems under human direction and awaits independent human peer review. [Manuscript](paper/main.pdf) · [Review records](reviews/)
+
+The proof assigns a weight to each candidate between the two squares. The weights are chosen so that a positive total guarantees a candidate with at most two prime factors, counting repetitions. The difficulty is to keep the error in that total smaller than the main term on an interval containing only $2n$ integers. We construct explicit Greaves-type weights and bound the combined error by summing over two variables together, exploiting the fact that one ranges over primes. Together with rigorous numerical bounds, this gives a positive lower bound for every $n\ge 11{,}790$. For each of the remaining $11{,}789$ intervals, the finite verification finds a prime witness. [Proof and sieve construction](paper/main.tex) · [Numerical certificates](docs/COMPUTATIONAL_EVIDENCE.md)
 
 ## What Lean verified
 
-| Check | Result |
-|---|---|
-| Full theorem | The audit traversed 1,423,725 reachable declarations. The axiom report lists exactly `propext`, `Classical.choice` and `Quot.sound`. The explicit Dusart argument is visible in the type. |
-| Five S8 windows | All five closed intervals in $L=\log(n^2)$ are covered, including both endpoints for each window. The intervals are $[161,184]$, $[190,198]$, $[200,230]$, $[232,254]$, $[258,265]$. Each has its own audit log. |
-| Coverage outside S8 | The finite witness proof, the remaining sieve intervals and the unbounded final interval are assembled into the same theorem. |
-| Alternative input | A separate entry proves the same result from the third and fourth bounds in Vanlalngaia's Corollary 20. Its audit traversed 1,423,699 declarations and found zero references to either project definition of `Dusart56`. |
-| Source verification | The published entry points were recompiled against previously built dependencies. A clean build of the entire final source tree remains unverified. |
-| Independent kernel | Earlier component proofs have independent-kernel records. Independent second-kernel replay of the final theorem remains open. |
+Lean 4 checked the implication `LegendreInputs.Dusart56 → LegendreAlmostPrime`. The left side is one published estimate on sums of reciprocals of primes. The right side says that for **every** natural number $n\ge1$ there is a natural number $a$ satisfying
 
-[Audit sources, output and window records](docs/lean-audit/README.md) · [Formalization status](docs/LEAN_STATUS.md) · [Alternative entry point](lean/LegendreP2/Final/Vanlalngaia.lean)
+$$
+n^2<a<(n+1)^2 \qquad\text{and}\qquad \Omega(a)\le 2.
+$$
 
-## Why Dusart 5.6 is the main input
+The project defines this statement using Mathlib's `ArithmeticFunction.cardFactors` for $\Omega$, which counts prime factors with multiplicity. Lean checks witnesses in a finite initial range and sieve bounds covering all larger $n$. Dusart's estimate is the sole number-theoretic premise of the main theorem. A separate Lean proof reaches the same conclusion from two estimates in Vanlalngaia's Corollary 20. [Exact target](lean/LegendreP2/Statement.lean) · [Type and axiom checks for both proofs](docs/lean-audit/README.md)
 
-For every real $x\ge 2{,}278{,}383$, the estimate is
+Mathlib is the package's only direct external dependency. The main theorem's axiom report lists `propext`, `Classical.choice` and `Quot.sound`. The published proof entry points were recompiled using previously built dependencies. A clean build of the entire final source tree and a replay of the final theorem by an independent kernel are still pending. [Package configuration](lean/lakefile.toml) · [Build and kernel records](docs/lean-audit/README.md#build-and-independent-kernel-coverage)
+
+## Why the proof uses Dusart's Theorem 5.6
+
+The sieve uses $1/p$ because exactly one in every $p$ consecutive integers is divisible by the prime $p$. To estimate the total weight of primes in a given range, we take the difference of two sums of prime reciprocals. Dusart gives an explicit error at each endpoint. Combined with finite prime tables, this yields the bounds on prime sums, products and counts that the proof needs. For every real $x\ge 2{,}278{,}383$ his theorem gives
 
 $$
 \left|\sum_{p\le x}\frac{1}{p}-\log\log x-B_1\right|
 \le \frac{1}{5(\log x)^3},
 $$
 
-where $B_1$ is the Meissel–Mertens constant and the sum includes a prime at $x$. The Lean declaration uses this threshold, endpoint convention and constant. [Lean input](lean/LegendreP2/Skeleton/Inputs.lean) · [Dusart, Theorem 5.6](https://doi.org/10.1007/s11139-016-9839-4)
+where $B_1$ is the Meissel–Mertens constant. [Dusart, Theorem 5.6, *The Ramanujan Journal*](https://doi.org/10.1007/s11139-016-9839-4) · [Estimate as stated in Lean](lean/LegendreP2/Skeleton/Inputs.lean)
 
-An error in an upstream estimate affected Dusart's original proof. Broadbent, Kadiri, Lumley, Ng and Wilk supplied the necessary unconditional bounds for the Chebyshev function. Bayless, Kinlaw and Lichtman explicitly identify the issue and its resolution for the reciprocal-prime estimate in Lemma 8.2, equation (40), footnote 2. [Broadbent et al., *Mathematics of Computation*](https://doi.org/10.1090/mcom/3643) · [Bayless et al., lemma and footnote](https://arxiv.org/pdf/2103.09866#page=18)
+Dusart published the estimate in the peer-reviewed *Ramanujan Journal*. Later papers use the precise constant and threshold that the proof needs. Lagarias and Sun use the same inequality in Lemma 4.1. Bayless, Kinlaw and Lichtman use it in Lemma 8.2 and point to the unconditional bounds for Chebyshev's function proved by Broadbent and coauthors that justify it. [Lagarias and Sun](https://link.springer.com/article/10.1007/s11139-024-00893-8) · [Bayless, Kinlaw and Lichtman, equation (40) and footnote 2](https://arxiv.org/pdf/2103.09866#page=18) · [Broadbent et al., *Mathematics of Computation*](https://doi.org/10.1090/mcom/3643)
 
-The release also gives a reconstruction independent of Dusart's original proof. A segmented prime sieve, integer bounds for reciprocals and Arb interval arithmetic verify every real $x$ from $2{,}278{,}383$ to $767{,}135{,}587$. From that endpoint onward, partial summation with the published Chebyshev bound gives a coefficient strictly below $19/96<1/5$. This calculation and tail derivation are external to Lean. [Reconstruction and replay](docs/lean-audit/README.md) · [Finite verifier](docs/lean-audit/finite.py)
+We also recovered the bound across its full domain outside Lean. From $2{,}278{,}383$ to $767{,}135{,}587$, a segmented prime sieve and rigorous interval arithmetic verified it in 18,644 subintervals covering every real $x$, including the jumps where $x$ is prime. From that same endpoint to infinity, partial summation applied to the published Chebyshev bound gives an error coefficient below $19/96$, strictly smaller than Dusart's $1/5$. [Derivation](docs/lean-audit/RECONSTRUCTION.md) · [Finite verifier](docs/lean-audit/finite.py) · [Recorded output](docs/lean-audit/logs/finite.txt)
 
 ## Reproducing the results
 
-1. For Lean, use the pinned Lean 4.35.0 and Mathlib revision. Download the generated finite-range sources, then build the targets and run the audits according to the linked instructions. [Lean build guide](lean/README.md) · [Audit guide](docs/lean-audit/README.md)
-2. For the supporting numerical work, the original four sieve stages have archived Python/Arb logs covering 118 of 118 slabs. The document specifies the commands, versions and per-slab results of the 30 November 2026 run. [Computational evidence](docs/COMPUTATIONAL_EVIDENCE.md) · [Certificate data](certificates/)
-3. For the mathematical argument, start with the paper. Working reports document the sieve constructions, earlier thresholds, reviews and discarded approaches. [Paper](paper/main.pdf) · [Working reports](docs/task_reports/) · [Reviews](reviews/)
+- **Lean proof.** Use the pinned Lean and Mathlib versions, restore the generated sources for the finite range, then build and run the theorem checks. [Build instructions](lean/README.md) · [Audit instructions](docs/lean-audit/README.md)
+- **Numerical certificates.** The repository gives commands, software versions and archived results for all 118 intervals in the manuscript's sieve calculation. [Computational evidence](docs/COMPUTATIONAL_EVIDENCE.md) · [Certificate files](certificates/)
 
 ## Contributors and licence
 
 Codex developed derivations, certificates and Lean proofs. Claude planned and integrated the work, drafted the manuscript and cross-checked results. bernkastel299792458 directed the project and set its goals and acceptance criteria. The code uses Apache-2.0 and the text and data use CC BY 4.0. [Contributions](CONTRIBUTORS.md) · [Licence](LICENSE)
 
-The sister project studies [primes between consecutive powers](https://github.com/bernkastel299792458/legendre-kth-powers).
+The sister project studies primes between consecutive powers. [Sister project](https://github.com/bernkastel299792458/legendre-kth-powers)
