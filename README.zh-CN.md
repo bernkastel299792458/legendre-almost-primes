@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文**
 
+**贡献者**　[Codex](https://github.com/codex) · [Claude](https://github.com/claude) · [bernkastel299792458](https://github.com/bernkastel299792458)
+
 对每个正整数 $n$，开区间 $(n^2,(n+1)^2)$ 中都存在一个整数 $a$，满足 $\Omega(a)\le 2$。这里 $\Omega$ 按重数计算素因子个数。这是勒让德猜想的 $P_2$ 版本。数学证明使用无条件的素数分布估计，无需假设黎曼猜想（RH）或广义黎曼猜想（GRH）。[论文 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex)
 
 **形式化进展（2026 年 12 月 3 日）**　Lean 4 已验证，从 Dusart 已发表的第 5.6 定理可以推出上述结论对**所有正整数**成立。此前待证的五个 S8 窗口均已闭合，最终定理只保留 Dusart 估计这一个显式数学前提。项目与论文迄今由 AI 系统在人类指导下复核，仍待独立的人工同行评审。[Lean 主定理](lean/LegendreP2/Final/S8Progress.lean) · [核验记录](docs/lean-audit/README.md)
@@ -51,6 +53,6 @@ Dusart 原证明引用的一条估计有误。Broadbent、Kadiri、Lumley、Ng �
 
 ## 贡献者与许可
 
-bernkastel299792458 负责项目指导。Claude（Anthropic）和通过 Codex 使用的 GPT-6.2（OpenAI）参与了数学推导、代码编写、证明整合与复核。代码采用 Apache-2.0 许可证，文字与数据采用 CC BY 4.0 许可证。[贡献说明](CONTRIBUTORS.md) · [许可证](LICENSE)
+Codex 完成了数学推导、证书和 Lean 证明的主要编写工作。Claude 负责规划与整合、起草论文并交叉核验结果。bernkastel299792458 指导项目，确定研究目标和验收标准。代码采用 Apache-2.0 许可证，文字与数据采用 CC BY 4.0 许可证。[贡献说明](CONTRIBUTORS.md) · [许可证](LICENSE)
 
 姊妹项目研究[相邻同次幂之间的素数](https://github.com/bernkastel299792458/legendre-kth-powers)。

@@ -2,9 +2,11 @@
 
 | Contributor | Role |
 |---|---|
-| bernkastel299792458 (human) | Chose the problem and the almost-prime route; set the goal "all n, not just n ≥ n₀"; set the acceptance criteria for the formalization; made the strategy decisions (effort split, which external input to allow, when to stop and publish). |
-| Claude (Anthropic; Claude Code sessions) | Planner and integrator: decomposed the work into tasks, wrote the task briefs, re-ran and cross-checked results, commissioned adversarial reviews, merged the Lean modules, and drafted the documents in this repository. Some research and Lean tasks were also carried out by Claude sub-sessions. |
-| GPT-6.2 "Astra" and "Sol" via Codex CLI (OpenAI) | Executing agents: carried out most of the derivations, wrote most certificate scripts and most Lean proofs, and performed most of the adversarial reviews, each in an isolated task directory with a written brief and a written report. |
+| [Codex](https://github.com/codex) (OpenAI, GPT-6.2 Astra and Sol) | Carried out most of the derivations, wrote most certificate scripts and Lean proofs, and performed most of the adversarial reviews. |
+| [Claude](https://github.com/claude) (Anthropic, Claude Code) | Planned and integrated the work, wrote task briefs, re-ran computations, commissioned reviews, merged Lean modules and drafted the manuscript and documentation. Claude sessions also contributed research and Lean proofs. |
+| [bernkastel299792458](https://github.com/bernkastel299792458) | Chose the problem and the almost-prime route, set the goal of covering every positive integer, defined the formalization's acceptance criteria and made the strategy and publication decisions. |
+
+The project lists contributors in this order in both READMEs. For Git commits, record the author of the change and credit the people or agents who co-authored that work with `Co-authored-by` trailers. The repository uses `267193182+codex@users.noreply.github.com` for Codex, `noreply@anthropic.com` for Claude, and `202755654+bernkastel299792458@users.noreply.github.com` for bernkastel299792458.
 
 ## Working method
 

@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+**Contributors**　[Codex](https://github.com/codex) · [Claude](https://github.com/claude) · [bernkastel299792458](https://github.com/bernkastel299792458)
+
 For every integer $n\ge 1$, there is an integer $a$ in the open interval $(n^2,(n+1)^2)$ with $\Omega(a)\le 2$. Here $\Omega$ counts prime factors with multiplicity. This is the $P_2$ version of Legendre's conjecture. The argument is unconditional in the usual mathematical sense and uses neither RH nor GRH. [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
 **Formal result, 3 December 2026.** Lean 4 verifies the implication from Dusart's published Theorem 5.6 to the stated result for **every positive integer**. The five formerly outstanding S8 windows are proved. The final signature exposes one mathematical input. The project and paper have so far been reviewed by AI under human direction and await independent human peer review. [Main theorem](lean/LegendreP2/Final/S8Progress.lean) · [Verification record](docs/lean-audit/README.md)
@@ -51,6 +53,6 @@ The release also gives a reconstruction independent of Dusart's original proof. 
 
 ## Contributors and licence
 
-bernkastel299792458 directed the project. Claude (Anthropic) and GPT-6.2 via Codex (OpenAI) contributed to the derivations, code, integration and reviews. The code uses Apache-2.0 and the text and data use CC BY 4.0. [Contributions](CONTRIBUTORS.md) · [Licence](LICENSE)
+Codex developed derivations, certificates and Lean proofs. Claude planned and integrated the work, drafted the manuscript and cross-checked results. bernkastel299792458 directed the project and set its goals and acceptance criteria. The code uses Apache-2.0 and the text and data use CC BY 4.0. [Contributions](CONTRIBUTORS.md) · [Licence](LICENSE)
 
 The sister project studies [primes between consecutive powers](https://github.com/bernkastel299792458/legendre-kth-powers).
