@@ -1,5 +1,7 @@
 # Almost primes between consecutive squares
 
+**English** · [简体中文](README.zh-CN.md)
+
 For every integer $n\ge 1$, there is an integer $a$ in the open interval $(n^2,(n+1)^2)$ with $\Omega(a)\le 2$. Here $\Omega$ counts prime factors with multiplicity. This is the $P_2$ version of Legendre's conjecture. The argument is unconditional in the usual mathematical sense and uses neither RH nor GRH. [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
 **Formal result, 3 December 2026.** Lean 4 verifies the implication from Dusart's published Theorem 5.6 to the stated result for **every positive integer**. The five formerly outstanding S8 windows are proved. The final signature exposes one mathematical input. The project and paper have so far been reviewed by AI under human direction and await independent human peer review. [Main theorem](lean/LegendreP2/Final/S8Progress.lean) · [Verification record](docs/lean-audit/README.md)
@@ -52,9 +54,3 @@ The release also gives a reconstruction independent of Dusart's original proof. 
 bernkastel299792458 directed the project. Claude (Anthropic) and GPT-6.2 via Codex (OpenAI) contributed to the derivations, code, integration and reviews. The code uses Apache-2.0 and the text and data use CC BY 4.0. [Contributions](CONTRIBUTORS.md) · [Licence](LICENSE)
 
 The sister project studies [primes between consecutive powers](https://github.com/bernkastel299792458/legendre-kth-powers).
-
-## 中文摘要
-
-对每个整数 $n\ge 1$，开区间 $(n^2,(n+1)^2)$ 中都有一个整数，其素因子数按重数计至多为二。论文主线采用 Dusart 第 5.6 定理及后续发表的修复依据，全程无需假设 RH 或 GRH。[论文 PDF](paper/main.pdf)
-
-Lean 总定理 `LegendreP2.S8Progress.main : LegendreInputs.Dusart56 → LegendreAlmostPrime` 已覆盖所有正整数。S8 的五个原窗口均已闭合。主定理审计遍历 1,423,725 个可达声明，只列出三条标准 Lean 公理。Dusart 估计本身仍是显式前提。我们在 Lean 外用严格区间计算和已刊切比雪夫函数界重建了它。另有以 Vanlalngaia 推论 20 为前提的 Lean 入口。最终总定理的第二内核复核及项目论文的独立人工同行评审仍待完成。[核验资料与复现方法](docs/lean-audit/README.md)
