@@ -4,7 +4,7 @@
 
 **贡献者**　[Codex](https://github.com/codex) · [Claude](https://github.com/claude) · [bernkastel299792458](https://github.com/bernkastel299792458)
 
-**任意两个相邻正整数的平方之间，都有一个数，它或者是素数，或者是两个素数的乘积。** 例如，$25<26<36$，而 $26=2\cdot13$。这就是勒让德猜想的 $P_2$ 版本。勒让德原猜想要求每个这样的区间里都有一个素数，至今仍未解决。[论文 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex)
+**任意两个相邻正整数的平方之间，都有一个数，它或者是素数，或者是两个素数的乘积。** 例如，$25 \lt 26 \lt 36$，而 $26=2\cdot13$。这就是勒让德猜想的 $P_2$ 版本。勒让德原猜想要求每个这样的区间里都有一个素数，至今仍未解决。[论文 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex)
 
 ## 已有研究做到了哪一步
 
@@ -21,7 +21,7 @@
 Lean 4 核验了 `LegendreInputs.Dusart56 → LegendreAlmostPrime` 这条推论。箭头左边是一条已发表的素数倒数和估计。右边断言，对**每个**自然数 $n\ge1$，都存在自然数 $a$ 满足
 
 $$
-n^2<a<(n+1)^2 \qquad\text{且}\qquad \Omega(a)\le 2.
+n^2 \lt a \lt (n+1)^2 \qquad\text{且}\qquad \Omega(a)\le 2.
 $$
 
 项目用 Mathlib 的 `ArithmeticFunction.cardFactors` 定义式中的 $\Omega$，即按重数计算的素因子个数。对于一个有限的起始范围，Lean 核验了区间内确有符合条件的整数。对所有更大的 $n$，Lean 核验了覆盖整个范围的筛法估计。主定理只取 Dusart 估计这一个数论前提。另一份 Lean 证明从 Vanlalngaia 推论 20 中的两条估计出发，也得到同一结论。[定理的精确陈述](lean/LegendreP2/Statement.lean) · [两份证明的类型与公理核验](docs/lean-audit/README.md)

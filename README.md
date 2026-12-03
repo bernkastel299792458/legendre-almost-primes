@@ -4,7 +4,7 @@
 
 **Contributors**　[Codex](https://github.com/codex) · [Claude](https://github.com/claude) · [bernkastel299792458](https://github.com/bernkastel299792458)
 
-**Between the squares of any two consecutive positive integers there is a prime or a product of two primes.** For example, $25<26<36$ and $26=2\cdot13$. This is the $P_2$ version of Legendre's conjecture. The original conjecture asks for a prime in every such interval and remains open. [Manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+**Between the squares of any two consecutive positive integers there is a prime or a product of two primes.** For example, $25 \lt 26 \lt 36$ and $26=2\cdot13$. This is the $P_2$ version of Legendre's conjecture. The original conjecture asks for a prime in every such interval and remains open. [Manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
 ## What was known
 
@@ -21,7 +21,7 @@ The proof assigns a weight to each candidate between the two squares. The weight
 Lean 4 checked the implication `LegendreInputs.Dusart56 → LegendreAlmostPrime`. The left side is one published estimate on sums of reciprocals of primes. The right side says that for **every** natural number $n\ge1$ there is a natural number $a$ satisfying
 
 $$
-n^2<a<(n+1)^2 \qquad\text{and}\qquad \Omega(a)\le 2.
+n^2 \lt a \lt (n+1)^2 \qquad\text{and}\qquad \Omega(a)\le 2.
 $$
 
 The project defines this statement using Mathlib's `ArithmeticFunction.cardFactors` for $\Omega$, which counts prime factors with multiplicity. Lean checks witnesses in a finite initial range and sieve bounds covering all larger $n$. Dusart's estimate is the sole number-theoretic premise of the main theorem. A separate Lean proof reaches the same conclusion from two estimates in Vanlalngaia's Corollary 20. [Exact target](lean/LegendreP2/Statement.lean) · [Type and axiom checks for both proofs](docs/lean-audit/README.md)
