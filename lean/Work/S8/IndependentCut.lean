@@ -1,0 +1,150 @@
+import SmoothPrices.S8SignedRangeBase
+
+/-! Signed physical heights with independent secondary radius and cutoff.
+    Derived from S8SignedRangeBase.lean (SHA-256 04da8aefc61df248c92a9cf734306ec04f836339cf4989c9696eeb8ebefd15fe).
+    For primary support (R,P) and secondary support (A,B), the physical
+    lemma asks for A ≤ R and B ≤ P. The original A and B are preserved
+    in the small Gram bound, sign conditions, and cross term. -/
+namespace ClosedCusp.IndependentCut
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Interval
+open G25 H25 K2.PhaseSquareA Finset MovingRadius MovingMix SignedRangeCell
+set_option maxHeartbeats 0
+set_option maxRecDepth 250000
+
+/-- The primary-cut proof uses only the secondary prime cutoff. -/
+def cutWitness (w : MovingMix.Cert) : MovingMix.Cert :=
+  {w with small := {w.small with radius := w.small.cut}}
+
+def checkWith (test : SecondaryGram.Quote → ℕ → ℕ → Bool) (w : MovingMix.Cert) (r : BandRow) (H : ℚ) (e : AbelStep) : Bool :=
+  let v:=w.moving
+  geometryCheck r H e && MovingMix.cutCheck (cutWitness w) r H e && test w.small v.base w.walk &&
+  decide (500 ≤ v.m ∧ 2 ≤ v.base ∧ 2 ≤ w.small.radius ∧ w.small.cut ≤ w.small.radius ∧
+    w.small.cut ≤ v.base ∧ w.small.radius ≤ v.m ∧ 0 ≤ w.alpha ∧ w.alpha ≤ 1 ∧
+    0 < slope0 r e ∧ 0 ≤ slope1 r e ∧ 0 ≤ r.a ∧ beta w ≤ 37/25 ∧
+    0 ≤ r.a ∧ 0 < signedRate w r e ∧ 0 < gramRate w r H e ∧
+    0 ≤ correction v r ∧ 0 ≤ crossCost w r ∧ SignedRangeCell.primeCap w r e ≤ e.lo ∧ 2*SignedRangeCell.primeCap w r e+e.hi ≤ 1 ∧
+    charge w r H e ≤ e.height) &&
+  decide ((v.m:ℚ) ≤ (expPoint 16 (rawLo v r e)).lo ∧
+    (expPoint 16 (rawHi v r H e)).hi+1 ≤ (10000:ℚ)^(v.k+1) ∧
+    (v.base:ℚ) ≤ (expPoint 16 (r.tau*r.a*r.lo)).lo) &&
+  BernsteinPanels.check (w.alpha+(1-w.alpha)*SignedRangeCell.lineA w r H e) ((1-w.alpha)*lineB w r e) 1
+    (curvature r) r.V (amplitude r e) 13 r.a (SignedRangeCell.primeCap w r e)
+
+theorem cellWith (test : SmallTest) (oracle : Proves test) (pe : LegendreInputs.PrimeEstimates) (w : MovingMix.Cert) (r : BandRow) (H : ℚ)
+    (e : AbelStep) (hH : r.hi=some H) (ok : IndependentCut.checkWith test w r H e=true)
+    (n : ℕ) (hn : 1 ≤ n) (hc : r.Contains (logX n)) (hk : (r.kernel n).Valid)
+    (domain : ∀ q, InCell r n e q → (r.kernel n).z ≤ q ∧ (q:ℝ) < (r.kernel n).y) : singletonPaid r n e := by
+  simp only [IndependentCut.checkWith,Bool.and_eq_true,decide_eq_true_eq] at ok
+  obtain ⟨⟨⟨⟨⟨geo,cutCheck⟩,smallCheck⟩,cond⟩,exps⟩,panels⟩ := ok
+  obtain ⟨m500,base2,d2,same,dBase,dm,a0,a1,sl0,sl1,sp,betamax,axis,gpos,gpRate,cp,tp0,cutQ,cutS,spent⟩ := cond
+  obtain ⟨anchor,fits,zbase⟩ := exps
+  obtain ⟨_,_,smallPos,smallGram⟩ := oracle smallCheck
+  simp only [geometryCheck,decide_eq_true_eq] at geo
+  obtain ⟨hl,_,ht,hd,hd',ha,he,_,_,_,curv,kpos⟩ := geo
+  let v:=w.moving
+  change 500 ≤ v.m at m500
+  change 2 ≤ v.base at base2
+  intro q prime below
+  let E := (r.tau:ℝ)*logX n
+  let u := (q:ℝ)/(2*n)
+  let R := radius (Real.exp (v.c:ℝ)) u
+  let P := if w.cut=0 then R else w.cut
+  have mem : InCell r n e q := ⟨prime,below⟩
+  have primeq := Nat.prime_of_mem_primesBelow (show q∈Nat.primesBelow _ from prime)
+  have tp : 0 < (r.tau:ℝ) := Rat.cast_pos.mpr ht
+  have e0 : 0 < (ell0 r:ℝ) := Rat.cast_pos.mpr (mul_pos ht hl)
+  have eL : (ell0 r:ℝ) ≤ E := by simpa [ell0,E] using mul_le_mul_of_nonneg_left hc.1 tp.le
+  have eH : E ≤ (ellH r H:ℝ) := by
+    simpa [E,ellH] using mul_le_mul_of_nonneg_left (hc.2 H (by simp [hH])) tp.le
+  have ep:=e0.trans_le eL
+  obtain ⟨ql,qh⟩ := cellLogs r n q e mem
+  have z : (scaleLo v:ℝ) ≤ (v.c:ℝ)+Real.log 2/2 ∧ (v.c:ℝ)+Real.log 2/2 ≤ (scaleHi v:ℝ) := by
+    dsimp [scaleLo,scaleHi];push_cast;constructor <;> linarith only [Real.log_two_gt_d9,Real.log_two_lt_d9]
+  have p : 0 < ell0 r := mul_pos ht hl
+  have startHi : slope1 r e ≤ SignedRangeCell.topCap v r e ∧ scaleHi v ≤ (SignedRangeCell.topCap v r e-slope1 r e)*ell0 r := by
+    simp [SignedRangeCell.topCap,div_mul_cancel₀ _ p.ne',div_nonneg (le_max_left _ _) p.le]
+  let safe:=slope1 r e+max 0 (scaleHi v+beta w)/ell0 r
+  have startG : slope1 r e ≤ safe ∧ scaleHi v+beta w ≤ (safe-slope1 r e)*ell0 r := by
+    simp [safe,v,div_mul_cancel₀ _ p.ne',div_nonneg (le_max_left _ _) p.le]
+  obtain ⟨rm,logTop,topR,_,lowR⟩ :=
+    window (c:=(v.c:ℝ)) (m:=v.m) (E:=E) (E0:=(ell0 r:ℝ)) (EH:=(ellH r H:ℝ))
+      (tau:=(r.tau:ℝ)) (beta:=(beta w:ℝ)) (top:=(SignedRangeCell.topCap v r e:ℝ))
+      (rlo:=(slope0 r e:ℝ)) (rhi:=(slope1 r e:ℝ)) (bonus:=(MovingMix.bonus w:ℝ))
+      (g:=(safe:ℝ)) (tlog:=(rawHi v r H e:ℝ)) hn primeq.pos (by omega) tp e0 eL eH rfl ql qh
+      (by simp [slope0,slope1]) z ⟨Rat.cast_nonneg.mpr sl0.le,Rat.cast_nonneg.mpr sl1⟩ (by simp [rawLo,v])
+      (base_exp anchor) (by simp [rawHi]) (by exact_mod_cast startHi) (by exact_mod_cast startG) (by simp [MovingMix.bonus,v])
+  have mr : v.m ≤ R := rm
+  have up : 0 < u := div_pos (Nat.cast_pos.mpr primeq.pos) (mul_pos (by norm_num) (Nat.cast_pos.mpr hn))
+  have anchor' : (v.m:ℝ) ≤ Real.exp (v.c:ℝ)/Real.sqrt u :=
+    (Nat.cast_le.mpr mr).trans (Nat.floor_le (div_nonneg (Real.exp_pos _).le (Real.sqrt_nonneg _)))
+  have tight := (radius_strip (c:=(v.c:ℝ)) (E:=E) (by omega : 2 ≤ v.m) hn primeq.pos tp rfl ql qh anchor').2
+  have gR : Real.log (R:ℝ)+(beta w:ℝ) ≤ (signedRate w r e:ℝ)*E := by
+    have sup := upperRateWindow (s:=(slope1 r e:ℝ)) (b:=(scaleHi v:ℝ)+(beta w:ℝ)) e0 eL eH
+    have tight' : Real.log (R:ℝ) ≤ (slope1 r e:ℝ)*E+((v.c:ℝ)+Real.log 2/2) := by simpa [slope1,R,u] using tight
+    have bound := (show Real.log (R:ℝ)+(beta w:ℝ) ≤ (slope1 r e:ℝ)*E+((scaleHi v:ℝ)+(beta w:ℝ)) by linarith only [tight',z.2]).trans sup
+    simpa [signedRate,v,hH] using bound
+  have large : 1 < R := by omega
+  obtain ⟨cp2,subC,whole,topP⟩ := SignedRangeCell.newCutBound pe (cutWitness w) r H e R E e0 eL m500 (same.trans dm) mr logTop topR cutCheck
+  have pf : 1 < P := cp2
+  have late : (gramRate w r H e:ℝ)*E ≤ Real.log R+(beta w:ℝ) := by
+    apply le_trans _ lowR
+    simpa only [gramRate,Rat.cast_add,Rat.cast_min,Rat.cast_div] using
+      (rateWindow (b:=(MovingMix.bonus w:ℝ)) (s:=(slope0 r e:ℝ)) e0 eL eH)
+  have rawPos : 0 < Real.log R+(beta w:ℝ) := (mul_pos (Rat.cast_pos.mpr gpRate) ep).trans_le late
+  have xp := raw_upper v r H e R (by omega) logTop fits
+  have ph := phase v.k (by omega : 1 ≤ v.m) mr xp
+  have delta : 0 < (r.delta:ℝ) ∧ (r.delta:ℝ) ≤ 1/2 :=
+    ⟨Rat.cast_pos.mpr hd,by simpa only [Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using ((Rat.cast_le (K:=ℝ)).mpr hd')⟩
+  have phpos : 0 ≤ (Q7.phaseConst v.k v.m:ℝ) := (show 0 ≤ (Q5.PhaseUniform.phaseCostU R:ℝ) by exact_mod_cast Q5.PhaseUniform.phaseCostU_nonneg R).trans ph
+  have bz : (v.base:ℝ) ≤ (r.kernel n).z := by
+    have raw:=base_exp zbase
+    change (v.base:ℝ) ≤ r.cut n r.a
+    rw [cut_exponential,mul_right_comm (r.tau:ℝ) (logX n) (r.a:ℝ)]
+    push_cast at raw
+    exact raw.trans (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hc.1 (mul_nonneg tp.le (Rat.cast_nonneg.mpr ha))))
+  have bp2 : (2:ℝ) ≤ v.base := by exact_mod_cast base2
+  have bp : 0 < (v.base:ℝ)-1 := by linarith
+  have fr : (ratio v:ℝ)=(v.base:ℝ)/(v.base-1) := by simp [ratio]
+  obtain ⟨qz,qy⟩ := domain q mem
+  have one : 0 < 1-(r.delta:ℝ) := by linarith only [delta.2]
+  apply MovingMix.physicalAux pe r n q R P w.small.radius w.small.cut hn ⟨primeq,qz,qy⟩ hk delta large
+    (by omega) (dm.trans mr) subC ⟨Nat.cast_pos.mpr (by omega),cutoff rfl ep.le (by omega) primeq.pos ql qh topP
+      (by exact_mod_cast cutQ) (by exact_mod_cast cutS)⟩
+    w.alpha (amplitude r e) E (ellH r H) ((gramRate w r H e:ℝ)*E) w.small.floor (Real.exp (v.c:ℝ))
+    v.m (correction v r) (Q7.phaseConst v.k v.m) (1/(gramRate w r H e:ℝ)+(correction v r:ℝ)/((ell0 r:ℝ)*(gramRate w r H e:ℝ)^2))
+    (crossCost w r) e.height (Rat.cast_nonneg.mpr a0) (by exact_mod_cast a1) (Rat.cast_nonneg.mpr kpos.le) (amp rfl ep ql he curv)
+    ep eH rfl (mul_pos (Rat.cast_pos.mpr gpRate) ep) (late.trans whole) (Rat.cast_pos.mpr smallPos) smallGram
+    (Nat.cast_pos.mpr (by omega)) (Nat.cast_le.mpr mr) (Real.exp_pos _).le rfl ph (Rat.cast_nonneg.mpr cp)
+    (correction_ok v r delta.1 (by linarith only [delta.2]) phpos) (Rat.cast_nonneg.mpr tp0)
+    (crossBound w r (by omega) (Rat.cast_nonneg.mpr a0) one) (normalized (Rat.cast_pos.mpr gpRate) e0 eL (Rat.cast_nonneg.mpr cp))
+  · apply SignedRangeCell.signs (A:=SignedRangeCell.lineA w r H e) (B:=lineB w r e) (lo:=r.a) (hi:=SignedRangeCell.primeCap w r e) (base:=(v.base:ℝ)) (rho:=(ratio v:ℝ))
+      rfl e0 eL (Rat.cast_pos.mpr gpos) (by exact_mod_cast large) rawPos whole gR topP le_rfl (by linarith) bz
+      (Nat.cast_le.mpr dBase) (by exact_mod_cast a1)
+    · rw [fr];exact (le_div_iff₀ bp).mpr (by linarith)
+    · rw [fr,div_mul_cancel₀ _ bp.ne']
+    · rw [show (1.48:ℝ)=37/25 by norm_num]
+      simpa only [Rat.cast_div,Rat.cast_ofNat] using ((Rat.cast_le (K:=ℝ)).mpr betamax)
+    · exact Rat.cast_pos.mpr gpRate
+    · exact late
+    · rw [show (1.48:ℝ)=37/25 by norm_num];simp [SignedRangeCell.lineA,v]
+    · simp [lineB,v]
+    · exact panels
+  · have h:=(Rat.cast_le (K:=ℝ)).mpr spent
+    simpa [charge,v] using h
+
+theorem jobWith (test : SmallTest) (oracle : Proves test) (pe : LegendreInputs.PrimeEstimates) (w : MovingMix.Cert) (r : BandRow) (j : BlockJob)
+    (e : AbelStep) (H : ℚ) (hh : r.hi=some H) (point : j.model=.pointwise)
+    (geo : r.Admissible) (degree : r.DegreeOK) (lo : r.a ≤ e.lo) (up : e.hi ≤ r.U)
+    (ok : IndependentCut.checkWith test w r H e=true) : PrimeHeightJob r j e := by
+  intro n hn hc q hq hs
+  have hk := (G21.band_geometry r n hn hc geo degree).1
+  have paid := IndependentCut.cellWith test oracle pe w r H e hh ok n hn hc hk (by
+    intro v hp
+    have a : r.cut n r.a ≤ r.cut n e.lo := Real.rpow_le_rpow_of_exponent_le hk.base.le (by exact_mod_cast lo)
+    have b : r.cut n e.hi ≤ r.cut n r.U := Real.rpow_le_rpow_of_exponent_le hk.base.le (by exact_mod_cast up)
+    exact ⟨a.trans hp.2,((G22.mem_primesLT_iff.mp hp.1).2).trans_le b⟩)
+  rw [point]
+  simpa only [OuterKernel.remainderAt,add_zero] using paid q hq hs
+
+#print axioms jobWith
+end ClosedCusp.IndependentCut

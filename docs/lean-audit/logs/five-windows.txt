@@ -1,0 +1,5 @@
+LegendreP2.S8Progress.low161to184: closure constants: 118209; forbidden hits: 0 []
+ClosedCusp.MiddleRecovery.paid190to198: closure constants: 130262; forbidden hits: 0 []
+LegendreP2.S8Progress.paid200to230: closure constants: 338364; forbidden hits: 0 []
+LegendreP2.S8Progress.paid232to254: closure constants: 207296; forbidden hits: 0 []
+ClosedCusp.Hybrid258.Collected.interval: closure constants: 103118; forbidden hits: 0 []

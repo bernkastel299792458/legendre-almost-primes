@@ -1,0 +1,24 @@
+Published Lean source inventory — 2026-12-03
+
+Reachable project modules, including each named entry point. The Work column counts local window modules. The Finite2 column counts sources supplied in the release asset. Project counts the remaining sources under lean/.
+
+Entry                                      Work    Finite2    Project    Total    Import edges
+LegendreP2                                 4489      1162       1103     6754       22008
+LegendreP2.Final.S8Progress                4489      1162       1102     6753       22005
+LegendreP2.Final.Vanlalngaia               4489      1162       1104     6755       22008
+Union of the three entries                 4489      1162       1105     6756       22011
+
+An earlier project audit recorded 6,751 modules for the default package. The new source walk handles nested comments, import modifiers and multiple modules per import. A separate Lean 4.35.0 run imported LegendreP2, read env.header.moduleNames, and intersected those names with the project source inventory. Both methods returned exactly the same 6,754 names. The additional two modules for the alternate route are LegendreP2.Primes.Vanlalngaia and LegendreP2.Final.Vanlalngaia.
+
+The union has 81 distinct direct external modules in Mathlib, Batteries and the pinned Lean distribution. Every local import and every direct external import resolved with exact filename casing. All 1,064 reachable Work top-level names are registered in P2Work.roots. The published source graph and the audited project source graph matched edge for edge. All 5,594 project modules distributed in git matched their audited files byte for byte. Each of the 1,302 new Lean sources is in this graph.
+
+Finite2 asset                          LegendreP2-Finite2-src.tar.gz
+Existing release tag                  v2026-12-03
+Compressed size                       212,262,545 bytes
+Uncompressed source size              442,397,642 bytes
+Regular source members                1,162
+SHA-256                               82524ed5c25f5f441578bb38d2aeccc1d5c5b46ff6a50422e8982ab4d5dc039a
+
+The archive was read in full. Its member-name set matched the Finite2 dependency set exactly. Every decompressed member matched the SHA-256 of its audited source. All names were relative, unique and inside LegendreP2/Finite2/. The published release asset lists the same compressed-file digest.
+
+The maximum Git-tracked Lean source in this publication is 3,618,118 bytes. The maximum new Lean source is 2,720,303 bytes. The repository paths and virtual archive paths had zero case-fold collisions, including directory components. The combined Lean module namespace also had zero case-fold collisions. A scan of the published Lean text found no developer machine paths, private-key headers, or recognized token formats.

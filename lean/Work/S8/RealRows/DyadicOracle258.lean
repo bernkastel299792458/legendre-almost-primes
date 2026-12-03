@@ -1,0 +1,42 @@
+import S8.BucketOracle
+import S8.DyadicGram.Through4093
+import S8.DyadicGram.Through4327
+import S8.DyadicGram.Through4583
+import S8.DyadicGram.Through4831
+namespace ClosedCusp.DyadicOracle258
+open LegendreP2.Skeleton LegendreP2.Proofs G25 G28 H25 K2.PhaseSquareA
+set_option maxHeartbeats 0
+set_option maxRecDepth 300000
+set_option Elab.async false
+open BucketOracle
+def bank : List Bound := [⟨562949953421312,4094,(741594513625713/50000000000000)⟩,⟨1125899906842624,4094,(1483462784508649/100000000000000)⟩,⟨1125899906842624,4328,(11663397742549/781250000000)⟩,⟨1125899906842624,4584,(1502562916713227/100000000000000)⟩,⟨2251799813685248,4094,(1483686453653571/100000000000000)⟩,⟨2251799813685248,4328,(373288910601807/25000000000000)⟩,⟨2251799813685248,4584,(1502821780022101/100000000000000)⟩,⟨2251799813685248,4832,(189042400775393/12500000000000)⟩,⟨4503599627370496,4094,(296773769137749/20000000000000)⟩,⟨4503599627370496,4328,(1493352381154689/100000000000000)⟩,⟨4503599627370496,4584,(751516893546747/50000000000000)⟩,⟨4503599627370496,4832,(756283434124229/50000000000000)⟩,⟨9007199254740992,4094,(185502156789869/12500000000000)⟩,⟨9007199254740992,4328,(1493512838178007/100000000000000)⟩,⟨9007199254740992,4584,(751603543586283/50000000000000)⟩,⟨9007199254740992,4832,(1512753356840383/100000000000000)⟩,⟨18014398509481984,4094,(1484137757703387/100000000000000)⟩,⟨18014398509481984,4328,(746821716380729/50000000000000)⟩,⟨18014398509481984,4584,(1503348460361699/100000000000000)⟩,⟨18014398509481984,4832,(756452909734777/50000000000000)⟩,⟨36028797018963968,4328,(186718685349871/12500000000000)⟩,⟨36028797018963968,4584,(375865884826223/25000000000000)⟩,⟨36028797018963968,4832,(1513030204655427/100000000000000)⟩,⟨72057594037927936,4832,(378282866781407/25000000000000)⟩]
+theorem sound : ∀ b∈bank, Sound b := by
+  intro b hb
+  simp only [bank,List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact DyadicGram.Through4093.fee49
+  · exact DyadicGram.Through4093.fee50
+  · exact DyadicGram.Through4327.fee50
+  · exact DyadicGram.Through4583.fee50
+  · exact DyadicGram.Through4093.fee51
+  · exact DyadicGram.Through4327.fee51
+  · exact DyadicGram.Through4583.fee51
+  · exact DyadicGram.Through4831.fee51
+  · exact DyadicGram.Through4093.fee52
+  · exact DyadicGram.Through4327.fee52
+  · exact DyadicGram.Through4583.fee52
+  · exact DyadicGram.Through4831.fee52
+  · exact DyadicGram.Through4093.fee53
+  · exact DyadicGram.Through4327.fee53
+  · exact DyadicGram.Through4583.fee53
+  · exact DyadicGram.Through4831.fee53
+  · exact DyadicGram.Through4093.fee54
+  · exact DyadicGram.Through4327.fee54
+  · exact DyadicGram.Through4583.fee54
+  · exact DyadicGram.Through4831.fee54
+  · exact DyadicGram.Through4327.fee55
+  · exact DyadicGram.Through4583.fee55
+  · exact DyadicGram.Through4831.fee55
+  · exact DyadicGram.Through4831.fee56
+#print axioms sound
+end ClosedCusp.DyadicOracle258

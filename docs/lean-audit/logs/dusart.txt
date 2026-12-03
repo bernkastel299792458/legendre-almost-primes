@@ -1,0 +1,9 @@
+S8Progress.main : LegendreInputs.Dusart56 → LegendreAlmostPrime
+def LegendreAlmostPrime : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∃ a, n ^ 2 < a ∧ a < (n + 1) ^ 2 ∧ ArithmeticFunction.cardFactors a ≤ 2
+def LegendreInputs.Dusart56 : Prop :=
+∀ (x : ℝ), 2278383 ≤ x → LegendreInputs.reciprocalBound (1 / 5) x
+def ConsecutiveSquares.WindowUnion.Paid : ℚ → ℚ → Prop :=
+fun a b => ∀ (n : ℕ), 1 ≤ n → ↑a ≤ Skeleton.logX n → Skeleton.logX n ≤ ↑b → Skeleton.Good n
+'LegendreP2.S8Progress.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+closure constants: 1423725; forbidden hits: 0 []

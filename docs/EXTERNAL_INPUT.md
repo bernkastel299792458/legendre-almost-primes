@@ -1,8 +1,10 @@
-# L0b｜平方窗二殆素数定理的最小外部输入
+# 两条公开定理的外部输入
 
-**建议只给主定理一个显式假设：Vanlalngaia，*Explicit Mertens Sums*，推论 20 的最后一式。** 这是 *Integers* **17** (2017), A11，第 15 页的一条双侧不等式。一个误差界同时给出筛积、局部维数、Abel 台阶误差、整段及半盒素数计数。该式排除一个闭区间，本任务以整数筛和球算术补齐。没有引入 JSTW、BJS 筛定理、他人的素数间隔表、RH 或 GRH 假设。[原刊第 15 页](https://math.colgate.edu/~integers/r11/r11.pdf#page=15) · [定量重算](check_inputs.py) · [输出](check_inputs.log)
+Dusart 入口采用 2018 年定理 5.6。Vanlalngaia 入口采用 2017 年推论 20 的第三、第四式。Lean 已分别从各自的假设导出九项素数估计，并接入相同的五个 S8 窗口。两条定理的完整类型、有限区间计算、独立尾段推导和第二内核复核状态见[发布审计](lean-audit/README.md)。[Dusart 原刊](https://doi.org/10.1007/s11139-016-9839-4) · [Vanlalngaia 原刊第 15 页](https://math.colgate.edu/~integers/r11/r11.pdf#page=15)
 
-这里的 **1** 是保持 S9→S8→S7→S5 冻结证书常数、将重型素数分布定理留在库外时，已展示可行的最小非空集合。没有证明“零条不可能”。若将最后这一条也内证，外部假设数就是零。项目的 Greaves 检出权、标签树、余项估计及正余量证书仍是证明主体，目前没有人工同行评审或端到端 Lean 证明；把它们写成额外假设会改变这个答案。
+## L0b 早期归约记录
+
+下文保留原 Python 证书如何从推论 20 的最后一式和额外有限计算获得全部估计的历史分析。当前备用 Lean 定理明确接收第三、第四两式。文中的任务脚本和数据路径属于历史工作树；本发布包可直接运行的有限核验器为 [finite.py](lean-audit/finite.py)。
 
 ## 1　逐段追踪到可执行入口
 
@@ -162,7 +164,7 @@ abbrev ConditionalTarget := Van20 → LegendreAlmostPrime
 在本目录运行以下两条命令（均应以 `PASS` 结束）。主计算用 NumPy 作整数筛、python-flint 的 144 位 Arb 球作实数包含判断，先检定长数组不溢出；抽查用 Python 标准库的有理数。有限窗仅需上游 V8 偏移文件。Lean 文件可在含 Mathlib 的项目内用 `lake env lean <本目录>/Inputs.lean` 单独检查。实际检查环境为 Lean 4.35.0、Mathlib 提交 `56a005855ea17e0b0958f73ec801ae140b0a1679`，无 `axiom` 或 `sorry` 声明。[主检查输出](check_inputs.log) · [有理抽查输出](spot_rational.log)
 
 ```powershell
-& 'D:\UGit\AI4S\.venv\Scripts\python.exe' -X utf8 -B check_inputs.py
-& 'D:\UGit\AI4S\.venv\Scripts\python.exe' -X utf8 -B spot_rational.py
+python -X utf8 -B check_inputs.py
+python -X utf8 -B spot_rational.py
 ```
 

@@ -1,0 +1,144 @@
+import S8.RealRows.Funded247
+import SmoothPrices.Restore
+namespace ClosedCusp.Bank293Row247
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final Q4 Q7 G28 K1Next.SmoothPrices
+noncomputable section
+set_option maxRecDepth 380000
+set_option maxHeartbeats 0
+set_option Elab.async false
+abbrev r := Funded247.r
+abbrev context := Funded247.context
+def values : Ledger.Heights := [none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,some [q4Scaled 1625277367521075986,q4Scaled 1623299173068333985,q4Scaled 1545076339102000000,q4Scaled 1545076339102000000,q4Scaled 1609887377971871330,q4Scaled 1607243846673768079,q4Scaled 1541682576150000000,q4Scaled 1541682576150000000,q4Scaled 1594260744892252969,q4Scaled 1591717028916381036,q4Scaled 1537560873630000000,q4Scaled 1537560873630000000,q4Scaled 1579318012380750954,q4Scaled 1576910283419086746,q4Scaled 1575116864914912065,q4Scaled 1573599196414477809,q4Scaled 1570046255675214874,q4Scaled 1569439967306441210,q4Scaled 1563589150774510711,q4Scaled 1562369613603864725,q4Scaled 1558794265529077421,q4Scaled 1551478461864225577,q4Scaled 1553205857218919215,q4Scaled 1551971123545824270,q4Scaled 1542777592090011472,q4Scaled 1542154772107272761,q4Scaled 1543889579881430124,q4Scaled 1538423345227006938,q4Scaled 1534821815977664596,q4Scaled 1534200765101153531,q4Scaled 1456292650400000000,q4Scaled 1453249492600000000,q4Scaled 1528622977295992881,q4Scaled 1528008200562720682,q4Scaled 1442664954000000000,q4Scaled 1524757689491151288],some [q4Scaled 1526684470118925614,q4Scaled 1524684123806351848,q4Scaled 1524086987229609634,q4Scaled 1430469751400000000,q4Scaled 1427531809600000000,q4Scaled 1521096327239614840,q4Scaled 1520497893308637177,q4Scaled 1418551485600000000,q4Scaled 1414029698100000000,q4Scaled 1517508717469979519,q4Scaled 1516891753051404041,q4Scaled 1405165628500000000,q4Scaled 1400429158400000000,q4Scaled 1396089453200000000,q4Scaled 1395290154500000000,q4Scaled 1394587146800000000,q4Scaled 1392403546100000000,q4Scaled 1386987789600000000,q4Scaled 1386178810300000000,q4Scaled 1386404647300000000,q4Scaled 1383135801800000000,q4Scaled 1377976905900000000,q4Scaled 1375789456600000000,q4Scaled 1374594621400000000,q4Scaled 1369899273300000000,q4Scaled 1365107113900000000,q4Scaled 1363702149800000000,q4Scaled 1363821397500000000,q4Scaled 1362646772800000000,q4Scaled 1357800318300000000,q4Scaled 1356362067500000000,q4Scaled 1356572621000000000,q4Scaled 1354601775700000000,q4Scaled 1350737369900000000,q4Scaled 1348608332700000000,q4Scaled 1346604269800000000],some [q4Scaled 1345344063000000000,q4Scaled 1343644249100000000,q4Scaled 1338378733800000000,q4Scaled 1336561691400000000,q4Scaled 1336228389200000000,q4Scaled 1334227499400000000,q4Scaled 1330537743900000000,q4Scaled 1329674747500000000,q4Scaled 1330432897600000000,q4Scaled 1328775041100000000,q4Scaled 1325269604700000000,q4Scaled 1324597723700000000,q4Scaled 1326187684100000000,q4Scaled 1325261050300000000,q4Scaled 1320470451200000000,q4Scaled 1318763566900000000,q4Scaled 1318822945700000000,q4Scaled 1314182974600000000],some [q4Scaled 1312292334400000000,q4Scaled 1310520478000000000,q4Scaled 1309364528400000000,q4Scaled 1309796876500000000,q4Scaled 1309190875700000000,q4Scaled 1306305149100000000,q4Scaled 1304873558400000000,q4Scaled 1307404668500000000,q4Scaled 1306196081400000000,q4Scaled 1302634370800000000,q4Scaled 1301910615300000000,q4Scaled 1303174861300000000,q4Scaled 1301363328000000000,q4Scaled 1296873119100000000,q4Scaled 1295657319500000000,q4Scaled 1296735404100000000,q4Scaled 1293619263300000000,q4Scaled 1289160476700000000,q4Scaled 1461312187836390200],some [q4Scaled 1287046310400000000,q4Scaled 1287938067700000000,q4Scaled 1284121962700000000,q4Scaled 1279552301800000000,q4Scaled 1278932109000000000,q4Scaled 1280153282700000000,q4Scaled 1279038390200000000,q4Scaled 1275220158000000000,q4Scaled 1274561475400000000,q4Scaled 1279044619600000000,q4Scaled 1277756046600000000,q4Scaled 1273648574500000000,q4Scaled 1273187856700000000,q4Scaled 1274013425300000000,q4Scaled 1271637398600000000,q4Scaled 1267157178800000000,q4Scaled 1266643715400000000,q4Scaled 1264540453300000000],some [q4Scaled 1261365551000000000,q4Scaled 1261313056300000000,q4Scaled 1255642157400000000,q4Scaled 1254185887000000000,q4Scaled 1256592019200000000,q4Scaled 1254300348900000000,q4Scaled 1251038029400000000,q4Scaled 1249516639400000000,q4Scaled 1252288087100000000,q4Scaled 1249905897200000000,q4Scaled 1244819871500000000,q4Scaled 1243915242400000000,q4Scaled 1244789717200000000,q4Scaled 1242643144200000000,q4Scaled 1234676142700000000,q4Scaled 1233743153200000000,q4Scaled 1235751704500000000,q4Scaled 1231897895600000000],some [q4Scaled 1228797506600000000,q4Scaled 1228463935300000000,q4Scaled 1227804821100000000,q4Scaled 1228045736400000000,q4Scaled 1226038108800000000,q4Scaled 1257886412632795485,q4Scaled 1256589610721422559,q4Scaled 1221279027400000000,q4Scaled 1220423473500000000,q4Scaled 1247774194062181449,q4Scaled 1245535411908500465,q4Scaled 1214859614500000000,q4Scaled 1213914088900000000,q4Scaled 1239928161739236741,q4Scaled 1238285958575692905,q4Scaled 1208301287800000000,q4Scaled 1201471426500000000,q4Scaled 1228966067745044164,q4Scaled 1225919035959581287],some [q4Scaled 1224637578275179966,q4Scaled 1194670022500000000,q4Scaled 1193278956000000000,q4Scaled 1218098859115867325,q4Scaled 1215732699805068227,q4Scaled 1189262220200000000,q4Scaled 1188139297200000000,q4Scaled 1208289746537471945,q4Scaled 1205757541676569450,q4Scaled 1180867910300000000,q4Scaled 1178766632400000000,q4Scaled 1200865659805669691,q4Scaled 1199768521466857720,q4Scaled 1173001438000000000,q4Scaled 1172290569641724561,q4Scaled 1154201459414729557,q4Scaled 1153196015046886346,q4Scaled 1152362190294678200],none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,none,some [q4Scaled 574170000000000000,q4Scaled 578250000000000000,q4Scaled 568300000000000000,q4Scaled 563050000000000000,q4Scaled 556190000000000000],some [q4Scaled 547560000000000000,q4Scaled 557600000000000000,q4Scaled 547380000000000000,q4Scaled 540570000000000000,q4Scaled 535730000000000000],some [q4Scaled 768812059741677476,q4Scaled 533850000000000000,q4Scaled 526110000000000000,q4Scaled 522100000000000000,q4Scaled 497670000000000000,q4Scaled 472130000000000000],some [q4Scaled 489210000000000000,q4Scaled 488880000000000000,q4Scaled 485230000000000000,q4Scaled 478590000000000000,q4Scaled 468520000000000000],some [q4Scaled 473940000000000000,q4Scaled 474770000000000000,q4Scaled 470440000000000000,q4Scaled 462170000000000000,q4Scaled 452330000000000000],some [q4Scaled 441720000000000000,q4Scaled 438820000000000000,q4Scaled 410430000000000000,q4Scaled 405010000000000000,q4Scaled 386130000000000000,q4Scaled 1123620097775871492],some [q4Scaled 378140000000000000,q4Scaled 373730000000000000,q4Scaled 365400000000000000,q4Scaled 346960000000000000,q4Scaled 335460000000000000],some [q4Scaled 334470000000000000,q4Scaled 339790000000000000,q4Scaled 349240000000000000,q4Scaled 350831450518639067,q4Scaled 366723071826640003,q4Scaled 356905531224377270],some [q4Scaled 364352350705634990,q4Scaled 295770000000000000,q4Scaled 292430000000000000,q4Scaled 338630878853975389,q4Scaled 325349982912041113],some [q4Scaled 316230650248766069,q4Scaled 234870000000000000,q4Scaled 228610000000000000,q4Scaled 215120000000000000,q4Scaled 212924317325715319,q4Scaled 202313724275671408]]
+abbrev plan := Ledger.plan Funded247.plan values
+def debit : ℚ := (14517894223/5000000000)
+theorem affordable : debit<r.grant ∧ plan.check (GrantRows.recost r debit)=true := by decide +kernel
+theorem exactBill : plan.receipt.amount=(725894711108660062975525873419960727/250000000000000000000000000000000000) := by decide +kernel
+abbrev job0 := Funded247.job0
+abbrev job1 := Funded247.job1
+abbrev job2 := Funded247.job2
+abbrev job3 := Funded247.job3
+abbrev job4 := Funded247.job4
+abbrev job5 := Funded247.job5
+abbrev job6 := Funded247.job6
+abbrev job7 := Funded247.job7
+abbrev job8 := Funded247.job8
+abbrev job9 := Funded247.job9
+abbrev job10 := Funded247.job10
+abbrev job11 := Funded247.job11
+abbrev job12 := Funded247.job12
+abbrev job13 := Funded247.job13
+abbrev job14 := Funded247.job14
+abbrev job15 := Funded247.job15
+abbrev job16 := Funded247.job16
+abbrev job17 := Funded247.job17
+abbrev job18 := Funded247.job18
+abbrev job19 := Funded247.job19
+abbrev job20 := Funded247.job20
+abbrev job21 := Funded247.job21
+abbrev job22 := Funded247.job22
+abbrev job23 := Funded247.job23
+abbrev job24 := Funded247.job24
+abbrev job25 := Funded247.job25
+abbrev job26 := Funded247.job26
+abbrev job27 := Funded247.job27
+abbrev job28 := Funded247.job28
+abbrev job29 := Funded247.job29
+abbrev job30 := Funded247.job30
+abbrev job31 := Funded247.job31
+abbrev job32 := Funded247.job32
+abbrev job33 := Funded247.job33
+abbrev job34 := Funded247.job34
+abbrev job35 := Funded247.job35
+abbrev job36 := Funded247.job36
+abbrev job37 := Funded247.job37
+abbrev job38 := Funded247.job38
+abbrev job39 := Funded247.job39
+abbrev job40 := Funded247.job40
+abbrev job41 := Funded247.job41
+abbrev job42 := Funded247.job42
+abbrev job43 := Funded247.job43
+abbrev job44 := Funded247.job44
+abbrev job45 := Funded247.job45
+abbrev job46 := Funded247.job46
+abbrev job47 := Funded247.job47
+abbrev job48 := Funded247.job48
+abbrev job49 := Funded247.job49
+abbrev job50 := Funded247.job50
+abbrev job51 := Funded247.job51
+abbrev job52 := Funded247.job52
+abbrev job53 := Funded247.job53
+abbrev job54 := Funded247.job54
+abbrev job55 := Funded247.job55
+abbrev job56 := Funded247.job56
+abbrev job57 := Funded247.job57
+abbrev job58 := Funded247.job58
+abbrev job59 := Funded247.job59
+abbrev job60 := Funded247.job60
+abbrev job61 := Funded247.job61
+abbrev job62 := Funded247.job62
+abbrev job63 := Funded247.job63
+abbrev job64 := Funded247.job64
+abbrev job65 := Funded247.job65
+abbrev job66 := Funded247.job66
+abbrev job67 := Funded247.job67
+abbrev job68 := Funded247.job68
+abbrev job69 := Funded247.job69
+abbrev job70 := Funded247.job70
+abbrev job71 := Funded247.job71
+abbrev job72 := Ledger.editJob values 72 Funded247.job72
+abbrev job73 := Ledger.editJob values 73 Funded247.job73
+abbrev job74 := Ledger.editJob values 74 Funded247.job74
+abbrev job75 := Ledger.editJob values 75 Funded247.job75
+abbrev job76 := Ledger.editJob values 76 Funded247.job76
+abbrev job77 := Ledger.editJob values 77 Funded247.job77
+abbrev job78 := Ledger.editJob values 78 Funded247.job78
+abbrev job79 := Ledger.editJob values 79 Funded247.job79
+abbrev job80 := Funded247.job80
+abbrev job81 := Funded247.job81
+abbrev job82 := Funded247.job82
+abbrev job83 := Funded247.job83
+abbrev job84 := Funded247.job84
+abbrev job85 := Funded247.job85
+abbrev job86 := Funded247.job86
+abbrev job87 := Funded247.job87
+abbrev job88 := Funded247.job88
+abbrev job89 := Funded247.job89
+abbrev job90 := Funded247.job90
+abbrev job91 := Funded247.job91
+abbrev job92 := Funded247.job92
+abbrev job93 := Funded247.job93
+abbrev job94 := Funded247.job94
+abbrev job95 := Funded247.job95
+abbrev job96 := Funded247.job96
+abbrev job97 := Funded247.job97
+abbrev job98 := Funded247.job98
+abbrev job99 := Funded247.job99
+abbrev job100 := Funded247.job100
+abbrev job101 := Funded247.job101
+abbrev job102 := Funded247.job102
+abbrev job103 := Funded247.job103
+abbrev job104 := Funded247.job104
+abbrev job105 := Funded247.job105
+abbrev job106 := Funded247.job106
+abbrev job107 := Funded247.job107
+abbrev job108 := Funded247.job108
+abbrev job109 := Funded247.job109
+abbrev job110 := Funded247.job110
+abbrev job111 := Ledger.editJob values 111 Funded247.job111
+abbrev job112 := Ledger.editJob values 112 Funded247.job112
+abbrev job113 := Ledger.editJob values 113 Funded247.job113
+abbrev job114 := Ledger.editJob values 114 Funded247.job114
+abbrev job115 := Ledger.editJob values 115 Funded247.job115
+abbrev job116 := Ledger.editJob values 116 Funded247.job116
+abbrev job117 := Ledger.editJob values 117 Funded247.job117
+abbrev job118 := Ledger.editJob values 118 Funded247.job118
+abbrev job119 := Ledger.editJob values 119 Funded247.job119
+abbrev job120 := Ledger.editJob values 120 Funded247.job120
+abbrev job121 := Funded247.job121
+abbrev job122 := Funded247.job122
+abbrev job123 := Funded247.job123
+abbrev job124 := Funded247.job124
+#print axioms affordable
+#print axioms exactBill
+end
+end ClosedCusp.Bank293Row247

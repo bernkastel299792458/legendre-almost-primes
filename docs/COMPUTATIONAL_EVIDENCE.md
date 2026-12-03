@@ -4,7 +4,7 @@ This document covers the *informal* (Python) numerical certificates behind the c
 
 > for every integer n ≥ 1 the open interval (n², (n+1)²) contains an integer a with Ω(a) ≤ 2.
 
-It does not cover the Lean development (see `docs/LEAN_STATUS.md` and `docs/FORMALIZATION_OBSTACLE.md`).
+The final Lean entry points and a separate finite-interval check of their analytic inputs are documented in the [release audit](lean-audit/README.md).
 
 Paths are relative to the repository root. `tasks/...` paths refer to the original working tree and are not all shipped; the reports themselves are shipped as `docs/task_reports/<TASK>.md` and `reviews/<REVIEW>/REPORT.md` (Chinese).
 

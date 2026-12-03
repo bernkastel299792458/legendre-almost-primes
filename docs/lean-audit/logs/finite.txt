@@ -1,0 +1,14 @@
+$ python finite.py --estimate dusart
+Verified every real x in [2278383, 767135587] with coefficient 1/5
+Primes up to endpoint: 39540726; interval boxes: 18644
+Meissel-Mertens constant enclosure: [0.261497212847642784 +/- 4.08e-19]
+
+$ python finite.py --estimate van20-third
+Verified every real x in [50000, 767135587] with coefficient 82/100
+Primes up to endpoint: 39540726; interval boxes: 5095
+Meissel-Mertens constant enclosure: [0.261497212847642784 +/- 4.08e-19]
+
+$ python finite.py --estimate van20-fourth
+Verified every real x in [2000000, 767135587] with coefficient 21/100
+Primes up to endpoint: 39540726; interval boxes: 18206
+Meissel-Mertens constant enclosure: [0.261497212847642784 +/- 4.08e-19]

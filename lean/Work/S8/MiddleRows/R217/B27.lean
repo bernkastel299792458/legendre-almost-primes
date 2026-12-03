@@ -1,0 +1,1767 @@
+import CutRow29At1Over20Curve13Over10Window217To218Span6Stop780
+import FlexWindowJoin
+import MovingCore
+import S8.MiddleRows.R217.B00
+import S8.MiddleRows.R217.B24
+import S8.MiddleRows.R217.B25
+import S8.MiddleRows.R217.B26
+import S8.MiddleWheel.R217.P00
+import S8.MiddleWheel.R217.P01
+import S8.MiddleWheel.R217.P02
+import S8.MiddleWheel.R217.P03
+import S8.MiddleWheel.R217.P04
+import S8.MiddleWheel.R217.P05
+import S8.MiddleWheel.R217.P06
+import S8.MiddleWheel.R217.P07
+import S8.MiddleWheel.R217.P08
+import S8.MiddleWheel.R217.P09
+import S8.MiddleWheel.R217.P10
+import S8.MiddleWheel.R217.P11
+import S8.MiddleWheel.R217.P12
+import S8.MiddleWheel.R217.P13
+import S8.MiddleWheel.R217.P14
+import S8.MiddleWheel.R217.P15
+import S8.MiddleWheel.R217.P16
+import S8.MiddleWheel.R217.P17
+import S8.MiddleWheel.R217.P18
+import S8.MiddleWheel.R217.P19
+import S8.MiddleWheel.R217.P20
+import S8.MiddleWheel.R217.P21
+import S8.MiddleWheel.R217.P22
+import S8.MiddleWheel.R217.P23
+import S8.S8RawGeometry
+import S9High.FlexTree
+import WindowUnion
+
+-- SmoothPrices.MiddleAux.R217.PureKept02
+section
+section
+namespace ClosedCusp.Aux217PureFixed1852
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 44129447772987462970204467752032120642756471503106198656313169097530838975195936085753850408202136430828849/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 87355922193039048423374083172462362908602943500413643554590409960490434836656191018779003646722171970418081/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 10807773390702016422090181089185905454712590585437540283117432839035238310999677716081419340471037073529669/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 3423103833086550099786824561802198652631344172321155463115072861781675950408961653347403813335683712625177/400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 84702054748134586011250224302897212263512018476399838227149717565829835661977238685299756315253341974197397/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 2095886782402077830005034214811954056291956794366778283193880276297874883473564006278868700406891204512751/250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 41488876912936775368904018886308750167186989132388441548040389532017602535510012520119785560154900193097143/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 41276095725748704005124679402452070093937115226205184522723472423961238226378376231043257578088443671941647/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 41064405814993980686303375898785019390026440944197316247134579710656948236867613019630982573951661445967219/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨11613, 22, 53462059/5000000, 46799403/5000000, 93598803/10000000, 0, 524288/524287, 8170760316783445248660316730697745529153694510452398073059281482142536630228816214602776811018585371400307/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 11613, 93598803/10000000, 46799403/5000000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))))
+private def physicalStep : AbelStep := (priorityStep (120112046666666666666666821/149760000000000000000000000) (7519153333333333333333343/9360000000000000000000000) 1589992580835000000 283308000000 1617235856000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (120112046666666666666666821/149760000000000000000000000) (7519153333333333333333343/9360000000000000000000000) 1589992580835000000 283308000000 1617235856000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base4 q4 s4) (.leaf base5 q5 s5) (by decide +kernel) leafCheck4 leafCheck5) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base6 q6 s6) (.leaf base7 q7 s7) (by decide +kernel) leafCheck6 leafCheck7) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base8 q8 s8) (.leaf base9 q9 s9) (by decide +kernel) leafCheck8 leafCheck9)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[398]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1852
+end
+section
+namespace ClosedCusp.Aux217PureFixed1856
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 102181895391878880485555913086359908142956311620201652963081893839920144956787627516090001872792983337058381/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨10557, 21, 105972897/10000000, 46322723/5000000, 92645443/10000000, 0, 524288/524287, 100118647155471667219584563922789315398882065343152468049929640121274924694471246189864308419460947256016163/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 10557, 92645443/10000000, 46322723/5000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨10557, 21, 105972897/10000000, 46322723/5000000, 92645443/10000000, 0, 524288/524287, 99102698865881287129300186133870828101953503588669858111987605686210213763537194293461173077721310896834031/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 10557, 92645443/10000000, 46322723/5000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨10557, 21, 105972897/10000000, 46322723/5000000, 92645443/10000000, 0, 524288/524287, 98097059853897493457794462678022661231685061471944048930702967485019136193796528424716462256084422593674237/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 10557, 92645443/10000000, 46322723/5000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨10557, 21, 105972897/10000000, 46322723/5000000, 92645443/10000000, 0, 524288/524287, 48550812753355447782867833210221529965784631712394253517385752078634027534600240124130548761691254177653461/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 10557, 92645443/10000000, 46322723/5000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨10557, 21, 105972897/10000000, 46322723/5000000, 92645443/10000000, 0, 524288/524287, 96116292273064648611027008809289099688673947363348976096904848769868014169862774303938167794667999811861897/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 10557, 92645443/10000000, 46322723/5000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨10557, 21, 105972897/10000000, 46322723/5000000, 92645443/10000000, 0, 524288/524287, 4781369075083324381834917987016855329220991973201974151737481970971507760022762992706817602388852675126321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 10557, 92645443/10000000, 46322723/5000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨10557, 21, 105972897/10000000, 46322723/5000000, 92645443/10000000, 0, 524288/524287, 95140957652482409340715389483973589382400646639953493472156204836379639977334392483382249790546760207715471/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 10557, 92645443/10000000, 46322723/5000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨10557, 21, 105972897/10000000, 46322723/5000000, 92645443/10000000, 0, 524288/524287, 11832126009423496547977180356752735171222216050582274392248071799182269567386359007382707384343244542194219/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 10557, 92645443/10000000, 46322723/5000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)))))
+private def physicalStep : AbelStep := (priorityStep (7519153333333333333333343/9360000000000000000000000) (8033390666666666666666677/9984000000000000000000000) 1587451918046000000 281937000000 1614624626000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (7519153333333333333333343/9360000000000000000000000) (8033390666666666666666677/9984000000000000000000000) 1587451918046000000 281937000000 1614624626000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2)) (by decide +kernel) leafCheck0 (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base1 q1 s1) (.leaf base2 q2 s2) (by decide +kernel) leafCheck1 leafCheck2)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base3 q3 s3) (.leaf base4 q4 s4) (by decide +kernel) leafCheck3 leafCheck4) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base5 q5 s5) (.leaf base6 q6 s6) (by decide +kernel) leafCheck5 leafCheck6) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base7 q7 s7) (.leaf base8 q8 s8) (by decide +kernel) leafCheck7 leafCheck8)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[399]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1856
+end
+section
+namespace ClosedCusp.Aux217PureFixed1860
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 14787659194701213910430392896142835597379248065790340618381107914336620254458605662166006461306175309871061/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 115932106756435559370089562730799187707092544597423905343997563318732166109986014397204143579443813852450607/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 113610386201299092398017569604302659331330635169153586836509438401765324697169996580416612885343539524332767/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 56233510292713360503490960440866282571328883393566834335727633215934694154281140594245916572729792628502407/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 22267032341481756488729938508123741235903568725016828146013963998005882480546817228207165428716062198471311/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 55107346882189268060380196126156253839079326054741977942733093030572208154076811773064322960634044053822431/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 109658695524081879079759760871768515209311183893604251496220021549859413287849844695429904105680436977832881/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (.split (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)))))
+private def physicalStep : AbelStep := (priorityStep (8033390666666666666666677/9984000000000000000000000) (60347633333333333333333411/74880000000000000000000000) 1581935528485000000 280574000000 1612021816000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (869/4) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (871/4) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (8033390666666666666666677/9984000000000000000000000) (60347633333333333333333411/74880000000000000000000000) 1581935528485000000 280574000000 1612021816000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (.split (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (.split (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (by decide +kernel) leafCheck4 (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base5 q5 s5) (.leaf base6 q6 s6) (by decide +kernel) leafCheck5 leafCheck6)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[400]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1860
+end
+section
+namespace ClosedCusp.Aux217PureFixed1864
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 34240878170441304231854848420814185235340934861360849033381138594069819722700364804051303337473546729479841/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 33899140996158614675760770597859078885567664045816036687293909849298829414142120017788665645602596588706439/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 6712162898143515377959291811151727266159127333924381870190179383337910350733635675016355992135509733291631/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 33225864614327314065350943124707092940573015305320833308741238816519700308508021352624202782388690731490939/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 65788515333854389813021111666749854720610979259918273674039866591988820081475440398796021063057816199793427/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 130263841139184778847221751368787815343664576005740421400632473334227778569391921101555429903995254131382653/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 128963757748784385361879137576740485028731225117318587393633109402484501234465220037765460662891889998337047/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 4009955935246363084230918682127059525430901451243598025454531738299153638011417020800110077431453278977851/312500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 63838324846096386656225899837990006570081156330744243393593345158039645886474937595475941792116660803148179/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨9597, 21, 105020169/10000000, 4584603/500000, 91692057/10000000, 0, 524288/524287, 127037920895050546796799919722403390649663489992862393841283058827322712624269701175624867864219040097111477/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 9597, 91692057/10000000, 4584603/500000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))))
+private def physicalStep : AbelStep := (priorityStep (60347633333333333333333411/74880000000000000000000000) (120889673333333333333333489/149760000000000000000000000) 1576684920205000000 279221000000 1609427383000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (60347633333333333333333411/74880000000000000000000000) (120889673333333333333333489/149760000000000000000000000) 1576684920205000000 279221000000 1609427383000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base4 q4 s4) (.leaf base5 q5 s5) (by decide +kernel) leafCheck4 leafCheck5) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base6 q6 s6) (.leaf base7 q7 s7) (by decide +kernel) leafCheck6 leafCheck7) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base8 q8 s8) (.leaf base9 q9 s9) (by decide +kernel) leafCheck8 leafCheck9)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[401]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1864
+end
+section
+namespace ClosedCusp.Aux217PureFixed1868
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 31713950732733079907014244067344072333648712011223455850216513872911347753272937165382150651267230783564667/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 77723302080359029063220096008083824300662771489057715461881074660172279405233929727931796410775168187227457/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 76954086489703467789581925502971010707986841906018850840492839509879808886053798308794293673672896090205781/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 76192483707678911810658953019435010733413746037445072966496586980494377804532796495866911688596835657232253/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 150876836782973715783002822182347013873751558443345673969843918726024388128275865690376836925595289734264381/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 74691815943984914942127317387124605539427923446238016820902094041232010659340914721709051007030037877653531/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 29728516074583398305660061158894420195283236547930417328948947678564935647380822009311854195141212115865907/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 4622037656644197495569127234657232779947131677457360587313495816126774198759008437140199299176678676527167/312500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 18396435946332406695351075952281445497226677021042852401777915389381088054896737712625241940453710174649261/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)))))
+private def physicalStep : AbelStep := (priorityStep (120889673333333333333333489/149760000000000000000000000) (258726666666666666666667/320000000000000000000000) 1574058520180000000 277876000000 1606841288000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (120889673333333333333333489/149760000000000000000000000) (258726666666666666666667/320000000000000000000000) 1574058520180000000 277876000000 1606841288000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2)) (by decide +kernel) leafCheck0 (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base1 q1 s1) (.leaf base2 q2 s2) (by decide +kernel) leafCheck1 leafCheck2)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base3 q3 s3) (.leaf base4 q4 s4) (by decide +kernel) leafCheck3 leafCheck4) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base5 q5 s5) (.leaf base6 q6 s6) (by decide +kernel) leafCheck5 leafCheck6) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base7 q7 s7) (.leaf base8 q8 s8) (by decide +kernel) leafCheck7 leafCheck8)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[402]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1868
+end
+section
+namespace ClosedCusp.Aux217PureFixed1872
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 183584418102494774366923116060141500413419314528711148770721074153832927835413100371840167958646341604554611/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 45445712275591960677217688389661279553699325640027151611712024518368384942317057188319040339482971753852963/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 35999791887920776029704752699046661023150204009754863988194714353694982921076444702944528601824392115706467/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 178232575621558657320324057196988572619600197586173901828296271431427778567807447410747579041977152732557953/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 176483525858123338789463027804086960538120564258388930962377019118464893074675894312826526559929440698306293/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 175615448023897425797985609121363986790512570707728192400616803388596928194454428567869005150223899686392257/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 4368791001125424804819002897473864764340652221571827378749972516082509649975204062200568884875814504256717/250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 86946040459571681114930334278583093090280302655567956882873245379258581887603323082892708399540990656170391/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 173036749747243053002315923060114137627223816545037596279498507893043854139024248299175703407380292357657707/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 172185625733079642320546326587122510981868285562715422267741271491306227953076434395750962344365179464830211/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private def q10 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 34267737636541627193240028326816161381827558269024700578739932493903099972731067207661010707479922993740129/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base10 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s10 : List S9Harmonic.FlexSlab := [
+]
+private def q11 : ResidualQuote := ⟨⟨8725, 20, 20813423/2000000, 90739479/10000000, 22684869/2500000, 0, 524288/524287, 17049591650397182202560253602553416812708009144587876267032934399071596431105330556320029322197801483102117/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 8725, 22684869/2500000, 90739479/10000000, 0⟩
+private def base11 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s11 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7))) (.split (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11)))))
+private def physicalStep : AbelStep := (priorityStep (258726666666666666666667/320000000000000000000000) (121278486666666666666666823/149760000000000000000000000) 1570705064206000000 276540000000 1604263491000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (435/2) (3481/16)) (3481/16) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (3481/16) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (1741/8) (3483/16)) (3483/16) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (3483/16) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck10 : S8FlexTree.check base10 q10 s10 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck11 : S8FlexTree.check base11 q11 s11 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (258726666666666666666667/320000000000000000000000) (121278486666666666666666823/149760000000000000000000000) 1570705064206000000 276540000000 1604263491000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7))) (.split (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7))) (.split (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (3481/16) (1741/8) physicalStep (.leaf base4 q4 s4) (.leaf base5 q5 s5) (by decide +kernel) leafCheck4 leafCheck5) (S8FlexTree.windowNode row (1741/8) (3483/16) (871/4) physicalStep (.leaf base6 q6 s6) (.leaf base7 q7 s7) (by decide +kernel) leafCheck6 leafCheck7)) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base8 q8 s8) (.leaf base9 q9 s9) (by decide +kernel) leafCheck8 leafCheck9) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base10 q10 s10) (.leaf base11 q11 s11) (by decide +kernel) leafCheck10 leafCheck11)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[403]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1872
+end
+section
+namespace ClosedCusp.Aux217PureFixed1876
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 53136297735440344857801958205906151992822383430903017918817793839730589765311627181417432662098472653058597/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 42301731607122054232861271035779222507380007105289650404646778856977937595333876249000201605596571076732611/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 210477180056652638992714380035160293561430921621158389310884295012919699418024376077553958415516962610137307/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 209450732353197465960804117772594798924710998333882041593253171600330719185471483687180792955967811711600137/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 208429290393774234189523554479502250980368087391877280665950260747850398157275280544757252164526860771771977/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 20741282976654663777794628531072374104619785439672602426804393532935491833914907292345356177551958866718759/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 51600331544681948755431436749619635608507401861214314840186409695522890655224041398250514584752553862930679/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 25674344432000637687251672524795000397015676638642981139426794491672075447485132590406161646552567047171403/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 204393093541954330711046480750043288303957341555114733262233671729185634642021157067928262728629672578541719/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 203396316497470128627631258199372838957654810175622901410695997710390497640618109088473265664468334027064899/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private def q10 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 202404400500192527611357254093409826835438586256051222663075217816033129308289868041954189150126869928159307/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base10 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s10 : List S9Harmonic.FlexSlab := [
+]
+private def q11 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 40283464368787521326269825751501236368146688582574704542960468413079909485204686501461841822854043736975541/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base11 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s11 : List S9Harmonic.FlexSlab := [
+]
+private def q12 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 12527191058633183000454571181655465391343436294152985498424682665274043436876591862446879548748113593634857/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base12 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s12 : List S9Harmonic.FlexSlab := [
+]
+private def q13 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 199457582307243737150084026012739782204192512431547579041080030593461328258689972356851313139030077042418023/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base13 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s13 : List S9Harmonic.FlexSlab := [
+]
+private def q14 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 99242437295115955912015969402231539398503873064061574286549219815494910701353258356805553937738720082997179/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base14 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s14 : List S9Harmonic.FlexSlab := [
+]
+private def q15 : ResidualQuote := ⟨⟨7932, 19, 103125251/10000000, 44893303/5000000, 89786603/10000000, 0, 524288/524287, 98758455269988823760580442450845910443763795616376102925946547882224605098119862191694368555141216655575061/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7932, 89786603/10000000, 44893303/5000000, 0⟩
+private def base15 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s15 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)))) (.split (.split (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11))) (.split (.split (.leaf base12 q12 s12) (.leaf base13 q13 s13)) (.split (.leaf base14 q14 s14) (.leaf base15 q15 s15)))))
+private def physicalStep : AbelStep := (priorityStep (121278486666666666666666823/149760000000000000000000000) (12147289333333333333333349/14976000000000000000000000) 1567173052853000000 275212000000 1601693951000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (3473/16)) (3473/16) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (3473/16) (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (1737/8) (3475/16)) (3475/16) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (3475/16) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (869/4) (3477/16)) (3477/16) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (3477/16) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (1739/8) (3479/16)) (3479/16) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (3479/16) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (435/2) (3481/16)) (3481/16) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (3481/16) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck10 : S8FlexTree.check base10 q10 s10 (H25.restrictWindow row (1741/8) (3483/16)) (3483/16) physicalStep = true := by decide +kernel
+private theorem leafCheck11 : S8FlexTree.check base11 q11 s11 (H25.restrictWindow row (3483/16) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck12 : S8FlexTree.check base12 q12 s12 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck13 : S8FlexTree.check base13 q13 s13 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck14 : S8FlexTree.check base14 q14 s14 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck15 : S8FlexTree.check base15 q15 s15 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (121278486666666666666666823/149760000000000000000000000) (12147289333333333333333349/14976000000000000000000000) 1567173052853000000 275212000000 1601693951000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)))) (.split (.split (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11))) (.split (.split (.leaf base12 q12 s12) (.leaf base13 q13 s13)) (.split (.leaf base14 q14 s14) (.leaf base15 q15 s15)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7))) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (by decide +kernel) (S8FlexTree.windowNode row 217 (3473/16) (1737/8) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (1737/8) (3475/16) (869/4) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3)) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (by decide +kernel) (S8FlexTree.windowNode row (869/4) (3477/16) (1739/8) physicalStep (.leaf base4 q4 s4) (.leaf base5 q5 s5) (by decide +kernel) leafCheck4 leafCheck5) (S8FlexTree.windowNode row (1739/8) (3479/16) (435/2) physicalStep (.leaf base6 q6 s6) (.leaf base7 q7 s7) (by decide +kernel) leafCheck6 leafCheck7))) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11))) (.split (.split (.leaf base12 q12 s12) (.leaf base13 q13 s13)) (.split (.leaf base14 q14 s14) (.leaf base15 q15 s15))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11)) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (3481/16) (1741/8) physicalStep (.leaf base8 q8 s8) (.leaf base9 q9 s9) (by decide +kernel) leafCheck8 leafCheck9) (S8FlexTree.windowNode row (1741/8) (3483/16) (871/4) physicalStep (.leaf base10 q10 s10) (.leaf base11 q11 s11) (by decide +kernel) leafCheck10 leafCheck11)) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base12 q12 s12) (.leaf base13 q13 s13)) (.split (.leaf base14 q14 s14) (.leaf base15 q15 s15)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base12 q12 s12) (.leaf base13 q13 s13) (by decide +kernel) leafCheck12 leafCheck13) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base14 q14 s14) (.leaf base15 q15 s15) (by decide +kernel) leafCheck14 leafCheck15)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[404]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1876
+end
+section
+namespace ClosedCusp.Aux217PureFixed1880
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 246074577893904400723714891165613717941272807858939203210672198356916684246155641643404017656183078482482253/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 243700896665191456074462594531001660440710318469944916642944740370004116168569102843111644361322835240114473/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 60337528101972920018516761940524584059392121368990653229282434780178339716826463545829374549772832718480541/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 23902200425355249632771025372225158546944703429718377572695535594398160517028732296592536864900619938856919/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 59179088366064893939517721743696772529534567561520895298605136724043365139362814607549441266339433041275437/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 234432943412085267694808763528271245441356352943553921357252518032678192591239361799707741145980572663134067/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 23217155955873527522707320110639107017983160326119031014477535936487534895038456647495983131467173715712129/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 231049060979822044039275815686540705327363701147427466771428976574780321454454106782441931263407633828794401/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 229931989435391662517935874234671846457769307680038506666542096664634344407504158534554609394711773633629071/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨7210, 19, 102151159/10000000, 22208061/2500000, 88832241/10000000, 0, 524288/524287, 14301269917932654310350088230506994759112327646388766408452832980615042417273257158163384348435208835369649/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 7210, 88832241/10000000, 22208061/2500000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))))
+private def physicalStep : AbelStep := (priorityStep (12147289333333333333333349/14976000000000000000000000) (40555766666666666666666719/49920000000000000000000000) 1564102709540000000 273893000000 1599132630000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (12147289333333333333333349/14976000000000000000000000) (40555766666666666666666719/49920000000000000000000000) 1564102709540000000 273893000000 1599132630000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base4 q4 s4) (.leaf base5 q5 s5) (by decide +kernel) leafCheck4 leafCheck5) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base6 q6 s6) (.leaf base7 q7 s7) (by decide +kernel) leafCheck6 leafCheck7) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base8 q8 s8) (.leaf base9 q9 s9) (by decide +kernel) leafCheck8 leafCheck9)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[405]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1880
+end
+section
+namespace ClosedCusp.Aux217PureFixed1884
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 142446643034739454587191186487355653543063268694588777340242377957182013389431761116696421604834672415087821/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 279470685954232303267598061417750810512374286950991011286203415863937766321343754917788969423067975337204859/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 276798214309501935326849638311313443172371737492677099788654891819900662580967709110769919957080830041502583/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 137075649246225837666547345342655254109440749678673315673740370775588805858425014333697206566057750879096327/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 135764847061221230438976549694103432390016323043276974717403567046814990736822169061866573039145328181173897/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 268933159155754131030738789419750123330568597729465542890273590028467300809928984662325239061879682156272557/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 133822108846745072629955325084317666050991067780348256832356985151878759124607225961367975881559935088382697/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 266361453863238361640388181544656092391756664104641526992455571766882163798233373206202990027951479218231033/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 132542419028437919694514707985324064045703699957228687252814615149325149329227281849184094522903386807397117/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)))))
+private def physicalStep : AbelStep := (priorityStep (40555766666666666666666719/49920000000000000000000000) (15232713333333333333333353/18720000000000000000000000) 1561204395655000000 272582000000 1596579487000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (40555766666666666666666719/49920000000000000000000000) (15232713333333333333333353/18720000000000000000000000) 1561204395655000000 272582000000 1596579487000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2)) (by decide +kernel) leafCheck0 (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base1 q1 s1) (.leaf base2 q2 s2) (by decide +kernel) leafCheck1 leafCheck2)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base3 q3 s3) (.leaf base4 q4 s4) (by decide +kernel) leafCheck3 leafCheck4) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base5 q5 s5) (.leaf base6 q6 s6) (by decide +kernel) leafCheck5 leafCheck6) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base7 q7 s7) (.leaf base8 q8 s8) (by decide +kernel) leafCheck7 leafCheck8)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[406]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1884
+end
+section
+namespace ClosedCusp.Aux217PureFixed1888
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 32983571542469569676266119473519173848273308531804725519397304522237986935626074754731183567230364073119103/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 161806148604004778243070623140947033516891696656721521899673377153126914967441546085785009705873316505743583/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 160272380955466463531031650291225944830137358323498408067345270364382520224367422582132327608190163516313053/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 158753151958394725736411022609216188469996653770214138478474050890757197952839977598412635146768988041304433/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 62899329520107375533852317010556055945110990650382253762396966304087832606393405033679383834054483469670361/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 313002534653872528825129577271347156332555875175599062688068025341310744752668759402255797046164016382790873/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 311515519949794935736205333408244846578621661199591657923736761517043132627935938363892907199591924618625717/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 31003556976592190974718511993070529114785126696191686936054506013763360004321446702988030300564449567516029/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 246850120432063839405321553926630410178704173090201380497992014091224602944191672730033195899549613459407/8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨6555, 18, 101204509/10000000, 17575967/2000000, 10984979/1250000, 0, 524288/524287, 307096728869542369841221067183620186974880462921389153112696883094395350721734846484302970570552457311232699/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 6555, 10984979/1250000, 17575967/2000000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5))) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))))
+private def physicalStep : AbelStep := (priorityStep (15232713333333333333333353/18720000000000000000000000) (122056113333333333333333491/149760000000000000000000000) 1557999075184000000 271279000000 1594034483000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (1741/8) (3483/16)) (3483/16) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (3483/16) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (15232713333333333333333353/18720000000000000000000000) (122056113333333333333333491/149760000000000000000000000) 1557999075184000000 271279000000 1594034483000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5))) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2)) (by decide +kernel) leafCheck0 (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base1 q1 s1) (.leaf base2 q2 s2) (by decide +kernel) leafCheck1 leafCheck2)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base3 q3 s3) (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5))) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base3 q3 s3) (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (by decide +kernel) leafCheck3 (S8FlexTree.windowNode row (1741/8) (3483/16) (871/4) physicalStep (.leaf base4 q4 s4) (.leaf base5 q5 s5) (by decide +kernel) leafCheck4 leafCheck5)) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base6 q6 s6) (.leaf base7 q7 s7) (by decide +kernel) leafCheck6 leafCheck7) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base8 q8 s8) (.leaf base9 q9 s9) (by decide +kernel) leafCheck8 leafCheck9)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[407]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1888
+end
+section
+namespace ClosedCusp.Aux217PureFixed1892
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 381867894012739573487743769423864295313357621850821991152314041765665008768872196959978975987615217019402553/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 15131202738493954356809656764291581680470954960631808997731745425636145733131036292280588203062502065945077/400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 94124704133069728504947805875974157587764312884093460590398106316469742977216112855955048213775177814768071/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 1873629760965260555700434867036950678636503373169177234000087318125631442014963304399544684971303133877949/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 372961435949031160390605805728548440991189593156724930529989136503787738418449076600715484069662254311820219/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 14848209139622261314007065669278709775651629972173412993117634837278237787658614744559862841830439428352773/400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 369457290693070725170655120752693995241717356580671948149826672353540698563296004309326056447318176641776277/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 45964697952030830982380588223528593424891919210906817760486868455870362223133483882700864005646715443657481/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 73197213700624023564082675954629565753542895679702532051726678339563608453079030570550322962327210031627349/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 4553283834740330447942369132045753818327334321129399051823663020270472521952695128791161675127560925374321/125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private def q10 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 181273730025870514868512127493196003818419688523832011843992503285097621866183053893526626918920227816111349/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base10 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s10 : List S9Harmonic.FlexSlab := [
+]
+private def q11 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 36084029010862414414238242510638872749491063911902582027624741061504499799478879925816724339677509579743007/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base11 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s11 : List S9Harmonic.FlexSlab := [
+]
+private def q12 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 22446322432360597355273341935261475749445554734807294795906642424783087122358297898239079718354245951385651/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base12 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s12 : List S9Harmonic.FlexSlab := [
+]
+private def q13 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 178725014313078654389528475869798583242036502957540089464365855418315464283650062048323353676016790457060673/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base13 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s13 : List S9Harmonic.FlexSlab := [
+]
+private def q14 : ResidualQuote := ⟨⟨5959, 18, 100237109/10000000, 86926581/10000000, 43463289/5000000, 0, 524288/524287, 355766861559010411052959610482765038826540862295835382543318749402917418821172493676968462459339990545526597/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5959, 43463289/5000000, 86926581/10000000, 0⟩
+private def base14 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s14 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)))) (.split (.split (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10))) (.split (.split (.leaf base11 q11 s11) (.leaf base12 q12 s12)) (.split (.leaf base13 q13 s13) (.leaf base14 q14 s14)))))
+private def physicalStep : AbelStep := (priorityStep (122056113333333333333333491/149760000000000000000000000) (20375086666666666666666693/24960000000000000000000000) 1554289188686000000 269985000000 1591497581000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (3475/16)) (3475/16) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (3475/16) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (869/4) (3477/16)) (3477/16) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (3477/16) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (1739/8) (3479/16)) (3479/16) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (3479/16) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (435/2) (3481/16)) (3481/16) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (3481/16) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (1741/8) (3483/16)) (3483/16) physicalStep = true := by decide +kernel
+private theorem leafCheck10 : S8FlexTree.check base10 q10 s10 (H25.restrictWindow row (3483/16) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck11 : S8FlexTree.check base11 q11 s11 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck12 : S8FlexTree.check base12 q12 s12 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck13 : S8FlexTree.check base13 q13 s13 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck14 : S8FlexTree.check base14 q14 s14 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (122056113333333333333333491/149760000000000000000000000) (20375086666666666666666693/24960000000000000000000000) 1554289188686000000 269985000000 1591497581000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)))) (.split (.split (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10))) (.split (.split (.leaf base11 q11 s11) (.leaf base12 q12 s12)) (.split (.leaf base13 q13 s13) (.leaf base14 q14 s14)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6))) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2)) (by decide +kernel) leafCheck0 (S8FlexTree.windowNode row (1737/8) (3475/16) (869/4) physicalStep (.leaf base1 q1 s1) (.leaf base2 q2 s2) (by decide +kernel) leafCheck1 leafCheck2)) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (by decide +kernel) (S8FlexTree.windowNode row (869/4) (3477/16) (1739/8) physicalStep (.leaf base3 q3 s3) (.leaf base4 q4 s4) (by decide +kernel) leafCheck3 leafCheck4) (S8FlexTree.windowNode row (1739/8) (3479/16) (435/2) physicalStep (.leaf base5 q5 s5) (.leaf base6 q6 s6) (by decide +kernel) leafCheck5 leafCheck6))) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10))) (.split (.split (.leaf base11 q11 s11) (.leaf base12 q12 s12)) (.split (.leaf base13 q13 s13) (.leaf base14 q14 s14))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10)) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (3481/16) (1741/8) physicalStep (.leaf base7 q7 s7) (.leaf base8 q8 s8) (by decide +kernel) leafCheck7 leafCheck8) (S8FlexTree.windowNode row (1741/8) (3483/16) (871/4) physicalStep (.leaf base9 q9 s9) (.leaf base10 q10 s10) (by decide +kernel) leafCheck9 leafCheck10)) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base11 q11 s11) (.leaf base12 q12 s12)) (.split (.leaf base13 q13 s13) (.leaf base14 q14 s14)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base11 q11 s11) (.leaf base12 q12 s12) (by decide +kernel) leafCheck11 leafCheck12) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base13 q13 s13) (.leaf base14 q14 s14) (by decide +kernel) leafCheck13 leafCheck14)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[408]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1892
+end
+section
+namespace ClosedCusp.Aux217PureFixed1896
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 442108242553307077751219565629479902985319338910316684421485966041754940857688755190358696916037349114357829/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 218995693143625242748864458841437321875810978731045851225457433566193038511932612174115623024837233117217581/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 433912865668178185799594686607700380237401506243353866288679904856127250151414398417881745529609151045696007/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 429872323719374274993381876127334511993471045790761059902277522650033934021336559475636139316407796232053107/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 106467351697061265650551068997628596753480417151157868274632474357083695541522875897222654380558616061001001/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 210951882257682631998909461184992519273263808662524427800521937634942259670841467614878548509877755051052369/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 209967406390685878311319294455263633113929104048121403391002108374912188738577858752009794370358113512976129/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 104493762450953107754416091503946521794026440207521527578017320521240115690853981242391262009894588307460891/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 208012216350176917918066662568007071286868494079945710648663400630804596735823279871467118127282611204007321/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 207041459394393468250656592546093335950224413245013925861139408769289427748798581198022421833611038365822309/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private def q10 : ResidualQuote := ⟨⟨5417, 17, 3971589/400000, 5373311/625000, 85972973/10000000, 0, 524288/524287, 41215046558609316924404706428860014793933900014138699387233273672487317774990119929447626447462404711973841/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 5417, 85972973/10000000, 5373311/625000, 0⟩
+private def base10 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s10 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6))) (.split (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10)))))
+private def physicalStep : AbelStep := (priorityStep (20375086666666666666666693/24960000000000000000000000) (4897797066666666666666673/5990400000000000000000000) 1550784356197000000 268699000000 1588968740000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (1741/8) (3483/16)) (3483/16) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (3483/16) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck10 : S8FlexTree.check base10 q10 s10 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (20375086666666666666666693/24960000000000000000000000) (4897797066666666666666673/5990400000000000000000000) 1550784356197000000 268699000000 1588968740000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6))) (.split (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6))) (.split (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (by decide +kernel) leafCheck4 (S8FlexTree.windowNode row (1741/8) (3483/16) (871/4) physicalStep (.leaf base5 q5 s5) (.leaf base6 q6 s6) (by decide +kernel) leafCheck5 leafCheck6)) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base7 q7 s7) (.leaf base8 q8 s8) (by decide +kernel) leafCheck7 leafCheck8) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base9 q9 s9) (.leaf base10 q10 s10) (by decide +kernel) leafCheck9 leafCheck10)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[409]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1896
+end
+section
+namespace ClosedCusp.Aux217PureFixed1900
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 127962903662603451864129035551303425884193308353498812202011522417196916903814189396560125144608182108255321/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 101425621096883913200796671332265147204211439750472223869604327384396890895793671953849834820031909727366443/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 125612046543931255750320845757786595830537384384477087819819073150982658947527650344411935230376208837385621/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 248905727232497226270734506241945057353300084436890128554910059418032232098352585609516872517106443300604517/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 9864350236101064829528775702591204516771767299823345872830880916671998260997518645630295282715914128676847/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 61083245415828879180702826291735232914857440047013709043669646799745655425701504046742524263453866158861123/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 484156417804421004706438032428045138938519977165374091100284508987665468269213013853068362126455064349856349/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 481917274882101556943623282488998874123578399946782271819622466772993235281447992783432837315755259373347697/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 239844243811726177207129996224878393257661971177479365352683488136879612958185070406244311408684299308853597/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 477470008135250958172255604521238682148322328682842961695667763291309747863701369470276243981009946119693613/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))))
+private def physicalStep : AbelStep := (priorityStep (4897797066666666666666673/5990400000000000000000000) (30659833333333333333333373/37440000000000000000000000) 1547406955316000000 267421000000 1586447924000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (4897797066666666666666673/5990400000000000000000000) (30659833333333333333333373/37440000000000000000000000) 1547406955316000000 267421000000 1586447924000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base4 q4 s4) (.leaf base5 q5 s5) (by decide +kernel) leafCheck4 leafCheck5) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base6 q6 s6) (.leaf base7 q7 s7) (by decide +kernel) leafCheck6 leafCheck7) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base8 q8 s8) (.leaf base9 q9 s9) (by decide +kernel) leafCheck8 leafCheck9)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[410]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1900
+end
+section
+namespace ClosedCusp.Aux217PureFixed1904
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 148149282349473296913942622294083156499888038961839053363698698703625310780459306486911812106972942558682931/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 145452117098743920580443403602302462097917651186590276440004378396461962937497123076392637618428653798646417/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 144122004675934982832218329828959191602556587647989091549144802321419936932827189868686474791176906629267009/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 142804055699713141678090706619429207231954016988622237730183133171610904517515539617709170261615670638501001/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 565992635757221855483867365061756265025420170995720686152642063330312092708883509575207672278886281091437643/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 560816816724429842070702003290735888512093248797276090217712615057331251330583183078948346268259343316185843/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 279123341773856282741077797996877000409785997117986275649175108710030245325376108697466799710971994122515157/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 277844164438769902052355113994968991627936890154727919787740063449642348048356174052685848790593464445954629/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨4925, 17, 98355291/10000000, 85020797/10000000, 42510397/5000000, 0, 524288/524287, 13828542468372811581859042469927989765922069004792750601264244473312656555432614350452320741922716503213931/250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4925, 42510397/5000000, 85020797/10000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)))))
+private def physicalStep : AbelStep := (priorityStep (30659833333333333333333373/37440000000000000000000000) (13648193333333333333333351/16640000000000000000000000) 1544361857109000000 266152000000 1583935093000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (30659833333333333333333373/37440000000000000000000000) (13648193333333333333333351/16640000000000000000000000) 1544361857109000000 266152000000 1583935093000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2))) (.split (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.leaf base0 q0 s0) (.split (.leaf base1 q1 s1) (.leaf base2 q2 s2)) (by decide +kernel) leafCheck0 (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base1 q1 s1) (.leaf base2 q2 s2) (by decide +kernel) leafCheck1 leafCheck2)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base3 q3 s3) (.leaf base4 q4 s4)) (.split (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base3 q3 s3) (.leaf base4 q4 s4) (by decide +kernel) leafCheck3 leafCheck4) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base5 q5 s5) (.leaf base6 q6 s6) (by decide +kernel) leafCheck5 leafCheck6) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base7 q7 s7) (.leaf base8 q8 s8) (by decide +kernel) leafCheck7 leafCheck8)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[411]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1904
+end
+section
+namespace ClosedCusp.Aux217PureFixed1908
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 686080394628558773209650706950909944533183557322918473832735055869051308498251243059127956621224621163089049/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 679863775053259342763622024349205137982021046084975759905885757703624035363588141241543549935739725093874021/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 336851742338381546403552008385416193371755767674993673519673662064296217730909115156873919832071201055323173/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 134128860651222536260861491653447165350647275102657687459784645147204139604199491608262582496558048222276251/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 33379950654824760979409633153654914581992361786287287697312552404094793098335979137964493767147241297075823/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 166141887779970531722002279432553422208259164438884941726641634135327565512007059221260750016655877088865307/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 20673432954208506746872984147219516697525709995963253408755672063209605493450568031662074550518083265654197/312500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 5268366886675128568828170938498169028433971688569557341668760666752388632081159391397507744251397956138903/80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 655555507796396332996355792289078478726795018649628220111723084622661184627338107530609241468904872356709363/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 13051574669611777228582363203335279964912430641907227359142104086410224718054247417992840415232370067630683/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private def q10 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 324807738114064875672471230784230871080131161321558620339061991689977415104623034512593471670695071175632277/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base10 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s10 : List S9Harmonic.FlexSlab := [
+]
+private def q11 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 646665674660163174348248650438472315107678881130065541125535659420354271883769877205710281319044261087998939/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base11 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s11 : List S9Harmonic.FlexSlab := [
+]
+private def q12 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 643729267676545019648867032645857654498906179765709713887858514944397939993570859751566248383930807978205653/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base12 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s12 : List S9Harmonic.FlexSlab := [
+]
+private def q13 : ResidualQuote := ⟨⟨4477, 16, 6086941/625000, 42033543/5000000, 84067083/10000000, 0, 524288/524287, 40050387153411081752962864415018891272387369710150164088268707334187767529308123382128808238689195471988809/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4477, 84067083/10000000, 42033543/5000000, 0⟩
+private def base13 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s13 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)))) (.split (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9))) (.split (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11)) (.split (.leaf base12 q12 s12) (.leaf base13 q13 s13)))))
+private def physicalStep : AbelStep := (priorityStep (13648193333333333333333351/16640000000000000000000000) (61514073333333333333333413/74880000000000000000000000) 1540367161033000000 264890000000 1581430209000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (869/4) (3477/16)) (3477/16) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (3477/16) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (1739/8) (3479/16)) (3479/16) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (3479/16) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (435/2) (3481/16)) (3481/16) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (3481/16) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (1741/8) (3483/16)) (3483/16) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (3483/16) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck10 : S8FlexTree.check base10 q10 s10 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck11 : S8FlexTree.check base11 q11 s11 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck12 : S8FlexTree.check base12 q12 s12 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck13 : S8FlexTree.check base13 q13 s13 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (13648193333333333333333351/16640000000000000000000000) (61514073333333333333333413/74880000000000000000000000) 1540367161033000000 264890000000 1581430209000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)))) (.split (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9))) (.split (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11)) (.split (.leaf base12 q12 s12) (.leaf base13 q13 s13)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5))) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (by decide +kernel) (S8FlexTree.windowNode row (869/4) (3477/16) (1739/8) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3) (S8FlexTree.windowNode row (1739/8) (3479/16) (435/2) physicalStep (.leaf base4 q4 s4) (.leaf base5 q5 s5) (by decide +kernel) leafCheck4 leafCheck5))) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9))) (.split (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11)) (.split (.leaf base12 q12 s12) (.leaf base13 q13 s13))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (3481/16) (1741/8) physicalStep (.leaf base6 q6 s6) (.leaf base7 q7 s7) (by decide +kernel) leafCheck6 leafCheck7) (S8FlexTree.windowNode row (1741/8) (3483/16) (871/4) physicalStep (.leaf base8 q8 s8) (.leaf base9 q9 s9) (by decide +kernel) leafCheck8 leafCheck9)) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base10 q10 s10) (.leaf base11 q11 s11)) (.split (.leaf base12 q12 s12) (.leaf base13 q13 s13)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base10 q10 s10) (.leaf base11 q11 s11) (by decide +kernel) leafCheck10 leafCheck11) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base12 q12 s12) (.leaf base13 q13 s13) (by decide +kernel) leafCheck12 leafCheck13)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[412]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1908
+end
+section
+namespace ClosedCusp.Aux217PureFixed1912
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 158862162687807492842435135897758249234491979912206894658471656010155528091318799477754109357546494224734317/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 787179928703271135858103362199927338913005421676862186800594515199113733207075321152586632539323590077173671/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 780113061120808598566174252813308517242943968735336263933193544364534662764710390022657502697321004734318259/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 193277408995231888407278305168702996336139800112746312293750922062996845801269368658695324101550300834846653/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 153233816746468368435442973929095071640769491924916579554088696034450539987259296927719802847456582393783967/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 379645419968441435448513287657088670904992896025507752495102141874925192961255001448609690997378570185650249/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 37793745435448073204727692670279065594841896051736368587334948374259793112320457562848049067364865724935763/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 150494869044719372076722257545640133521821694478742173583902503083020116396167049839065835831226374400442751/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 93636135042963606384056598237200884080145033483530174225590489265107297147040475250131031253744425632287301/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 372859522621627091549973517479144242830694931301009739912161994048139189716645578158158641285804361484240511/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private def q10 : ResidualQuote := ⟨⟨4070, 15, 96434513/10000000, 649328/78125, 83113981/10000000, 0, 524288/524287, 371182085702913626108388634098349834967009040691601405112709568980377710213481605028668128221836433636197731/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 4070, 83113981/10000000, 649328/78125, 0⟩
+private def base10 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s10 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6))) (.split (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10)))))
+private def physicalStep : AbelStep := (priorityStep (61514073333333333333333413/74880000000000000000000000) (123222553333333333333333493/149760000000000000000000000) 1536640663561000000 263636000000 1578933236000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (1741/8) (3483/16)) (3483/16) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (3483/16) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck10 : S8FlexTree.check base10 q10 s10 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (61514073333333333333333413/74880000000000000000000000) (123222553333333333333333493/149760000000000000000000000) 1536640663561000000 263636000000 1578933236000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6))) (.split (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6))) (.split (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base4 q4 s4) (.split (.leaf base5 q5 s5) (.leaf base6 q6 s6)) (by decide +kernel) leafCheck4 (S8FlexTree.windowNode row (1741/8) (3483/16) (871/4) physicalStep (.leaf base5 q5 s5) (.leaf base6 q6 s6) (by decide +kernel) leafCheck5 leafCheck6)) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base7 q7 s7) (.leaf base8 q8 s8)) (.split (.leaf base9 q9 s9) (.leaf base10 q10 s10)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base7 q7 s7) (.leaf base8 q8 s8) (by decide +kernel) leafCheck7 leafCheck8) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base9 q9 s9) (.leaf base10 q10 s10) (by decide +kernel) leafCheck9 leafCheck10)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[413]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1912
+end
+section
+namespace ClosedCusp.Aux217PureFixed1916
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25 K2.PhaseSquareA S8FlexTree
+set_option maxRecDepth 250000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def q0 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 459807387943047393657758077172893159160226228381408461591904097316776856601887023331046139382349376073608273/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base0 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s0 : List S9Harmonic.FlexSlab := [
+]
+private def q1 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 45571794151316910345990961719481146337954945400495137420500847599896130320706928451274478731995370515024187/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base1 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s1 : List S9Harmonic.FlexSlab := [
+]
+private def q2 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 903329731808153144235285519697101285433826561715041028113495132789140878868538567663566957471891061770047321/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base2 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s2 : List S9Harmonic.FlexSlab := [
+]
+private def q3 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 111911959410013897323656029481255640451599691024098239189587905724797603119600811078664530108076672516647251/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base3 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s3 : List S9Harmonic.FlexSlab := [
+]
+private def q4 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 2772915850764552062578672735579001381467134578559535421098428802152981481357005373342583900404154933462837/31250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base4 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s4 : List S9Harmonic.FlexSlab := [
+]
+private def q5 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 879441287206932771960249284699441312840049282764566730015309048274886347793624928617963125686330893780183069/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base5 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s5 : List S9Harmonic.FlexSlab := [
+]
+private def q6 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 871619690324062725884875049935880434565801109444311365608080749004403264241486045234306799872652639271452379/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base6 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s6 : List S9Harmonic.FlexSlab := [
+]
+private def q7 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 433867508573941214058868699693983630366604460511981318145503269220474366514957065375629802665273510668461183/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base7 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s7 : List S9Harmonic.FlexSlab := [
+]
+private def q8 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 26995864292340063757481045563644827109343588206572946787088452324058979659390545219397656204051198350742009/312500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base8 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s8 : List S9Harmonic.FlexSlab := [
+]
+private def q9 : ResidualQuote := ⟨⟨3700, 15, 95480767/10000000, 41080441/5000000, 82160879/10000000, 0, 524288/524287, 215004383445502465357584073163146864359936194269828895970869557743197760168157481734864729484739590609697457/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩, 84, 3700, 82160879/10000000, 41080441/5000000, 0⟩
+private def base9 : SecondaryGram.Quote := ⟨5000, 5000, 8517193/1000000, 85171933/10000000, 8517193/1000000, 9792193/1000000⟩
+private def s9 : List S9Harmonic.FlexSlab := [
+]
+private abbrev row := CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row
+def certificate : S8FlexTree.Tree := (.split (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))))
+private def physicalStep : AbelStep := (priorityStep (123222553333333333333333493/149760000000000000000000000) (257118666666666666666667/312000000000000000000000) 1533178634200000000 262390000000 1576444135000000)
+private theorem leafCheck0 : S8FlexTree.check base0 q0 s0 (H25.restrictWindow row 217 (1737/8)) (1737/8) physicalStep = true := by decide +kernel
+private theorem leafCheck1 : S8FlexTree.check base1 q1 s1 (H25.restrictWindow row (1737/8) (869/4)) (869/4) physicalStep = true := by decide +kernel
+private theorem leafCheck2 : S8FlexTree.check base2 q2 s2 (H25.restrictWindow row (869/4) (1739/8)) (1739/8) physicalStep = true := by decide +kernel
+private theorem leafCheck3 : S8FlexTree.check base3 q3 s3 (H25.restrictWindow row (1739/8) (435/2)) (435/2) physicalStep = true := by decide +kernel
+private theorem leafCheck4 : S8FlexTree.check base4 q4 s4 (H25.restrictWindow row (435/2) (1741/8)) (1741/8) physicalStep = true := by decide +kernel
+private theorem leafCheck5 : S8FlexTree.check base5 q5 s5 (H25.restrictWindow row (1741/8) (871/4)) (871/4) physicalStep = true := by decide +kernel
+private theorem leafCheck6 : S8FlexTree.check base6 q6 s6 (H25.restrictWindow row (871/4) (3485/16)) (3485/16) physicalStep = true := by decide +kernel
+private theorem leafCheck7 : S8FlexTree.check base7 q7 s7 (H25.restrictWindow row (3485/16) (1743/8)) (1743/8) physicalStep = true := by decide +kernel
+private theorem leafCheck8 : S8FlexTree.check base8 q8 s8 (H25.restrictWindow row (1743/8) (3487/16)) (3487/16) physicalStep = true := by decide +kernel
+private theorem leafCheck9 : S8FlexTree.check base9 q9 s9 (H25.restrictWindow row (3487/16) 218) 218 physicalStep = true := by decide +kernel
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (priorityStep (123222553333333333333333493/149760000000000000000000000) (257118666666666666666667/312000000000000000000000) 1533178634200000000 262390000000 1576444135000000) :=
+  S8FlexTree.priceJob pe _ _ _ 218 certificate rfl rfl (by decide +kernel) CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.degree
+    (by decide +kernel) (by decide +kernel) (by
+      change S8FlexTree.treeCheck4 certificate (H25.restrictWindow row 217 218) 218 physicalStep=true
+      exact (S8FlexTree.windowNode row 217 (435/2) 218 physicalStep (.split (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3))) (.split (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)))) (by decide +kernel) (S8FlexTree.windowNode row 217 (869/4) (435/2) physicalStep (.split (.leaf base0 q0 s0) (.leaf base1 q1 s1)) (.split (.leaf base2 q2 s2) (.leaf base3 q3 s3)) (by decide +kernel) (S8FlexTree.windowNode row 217 (1737/8) (869/4) physicalStep (.leaf base0 q0 s0) (.leaf base1 q1 s1) (by decide +kernel) leafCheck0 leafCheck1) (S8FlexTree.windowNode row (869/4) (1739/8) (435/2) physicalStep (.leaf base2 q2 s2) (.leaf base3 q3 s3) (by decide +kernel) leafCheck2 leafCheck3)) (S8FlexTree.windowNode row (435/2) (871/4) 218 physicalStep (.split (.leaf base4 q4 s4) (.leaf base5 q5 s5)) (.split (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9))) (by decide +kernel) (S8FlexTree.windowNode row (435/2) (1741/8) (871/4) physicalStep (.leaf base4 q4 s4) (.leaf base5 q5 s5) (by decide +kernel) leafCheck4 leafCheck5) (S8FlexTree.windowNode row (871/4) (1743/8) 218 physicalStep (.split (.leaf base6 q6 s6) (.leaf base7 q7 s7)) (.split (.leaf base8 q8 s8) (.leaf base9 q9 s9)) (by decide +kernel) (S8FlexTree.windowNode row (871/4) (3485/16) (1743/8) physicalStep (.leaf base6 q6 s6) (.leaf base7 q7 s7) (by decide +kernel) leafCheck6 leafCheck7) (S8FlexTree.windowNode row (1743/8) (3487/16) 218 physicalStep (.leaf base8 q8 s8) (.leaf base9 q9 s9) (by decide +kernel) leafCheck8 leafCheck9)))))
+theorem atIndex (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.row CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.job (CutRow29At1Over20Curve13Over10Window217To218Span6Stop780.steps[414]?.getD ⟨0,0,0,0,0⟩) := paid pe
+end ClosedCusp.Aux217PureFixed1916
+end
+end
+
+-- SmoothPrices.MiddleAux.R217.Single02
+section
+section
+namespace ClosedCusp.Aux217Receipt1776
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (9701526666666666666666679/12480000000000000000000000) (23322545333333333333333363/29952000000000000000000000) 1641173799100000000 311139000000 1668504818000000
+private def w : MovingRadius.Cert := ⟨46300,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1776
+end
+section
+namespace ClosedCusp.Aux217Receipt1780
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (23322545333333333333333363/29952000000000000000000000) (58403566666666666666666741/74880000000000000000000000) 1638959130849000000 309585000000 1665725546000000
+private def w : MovingRadius.Cert := ⟨43000,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1780
+end
+section
+namespace ClosedCusp.Aux217Receipt1784
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (58403566666666666666666741/74880000000000000000000000) (39000513333333333333333383/49920000000000000000000000) 1636718250557000000 308042000000 1662955518000000
+private def w : MovingRadius.Cert := ⟨40000,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1784
+end
+section
+namespace ClosedCusp.Aux217Receipt1788
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (39000513333333333333333383/49920000000000000000000000) (1831186666666666666666669/2340000000000000000000000) 1634451722552000000 306509000000 1660194688000000
+private def w : MovingRadius.Cert := ⟨37200,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1788
+end
+section
+namespace ClosedCusp.Aux217Receipt1792
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (1831186666666666666666669/2340000000000000000000000) (117390353333333333333333483/149760000000000000000000000) 1632160832278000000 304986000000 1657443009000000
+private def w : MovingRadius.Cert := ⟨34500,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1792
+end
+section
+namespace ClosedCusp.Aux217Receipt1796
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (117390353333333333333333483/149760000000000000000000000) (261299466666666666666667/332800000000000000000000) 1629841709844000000 303474000000 1654700437000000
+private def w : MovingRadius.Cert := ⟨32100,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1796
+end
+section
+namespace ClosedCusp.Aux217Receipt1800
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (261299466666666666666667/332800000000000000000000) (117779166666666666666666817/149760000000000000000000000) 1627497520848000000 301971000000 1651966926000000
+private def w : MovingRadius.Cert := ⟨29800,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1800
+end
+section
+namespace ClosedCusp.Aux217Receipt1804
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (117779166666666666666666817/149760000000000000000000000) (29493393333333333333333371/37440000000000000000000000) 1625125652656000000 300478000000 1649242431000000
+private def w : MovingRadius.Cert := ⟨27700,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1804
+end
+section
+namespace ClosedCusp.Aux217Receipt1808
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (29493393333333333333333371/37440000000000000000000000) (39389326666666666666666717/49920000000000000000000000) 1622725003859000000 298995000000 1646526908000000
+private def w : MovingRadius.Cert := ⟨25800,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1808
+end
+section
+namespace ClosedCusp.Aux217Receipt1812
+open LegendreP2.Skeleton LegendreP2.Proofs G28 H25
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+def entry := priorityStep (39389326666666666666666717/49920000000000000000000000) (59181193333333333333333409/74880000000000000000000000) 1620301690210000000 297522000000 1643820313000000
+private def w : MovingRadius.Cert := ⟨23900,2,282,(2/25)⟩
+theorem paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob Aux217.row Aux217.job entry :=
+  MovingRadius.job pe w _ _ _ 218 rfl rfl (by decide +kernel) Aux217.degree (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end ClosedCusp.Aux217Receipt1812
+end
+end
+
+-- SmoothPrices.MiddleAux.R217.Physical360
+section
+namespace ClosedCusp.Aux217Funding
+open LegendreP2.Skeleton
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+theorem block360 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 360 ≤ i) (hi : i < 378) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact Aux217Receipt1700.paid pe
+  · exact Aux217Receipt1704.paid pe
+  · exact Aux217Receipt1708.paid pe
+  · exact Aux217Receipt1712.paid pe
+  · exact Aux217Receipt1716.paid pe
+  · exact Aux217Receipt1720.paid pe
+  · exact Aux217Receipt1724.paid pe
+  · exact Aux217Receipt1728.paid pe
+  · exact Aux217Receipt1732.paid pe
+  · exact Aux217Receipt1736.paid pe
+  · exact Aux217Receipt1740.paid pe
+  · exact Aux217Receipt1744.paid pe
+  · exact Aux217Receipt1748.paid pe
+  · exact Aux217Receipt1752.paid pe
+  · exact Aux217Receipt1756.paid pe
+  · exact Aux217Receipt1760.paid pe
+  · exact Aux217Receipt1764.paid pe
+  · exact Aux217Receipt1768.paid pe
+theorem block378 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 378 ≤ i) (hi : i < 396) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact Aux217Receipt1772.paid pe
+  · exact Aux217Receipt1776.paid pe
+  · exact Aux217Receipt1780.paid pe
+  · exact Aux217Receipt1784.paid pe
+  · exact Aux217Receipt1788.paid pe
+  · exact Aux217Receipt1792.paid pe
+  · exact Aux217Receipt1796.paid pe
+  · exact Aux217Receipt1800.paid pe
+  · exact Aux217Receipt1804.paid pe
+  · exact Aux217Receipt1808.paid pe
+  · exact Aux217Receipt1812.paid pe
+  · exact Aux217PureFixed1816.paid pe
+  · exact Aux217PureFixed1820.paid pe
+  · exact Aux217PureFixed1824.paid pe
+  · exact Aux217PureFixed1828.paid pe
+  · exact Aux217PureFixed1832.paid pe
+  · exact Aux217PureFixed1836.paid pe
+  · exact Aux217PureFixed1840.paid pe
+theorem block396 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 396 ≤ i) (hi : i < 414) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact Aux217PureFixed1844.paid pe
+  · exact Aux217PureFixed1848.paid pe
+  · exact Aux217PureFixed1852.paid pe
+  · exact Aux217PureFixed1856.paid pe
+  · exact Aux217PureFixed1860.paid pe
+  · exact Aux217PureFixed1864.paid pe
+  · exact Aux217PureFixed1868.paid pe
+  · exact Aux217PureFixed1872.paid pe
+  · exact Aux217PureFixed1876.paid pe
+  · exact Aux217PureFixed1880.paid pe
+  · exact Aux217PureFixed1884.paid pe
+  · exact Aux217PureFixed1888.paid pe
+  · exact Aux217PureFixed1892.paid pe
+  · exact Aux217PureFixed1896.paid pe
+  · exact Aux217PureFixed1900.paid pe
+  · exact Aux217PureFixed1904.paid pe
+  · exact Aux217PureFixed1908.paid pe
+  · exact Aux217PureFixed1912.paid pe
+theorem block414 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 414 ≤ i) (hi : i < 432) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact Aux217PureFixed1916.paid pe
+  · exact SmallWheel217.paid1920
+  · exact SmallWheel217.paid1922
+  · exact SmallWheel217.paid1924
+  · exact SmallWheel217.paid1926
+  · exact SmallWheel217.paid1928
+  · exact SmallWheel217.paid1930
+  · exact SmallWheel217.paid1932
+  · exact SmallWheel217.paid1934
+  · exact SmallWheel217.paid1936
+  · exact SmallWheel217.paid1938
+  · exact SmallWheel217.paid1940
+  · exact SmallWheel217.paid1942
+  · exact SmallWheel217.paid1944
+  · exact SmallWheel217.paid1946
+  · exact SmallWheel217.paid1948
+  · exact SmallWheel217.paid1950
+  · exact SmallWheel217.paid1952
+theorem block432 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 432 ≤ i) (hi : i < 450) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid1954
+  · exact SmallWheel217.paid1956
+  · exact SmallWheel217.paid1958
+  · exact SmallWheel217.paid1960
+  · exact SmallWheel217.paid1962
+  · exact SmallWheel217.paid1964
+  · exact SmallWheel217.paid1966
+  · exact SmallWheel217.paid1968
+  · exact SmallWheel217.paid1970
+  · exact SmallWheel217.paid1972
+  · exact SmallWheel217.paid1974
+  · exact SmallWheel217.paid1976
+  · exact SmallWheel217.paid1978
+  · exact SmallWheel217.paid1980
+  · exact SmallWheel217.paid1982
+  · exact SmallWheel217.paid1984
+  · exact SmallWheel217.paid1986
+  · exact SmallWheel217.paid1988
+theorem block450 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 450 ≤ i) (hi : i < 468) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid1990
+  · exact SmallWheel217.paid1992
+  · exact SmallWheel217.paid1994
+  · exact SmallWheel217.paid1996
+  · exact SmallWheel217.paid1998
+  · exact SmallWheel217.paid2000
+  · exact SmallWheel217.paid2002
+  · exact SmallWheel217.paid2004
+  · exact SmallWheel217.paid2006
+  · exact SmallWheel217.paid2008
+  · exact SmallWheel217.paid2010
+  · exact SmallWheel217.paid2012
+  · exact SmallWheel217.paid2014
+  · exact SmallWheel217.paid2016
+  · exact SmallWheel217.paid2018
+  · exact SmallWheel217.paid2020
+  · exact SmallWheel217.paid2022
+  · exact SmallWheel217.paid2024
+theorem block468 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 468 ≤ i) (hi : i < 486) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid2026
+  · exact SmallWheel217.paid2028
+  · exact SmallWheel217.paid2030
+  · exact SmallWheel217.paid2032
+  · exact SmallWheel217.paid2034
+  · exact SmallWheel217.paid2036
+  · exact SmallWheel217.paid2038
+  · exact SmallWheel217.paid2040
+  · exact SmallWheel217.paid2042
+  · exact SmallWheel217.paid2044
+  · exact SmallWheel217.paid2046
+  · exact SmallWheel217.paid2048
+  · exact SmallWheel217.paid2050
+  · exact SmallWheel217.paid2052
+  · exact SmallWheel217.paid2054
+  · exact SmallWheel217.paid2056
+  · exact SmallWheel217.paid2058
+  · exact SmallWheel217.paid2060
+theorem block486 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 486 ≤ i) (hi : i < 504) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid2062
+  · exact SmallWheel217.paid2064
+  · exact SmallWheel217.paid2066
+  · exact SmallWheel217.paid2068
+  · exact SmallWheel217.paid2070
+  · exact SmallWheel217.paid2072
+  · exact SmallWheel217.paid2074
+  · exact SmallWheel217.paid2076
+  · exact SmallWheel217.paid2078
+  · exact SmallWheel217.paid2080
+  · exact SmallWheel217.paid2082
+  · exact SmallWheel217.paid2084
+  · exact SmallWheel217.paid2086
+  · exact SmallWheel217.paid2088
+  · exact SmallWheel217.paid2090
+  · exact SmallWheel217.paid2092
+  · exact SmallWheel217.paid2094
+  · exact SmallWheel217.paid2096
+theorem block504 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 504 ≤ i) (hi : i < 522) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid2098
+  · exact SmallWheel217.paid2100
+  · exact SmallWheel217.paid2102
+  · exact SmallWheel217.paid2104
+  · exact SmallWheel217.paid2106
+  · exact SmallWheel217.paid2108
+  · exact SmallWheel217.paid2110
+  · exact SmallWheel217.paid2112
+  · exact SmallWheel217.paid2114
+  · exact SmallWheel217.paid2116
+  · exact SmallWheel217.paid2118
+  · exact SmallWheel217.paid2120
+  · exact SmallWheel217.paid2122
+  · exact SmallWheel217.paid2124
+  · exact SmallWheel217.paid2126
+  · exact SmallWheel217.paid2128
+  · exact SmallWheel217.paid2130
+  · exact SmallWheel217.paid2132
+theorem block522 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 522 ≤ i) (hi : i < 540) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid2134
+  · exact SmallWheel217.paid2136
+  · exact SmallWheel217.paid2138
+  · exact SmallWheel217.paid2140
+  · exact SmallWheel217.paid2142
+  · exact SmallWheel217.paid2144
+  · exact SmallWheel217.paid2146
+  · exact SmallWheel217.paid2148
+  · exact SmallWheel217.paid2150
+  · exact SmallWheel217.paid2152
+  · exact SmallWheel217.paid2154
+  · exact SmallWheel217.paid2156
+  · exact SmallWheel217.paid2158
+  · exact SmallWheel217.paid2160
+  · exact SmallWheel217.paid2162
+  · exact SmallWheel217.paid2164
+  · exact SmallWheel217.paid2166
+  · exact SmallWheel217.paid2168
+end ClosedCusp.Aux217Funding
+end
+
+-- SmoothPrices.MiddleAux.R217.Physical540
+section
+namespace ClosedCusp.Aux217Funding
+open LegendreP2.Skeleton
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+theorem block540 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 540 ≤ i) (hi : i < 558) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid2170
+  · exact SmallWheel217.paid2172
+  · exact SmallWheel217.paid2174
+  · exact SmallWheel217.paid2176
+  · exact SmallWheel217.paid2178
+  · exact SmallWheel217.paid2180
+  · exact SmallWheel217.paid2182
+  · exact SmallWheel217.paid2184
+  · exact SmallWheel217.paid2186
+  · exact SmallWheel217.paid2188
+  · exact SmallWheel217.paid2190
+  · exact SmallWheel217.paid2192
+  · exact SmallWheel217.paid2194
+  · exact SmallWheel217.paid2196
+  · exact SmallWheel217.paid2198
+  · exact SmallWheel217.paid2200
+  · exact SmallWheel217.paid2202
+  · exact SmallWheel217.paid2204
+theorem block558 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 558 ≤ i) (hi : i < 576) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid2206
+  · exact SmallWheel217.paid2208
+  · exact SmallWheel217.paid2210
+  · exact SmallWheel217.paid2212
+  · exact SmallWheel217.paid2214
+  · exact SmallWheel217.paid2216
+  · exact SmallWheel217.paid2218
+  · exact SmallWheel217.paid2220
+  · exact SmallWheel217.paid2222
+  · exact SmallWheel217.paid2224
+  · exact SmallWheel217.paid2226
+  · exact SmallWheel217.paid2228
+  · exact SmallWheel217.paid2230
+  · exact SmallWheel217.paid2232
+  · exact SmallWheel217.paid2234
+  · exact SmallWheel217.paid2236
+  · exact SmallWheel217.paid2238
+  · exact SmallWheel217.paid2240
+theorem block576 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 576 ≤ i) (hi : i < 594) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid2242
+  · exact SmallWheel217.paid2244
+  · exact SmallWheel217.paid2246
+  · exact SmallWheel217.paid2248
+  · exact SmallWheel217.paid2250
+  · exact SmallWheel217.paid2252
+  · exact SmallWheel217.paid2254
+  · exact SmallWheel217.paid2256
+  · exact SmallWheel217.paid2258
+  · exact SmallWheel217.paid2260
+  · exact SmallWheel217.paid2262
+  · exact SmallWheel217.paid2264
+  · exact SmallWheel217.paid2266
+  · exact SmallWheel217.paid2268
+  · exact SmallWheel217.paid2270
+  · exact SmallWheel217.paid2272
+  · exact SmallWheel217.paid2274
+  · exact SmallWheel217.paid2276
+theorem block594 (pe : LegendreInputs.PrimeEstimates) (i : ℕ) (lo : 594 ≤ i) (hi : i < 607) :
+    PrimeHeightJob Aux217.row Aux217.job (Aux217.steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+  interval_cases i
+  · exact SmallWheel217.paid2278
+  · exact SmallWheel217.paid2280
+  · exact SmallWheel217.paid2282
+  · exact SmallWheel217.paid2284
+  · exact SmallWheel217.paid2286
+  · exact SmallWheel217.paid2288
+  · exact SmallWheel217.paid2290
+  · exact SmallWheel217.paid2292
+  · exact SmallWheel217.paid2294
+  · exact SmallWheel217.paid2296
+  · exact SmallWheel217.paid2298
+  · exact SmallWheel217.paid2300
+  · exact SmallWheel217.paid2302
+end ClosedCusp.Aux217Funding
+end
+
+-- SmoothPrices.MiddleAux.R217.Complete
+section
+namespace ClosedCusp.Aux217Funding
+open LegendreP2.Skeleton
+set_option maxHeartbeats 0
+set_option maxRecDepth 330000
+set_option Elab.async false
+open Aux217
+theorem paid (pe : LegendreInputs.PrimeEstimates) (s : AbelStep) (hs : s∈steps) : PrimeHeightJob row job s := by
+  obtain ⟨i,hi,rfl⟩ := List.mem_iff_getElem.mp hs
+  have sz : steps.length=607 := by decide +kernel
+  have claim : PrimeHeightJob row job (steps[i]?.getD ⟨0,0,0,0,0⟩) := by
+    by_cases c : i < 18
+    · exact block0 pe i (by omega) c
+    by_cases c : i < 36
+    · exact block18 pe i (by omega) c
+    by_cases c : i < 54
+    · exact block36 pe i (by omega) c
+    by_cases c : i < 72
+    · exact block54 pe i (by omega) c
+    by_cases c : i < 90
+    · exact block72 pe i (by omega) c
+    by_cases c : i < 108
+    · exact block90 pe i (by omega) c
+    by_cases c : i < 126
+    · exact block108 pe i (by omega) c
+    by_cases c : i < 144
+    · exact block126 pe i (by omega) c
+    by_cases c : i < 162
+    · exact block144 pe i (by omega) c
+    by_cases c : i < 180
+    · exact block162 pe i (by omega) c
+    by_cases c : i < 198
+    · exact block180 pe i (by omega) c
+    by_cases c : i < 216
+    · exact block198 pe i (by omega) c
+    by_cases c : i < 234
+    · exact block216 pe i (by omega) c
+    by_cases c : i < 252
+    · exact block234 pe i (by omega) c
+    by_cases c : i < 270
+    · exact block252 pe i (by omega) c
+    by_cases c : i < 288
+    · exact block270 pe i (by omega) c
+    by_cases c : i < 306
+    · exact block288 pe i (by omega) c
+    by_cases c : i < 324
+    · exact block306 pe i (by omega) c
+    by_cases c : i < 342
+    · exact block324 pe i (by omega) c
+    by_cases c : i < 360
+    · exact block342 pe i (by omega) c
+    by_cases c : i < 378
+    · exact block360 pe i (by omega) c
+    by_cases c : i < 396
+    · exact block378 pe i (by omega) c
+    by_cases c : i < 414
+    · exact block396 pe i (by omega) c
+    by_cases c : i < 432
+    · exact block414 pe i (by omega) c
+    by_cases c : i < 450
+    · exact block432 pe i (by omega) c
+    by_cases c : i < 468
+    · exact block450 pe i (by omega) c
+    by_cases c : i < 486
+    · exact block468 pe i (by omega) c
+    by_cases c : i < 504
+    · exact block486 pe i (by omega) c
+    by_cases c : i < 522
+    · exact block504 pe i (by omega) c
+    by_cases c : i < 540
+    · exact block522 pe i (by omega) c
+    by_cases c : i < 558
+    · exact block540 pe i (by omega) c
+    by_cases c : i < 576
+    · exact block558 pe i (by omega) c
+    by_cases c : i < 594
+    · exact block576 pe i (by omega) c
+    exact block594 pe i (by omega) (by omega)
+  simpa only [List.getElem?_eq_getElem hi,Option.getD_some] using claim
+theorem debit (pe : LegendreInputs.PrimeEstimates) : LocalFunds.Debited row CutRow29At1Over20Curve13Over10.gain :=
+  Aux217.debit (paid pe)
+theorem good (pe : LegendreInputs.PrimeEstimates) (n : ℕ) (hn : 1≤n) (on : row.Contains (logX n)) : Good n := by
+  apply LocalFunds.onWindow pe (CutRow29At1Over20Curve13Over10.credit pe) (by decide +kernel) CutRow29At1Over20Curve13Over10.degree (by decide +kernel) ?_ (debit pe) n hn on
+  intro t ht; change t ∈ some (218:ℚ) at ht
+  have e : 218=t := by simpa using ht
+  rw [← e] <;> decide +kernel
+
+#print axioms good
+end ClosedCusp.Aux217Funding
+namespace ClosedCusp.Aux217Funding
+theorem interval (pe : LegendreInputs.PrimeEstimates) : ConsecutiveSquares.WindowUnion.Paid 217 218 :=
+  ConsecutiveSquares.WindowUnion.ofBand rfl rfl (good pe)
+#print axioms interval
+end ClosedCusp.Aux217Funding
+end

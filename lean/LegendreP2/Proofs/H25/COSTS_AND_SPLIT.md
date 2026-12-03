@@ -85,7 +85,7 @@ K * (((1-(r.delta:ℝ))*(2*n)/q) / gram S + t.phase n q) +
 在任务根以 PowerShell 运行下列命令。成本模型和覆盖快照分别重算，后者读取当前实际成功的编译记录。
 
 ```powershell
-$pyH25 = 'D:\UGit\AI4S\.venv\Scripts\python.exe'
+$pyH25 = (Get-Command python).Source
 $srcH25 = 'lean\LegendreP2\Proofs\H25'
 & $pyH25 -X utf8 -B "$srcH25\cost_rows.py"
 & $pyH25 -X utf8 -B "$srcH25\cost_hybrid.py" --prefixes

@@ -1,0 +1,3 @@
+ClosedCusp.Hybrid258.Collected.interval : LegendreInputs.PrimeEstimates → ConsecutiveSquares.WindowUnion.Paid 258 265
+'ClosedCusp.Hybrid258.Collected.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+closure constants: 103118; forbidden hits: 0 []

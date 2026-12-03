@@ -1,0 +1,66 @@
+import S8.MiddleWheel.R217.Basis
+import SmoothPrices.S8CapAppend
+namespace ClosedCusp.SmallWheel217
+open LegendreP2.Final LegendreP2.Skeleton LegendreP2.Proofs G25 G28 H25 H25.WheelDomain H25.WheelTables FutureWheel37Scaled
+open CutRow29At1Over20Curve13Over10Window217To218Span6Stop780
+set_option maxRecDepth 260000
+set_option maxHeartbeats 0
+set_option Elab.async false
+def step1920 := priorityStep (257118666666666666666667/312000000000000000000000) (247028326666666666666666987/299520000000000000000000000) 1524650793399000000 261152000000 787291105000000
+private def c1920g0 := [(7077632,741523),(7297792,763708),(7530880,787476),(7781248,812501),(7942272,830161)]
+private theorem c1920g0OK : p281.wheel.CapTable c1920g0 :=
+  recover c1920g0 [(7077632,731302),(7297792,753168),(7530880,776599),(7781248,801263),(7942272,818691)] [(289,613),(258,615),(244,617),(619,624),(287,620)] (by decide +kernel) (by decide +kernel)
+def box1920 := c1920g0
+theorem paid1920 : PrimeHeightJob row job step1920 :=
+  RowWheel.cap_paid (domain:=p281.wheel) c1920g0OK row admiss degree 218 rfl .leaf job step1920 rfl (by decide +kernel) (by decide +kernel)
+def step1922 := priorityStep (247028326666666666666666987/299520000000000000000000000) (9508566666666666666666679/11520000000000000000000000) 1519699716173000000 260536000000 786671765000000
+private def c1922g0 := [(6589056,690605),(6805760,712522),(7010816,735936),(7228032,757768),(7378944,772721)]
+private theorem c1922g0OK : p281.wheel.CapTable c1922g0 :=
+  recover c1922g0 [(6589056,681087),(6805760,702693),(7010816,725810),(7228032,747328),(7378944,762064)] [(217,609),(157,611),(344,612),(327,614),(616,624)] (by decide +kernel) (by decide +kernel)
+def box1922 := c1922g0
+theorem paid1922 : PrimeHeightJob row job step1922 :=
+  RowWheel.cap_paid (domain:=p281.wheel) c1922g0OK row admiss degree 218 rfl .leaf job step1922 rfl (by decide +kernel) (by decide +kernel)
+def step1924 := priorityStep (9508566666666666666666679/11520000000000000000000000) (27490793333333333333333369/33280000000000000000000000) 1515256143218000000 259922000000 786053399000000
+private def c1924g0 := [(6115200,643319),(6305664,662707),(6509696,683453),(6724864,705305),(6855424,719119)]
+private theorem c1924g0OK : p281.wheel.CapTable c1924g0 :=
+  recover c1924g0 [(6115200,634485),(6305664,653599),(6509696,674050),(6724864,695592),(6855424,709217)] [(319,604),(311,606),(301,608),(287,610),(310,611)] (by decide +kernel) (by decide +kernel)
+def box1924 := c1924g0
+theorem paid1924 : PrimeHeightJob row job step1924 :=
+  RowWheel.cap_paid (domain:=p281.wheel) c1924g0OK row admiss degree 218 rfl .leaf job step1924 rfl (by decide +kernel) (by decide +kernel)
+def step1926 := priorityStep (27490793333333333333333369/33280000000000000000000000) (61902886666666666666666747/74880000000000000000000000) 1510840106535000000 259310000000 785436004000000
+private def c1926g0 := [(5695232,599338),(5881472,618556),(6081280,638917),(6285568,660166),(6369152,667856)]
+private theorem c1926g0OK : p281.wheel.CapTable c1926g0 :=
+  recover c1926g0 [(5695232,591111),(5881472,610062),(6081280,630133),(6285568,651086),(6369152,658657)] [(273,600),(279,602),(269,604),(283,606),(192,607)] (by decide +kernel) (by decide +kernel)
+def box1926 := c1926g0
+theorem paid1926 : PrimeHeightJob row job step1926 :=
+  RowWheel.cap_paid (domain:=p281.wheel) c1926g0OK row admiss degree 218 rfl .leaf job step1926 rfl (by decide +kernel) (by decide +kernel)
+def step1928 := priorityStep (61902886666666666666666747/74880000000000000000000000) (49561190666666666666666731/59904000000000000000000000) 1506998678846000000 258700000000 784819579000000
+private def c1928g0 := [(5307520,558381),(5495168,578215),(5689856,598582),(5891456,619840),(5917312,623104)]
+private theorem c1928g0OK : p281.wheel.CapTable c1928g0 :=
+  recover c1928g0 [(5307520,550713),(5495168,570277),(5689856,590362),(5891456,611330),(5917312,614558)] [(75,596),(220,598),(260,600),(295,602),(325,602)] (by decide +kernel) (by decide +kernel)
+def box1928 := c1928g0
+theorem paid1928 : PrimeHeightJob row job step1928 :=
+  RowWheel.cap_paid (domain:=p281.wheel) c1928g0OK row admiss degree 218 rfl .leaf job step1928 rfl (by decide +kernel) (by decide +kernel)
+def step1930 := priorityStep (49561190666666666666666731/59904000000000000000000000) (41333393333333333333333387/49920000000000000000000000) 1503196009981000000 258091000000 784204120000000
+private def c1930g0 := [(4929152,520568),(5099264,538434),(5275648,556834),(5473664,576299),(5497600,578559)]
+private theorem c1930g0OK : p281.wheel.CapTable c1930g0 :=
+  recover c1930g0 [(4929152,513447),(5099264,531067),(5275648,549212),(5473664,568392),(5497600,570617)] [(279,591),(298,593),(311,595),(598,624),(231,598)] (by decide +kernel) (by decide +kernel)
+def box1930 := c1930g0
+theorem paid1930 : PrimeHeightJob row job step1930 :=
+  RowWheel.cap_paid (domain:=p281.wheel) c1930g0OK row admiss degree 218 rfl .leaf job step1930 rfl (by decide +kernel) (by decide +kernel)
+def step1932 := priorityStep (41333393333333333333333387/49920000000000000000000000) (248194766666666666666666989/299520000000000000000000000) 1500317672372000000 257485000000 783589626000000
+private def c1932g0 := [(4594432,485279),(4764416,503411),(4940160,522001),(5107712,539518)]
+private theorem c1932g0OK : p281.wheel.CapTable c1932g0 :=
+  recover c1932g0 [(4594432,478641),(4764416,496528),(4940160,514864),(5107712,532138)] [(188,587),(262,589),(297,591),(309,593)] (by decide +kernel) (by decide +kernel)
+def box1932 := c1932g0
+theorem paid1932 : PrimeHeightJob row job step1932 :=
+  RowWheel.cap_paid (domain:=p281.wheel) c1932g0OK row admiss degree 218 rfl .leaf job step1932 rfl (by decide +kernel) (by decide +kernel)
+def step1934 := priorityStep (248194766666666666666666989/299520000000000000000000000) (31048646666666666666666707/37440000000000000000000000) 1497039182905000000 256880000000 782976094000000
+private def c1934g0 := [(4268544,452608),(4441344,469448),(4609920,487416),(4745344,500745)]
+private theorem c1934g0OK : p281.wheel.CapTable c1934g0 :=
+  recover c1934g0 [(4268544,446439),(4441344,463030),(4609920,480756),(4745344,493891)] [(288,582),(175,585),(257,587),(172,589)] (by decide +kernel) (by decide +kernel)
+def box1934 := c1934g0
+theorem paid1934 : PrimeHeightJob row job step1934 :=
+  RowWheel.cap_paid (domain:=p281.wheel) c1934g0OK row admiss degree 218 rfl .leaf job step1934 rfl (by decide +kernel) (by decide +kernel)
+#print axioms paid1934
+end ClosedCusp.SmallWheel217

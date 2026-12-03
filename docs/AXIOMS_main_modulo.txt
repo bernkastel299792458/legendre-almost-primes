@@ -1,8 +1,8 @@
 Axiom audit of the assembled theorem, run on 2026-11-30.
 Toolchain: leanprover/lean4:v4.35.0; Mathlib rev 56a005855ea17e0b0958f73ec801ae140b0a1679.
 Project: the working copy with prebuilt outputs (tasks/J1_assembly/lean in the original working tree).
-Its Lean sources are byte-identical to lean/ in this release, except that the release additionally
-contains LegendreP2/Proofs/H25 and LegendreP2/Proofs/H27b (checked with diff -rq, excluding .lake).
+At the time of the 2026-11-30 snapshot the Lean sources were byte-identical to its lean/ tree, except that the snapshot additionally
+contained LegendreP2/Proofs/H25 and LegendreP2/Proofs/H27b (checked with diff -rq, excluding .lake).
 
 == Step 1: lake build LegendreP2.Assembly.Main
 Result: 'Build completed successfully (9630 jobs).' exit code 0, wall clock 4m34.9s.

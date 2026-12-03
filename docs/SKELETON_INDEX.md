@@ -1,5 +1,7 @@
 # 骨架引理与派工索引
 
+这是早期的骨架任务索引；下文所称“主定理”和占位数指该历史骨架。两条公开定理及其实际依赖见[当前审计](lean-audit/README.md)。
+
 主定理为 **LegendreP2.Skeleton.main**。逐文件对照共 103 条具名 theorem，其中 67 条保留占位，36 条已有证明体或可判定检查，按 29 组派工。Inputs 文件的共同前缀是 LegendreInputs，其余均为 LegendreP2.Skeleton。文件名链接到源码，数据文件不声明定理。编号用于跨组引用。
 
 ## 读取方法

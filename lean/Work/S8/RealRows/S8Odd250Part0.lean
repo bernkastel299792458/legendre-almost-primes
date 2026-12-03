@@ -1,0 +1,92 @@
+import S8.SmoothOriginal
+import S8.RealRows.ActualS8Row250
+namespace ClosedCusp.S8Odd250Part0
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final G28 H28 S8SmoothMoments
+set_option maxHeartbeats 0
+set_option maxRecDepth 300000
+set_option Elab.async false
+noncomputable def t0_0 : Tile := ⟨⟨250,251,(13/25),ActualS8Row250.job0.block.lo,ActualS8Row250.job0.block.hi,(1515948305166666666666669287623/1924981760000000000000003328000),oddAmplitude ActualS8Row250.row ActualS8Row250.job0.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check0_0 : tileCheck ActualS8Row250.row ActualS8Row250.job0 (1515948305166666666666669287623/1924981760000000000000003328000) (39/200) t0_0 160=true := by decide +kernel
+noncomputable def t0_1 : Tile := ⟨⟨251,252,(13/25),ActualS8Row250.job0.block.lo,ActualS8Row250.job0.block.hi,(1515948305166666666666669287623/1924981760000000000000003328000),oddAmplitude ActualS8Row250.row ActualS8Row250.job0.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check0_1 : tileCheck ActualS8Row250.row ActualS8Row250.job0 (1515948305166666666666669287623/1924981760000000000000003328000) (39/200) t0_1 160=true := by decide +kernel
+noncomputable def t0_2 : Tile := ⟨⟨252,253,(13/25),ActualS8Row250.job0.block.lo,ActualS8Row250.job0.block.hi,(1515948305166666666666669287623/1924981760000000000000003328000),oddAmplitude ActualS8Row250.row ActualS8Row250.job0.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check0_2 : tileCheck ActualS8Row250.row ActualS8Row250.job0 (1515948305166666666666669287623/1924981760000000000000003328000) (39/200) t0_2 160=true := by decide +kernel
+noncomputable def t0_3 : Tile := ⟨⟨253,254,(13/25),ActualS8Row250.job0.block.lo,ActualS8Row250.job0.block.hi,(1515948305166666666666669287623/1924981760000000000000003328000),oddAmplitude ActualS8Row250.row ActualS8Row250.job0.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check0_3 : tileCheck ActualS8Row250.row ActualS8Row250.job0 (1515948305166666666666669287623/1924981760000000000000003328000) (39/200) t0_3 160=true := by decide +kernel
+theorem paid0 (pe : LegendreInputs.PrimeEstimates) : OscillationJob ActualS8Row250.row ActualS8Row250.job0 := by
+  apply paid_list pe rosser ActualS8Row250.row (S8RowBasis.geometry 44).1 (S8RowBasis.geometry 44).2 ActualS8Row250.job0 (1515948305166666666666669287623/1924981760000000000000003328000) (39/200) 254 [t0_0, t0_1, t0_2, t0_3] 160 rfl (by decide +kernel)
+  intro s hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | hs
+  · exact check0_0
+  rcases hs with rfl | hs
+  · exact check0_1
+  rcases hs with rfl | hs
+  · exact check0_2
+  subst s
+  exact check0_3
+#print axioms paid0
+noncomputable def t1_0 : Tile := ⟨⟨250,251,(13/25),ActualS8Row250.job1.block.lo,ActualS8Row250.job1.block.hi,(252221208500000000000000436083/320830293333333333333333888000),oddAmplitude ActualS8Row250.row ActualS8Row250.job1.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check1_0 : tileCheck ActualS8Row250.row ActualS8Row250.job1 (252221208500000000000000436083/320830293333333333333333888000) (379418350833333333333333989177/1924981760000000000000003328000) t1_0 160=true := by decide +kernel
+noncomputable def t1_1 : Tile := ⟨⟨251,252,(13/25),ActualS8Row250.job1.block.lo,ActualS8Row250.job1.block.hi,(252221208500000000000000436083/320830293333333333333333888000),oddAmplitude ActualS8Row250.row ActualS8Row250.job1.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check1_1 : tileCheck ActualS8Row250.row ActualS8Row250.job1 (252221208500000000000000436083/320830293333333333333333888000) (379418350833333333333333989177/1924981760000000000000003328000) t1_1 160=true := by decide +kernel
+noncomputable def t1_2 : Tile := ⟨⟨252,253,(13/25),ActualS8Row250.job1.block.lo,ActualS8Row250.job1.block.hi,(252221208500000000000000436083/320830293333333333333333888000),oddAmplitude ActualS8Row250.row ActualS8Row250.job1.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check1_2 : tileCheck ActualS8Row250.row ActualS8Row250.job1 (252221208500000000000000436083/320830293333333333333333888000) (379418350833333333333333989177/1924981760000000000000003328000) t1_2 160=true := by decide +kernel
+noncomputable def t1_3 : Tile := ⟨⟨253,254,(13/25),ActualS8Row250.job1.block.lo,ActualS8Row250.job1.block.hi,(252221208500000000000000436083/320830293333333333333333888000),oddAmplitude ActualS8Row250.row ActualS8Row250.job1.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check1_3 : tileCheck ActualS8Row250.row ActualS8Row250.job1 (252221208500000000000000436083/320830293333333333333333888000) (379418350833333333333333989177/1924981760000000000000003328000) t1_3 160=true := by decide +kernel
+theorem paid1 (pe : LegendreInputs.PrimeEstimates) : OscillationJob ActualS8Row250.row ActualS8Row250.job1 := by
+  apply paid_list pe rosser ActualS8Row250.row (S8RowBasis.geometry 44).1 (S8RowBasis.geometry 44).2 ActualS8Row250.job1 (252221208500000000000000436083/320830293333333333333333888000) (379418350833333333333333989177/1924981760000000000000003328000) 254 [t1_0, t1_1, t1_2, t1_3] 160 rfl (by decide +kernel)
+  intro s hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | hs
+  · exact check1_0
+  rcases hs with rfl | hs
+  · exact check1_1
+  rcases hs with rfl | hs
+  · exact check1_2
+  subst s
+  exact check1_3
+#print axioms paid1
+noncomputable def t2_0 : Tile := ⟨⟨250,251,(13/25),ActualS8Row250.job2.block.lo,ActualS8Row250.job2.block.hi,(188510642833333333333333659281/240622720000000000000000416000),oddAmplitude ActualS8Row250.row ActualS8Row250.job2.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check2_0 : tileCheck ActualS8Row250.row ActualS8Row250.job2 (188510642833333333333333659281/240622720000000000000000416000) (63673234166666666666666776717/320830293333333333333333888000) t2_0 160=true := by decide +kernel
+noncomputable def t2_1 : Tile := ⟨⟨251,252,(13/25),ActualS8Row250.job2.block.lo,ActualS8Row250.job2.block.hi,(188510642833333333333333659281/240622720000000000000000416000),oddAmplitude ActualS8Row250.row ActualS8Row250.job2.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check2_1 : tileCheck ActualS8Row250.row ActualS8Row250.job2 (188510642833333333333333659281/240622720000000000000000416000) (63673234166666666666666776717/320830293333333333333333888000) t2_1 160=true := by decide +kernel
+noncomputable def t2_2 : Tile := ⟨⟨252,253,(13/25),ActualS8Row250.job2.block.lo,ActualS8Row250.job2.block.hi,(188510642833333333333333659281/240622720000000000000000416000),oddAmplitude ActualS8Row250.row ActualS8Row250.job2.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check2_2 : tileCheck ActualS8Row250.row ActualS8Row250.job2 (188510642833333333333333659281/240622720000000000000000416000) (63673234166666666666666776717/320830293333333333333333888000) t2_2 160=true := by decide +kernel
+noncomputable def t2_3 : Tile := ⟨⟨253,254,(13/25),ActualS8Row250.job2.block.lo,ActualS8Row250.job2.block.hi,(188510642833333333333333659281/240622720000000000000000416000),oddAmplitude ActualS8Row250.row ActualS8Row250.job2.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check2_3 : tileCheck ActualS8Row250.row ActualS8Row250.job2 (188510642833333333333333659281/240622720000000000000000416000) (63673234166666666666666776717/320830293333333333333333888000) t2_3 160=true := by decide +kernel
+theorem paid2 (pe : LegendreInputs.PrimeEstimates) : OscillationJob ActualS8Row250.row ActualS8Row250.job2 := by
+  apply paid_list pe rosser ActualS8Row250.row (S8RowBasis.geometry 44).1 (S8RowBasis.geometry 44).2 ActualS8Row250.job2 (188510642833333333333333659281/240622720000000000000000416000) (63673234166666666666666776717/320830293333333333333333888000) 254 [t2_0, t2_1, t2_2, t2_3] 160 rfl (by decide +kernel)
+  intro s hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | hs
+  · exact check2_0
+  rcases hs with rfl | hs
+  · exact check2_1
+  rcases hs with rfl | hs
+  · exact check2_2
+  subst s
+  exact check2_3
+#print axioms paid2
+noncomputable def t3_0 : Tile := ⟨⟨250,251,(13/25),ActualS8Row250.job3.block.lo,ActualS8Row250.job3.block.hi,(753272461166666666666667969199/962490880000000000000001664000),oddAmplitude ActualS8Row250.row ActualS8Row250.job3.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check3_0 : tileCheck ActualS8Row250.row ActualS8Row250.job3 (753272461166666666666667969199/962490880000000000000001664000) (48410189166666666666666750319/240622720000000000000000416000) t3_0 160=true := by decide +kernel
+noncomputable def t3_1 : Tile := ⟨⟨251,252,(13/25),ActualS8Row250.job3.block.lo,ActualS8Row250.job3.block.hi,(753272461166666666666667969199/962490880000000000000001664000),oddAmplitude ActualS8Row250.row ActualS8Row250.job3.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check3_1 : tileCheck ActualS8Row250.row ActualS8Row250.job3 (753272461166666666666667969199/962490880000000000000001664000) (48410189166666666666666750319/240622720000000000000000416000) t3_1 160=true := by decide +kernel
+noncomputable def t3_2 : Tile := ⟨⟨252,253,(13/25),ActualS8Row250.job3.block.lo,ActualS8Row250.job3.block.hi,(753272461166666666666667969199/962490880000000000000001664000),oddAmplitude ActualS8Row250.row ActualS8Row250.job3.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check3_2 : tileCheck ActualS8Row250.row ActualS8Row250.job3 (753272461166666666666667969199/962490880000000000000001664000) (48410189166666666666666750319/240622720000000000000000416000) t3_2 160=true := by decide +kernel
+noncomputable def t3_3 : Tile := ⟨⟨253,254,(13/25),ActualS8Row250.job3.block.lo,ActualS8Row250.job3.block.hi,(753272461166666666666667969199/962490880000000000000001664000),oddAmplitude ActualS8Row250.row ActualS8Row250.job3.block.lo,1,false,0,0,0⟩,false⟩
+private theorem check3_3 : tileCheck ActualS8Row250.row ActualS8Row250.job3 (753272461166666666666667969199/962490880000000000000001664000) (48410189166666666666666750319/240622720000000000000000416000) t3_3 160=true := by decide +kernel
+theorem paid3 (pe : LegendreInputs.PrimeEstimates) : OscillationJob ActualS8Row250.row ActualS8Row250.job3 := by
+  apply paid_list pe rosser ActualS8Row250.row (S8RowBasis.geometry 44).1 (S8RowBasis.geometry 44).2 ActualS8Row250.job3 (753272461166666666666667969199/962490880000000000000001664000) (48410189166666666666666750319/240622720000000000000000416000) 254 [t3_0, t3_1, t3_2, t3_3] 160 rfl (by decide +kernel)
+  intro s hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | hs
+  · exact check3_0
+  rcases hs with rfl | hs
+  · exact check3_1
+  rcases hs with rfl | hs
+  · exact check3_2
+  subst s
+  exact check3_3
+#print axioms paid3
+end ClosedCusp.S8Odd250Part0

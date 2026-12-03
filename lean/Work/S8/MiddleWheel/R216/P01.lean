@@ -1,0 +1,120 @@
+import S8.MiddleWheel.R216.Basis
+import SmoothPrices.S8CapAppend
+namespace ClosedCusp.SmallWheel216
+open LegendreP2.Final LegendreP2.Skeleton LegendreP2.Proofs G25 G28 H25 H25.WheelDomain H25.WheelTables FutureWheel37Scaled
+open CutRow29At1Over20Curve13Over10Window216To217Span6Stop780
+set_option maxRecDepth 260000
+set_option maxHeartbeats 0
+set_option Elab.async false
+def step1936 := priorityStep (31048646666666666666666707/37440000000000000000000000) (82861193333333333333333441/99840000000000000000000000) 1461773672641000000 259853000000 782363522000000
+private def c1936g0 := [(3581824,386743),(3592128,388133),(3615680,389342),(3629184,391346),(3643520,393278),(3672192,395209)]
+private theorem c1936g0OK : p271.wheel.CapTable c1936g0 :=
+  recover c1936g0 [(3581824,376225),(3592128,377583),(3615680,378725),(3629184,380690),(3643520,382578),(3672192,384426)] [(265,571),(286,571),(94,572),(229,572),(271,572),(28,573)] (by decide +kernel) (by decide +kernel)
+private def c1936g1 := [(3716352,398226)]
+private theorem c1936g1OK : p271.wheel.CapTable c1936g1 :=
+  recover97 c1936g1 [(3716352,390446)] [(298,573)] (by decide +kernel) (by decide +kernel)
+private def c1936g2 := [(3741696,402988)]
+private theorem c1936g2OK : p271.wheel.CapTable c1936g2 :=
+  recover c1936g2 [(3741696,392002)] [(207,574)] (by decide +kernel) (by decide +kernel)
+private def c1936g3 := [(3778240,404445)]
+private theorem c1936g3OK : p271.wheel.CapTable c1936g3 :=
+  recover97 c1936g3 [(3778240,396554)] [(575,624)] (by decide +kernel) (by decide +kernel)
+private def c1936g4 := [(3804992,409787)]
+private theorem c1936g4OK : p271.wheel.CapTable c1936g4 :=
+  recover c1936g4 [(3804992,398613)] [(226,575)] (by decide +kernel) (by decide +kernel)
+private def c1936g5 := [(3835776,410615)]
+private theorem c1936g5OK : p271.wheel.CapTable c1936g5 :=
+  recover97 c1936g5 [(3835776,402618)] [(298,575)] (by decide +kernel) (by decide +kernel)
+private def c1936g6 := [(3864896,416057)]
+private theorem c1936g6OK : p271.wheel.CapTable c1936g6 :=
+  recover c1936g6 [(3864896,404707)] [(226,576)] (by decide +kernel) (by decide +kernel)
+private def c1936g7 := [(3896640,416893)]
+private theorem c1936g7OK : p271.wheel.CapTable c1936g7 :=
+  recover97 c1936g7 [(3896640,408770)] [(577,624)] (by decide +kernel) (by decide +kernel)
+private def c1936g8 := [(3927552,422649)]
+private theorem c1936g8OK : p271.wheel.CapTable c1936g8 :=
+  recover c1936g8 [(3927552,411118)] [(234,577)] (by decide +kernel) (by decide +kernel)
+private def c1936g9 := [(3959552,423296),(4014272,429028),(4075520,435374)]
+private theorem c1936g9OK : p271.wheel.CapTable c1936g9 :=
+  recover97 c1936g9 [(3959552,415053),(4014272,420686),(4075520,426896)] [(578,624),(293,578),(291,579)] (by decide +kernel) (by decide +kernel)
+private def c1936g10 := [(4103552,440610),(4115712,442370)]
+private theorem c1936g10OK : p271.wheel.CapTable c1936g10 :=
+  recover c1936g10 [(4103552,428562),(4115712,430284)] [(147,580),(234,580)] (by decide +kernel) (by decide +kernel)
+def box1936 := (((c1936g0 ++ c1936g1) ++ (c1936g2 ++ (c1936g3 ++ c1936g4))) ++ ((c1936g5 ++ (c1936g6 ++ c1936g7)) ++ (c1936g8 ++ (c1936g9 ++ c1936g10))))
+theorem paid1936 : PrimeHeightJob row job step1936 :=
+  RowWheel.cap_paid (domain:=p271.wheel) (PhysicalCap.append (PhysicalCap.append (PhysicalCap.append c1936g0OK c1936g1OK) (PhysicalCap.append c1936g2OK (PhysicalCap.append c1936g3OK c1936g4OK))) (PhysicalCap.append (PhysicalCap.append c1936g5OK (PhysicalCap.append c1936g6OK c1936g7OK)) (PhysicalCap.append c1936g8OK (PhysicalCap.append c1936g9OK c1936g10OK)))) row admiss degree 217 rfl .leaf job step1936 rfl (by decide +kernel) (by decide +kernel)
+def step1938 := priorityStep (82861193333333333333333441/99840000000000000000000000) (24877798666666666666666699/29952000000000000000000000) 1457228313410000000 259244000000 781751907000000
+private def c1938g0 := [(3342016,361014),(3356928,363101),(3371328,364965),(3394240,366502),(3411840,368915),(3439808,370847),(3460800,373900),(3478848,376257),(3505216,378132)]
+private theorem c1938g0OK : p271.wheel.CapTable c1938g0 :=
+  recover c1938g0 [(3342016,351200),(3356928,353242),(3371328,355065),(3394240,356535),(3411840,358896),(3439808,360745),(3460800,363738),(3478848,366042),(3505216,367840)] [(202,567),(261,567),(289,567),(200,568),(266,568),(569,624),(251,569),(289,569),(200,570)] (by decide +kernel) (by decide +kernel)
+private def c1938g1 := [(3541056,379954)]
+private theorem c1938g1OK : p271.wheel.CapTable c1938g1 :=
+  recover97 c1938g1 [(3541056,372517)] [(571,624)] (by decide +kernel) (by decide +kernel)
+private def c1938g2 := [(3568832,384975)]
+private theorem c1938g2OK : p271.wheel.CapTable c1938g2 :=
+  recover c1938g2 [(3568832,374495)] [(223,571)] (by decide +kernel) (by decide +kernel)
+private def c1938g3 := [(3599104,386042)]
+private theorem c1938g3OK : p271.wheel.CapTable c1938g3 :=
+  recover97 c1938g3 [(3599104,378490)] [(297,571)] (by decide +kernel) (by decide +kernel)
+private def c1938g4 := [(3628160,391213),(3652160,394417),(3683584,396941)]
+private theorem c1938g4OK : p271.wheel.CapTable c1938g4 :=
+  recover c1938g4 [(3628160,380558),(3652160,383692),(3683584,386127)] [(225,572),(287,572),(215,573)] (by decide +kernel) (by decide +kernel)
+private def c1938g5 := [(3715840,398135),(3772416,403973)]
+private theorem c1938g5OK : p271.wheel.CapTable c1938g5 :=
+  recover97 c1938g5 [(3715840,390355),(3772416,396089)] [(297,573),(293,574)] (by decide +kernel) (by decide +kernel)
+private def c1938g6 := [(3798464,408849),(3825024,412487)]
+private theorem c1938g6OK : p271.wheel.CapTable c1938g6 :=
+  recover c1938g6 [(3798464,397694),(3825024,401256)] [(187,575),(281,575)] (by decide +kernel) (by decide +kernel)
+def box1938 := ((c1938g0 ++ (c1938g1 ++ c1938g2)) ++ ((c1938g3 ++ c1938g4) ++ (c1938g5 ++ c1938g6)))
+theorem paid1938 : PrimeHeightJob row job step1938 :=
+  RowWheel.cap_paid (domain:=p271.wheel) (PhysicalCap.append (PhysicalCap.append c1938g0OK (PhysicalCap.append c1938g1OK c1938g2OK)) (PhysicalCap.append (PhysicalCap.append c1938g3OK c1938g4OK) (PhysicalCap.append c1938g5OK c1938g6OK))) row admiss degree 217 rfl .leaf job step1938 rfl (by decide +kernel) (by decide +kernel)
+def step1940 := priorityStep (24877798666666666666666699/29952000000000000000000000) (248972393333333333333333657/299520000000000000000000000) 1453753234046000000 258637000000 781141249000000
+private def c1940g0 := [(3101056,336228),(3126144,338048),(3145280,340787),(3163904,343022),(3188032,344979),(3207936,347642),(3235776,349802),(3257920,352877),(3288320,355292),(3311872,358544),(3342208,361052),(3367232,364427),(3398400,367092),(3424384,370576),(3457536,373445),(3494912,376712)]
+private theorem c1940g0OK : p271.wheel.CapTable c1940g0 :=
+  recover c1940g0 [(3101056,327122),(3126144,328866),(3145280,331549),(3163904,333732),(3188032,335617),(3207936,338222),(3235776,340299),(3257920,343309),(3288320,345635),(3311872,348817),(3342208,351238),(3367232,354539),(3398400,357113),(3424384,360520),(3457536,363291),(3494912,366450)] [(263,562),(122,563),(253,563),(564,624),(220,564),(278,564),(188,565),(273,565),(189,566),(276,566),(203,567),(282,567),(223,568),(290,568),(240,569),(570,624)] (by decide +kernel) (by decide +kernel)
+private def c1940g1 := [(3539840,379856)]
+private theorem c1940g1OK : p271.wheel.CapTable c1940g1 :=
+  recover97 c1940g1 [(3539840,372423)] [(297,570)] (by decide +kernel) (by decide +kernel)
+private def c1940g2 := [(3554944,382957)]
+private theorem c1940g2OK : p271.wheel.CapTable c1940g2 :=
+  recover c1940g2 [(3554944,372517)] [(571,624)] (by decide +kernel) (by decide +kernel)
+def box1940 := (c1940g0 ++ (c1940g1 ++ c1940g2))
+theorem paid1940 : PrimeHeightJob row job step1940 :=
+  RowWheel.cap_paid (domain:=p271.wheel) (PhysicalCap.append c1940g0OK (PhysicalCap.append c1940g1OK c1940g2OK)) row admiss degree 217 rfl .leaf job step1940 rfl (by decide +kernel) (by decide +kernel)
+def step1942 := priorityStep (248972393333333333333333657/299520000000000000000000000) (6921300000000000000000009/8320000000000000000000000) 1450612507695000000 258032000000 780531543000000
+private def c1942g0 := [(2894848,314042),(2912128,316443),(2939456,318640),(2960832,321571),(2989440,323986),(3011392,326995),(3040320,329481),(3076224,332684),(3103360,336573),(3135296,339414),(3174784,343055),(3205824,347379),(3240448,350472),(3278912,354092),(3303872,357458)]
+private theorem c1942g0OK : p271.wheel.CapTable c1942g0 :=
+  recover c1942g0 [(2894848,305539),(2912128,307889),(2939456,310005),(2960832,312874),(2989440,315206),(3011392,318150),(3040320,320550),(3076224,323648),(3103360,327459),(3135296,330205),(3174784,333732),(3205824,337964),(3240448,340956),(3278912,344462),(3303872,347756)] [(198,558),(265,558),(182,559),(269,559),(198,560),(275,560),(222,561),(63,562),(269,562),(215,563),(564,624),(274,564),(217,565),(566,624),(257,566)] (by decide +kernel) (by decide +kernel)
+def box1942 := c1942g0
+theorem paid1942 : PrimeHeightJob row job step1942 :=
+  RowWheel.cap_paid (domain:=p271.wheel) c1942g0OK row admiss degree 217 rfl .leaf job step1942 rfl (by decide +kernel) (by decide +kernel)
+def step1944 := priorityStep (6921300000000000000000009/8320000000000000000000000) (249361206666666666666666991/299520000000000000000000000) 1447671039050000000 257428000000 779922789000000
+private def c1944g0 := [(2686016,292590),(2712512,294900),(2733568,297785),(2760000,299970),(2793472,302949),(2819712,306741),(2852096,309614),(2888512,313077),(2916992,317051),(2949184,320014),(2987904,323757),(3026112,327501),(3057600,331827),(3070528,332555)]
+private theorem c1944g0OK : p271.wheel.CapTable c1944g0 :=
+  recover c1944g0 [(2686016,284701),(2712512,286933),(2733568,289757),(2760000,291862),(2793472,294743),(2819712,298459),(2852096,301238),(2888512,304592),(2916992,308483),(2949184,311352),(2987904,314982),(3026112,318614),(3057600,322846),(3070528,323537)] [(263,553),(201,554),(274,554),(213,555),(23,556),(266,556),(210,557),(121,558),(275,558),(236,559),(186,560),(561,624),(274,561),(562,624)] (by decide +kernel) (by decide +kernel)
+def box1944 := c1944g0
+theorem paid1944 : PrimeHeightJob row job step1944 :=
+  RowWheel.cap_paid (domain:=p271.wheel) c1944g0OK row admiss degree 217 rfl .leaf job step1944 rfl (by decide +kernel) (by decide +kernel)
+def step1946 := priorityStep (249361206666666666666666991/299520000000000000000000000) (124777806666666666666666829/149760000000000000000000000) 1444050694772000000 256826000000 779314983000000
+private def c1946g0 := [(2505216,273027),(2535744,275859),(2559488,279252),(2587968,281885),(2620672,284981),(2646336,288557),(2677824,291488),(2712576,294900),(2751296,298688),(2792704,302910),(2824064,307294),(2853696,309856)]
+private theorem c1946g0OK : p271.wheel.CapTable c1946g0 :=
+  recover c1946g0 [(2505216,265667),(2535744,268410),(2559488,271735),(2587968,274281),(2620672,277282),(2646336,280783),(2677824,283619),(2712576,286933),(2751296,290605),(2792704,294708),(2824064,298998),(2853696,301473)] [(195,549),(550,624),(258,550),(216,551),(146,552),(272,552),(239,553),(201,554),(126,555),(556,624),(275,556),(219,557)] (by decide +kernel) (by decide +kernel)
+def box1946 := c1946g0
+theorem paid1946 : PrimeHeightJob row job step1946 :=
+  RowWheel.cap_paid (domain:=p271.wheel) c1946g0OK row admiss degree 217 rfl .leaf job step1946 rfl (by decide +kernel) (by decide +kernel)
+def step1948 := priorityStep (124777806666666666666666829/149760000000000000000000000) (256153866666666666666667/307200000000000000000000) 1441502091094000000 256227000000 778708124000000
+private def c1948g0 := [(2328832,255024),(2354560,257408),(2384320,260301),(2418112,263612),(2443968,267249),(2474752,270174),(2508288,273474),(2545280,277295),(2583872,281290),(2622080,285196),(2652160,288907)]
+private theorem c1948g0OK : p271.wheel.CapTable c1948g0 :=
+  recover c1948g0 [(2328832,248182),(2354560,250489),(2384320,253295),(2418112,256506),(2443968,260069),(2474752,262902),(2508288,266104),(2545280,269818),(2583872,273700),(2622080,277494),(2652160,281116)] [(264,544),(231,545),(191,546),(138,547),(271,547),(242,548),(214,549),(201,550),(190,551),(165,552),(553,624)] (by decide +kernel) (by decide +kernel)
+def box1948 := c1948g0
+theorem paid1948 : PrimeHeightJob row job step1948 :=
+  RowWheel.cap_paid (domain:=p271.wheel) c1948g0OK row admiss degree 217 rfl .leaf job step1948 rfl (by decide +kernel) (by decide +kernel)
+def step1950 := priorityStep (256153866666666666666667/307200000000000000000000) (15621526666666666666666687/18720000000000000000000000) 1439351153751000000 255629000000 778102210000000
+private def c1950g0 := [(2172032,238031),(2202752,241069),(2236224,244525),(2271488,248245),(2308544,252189),(2346176,256229),(2384384,260318),(2424256,264528),(2464832,268785)]
+private theorem c1950g0OK : p271.wheel.CapTable c1950g0 :=
+  recover c1950g0 [(2172032,231648),(2202752,234595),(2236224,237953),(2271488,241568),(2308544,245406),(2346176,249335),(2384384,253312),(2424256,257405),(2464832,261542)] [(216,540),(177,541),(167,542),(158,543),(169,544),(183,545),(192,546),(202,547),(193,548)] (by decide +kernel) (by decide +kernel)
+def box1950 := c1950g0
+theorem paid1950 : PrimeHeightJob row job step1950 :=
+  RowWheel.cap_paid (domain:=p271.wheel) c1950g0OK row admiss degree 217 rfl .leaf job step1950 rfl (by decide +kernel) (by decide +kernel)
+#print axioms paid1950
+end ClosedCusp.SmallWheel216

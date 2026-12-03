@@ -1,0 +1,28 @@
+Published source verification, 2026-12-03
+Fresh outputs for the four modules below. Other pinned dependencies used existing compiled objects.
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit=0, elapsed=0.1s
+Compile lean/LegendreP2/Final/S8Progress.lean
+exit=0, elapsed=27.0s
+Compile lean/LegendreP2.lean
+exit=0, elapsed=26.2s
+Compile lean/LegendreP2/Primes/Vanlalngaia.lean
+exit=0, elapsed=22.0s
+Compile lean/LegendreP2/Final/Vanlalngaia.lean
+exit=0, elapsed=25.8s
+Run docs/lean-audit/CheckDusart.lean
+S8Progress.main : LegendreInputs.Dusart56 → LegendreAlmostPrime
+def LegendreAlmostPrime : Prop :=
+∀ (n : ℕ), 1 ≤ n → ∃ a, n ^ 2 < a ∧ a < (n + 1) ^ 2 ∧ ArithmeticFunction.cardFactors a ≤ 2
+def LegendreInputs.Dusart56 : Prop :=
+∀ (x : ℝ), 2278383 ≤ x → LegendreInputs.reciprocalBound (1 / 5) x
+def ConsecutiveSquares.WindowUnion.Paid : ℚ → ℚ → Prop :=
+fun a b => ∀ (n : ℕ), 1 ≤ n → ↑a ≤ Skeleton.logX n → Skeleton.logX n ≤ ↑b → Skeleton.Good n
+'LegendreP2.S8Progress.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+closure constants: 1423725; forbidden hits: 0 []
+exit=0, elapsed=99.2s
+Run docs/lean-audit/CheckVanlalngaia.lean
+LegendreP2.Vanlalngaia.main (h : LegendreP2.Vanlalngaia.Corollary20) : LegendreAlmostPrime
+'LegendreP2.Vanlalngaia.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reachable declarations: 1423699. References to either Dusart56 definition: 0.
+exit=0, elapsed=65.2s

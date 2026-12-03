@@ -1,0 +1,3 @@
+LegendreP2.S8Progress.paid232to254 : LegendreInputs.PrimeEstimates → ConsecutiveSquares.WindowUnion.Paid 232 254
+'LegendreP2.S8Progress.paid232to254' depends on axioms: [propext, Classical.choice, Quot.sound]
+closure constants: 207296; forbidden hits: 0 []

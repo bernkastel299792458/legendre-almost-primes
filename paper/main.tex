@@ -18,7 +18,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{claim}[theorem]{Claimed Theorem}
+
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{hypothesis}[theorem]{Hypothesis}
@@ -38,12 +38,19 @@
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\osc}{\operatorname{osc}}
 \newcommand{\e}{\mathrm{e}}
-\newcommand{\file}[1]{\path{#1}}
+% Paths in the paper are relative to the root of the public repository.
+\newcommand{\file}[1]{\href{https://github.com/bernkastel299792458/legendre-almost-primes/blob/main/#1}{\nolinkurl{#1}}}
+\newcommand{\shortfile}[2]{\href{https://github.com/bernkastel299792458/legendre-almost-primes/blob/main/#1}{\nolinkurl{#2}}}
+\newcommand{\repodir}[1]{\href{https://github.com/bernkastel299792458/legendre-almost-primes/tree/main/#1}{\nolinkurl{#1/}}}
+\hypersetup{
+  pdftitle={An integer with at most two prime factors between any two consecutive squares},
+  pdfauthor={bernkastel299792458 (GitHub), Claude (Anthropic), GPT-6.2 via Codex (OpenAI)}
+}
 
 \begin{document}
 
 \title[Almost primes between consecutive squares]{An integer with at most two prime factors between any two
-consecutive squares:\\ a computer-assisted claimed proof awaiting human verification}
+consecutive squares}
 
 \author{bernkastel299792458 (GitHub)}
 \author{Claude (Anthropic)}
@@ -54,27 +61,23 @@ about who produced which part of this work; the listing is not a claim that an A
 the responsibilities of authorship. The first author is the human who directed the project.
 \emph{Neither this manuscript nor the underlying argument has undergone formal peer review.}}
 
-\date{30 November 2026}
+\date{3 December 2026}
 
 \begin{abstract}
-We present a \emph{claimed}, computer-assisted proof of the following statement: for every integer
-$n\ge 1$ the open interval $(n^2,(n+1)^2)$ contains an integer $a$ with $\Omega(a)\le 2$, where
-$\Omega$ counts prime factors with multiplicity. The argument is unconditional (it does not use the
-Riemann Hypothesis or any generalisation). It consists of a finite verification for $n<11790$ and an
-explicit weighted sieve for $n\ge 11790$: Greaves-type weights, a Rosser linear sieve whose small
-primes carry random logarithmic tags, a joint Selberg $\Lambda^2$ square for the subtracted terms, and
-bilinear estimates for sawtooth sums (Vaaler's approximation, a truncated Poisson formula, discrete
-van der Corput spacing bounds, and an averaging of the window). The resulting inequalities are
-certified in ball arithmetic on $118$ closed ``slabs'' of $L=\log(n^2)$ (the last one a ray)
-covering $[18.75,\infty)$.
+For every positive integer $n$, the open interval $(n^2,(n+1)^2)$ contains an integer
+with at most two prime factors, counted with multiplicity. We give a computer-assisted
+proof using a finite verification for $n<11790$ and a weighted sieve above that threshold.
+The sieve combines Greaves-type weights, a Rosser linear sieve with random logarithmic
+tags on small primes, a joint Selberg $\Lambda^2$ square and bilinear estimates for
+sawtooth sums. Ball arithmetic verifies the resulting inequalities on $118$ closed
+intervals of $L=\log(n^2)$, the last of which is a ray.
 
-\textbf{Status.} This proof was produced and checked by AI systems (Anthropic's Claude as planner,
-integrator and reviewer; OpenAI Codex GPT models as executing agents) under the direction of a human.
-It has \emph{not} undergone formal peer review. The numerical certificates are ball-arithmetic
-(python-flint/Arb) computations that have been re-run and adversarially reviewed by independent AI
-sessions. The proof has been partially formalised in Lean~4 (\S\ref{sec:lean}). The result
-should therefore be regarded as a computer-assisted proof awaiting human verification, not as an
-established theorem.
+The Lean~4 proof covers every positive integer, including all five formerly outstanding
+S8 windows, with Dusart's explicit bound for the reciprocal prime sum as its sole
+hypothesis. This bound has an unconditional proof using a published estimate for
+Chebyshev's $\theta$ and a separately checked finite computation. The analytic input
+remains external to Lean. A second Lean entry point uses two inequalities of Vanlalngaia.
+This manuscript has not undergone formal peer review.
 \end{abstract}
 
 \maketitle
@@ -91,23 +94,22 @@ and it is well known that sieve methods alone cannot reach it. The natural sieve
 approximation replaces primes by \emph{almost primes}. Write $\Omega(a)$ for the number of prime
 factors of $a$ counted with multiplicity, and call $a$ a $P_r$ if $\Omega(a)\le r$.
 
-\begin{claim}\label{thm:main}
+\begin{theorem}\label{thm:main}
 For every integer $n\ge 1$ there is an integer $a$ with
 \[
    n^2<a<(n+1)^2\qquad\text{and}\qquad \Omega(a)\le 2 .
 \]
-\end{claim}
+\end{theorem}
 
-We use the heading ``Claimed Theorem'' deliberately; see \S\ref{subsec:status}. The claimed proof
-does not assume the Riemann Hypothesis or the Generalised Riemann Hypothesis. As for inputs from
-the explicit theory of the distribution of primes: the numerical certificates, as run, quote explicit
-estimates from several published sources (\S\ref{sec:notation}); the Lean development proves that every
-prime estimate it needs follows from a single published estimate for $\sum_{p\le x}1/p$
-(Hypothesis~\ref{hyp:dusart} below) together with finite computations.
+The argument uses unconditional estimates for the distribution of the primes.
+The numerical certificates quote estimates from several published sources
+(\S\ref{sec:notation}). The primary Lean development derives every prime estimate it
+needs from the single harmonic-sum bound in Hypothesis~\ref{hyp:dusart} together
+with finite computations. Section~\ref{sec:lean} gives the exact theorem signature.
 
 \subsection{History and prior work}
 The bibliographic statements in this subsection were taken from the project's literature checks
-(task reports T4 and R4 and the note \file{release/docs/EXTERNAL_INPUT.md}), which compared them
+(task reports T4 and R4 and the note \file{docs/EXTERNAL_INPUT.md}), which compared them
 against the authors' texts where these could be obtained. Items that could \emph{not} be checked
 against the original are marked as such. The phrase ``our reading'' below means: the project's
 reading of the cited text, not confirmed by its authors.
@@ -118,7 +120,7 @@ for sufficiently large $x$. We could not obtain the text of \cite{Chen1975}; the
 exact endpoints, and whether any threshold is effective are \emph{unverified}. What we did verify is
 the restatement in Iwaniec--Laborde \cite[p.~37, (1)--(2)]{IwaniecLaborde1981}: there is $x_0$ such
 that for $x>x_0$ the interval $(x-x^{1/2},x]$ contains a $P_2$. Taking $x=n^2+2n$ (so that
-$\sqrt{x}<2n$) gives $(x-\sqrt{x},x]\subset(n^2,(n+1)^2)$, hence Claimed Theorem~\ref{thm:main} for
+$\sqrt{x}<2n$) gives $(x-\sqrt{x},x]\subset(n^2,(n+1)^2)$, hence Theorem~\ref{thm:main} for
 all sufficiently large $n$, with no explicit threshold. Much shorter intervals are known to contain a $P_2$ for
 large $x$; the current record we are aware of is Wu's $(x-x^{101/232},x]$ \cite{Wu2010}. That line of work is not
 pursued here and was not surveyed by the project.
@@ -134,9 +136,8 @@ longer intervals between cubes, Johnston, Sorenson, Thomas and Webster
 \cite[Theorem~1.4]{JSTW} proved that $(n^3,(n+1)^3)$ contains a $P_2$ for every $n\ge1$, and
 they note, in the context of detecting primes between cubes, that an explicit version of
 Iwaniec's linear sieve with a well-factorable
-remainder has not been established in the literature \cite[\S1.1]{JSTW}. The preprints
-\cite{Campbell,JSTW} were read in their arXiv versions (v2 in both cases); journal versions, if any,
-were not compared.
+remainder has not been established in the literature \cite[\S1.1]{JSTW}. The theorem and lemma numbers for \cite{Campbell,JSTW} refer to their
+second arXiv versions.
 
 \smallskip\noindent\emph{Weighted sieves.}
 The asymptotically most economical known weights for detecting $P_2$'s with a one-dimensional
@@ -191,23 +192,22 @@ single-file packages by independent AI sessions. Their \emph{interpretation} ---
 printed bound the quantities in the written lemmas --- rests on the written proofs and on the
 correctness of more than twenty thousand lines of Python in the release directory (including
 exploratory scripts), neither of which has been checked by a human.
-\item A Lean~4 formalisation (with Mathlib) is \emph{incomplete}. As of 2026-12-03 Lean proves the
-theorem for every $n$ except those with $\log(n^2)$ in five windows of stage S8, namely $(161,184)$,
-$(190,198)$, $(200,230)$, $(232,254)$ and $(258,265)$, from one published explicit estimate (Dusart's
-bound for $\sum_{p\le x}1/p$) taken as a hypothesis; an independent second-kernel replay of this
-theorem has not been completed (\S\ref{sec:lean}).
+\item Lean~4 with Mathlib proves the statement for every $n\ge1$ from
+Hypothesis~\ref{hyp:dusart}. The proof covers each of the five previously outstanding
+S8 intervals. A second entry point takes two inequalities from Vanlalngaia's
+Corollary~20. An independent kernel has checked a smaller, earlier assembly. Replay
+of the full theorem closures by a second kernel remains outstanding (\S\ref{sec:lean}).
 \item Several margins are small (the smallest is about $6.0\times10^{-5}$ in normalised units, on
 the slab $L\in[339,340]$). A single mis-stated lemma or a wrong rounding direction could invalidate
 the claim.
 \end{itemize}
-For these reasons the statement above is a \emph{claimed theorem}. We release the complete
-material so that it can be verified, corrected or refuted.
+The release includes the source proofs and numerical certificates for independent inspection.
 
 \subsection{How the threshold came down}
 For orientation we record the sequence of thresholds obtained during the project (all in terms
 of $L_0=\log(n_0^2)$): a conservative first version with $n_0=\lceil \e^{10000}\rceil$; a Richert-weight
 version with $n_0=\lceil \e^{645}\rceil$ ($L_0=1290$; the earlier manuscript
-\file{release/certificates/earlier_manuscripts/MANUSCRIPT_v2.md}); then, with Greaves-type weights,
+\file{certificates/earlier_manuscripts/MANUSCRIPT_v2.md}); then, with Greaves-type weights,
 $L_0=468$ (stage S5), $L_0=339$ (S7), $L_0=130$ (S8) and finally $L_0=18.75$ (S9). The four stages
 S5, S7, S8, S9 are \emph{all} used in the final argument, each on its own range of $L$:
 \begin{equation}\label{eq:stages}
@@ -410,33 +410,56 @@ For every real $x\ge 2\,278\,383$,
 \]
 \end{hypothesis}
 
-This is a published theorem (Ramanujan J.\ \textbf{45} (2018), p.~243 in our copy), and the Lean
-development takes exactly this statement as its hypothesis \texttt{Dusart56}. We nevertheless
-list it as a hypothesis for two reasons.
+The primary Lean entry point takes precisely this statement as its hypothesis
+\texttt{Dusart56}. The sum includes the prime at $x$ when $x$ is prime.
 
-\begin{remark}[Caveat on the source]\label{rem:bklnw}
-According to our reading, Broadbent, Kadiri, Lumley, Ng and Wilk \cite{BKLNW} point out that the
-chain of proofs in \cite{Dusart2018} relies on a zero-density constant (taken from earlier work)
-which is incorrect, and they give an independent proof of bounds for Chebyshev's $\theta$ function,
-including the line $|\theta(x)-x|<0.5\,x/\log^3x$ for $x\ge 767\,135\,587$ of
-\cite[Theorem~4.2]{Dusart2018}. Our note \file{release/docs/EXTERNAL_INPUT.md} shows by partial
-summation that this $\theta$ bound gives $|E_+(x)|<0.197217/\log^3x$ for $x\ge767\,135\,587$, and a
-sieve computation over $[2\,278\,383,\ 3.6\cdot10^9]$ gives a constant $<0.199926$ there; together
-these re-derive Hypothesis~\ref{hyp:dusart} from the repaired $\theta$ bound. This re-derivation is
-part of the project's Python checks but \emph{not} of the Lean development, and it has not been
-checked by a human. A further alternative with the same downstream constants is
-Vanlalngaia~\cite[Corollary~20]{Vanlalngaia}, whose last displayed bound has constant $0.210$ for
-$x\ge2\cdot10^6$, $x\notin[10^8,\e^{22}]$; the certificate programs of stages S5--S9 were in fact
-written against Vanlalngaia's Corollaries~1 and~20, and the reduction to a single input was made
-afterwards (task L0b). We have not re-verified the internal computations of any of these papers.
+\begin{remark}[The published estimate and its verification]\label{rem:bklnw}
+Dusart gives the statement on p.~243 and the proof on p.~244 \cite{Dusart2018}.
+Broadbent, Kadiri, Lumley, Ng and Wilk identify an incorrect zero-density constant in
+the proof of the underlying Chebyshev estimates. Their Corollary~11.2, equation~(3.39),
+supplies the unconditional estimate
+\[
+ |\theta(t)-t|<\frac{t}{2\log^3 t}\qquad(t\ge X=767\,135\,587).
+\]
+Bayless, Kinlaw and Lichtman give precisely the reciprocal-sum estimate above in
+Lemma~8.2, equation~(40), and footnote~2 explains how the correction applies
+\cite{BKLNW,BaylessKinlawLichtman}.
+
+Here is the passage from that $\theta$ bound to the harmonic sum. Set $R(t)=\theta(t)-t$.
+Partial summation, with the limiting constant identified by Mertens' theorem, gives
+\[
+ E_+(x)=\frac{R(x)}{x\log x}
+   -\int_x^\infty \frac{R(t)(1+\log t)}{t^2\log^2 t}\,dt .
+\]
+For $x\ge X$, put $u=\log x>20$. Substitution of the bound for $R$ gives
+$|E_+(x)|\le 1/(6u^3)+5/(8u^4)$, hence $u^3|E_+(x)|<19/96<1/5$.
+On $[2\,278\,383,X]$, a separate segmented sieve counted all $39\,540\,726$ primes
+up to $X$. It enclosed the sum with integer bounds on the reciprocals and 160-bit
+ball arithmetic for $M$ and the logarithms. The two comparison functions
+$\log\log x+M\pm1/(5\log^3x)$ are increasing on this range. Bounds on
+$18\,644$ half-open subintervals verified both inequalities, including both sides of each
+prime jump. The script \file{docs/lean-audit/finite.py} reproduces this check.
+These calculations and the partial summation are external to Lean.
+A further check is the coefficient $0.199916579111\ldots$ at the same threshold
+in \cite[\S1.3, after (41)]{BFKNW}.
+
+There is also a Lean proof using the third and fourth inequalities of Vanlalngaia's
+Corollary~20 \cite[p.~15]{Vanlalngaia}, with numerators $0.820$ for $x\ge50\,000$ and
+$0.210$ for $x\ge2\,000\,000$ outside $[10^8,\e^{22}]$. The third estimate covers the
+interval excluded from the fourth. Our independent finite calculation and the same
+$\theta$ bound verify both estimates on their stated domains. Vanlalngaia's Lemma~18
+inherits a sign error in the constant term of the explicit formula;
+\cite[Lemma~20]{BFKNW} gives the corrected sign. For $t\ge2$ the corrected term has
+absolute value at most $\log(2\pi)+\tfrac12\log(4/3)<\log(2\pi e)$, within the
+error already used in Vanlalngaia's proof of Theorem~4.
 \end{remark}
 
 \subsection{The estimates actually used}
 All explicit prime-number estimates consumed by the sieve argument are collected in the following
 proposition. Its proof is a finite computation up to $T_{\mathrm D}=2\,278\,383$ combined with
-Hypothesis~\ref{hyp:dusart}; the details are in \file{release/docs/EXTERNAL_INPUT.md}, \S3, and the
-Lean versions are in \file{release/lean/LegendreP2/Inputs.lean} and
-\file{release/lean/LegendreP2/Primes/} (task F8).
+Hypothesis~\ref{hyp:dusart}; the details are in \file{docs/EXTERNAL_INPUT.md}, \S3, and the
+Lean versions are in \file{lean/LegendreP2/Inputs.lean} and
+\repodir{lean/LegendreP2/Primes} (task F8).
 
 \begin{proposition}[Prime inputs]\label{prop:inputs}
 Assume Hypothesis~\ref{hyp:dusart}. Then:
@@ -506,8 +529,8 @@ for the tagging device of \S\ref{sec:rosser}.
 
 The construction below is our version of the weights of Greaves \cite[\S2]{Greaves1986}; it is the
 project's reading of that paper, not confirmed by its author, and everything used is proved
-directly. The source for this section is the note \file{tasks/S1_greaves_explicit/WEIGHTS.md}
-(reviewed in task V5; Lean version in \file{release/lean/LegendreP2/Greaves/}, task F3).
+directly. See the \href{https://github.com/bernkastel299792458/legendre-almost-primes/blob/main/docs/task_reports/S1_greaves_explicit.md}{S1 report}
+and the Lean proofs in \repodir{lean/LegendreP2/Greaves} (review V5, task F3).
 
 \subsection{Parameters and the degree condition}
 Fix $\tau,a_0,b,\eps$ and define $g,U,V,W,y$ by \eqref{eq:gUVW}. We require
@@ -628,7 +651,7 @@ first S8 slab, the integer
     10^{12}+9=29\cdot 66413\cdot 519217
 \]
 has $\Omega=3$ and $H_{\mathrm{corr}}>6.32\cdot10^{-13}>0$ (as reported in
-\file{release/docs/task_reports/V7_review_S8.md}; ``first slab'' is that report's wording). All
+\file{docs/task_reports/V7_review_S8.md}; ``first slab'' is that report's wording). All
 three prime factors lie on the linear
 part of the weight, no pair satisfies $p^2q<D$, and the positive value is exactly
 $\log(a/D^{g})/\log D$. For this reason the slabs with $L<105$ use $\eps=10^{-8}$ or $\eps=10^{-4}$,
@@ -707,10 +730,10 @@ All columns of the ledger of a slab use the same $\omega$ and the same unit $A/\
 \section{The linear sieve with random logarithmic tags}\label{sec:rosser}
 %======================================================================
 
-Sources: the repair note of task R1 (\file{tasks/R1_review_repair/audit_hybrid.md},
-\file{audit_rosser_envelope.md}), the kernel note \file{tasks/S1_greaves_explicit/KERNELS.md},
-\S4 of the earlier manuscript \file{MANUSCRIPT_v2.md}, and for the all-tag variant
-\file{release/certificates/S9_below_130/PROOF.md}, \S\S3--4. Lean: tasks F7, G08--G11.
+Sources: the repair of the tagged envelope in \shortfile{docs/task_reports/R1_review_repair.md}{R1_review_repair.md},
+the certified table construction in \shortfile{docs/task_reports/G11_rossertable.md}{G11_rossertable.md},
+\S4 of the earlier manuscript \shortfile{certificates/earlier_manuscripts/MANUSCRIPT_v2.md}{MANUSCRIPT_v2.md}, and for the all-tag variant
+\file{certificates/S9_below_130/PROOF.md}, \S\S3--4. Lean: tasks F7, G08--G11.
 
 \subsection{Why an explicit linear sieve theorem is not quoted}
 An explicit version of the Jurkat--Richert/Rosser--Iwaniec linear sieve is available in the
@@ -768,7 +791,7 @@ $\sum_{d\mid m}\lambda^\pm(d)+\sum_{\mathfrak b\in\partial\cD^\pm,\,\mathfrak b\
 and the boundary terms are $\le0$ for the upper tree (odd $\omega(\mathfrak b)$) and $\ge0$ for the lower
 tree. Applying the same identity to a random squarefree $m$ in which each prime is included
 independently with probability $1/p$ gives \eqref{eq:boundary}. The support bound follows from
-\eqref{eq:cubic} and $\vartheta_p\ge\log p$. Details: \file{MANUSCRIPT_v2.md}, Lemma~4.1; Lean task
+\eqref{eq:cubic} and $\vartheta_p\ge\log p$. Details: \shortfile{certificates/earlier_manuscripts/MANUSCRIPT_v2.md}{MANUSCRIPT_v2.md}, Lemma~4.1; Lean task
 F7.
 \end{proof}
 
@@ -827,8 +850,8 @@ bounded by an $r$-fold integral $U_r(\log Y,\log z_*)$ over decreasing chains
 $\log z_*>t_1>\dots>t_r>0$ against $d\vartheta=d\nu/\mathcal W$ (first $r-1$ variables) and
 $d\nu=-d\mathcal W$ (last variable), subject to the pass/fail conditions \eqref{eq:cubic}:
 different chains of real primes occupy disjoint regions, and dropping the constraint ``each tag
-interval is used at most once'' only adds non-negative mass. This is \file{MANUSCRIPT_v2.md},
-Lemma~4.2, and \file{audit_hybrid.md}.
+interval is used at most once'' only adds non-negative mass. This is \shortfile{certificates/earlier_manuscripts/MANUSCRIPT_v2.md}{MANUSCRIPT_v2.md},
+Lemma~4.2; the tagged version is described in \shortfile{docs/task_reports/R1_review_repair.md}{R1_review_repair.md}.
 
 \subsection{The envelope recursion}
 \begin{lemma}[One-dimensional envelope]\label{lem:envelope}
@@ -869,9 +892,8 @@ replaced by $0$.
 
 \subsection{Certification of the envelope}\label{subsec:envcert}
 The functions $B_r$ are not evaluated in closed form. The certificates compute rigorous upper
-bounds as follows (\file{KERNELS.md}; implementation
-\file{tasks/R1_review_repair/lemma_rosser_envelope.py}, rebuilt inside every single-file
-certificate):
+bounds as follows. The recursion is documented in \shortfile{docs/task_reports/G11_rossertable.md}{G11_rossertable.md} and
+implemented, for example, by \texttt{s5\_envelope} in \shortfile{certificates/S5_greaves_end_to_end/certificate_s5.py}{certificate_s5.py}.
 \begin{itemize}
 \item grid of width $1/2048$ in $s$; integrals of the non-increasing integrands are bounded by
 left Riemann sums; all node values are rounded up to multiples of $2^{-180}$; each layer is
@@ -900,7 +922,7 @@ $f_*(s)\ge0$}: it multiplies a lower bound for the Euler product by $f_*(s)$ and
 This is not automatic, since $K>1$ can make $f_*(s)$ negative near $s=2$. Whenever $f_*(s)$ has not been certified positive, the lower sieve coefficient
 is taken to be $0$, which is legitimate because the true sifted sum is non-negative
 (Corollary~\ref{cor:rossermain}); this is what every certificate does (e.g.\ the function
-\texttt{\_rosser} in \file{certificate\_s5.py} returns $0$ in that case). Stages S8 and S9 replace the factor
+\texttt{\_rosser} in \shortfile{certificates/S5_greaves_end_to_end/certificate_s5.py}{certificate_s5.py} returns $0$ in that case). Stages S8 and S9 replace the factor
 $1-1/(2\log^2)$ by the larger of it and $\exp(-\sup|E_-|)$, using \eqref{eq:logF}.
 
 \subsection{Support and number of moduli}
@@ -939,7 +961,7 @@ Stages S8 and S9 use, in addition, the constraint $P^+(d)<z_*$: with $\Psi_{z_*}
 odd squarefree $z_*$-smooth integers up to $y$, the inequality
 $\Psi(y)\log y\le\sum_{3\le p<z_*}(\log p)\Psi(y/p)+\int_1^y\Psi(t)\,dt/t$ yields a recursively
 computed table of constants $C_i$ with $\Psi(y)\le C_iy$ for $\log y\ge i/2$
-(\file{SMOOTH_PROOF.md}, last section).
+(\shortfile{certificates/S8_close_seam/SMOOTH_PROOF.md}{SMOOTH_PROOF.md}, last section).
 
 \subsection{The all-tag variant for small $L$}\label{subsec:alltag}
 For $L\le105$ the sifting limit $Z=D^{b}$ drops below $B$ and (P3) is unavailable. On these slabs
@@ -966,11 +988,12 @@ $0.259683826661$ (a consistency check of the direction of the new main term).
 \section{The joint Selberg square and the bad-square terms}\label{sec:selberg}
 %======================================================================
 
-Sources: \file{tasks/S1_greaves_explicit/WEIGHTS.md} \S4, \file{SINGLETON.md}, \file{MAIN_TERM.md};
-\file{release/certificates/S5_greaves_end_to_end/ASSEMBLY.md}, \file{PAIR_S5.md},
-\file{DIRECT_ROSSER_S5.md}; for the finite refinements
-\file{S7_close_to_130/EXTENSION_PROOF.md}, \file{S8_close_seam/SMOOTH_PROOF.md},
-\file{FINITE8.md}, and \file{S9_below_130/audit9.md}. Lean: tasks F6, G12--G15.
+Sources: the Greaves main term is described in \shortfile{docs/task_reports/S1_greaves_explicit.md}{S1_greaves_explicit.md}, and
+the singleton estimate is formalised in \file{lean/LegendreP2/Greaves/Singleton.lean};
+\file{certificates/S5_greaves_end_to_end/ASSEMBLY.md}, \shortfile{certificates/S5_greaves_end_to_end/PAIR_S5.md}{PAIR_S5.md},
+\shortfile{certificates/S5_greaves_end_to_end/DIRECT_ROSSER_S5.md}{DIRECT_ROSSER_S5.md}; for the finite refinements
+\shortfile{certificates/S7_close_to_130/EXTENSION_PROOF.md}{S7_close_to_130/EXTENSION_PROOF.md}, \shortfile{certificates/S8_close_seam/SMOOTH_PROOF.md}{S8_close_seam/SMOOTH_PROOF.md},
+\shortfile{certificates/S8_close_seam/FINITE8.md}{FINITE8.md}, and \shortfile{certificates/S9_below_130/audit9.md}{S9_below_130/audit9.md}. Lean: tasks F6, G12--G15.
 
 \subsection{Selberg's square on a divisor-closed support}
 Let $R>1$ and $z_1>1$, and let $\cD=\{d<R:\ \mu^2(d)=1,\ P^+(d)<z_1\}$ (containing $1$; the prime $2$ is
@@ -994,7 +1017,7 @@ $\lambda_p=0$ if $p\ge z_1$ or $p\ge R$.
 Parts (i), (ii), (iv) are the standard diagonalisation; the bound $|\lambda_d|\le1$ uses that $\cD$
 is closed under divisors. Part (iii) follows by interchanging finite sums, dropping the smoothness
 restriction and using a periodicity estimate for $\sum_{k<R}\mu^2(k)\sigma(k)/\varphi(k)$
-(\file{tasks/R3_lower_n0/selberg_proof.md}; the two constants are rebuilt by the certificates from
+(see the derivation reported in \shortfile{docs/task_reports/R3_lower_n0.md}{R3_lower_n0.md}; the two constants are rebuilt by the certificates from
 $44100$ periodic terms and an Euler-product tail).
 
 \begin{lemma}[Bounds for $G$]\label{lem:G}
@@ -1084,7 +1107,7 @@ rectangles; their total cost is $0.0451$ (main) plus $0.00011$ (remainder) in un
 \subsection{Alternatives for the outer cell}
 For each outer cell the certificate may choose, instead of Lemma~\ref{lem:joint}:
 
-\smallskip\noindent\emph{(a) A tagged Rosser upper tree} (\file{DIRECT_ROSSER_S5.md}). Let
+\smallskip\noindent\emph{(a) A tagged Rosser upper tree} (\shortfile{certificates/S5_greaves_end_to_end/DIRECT_ROSSER_S5.md}{DIRECT_ROSSER_S5.md}). Let
 $Y=D^{s}$ with $s=T/\tau-t_1$, sifting limit $D^{c}$, and $c_*=\min(c,s/3)$. With
 $\rho(v)=\bone_{2\nmid v}\sum_{d\mid v}\lambda^+(d)$ for the upper tree of level $Y$,
 \[
@@ -1094,7 +1117,7 @@ because the first test of the tree gives $\rho(pm)=1$ exactly for single small p
 $3\vartheta_p\ge\log Y$, and \eqref{eq:halfC} applies. The remainder is a sum over a prime $q$ and
 an odd $d<A_*Y$ with coefficients that separate for each tag sample.
 
-\smallskip\noindent\emph{(b) Whole payment by a wheel} (\file{EXTENSION_PROOF.md}, \S1). Both
+\smallskip\noindent\emph{(b) Whole payment by a wheel} (\shortfile{certificates/S7_close_to_130/EXTENSION_PROOF.md}{EXTENSION_PROOF.md}, \S1). Both
 events in \eqref{eq:Tq} imply $I(v,z)=1$ and, by \eqref{eq:halfC}, $T_q(v)\le C_q\,I(v,z)\le
 C_q\bone_{(v,M)=1}$ for any product $M$ of primes below $z$. The number of integers coprime to $M$
 in a half-open real interval of length $H$ differs from $\varphi(M)H/M$ by at most an exactly
@@ -1104,10 +1127,10 @@ Selberg-type square on primes outside the wheel; shortest spans containing a giv
 survivors (e.g.\ for $M=510510$ and $9699690$ the shortest spans containing $601$ survivors are
 $3286$ and $3450$); and for short quotient intervals $h/q\le 10^5$ finite upper-bound sieves found
 by linear programming, each certified by an exhaustive rational check of all divisor masks
-(\file{FINITE8.md}; the LP solver only proposes weights, and optimality is not needed).
+(\shortfile{certificates/S8_close_seam/FINITE8.md}{FINITE8.md}; the LP solver only proposes weights, and optimality is not needed).
 
-\smallskip\noindent\emph{(c) Mixed and tilted squares} (S8 only; \file{SMOOTH_PROOF.md},
-\file{CERT_S8.md}). If $\Lambda_1,\Lambda_0$ are the optimal divisor polynomials of two nested
+\smallskip\noindent\emph{(c) Mixed and tilted squares} (S8 only; \shortfile{certificates/S8_close_seam/SMOOTH_PROOF.md}{SMOOTH_PROOF.md},
+\shortfile{certificates/S8_close_seam/CERT_S8.md}{CERT_S8.md}). If $\Lambda_1,\Lambda_0$ are the optimal divisor polynomials of two nested
 Selberg supports, then for $0\le\alpha\le1$ the square of $(1-\alpha)\Lambda_1+\alpha\Lambda_0$ has
 main density exactly $(1-\alpha^2)/G_1+\alpha^2/G_0$ (orthogonality of the minimiser), and its value
 on a marked prime outside the smaller support increases from $1+\lambda_{1,p}$ to
@@ -1145,7 +1168,7 @@ $p$ lie in an interval of length $(\sqrt{x+h}-\sqrt x)/\sqrt k<1$, so there is a
 
 At $L\ge468$ this cost is negligible ($1.9\cdot10^{-9}$ in the first S5 slab). At small heights it
 is not: on the $16$ slabs with $L\le40$ the sifting limit $z$ is between about $24$ and $62$, and
-the bound is replaced by an exact treatment of the quotients (\file{audit9.md}): for $p\le P_0$ the
+the bound is replaced by an exact treatment of the quotients (\shortfile{certificates/S9_below_130/audit9.md}{audit9.md}): for $p\le P_0$ the
 actual primes are enumerated and the quotient window of real length $h/p^2$ is bounded by a wheel
 of modulus at most $2310$; for $p>P_0$ each $k\ge2$ admits at most one $p$, only $k$ with
 $P^-(k)\ge z$ can occur, and the charge is $\min(W,\log_DP^-(k)-V)$. The cut $P_0$ is optimised over
@@ -1174,10 +1197,10 @@ come in three kinds: \emph{absolute} (each modulus pays at most $1$, or its aver
 \emph{bilinear} (Fourier expansion of the sawtooth and exponential sums over the two variables),
 and \emph{exact} (complete periods). Each cell uses whichever certified bound is smallest.
 
-Sources: \S6 of \file{MANUSCRIPT_v2.md}; \file{tasks/S2_bilinear_upgrade/TYPE_II.md},
-\file{PRIME.md}, \file{LEMMA_B_PLUS.md}; \file{S5_greaves_end_to_end/LEDGER_S5.md};
-\file{S7_close_to_130/FOURIER_PROOF.md}, \file{JOINT_PROOF.md};
-\file{S8_close_seam/SMOOTH_PROOF.md}, \file{CERT_S8.md}, \file{PHASE8.md}.
+Sources: \S6 of \shortfile{certificates/earlier_manuscripts/MANUSCRIPT_v2.md}{MANUSCRIPT_v2.md}; the bilinear refinements
+in \shortfile{docs/task_reports/S2_bilinear_upgrade.md}{S2_bilinear_upgrade.md}; \shortfile{certificates/S5_greaves_end_to_end/LEDGER_S5.md}{S5_greaves_end_to_end/LEDGER_S5.md};
+\shortfile{certificates/S7_close_to_130/FOURIER_PROOF.md}{S7_close_to_130/FOURIER_PROOF.md}, \shortfile{certificates/S7_close_to_130/JOINT_PROOF.md}{JOINT_PROOF.md};
+\shortfile{certificates/S8_close_seam/SMOOTH_PROOF.md}{S8_close_seam/SMOOTH_PROOF.md}, \shortfile{certificates/S8_close_seam/CERT_S8.md}{CERT_S8.md}, \shortfile{certificates/S8_close_seam/PHASE8.md}{PHASE8.md}.
 Lean: tasks F5, G16--G20.
 
 \subsection{Vaaler's approximation}
@@ -1196,7 +1219,7 @@ to obtain the relevant pages of either source (only a restatement in Spiegelhofe
 \cite[Lemma~12]{Spiegelhofer} citing \cite[Theorem~A.6]{GrahamKolesnik}), so the project supplies a
 self-contained proof by trigonometric interpolation and zero counting, valid for all $\mathsf K\ge1$ and
 including the integer points where $\psi=-\frac12$ and the error equals $\frac12$
-(\file{tasks/R4_vaaler_sources/VAALER_PROOF.md}; \file{MANUSCRIPT_v2.md}, Lemma~V; Lean task F5).
+(\file{lean/LegendreP2/Vaaler/Main.lean}; \shortfile{certificates/earlier_manuscripts/MANUSCRIPT_v2.md}{MANUSCRIPT_v2.md}, Lemma~V; Lean task F5).
 The Fej\'er kernel on the right is non-negative, so it may be multiplied by $|a_ub_v|$ before
 expansion. For a sum of $\psi$ over a bilinear family this produces a \emph{constant-frequency
 (``DC'') term} $1/(2J)$ times the $\ell^1$ mass of the coefficients, and for each $k\ge1$ a pair
@@ -1225,7 +1248,8 @@ parts with $(1-e(g))^{-1}=\frac12+\frac i2\cot(\pi g)$ gives a bound $\frac12+1/
 $0$ contributes $\frac32+\min(1/(\pi\alpha),2/\sqrt{\pi\lambda})$, each of the at most $2\beta$
 bands around positive integers contributes at most $2+4/\sqrt{\pi\lambda}\le\frac52\lambda^{-1/2}$
 (with $\delta=\sqrt{\lambda/\pi}$, for $\sqrt\lambda<\frac1{10}$; otherwise the bound is trivial),
-and the last term contributes $1$. Full proof: \file{TYPE_II.md}, Lemma~1.
+and the last term contributes $1$. The formal proof is in
+\file{lean/LegendreP2/Proofs/G19/Spacing.lean}.
 \end{proof}
 
 \begin{lemma}[Bilinear single-frequency bound]\label{lem:bilinear}
@@ -1265,8 +1289,8 @@ and for $\kappa=0$ ($\mathsf K=1$) each equals $\frac1{2\pi}+\frac14$.
 \begin{remark}
 The earlier manuscript used instead a truncated Poisson formula for every off-diagonal pair
 (``Lemma~B''), which costs a factor $\log$ per pair and the constant $1.344$; the spacing lemma
-(``Lemma~B+'', task S2) removes both. A double large sieve variant (\file{TYPE_II.md}, \S3) is
-proved in the notes but is not used by any frozen slab.
+(``Lemma~B+'', task S2) removes both. The S2 report also discusses a double large sieve variant
+(\shortfile{docs/task_reports/S2_bilinear_upgrade.md}{S2_bilinear_upgrade.md}); the frozen slabs use the spacing bound.
 \end{remark}
 
 \subsection{Truncated Poisson summation for the odd grid}
@@ -1305,7 +1329,7 @@ Lemma~\ref{lem:poisson} for every pair. Then for $X>0$, $k\ge1$,
 
 In the applications $\eta=33/128$ (boxes with upper end $\ge128$), $A_*=0.10331$ bounds the inner
 support, $\mathsf P=4+\frac3\pi\bigl((1+\kappa)L+\log34\bigr)$ on a ray, and inner boxes with upper end
-below $128$ are paid by $|E_{\mathrm{odd}}|\le1$. Proof: \file{PRIME.md}, \S P1.
+below $128$ are paid by $|E_{\mathrm{odd}}|\le1$. The odd-grid bound is formalised in \file{lean/LegendreP2/Proofs/G18/B4b.lean}.
 
 \subsection{Sparsity of the prime variable}
 The outer variable $q$ is prime, and the density of primes enters through (P4): a dyadic box
@@ -1361,7 +1385,7 @@ needs second moments of $\beta_m$ on dyadic blocks:
 where $\mathsf w_j$ bounds $|\lambda_d|$ for $d>R/2^{j+1}$ and
 $\mathsf M(Y)^2\le\sum_{i=0}^8\binom8i Y^i/i!$ (each squarefree $m$ has at most $3^{\omega(m)}$
 representations); refinements keep track of the size of the gcd and of the residue type modulo
-$210$ (\file{LEDGER_S5.md}, \S5; \file{JOINT_PROOF.md}, \S5). With weighted coefficients the
+$210$ (\shortfile{certificates/S5_greaves_end_to_end/LEDGER_S5.md}{LEDGER_S5.md}, \S5; \shortfile{certificates/S7_close_to_130/JOINT_PROOF.md}{JOINT_PROOF.md}, \S5). With weighted coefficients the
 resonance term of Lemma~\ref{lem:bilinear} acquires an extra factor $\sqrt{15/8}$.
 
 \smallskip\noindent\textbf{(iii) Amplitudes of the Selberg weights.}
@@ -1374,7 +1398,7 @@ so weights near the top of the support are small; the first $12$ dyadic layers u
 
 \smallskip\noindent\textbf{(iv) The signed $\ell^1$ norm.}
 For absolute estimates and for the DC term one needs $\sum_m|\beta_m|$. Collecting equal lcm's
-\emph{before} taking absolute values gives (\file{JOINT_PROOF.md}, \S1)
+\emph{before} taking absolute values gives (\shortfile{certificates/S7_close_to_130/JOINT_PROOF.md}{JOINT_PROOF.md}, \S1)
 \begin{equation}\label{eq:signed}
    G^2\sum_m|\beta_m|\le\sum_{u,v\in\cD}f(u)f(v)\prod_{p\mid(u,v)}\frac{(p-1)^2}{(p+1)^2},\qquad
    f(k)=\mu^2(k)\frac{\sigma(k)}{\varphi(k)},
@@ -1437,8 +1461,8 @@ $G\ge d_0L$; this carries no $(g,e)$ or moment loss.
 \item \emph{Low-frequency differencing.} The difference of the two endpoints of a single frequency
 can also be bounded by integrating the derivative in $X$, which multiplies the one-endpoint bound
 by $\pi kh/(ge^2UV)$; taking the minimum frequency by frequency replaces $\mathsf W_0$ in the two
-terms without a power of $k$ by a smaller expression (\file{LEMMA_B_PLUS.md};
-\file{LEDGER_S5.md}, \S4). The review V5 checked that the whole S5 ray remains positive
+terms without a power of $k$ by a smaller expression (\shortfile{docs/task_reports/S2_bilinear_upgrade.md}{S2_bilinear_upgrade.md};
+\shortfile{certificates/S5_greaves_end_to_end/LEDGER_S5.md}{LEDGER_S5.md}, \S4). The review V5 checked that the whole S5 ray remains positive
 \emph{without} this device (smallest margin then $>0.00007075$).
 \item \emph{Absolute charging.} For $T\le\frac12$ one may simply use $|E|\le1$:
 $(\sum|\lambda_d|)^2\le R^2K_*^2/(g_1\ell+d')^2$, giving for $q\in[D^{u},D^{v})$ the charge
@@ -1453,7 +1477,7 @@ $32$ sub-intervals of $k/J$), every factor $\exp[(\cdot)L]$ is evaluated at the 
 by the sign of its exponent, positive powers of $L$ are bounded by $L_+$, and the dyadic sums over
 the prime axis are truncated to the at most $1+\lfloor(t_1-t_0)L_+/\log2\rfloor$ non-empty boxes.
 No derivative test is needed, and a candidate with a slightly \emph{negative} nominal exponent can
-still give a finite, usable charge. Details: \file{FOURIER_PROOF.md}.
+still give a finite, usable charge. Details: \shortfile{certificates/S7_close_to_130/FOURIER_PROOF.md}{FOURIER_PROOF.md}.
 
 \subsection{The averaged window}\label{subsec:smooth}
 For $\delta>0$ let $\bar E(d)$ denote the average of the divisor remainder over the shifted
@@ -1494,7 +1518,7 @@ squares with periodic-phase and first-moment charges.
 modulo $210$ the error of the lcm-grouped square is, exactly, a difference of two values of a
 periodic function $D(\cdot)$ of period dividing $210$; its oscillation (hard window) or the
 oscillation of its centred antiderivative (averaged window) replaces the product of trivial
-bounds, giving $256$ rational kernel values $K_{S,T}$ (\file{PHASE8.md}).
+bounds, giving $256$ rational kernel values $K_{S,T}$ (\shortfile{certificates/S8_close_seam/PHASE8.md}{PHASE8.md}).
 
 \smallskip\noindent\emph{(c) Absolutely convergent Fourier charges.} For the Fourier cells of the
 upper S8 slabs the average over the shift is carried out inside the Fourier expansion: the $k$-th
@@ -1506,16 +1530,16 @@ the second entry from differencing the two endpoints at low frequency and the th
 integrating over the shift at high frequency. Both preserve the product structure of the two
 axes, so Lemmas~\ref{lem:bilinear} and~\ref{lem:oddbox} still apply. The series over $k$ then
 converges absolutely, no Vaaler truncation is needed and there is no DC term; e.g.\ the zero-power
-moment is at most $(2+\log R_*)/\pi$ with $R_*=4(1-\delta)/\delta$. Details: \file{CERT_S8.md},
+moment is at most $(2+\log R_*)/\pi$ with $R_*=4(1-\delta)/\delta$. Details: \shortfile{certificates/S8_close_seam/CERT_S8.md}{CERT_S8.md},
 \S\S1--2.
 
 %======================================================================
 \section{Assembly of the ledger on a slab}\label{sec:assembly}
 %======================================================================
 
-Sources: \file{S5_greaves_end_to_end/ASSEMBLY.md}, \file{MAIN_S5.md};
-\file{S8_close_seam/SMOOTH_PROOF.md}; \file{S9_below_130/PROOF.md}; the formalisation-oriented
-summary \file{release/docs/FORMAL_PROOF_PLAN.md}. Lean: tasks G21--G28.
+Sources: \shortfile{certificates/S5_greaves_end_to_end/ASSEMBLY.md}{S5_greaves_end_to_end/ASSEMBLY.md}, \shortfile{certificates/S5_greaves_end_to_end/MAIN_S5.md}{MAIN_S5.md};
+\shortfile{certificates/S8_close_seam/SMOOTH_PROOF.md}{S8_close_seam/SMOOTH_PROOF.md}; \shortfile{certificates/S9_below_130/PROOF.md}{S9_below_130/PROOF.md}; the formalisation-oriented
+summary \file{docs/FORMAL_PROOF_PLAN.md}. Lean: tasks G21--G28.
 
 \subsection{The inequality to be certified}
 Fix a slab $[L_-,L_+]$ (or $[L_-,\infty)$) with its frozen data. Insert into
@@ -1670,9 +1694,9 @@ The table illustrates the nature of the problem: the main terms nearly cancel
 
 All margins below are certified lower bounds, truncated (not rounded) from the balls printed by
 the verifiers; they are in units of $A/\log D$ for the slab's own $\tau$ and $\delta$ and are not
-comparable across slabs with different parameters. Sources: \file{certificate_s9.log},
-\file{slabs9.json}; \file{cert_s8.log}, \file{cert_build_plan.json}; \file{full_ray.log},
-\file{extension_plan.json}; \file{certificate_s5.log}, \file{certificate_plan.json}.
+comparable across slabs with different parameters. Sources: \shortfile{certificates/S9_below_130/certificate_s9.log}{certificate_s9.log},
+\shortfile{certificates/S9_below_130/slabs9.json}{slabs9.json}; \shortfile{certificates/S8_close_seam/cert_s8.log}{cert_s8.log}, \shortfile{certificates/S8_close_seam/cert_build_plan.json}{cert_build_plan.json}; \shortfile{certificates/S7_close_to_130/full_ray.log}{full_ray.log},
+\shortfile{certificates/S7_close_to_130/extension_plan.json}{extension_plan.json}; \shortfile{certificates/S5_greaves_end_to_end/certificate_s5.log}{certificate_s5.log}, \shortfile{certificates/S5_greaves_end_to_end/certificate_plan.json}{certificate_plan.json}.
 
 \subsection{Stage S5: $L\ge468$}
 Hard window, hybrid tags ($B=463181$, $K=1.00027$), $\eps=10^{-24}$. Four parameter designs are
@@ -1922,17 +1946,15 @@ theorem \texttt{LegendreP2.Finite.prime\_range}, with the weaker corollary
 
 \begin{remark}[A shorter route through the literature]
 A reader willing to quote Campbell's computation \cite[Lemma~2.1]{Campbell} ($P_2$ for
-$n^2\le10^{31}$, i.e.\ $L\le 31\log 10\approx 71.38$; a preprint, not rebuilt by us) may start the
-sieve at the slab $[70,74]$ and discard the first $24$ slabs of stage S9. We keep the self-contained
-version as the main line. Independently, a Lean proof of the finite range up to
-$L=70$ ($n<1\,586\,013\,452\,313\,431$), without any hypothesis, has been compiled in the project
-(task F2b); its $1.6$\,GB of generated data are not part of this release, whose assembly uses the
-seam $L=40$.
+$n^2\le10^{31}$, i.e.\ $L\le 31\log 10\approx 71.38$) may start the sieve at
+the slab $[70,74]$ and discard the first $24$ slabs of stage S9. The numerical proof
+above instead verifies its own finite range. Section~\ref{sec:lean} gives the finite
+range used in the Lean proof.
 \end{remark}
 
 \subsection{What was verified beyond that}
-Much more than the necessary range has been verified computationally; none of it is needed for
-Claimed Theorem~\ref{thm:main}, but it provides overlap between the sieve and the computation.
+The finite computations also provide overlap between the elementary and analytic proofs.
+The numerical worksheets require only $n<11790$, whereas the Lean proof uses a longer prefix.
 
 \begin{lemma}[Double prime chain]\label{lem:chain}
 Let $l\le u$ and $k\ge1$ be integers, $T=ku$. Suppose $q_0<q_1<\dots$ are primes with
@@ -1951,17 +1973,16 @@ $0<p_jq_i-n^2\le2kq_i\le2kn^2/T=2n^2/u\le 2n$.
 The lists need not consist of \emph{consecutive} primes; only primality of the listed numbers and
 the step bounds are checked.
 \begin{itemize}
-\item \emph{Self-contained Python prefix} (\file{S9_below_130/prefix9.py},
-\file{PREFIX9_PROOF.md}): windows with $n<4096$ contain a prime (sieve of Eratosthenes); $20$
+\item \emph{Self-contained Python prefix} (\shortfile{certificates/S9_below_130/prefix9.py}{S9_below_130/prefix9.py},
+\shortfile{certificates/S9_below_130/PREFIX9_PROOF.md}{PREFIX9_PROOF.md}): windows with $n<4096$ contain a prime (sieve of Eratosthenes); $20$
 doubling blocks $[l,2l]$ from $l=4096$ to $2^{32}$ are covered by Lemma~\ref{lem:chain} with
 $k\in\{96,192,256\}$, both prime tables being generated on the spot by segmented sieves. Thus
 $1\le n\le2^{32}$ is covered using integer arithmetic only.
-\item \emph{Lean}: task F2 extends the kernel-checked range to all $n<485\,165\,196=\lceil\e^{20}\rceil$
-(the seam $L=40$) by two-prime chains; this is the finite part used by the assembled Lean
-statement (\S\ref{sec:lean}). Task report F2b states a further extension to
-$n<1\,586\,013\,452\,313\,431=\lceil\e^{35}\rceil$ (the seam $L=70$), compiled by Lean, with an
-independent-kernel replay recorded up to the seam $L=66$; that extension is not part of the
-released assembly.
+\item \emph{Lean.} Task F2 proves the finite range $n<485\,165\,196=\lceil\e^{20}\rceil$
+using two-prime chains. Task F2b extends the computation to
+$n<1\,586\,013\,452\,313\,431=\lceil\e^{35}\rceil$; its independent-kernel replay
+was recorded up to $L=66$. The current formal theorem uses the prefix up to
+$L=66$ and joins it to the analytic proof on $[66,70]$.
 \item \emph{Earlier computations} (tasks G1, X2, N3, C1): $1\le n\le2^{72}$ using two published
 computations as input (Sorenson--Webster \cite{SorensonWebster} on primes in half-windows up to
 $n=7.05\cdot10^{13}$, and
@@ -1989,16 +2010,16 @@ A separate companion document describes the certificates in detail; here we only
 they check and how to re-run them.
 
 \subsection{What the programs check}
-Each stage has a frozen single-file verifier in \file{release/certificates/}:
+The stage verifiers are in \repodir{certificates}.
 \begin{center}
 \begin{tabular}{lll}
 \hline
 stage & entry point & frozen data\\
 \hline
-S5 & \file{S5_greaves_end_to_end/certificate_s5.py} & \file{certificate_plan.json} and four design files\\
-S7 & \file{S7_close_to_130/certificate_s7.py} & \file{extension_plan.json}\\
-S8 & \file{S8_close_seam/certificate_s8.py} & \file{cert_build_plan.json} (embedded)\\
-S9 & \file{S9_below_130/certificate_s9.py} & \file{slabs9.json} (embedded)\\
+S5 & \shortfile{certificates/S5_greaves_end_to_end/certificate_s5.py}{certificate_s5.py} & \shortfile{certificates/S5_greaves_end_to_end/certificate_plan.json}{certificate_plan.json} and four design files\\
+S7 & \shortfile{certificates/S7_close_to_130/certificate_s7.py}{certificate_s7.py} & \shortfile{certificates/S7_close_to_130/extension_plan.json}{extension_plan.json}\\
+S8 & \shortfile{certificates/S8_close_seam/certificate_s8.py}{certificate_s8.py} & \shortfile{certificates/S8_close_seam/cert_build_plan.json}{cert_build_plan.json} (embedded)\\
+S9 & \shortfile{certificates/S9_below_130/certificate_s9.py}{certificate_s9.py} & \shortfile{certificates/S9_below_130/slabs9.json}{slabs9.json} (embedded)\\
 \hline
 \end{tabular}
 \end{center}
@@ -2045,7 +2066,7 @@ recomputed these hashes while writing this paper.) The expected final lines are 
 
 \subsection{The adversarial AI reviews and their limits}
 Each stage was reviewed by a separate AI session instructed to refute it
-(\file{release/docs/task_reports/V5_review_greaves.md} to \file{V10_review_skeleton.md}).
+(\file{docs/task_reports/V5_review_greaves.md} to \shortfile{docs/task_reports/V10_review_skeleton.md}{V10_review_skeleton.md}).
 In summary:
 \begin{itemize}
 \item \textbf{V5} (weights and S5): recomputed the nine slabs from the rational witnesses; audited
@@ -2077,108 +2098,68 @@ None of this replaces verification by experts.
 \section{Formalisation status}\label{sec:lean}
 %======================================================================
 
-\smallskip\noindent\emph{Update of 2026-12-03.} The current entry point is
-\file{release/lean/LegendreP2/Final/Merged.lean}:
+The default package entry point is \file{lean/LegendreP2/Final/S8Progress.lean}.
+Its conclusion is \texttt{LegendreAlmostPrime}, the statement in
+\file{lean/LegendreP2/Statement.lean} that for every positive natural number $n$
+there exists $a$ strictly between $n^2$ and $(n+1)^2$ with
+$\texttt{ArithmeticFunction.cardFactors}\,a\le2$. The primary theorem has the
+following type in Lean~4.35.0:
 \begin{verbatim}
-theorem main (h : LegendreInputs.Dusart56)
-    (gap161to184 : Paid 161 184) (gap190to198 : Paid 190 198)
-    (gap200to230 : Paid 200 230) (gap232to254 : Paid 232 254)
-    (gap258to265 : Paid 258 265) : LegendreAlmostPrime
+LegendreP2.S8Progress.main :
+  LegendreInputs.Dusart56 -> LegendreAlmostPrime
 \end{verbatim}
-where \texttt{Paid a b} states that every window $(n^2,(n+1)^2)$ with $n\ge1$ and
-$a\le\log(n^2)\le b$ contains an integer with $\Omega\le2$. Thus, writing $L=\log(n^2)$, the theorem is
-machine-checked for $L\le161$, $L\in[184,190]\cup[198,200]\cup[230,232]\cup[254,258]$ and $L\ge265$,
-conditional only on \texttt{Dusart56}; the five open windows lie in stage S8. The window proofs are
-stated for arbitrary explicit prime estimates and establish the statement directly; they do not replay
-the certificates of \S\ref{sec:stages} one by one, and for several ranges they use their own row tables.
-The theorem was built from source; its axioms are \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}; none of the $938\,465$ constants of its proof refers to RH or to a library outside
-Mathlib. A second-kernel replay of its closure ($936\,763$ declarations) was started but not completed.
-For the covered ranges this supersedes layer (iii) below. The rest of this section describes the
-state of 2026-11-30 and is kept for the record.
 
-In brief, there were three layers. (i) The logical structure of the proof --- the reduction of the
-theorem to slab-specific numerical statements --- and all general lemmas are verified in Lean.
-(ii) The numbers computed by the certificates are positive, verified in ball arithmetic.
-(iii) That each certificate expression really bounds the corresponding sifting sum for every $n$ in
-its slab (weights, blocks, endpoints and normalisations all matching what the program computes) is,
-at present, supported by AI review only; it is exactly the content of the unproved fields of
-\texttt{Remaining} below, and it will be machine-checked only when those fields are proved.
-The attempt to prove them has so far been stopped by the cost of replaying the tightest numerical
-inequalities inside the Lean kernel (\file{release/docs/FORMALIZATION_OBSTACLE.md}); no logical
-obstruction has been found, but layer (iii) should not be regarded as settled.
-
-A separate companion document describes the Lean development; we record only its current state,
-taken from
-\file{tasks/J1_assembly/REPORT.md} and \file{release/lean/}. The development uses Lean~4
-(toolchain v4.35.0) and Mathlib only.
-
-\smallskip\noindent\emph{Statement.} The target is stated with Mathlib definitions
-(\file{release/lean/LegendreP2/Statement.lean}):
-\begin{verbatim}
-def LegendreAlmostPrime : Prop :=
-  forall n : Nat, 1 <= n ->
-    exists a : Nat, n ^ 2 < a /\ a < (n + 1) ^ 2 /\ cardFactors a <= 2
-\end{verbatim}
-(with Unicode symbols in the source), where \texttt{cardFactors} is Mathlib's $\Omega$.
-
-\smallskip\noindent\emph{What is proved in Lean.}
-\begin{itemize}
-\item The finite range $1\le n<485\,165\,196$ (\texttt{Finite.seam\_range}), without hypotheses.
-\item General lemmas: the pointwise Greaves inequality and the Buchstab expansion (F3, G06, G07);
-verified rational interval arithmetic for $\exp$, $\log$ etc.\ (F4); Vaaler's lemma (F5);
-the optimal Selberg square (F6); the pointwise properties of tagged Rosser trees (F7); the prime
-estimates of Proposition~\ref{prop:inputs} from the hypothesis \texttt{Dusart56}, including the
-kernel-checked finite verification below $2\,278\,383$ (F8); and the group-by-group proofs of the
-skeleton leaves (G01--G28, H23, H25, H27, H28) to the extent described in the task reports.
-\item The assembly (\file{release/lean/LegendreP2/Assembly/Main.lean}):
-\begin{verbatim}
-theorem main_modulo (h : LegendreInputs.Dusart56) (rest : Remaining) :
-    LegendreAlmostPrime
-\end{verbatim}
-\end{itemize}
-
-\smallskip\noindent\emph{What is verified by this.} The theorem \texttt{main\_modulo} compiles with no
-\texttt{sorry}; its axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only
-(\file{release/docs/AXIOMS_main_modulo.txt}); and its closure was accepted by an independent kernel.
-Hence the reduction of Claimed Theorem~\ref{thm:main} to the numerical statements listed next is
-machine-checked.
-
-\smallskip\noindent\emph{What is not.} The structure \texttt{Remaining} has $22$ fields that are
-still to be supplied inside the assembly (two of them, for the S5 positive columns, have since been
-proved in \file{Proofs/H27b} but are not yet wired in): $4$ for S9 (root and marked columns of the seven hybrid slabs; wheel and
-square cells of the slabs with $L\ge40$), $5$ for the positive columns of S5/S7/S8, and $13$ for
-the negative columns of S5/S7/S8 (eight of them for the tightest slab $[339,340]$, five for the
-plans, checks, cell prices and whole-cell oscillations of the other rows). These fields are
-\emph{numerical, slab-specific statements} --- that particular certified tables bound particular
-sifting sums --- i.e.\ exactly the content of the Python certificates of \S\ref{sec:stages}. Until
-they are proved in Lean, the formal result is the implication
+The intermediate theorem \texttt{S8Progress.fromEstimates} accepts the nine prime
+estimates of Proposition~\ref{prop:inputs}. It proves the five interval obligations
+of the earlier assembly. In order of increasing
+$L=\log(n^2)$, their closed intervals are
 \[
-   \texttt{Dusart56}\ \wedge\ (\text{22 listed obligations})\ \Longrightarrow\ \texttt{LegendreAlmostPrime},
+ [161,184],\qquad[190,198],\qquad[200,230],\qquad[232,254],\qquad[258,265].
 \]
-and nothing more. Note also that the Lean assembly starts the sieve at the seam $L=40$ (row index
-$16$ of S9) rather than at $L=18.75$, because the Lean finite range is larger than necessary; the
-$16$ ``small'' slabs are therefore not needed in the formal route.
+Each interval proof takes the same prime estimates. The assembly joins these
+intervals at their endpoints to the previously certified regions, including the
+infinite ray. In the finite prefix it uses \texttt{Final.finite66} for
+$n<214\,643\,579\,785\,917=\lceil\e^{33}\rceil$ and then the row $66\le L\le70$.
+The proof uses its own certified subdivisions where useful. For example, on
+$[209,210]$ twenty mixed cells were subdivided and their bounds checked on $2\,244$
+new leaves, with two earlier cofactor certificates retained. Thus the formal proof
+can be checked independently of the $118$ Python slab computations in
+\S\ref{sec:stages}.
 
-\smallskip\noindent\emph{Audit.} According to the J1 report, the three main entry points depend
-only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; an audit of
-$130$ declarations passed; and an independent kernel (``con-ron'') accepted the exported closure
-of $74\,925$ declarations. One caveat recorded there: some imported modules of the frozen skeleton
-still \emph{contain} placeholder (\texttt{sorry}) declarations for historical reasons; the audit
-checks that the transitive dependencies of the main theorems do not use them.
+The primary theorem's transitive dependency check visited $1\,423\,725$ declarations.
+The only axioms reported were \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The audit found no placeholder proofs or prohibited
+computational axioms among those dependencies. The harmonic-sum estimate appears
+as an argument of the theorem; its mathematical justification is given in
+Remark~\ref{rem:bklnw}.
+
+The alternative entry point in \file{lean/LegendreP2/Final/Vanlalngaia.lean} is
+\begin{verbatim}
+LegendreP2.Vanlalngaia.main :
+  LegendreP2.Vanlalngaia.Corollary20 -> LegendreAlmostPrime
+\end{verbatim}
+Its input consists of the two inclusive prime-sum estimates specified in
+Remark~\ref{rem:bklnw}. An audit visited $1\,423\,699$ reachable declarations,
+found no reference to either project definition of \texttt{Dusart56}, and reported
+the same three axioms.
+
+An independent kernel previously accepted the $74\,925$-declaration closure of the
+historical \texttt{main\_modulo} assembly. That theorem took $22$ additional
+certificate obligations. The two complete entry points above have been checked by
+Lean's kernel. The commands and the checks for both entry points are in
+\file{docs/lean-audit/README.md}. Independent-kernel replay of their full
+closures remains outstanding.
 
 %======================================================================
 \section{Discussion and open ends}\label{sec:discussion}
 %======================================================================
 
-\subsection{What would constitute verification}
-In our view the claim should be considered established only after (i) human experts have checked
-the lemmas of Sections~\ref{sec:weights}--\ref{sec:assembly} against the proof notes, in
-particular the tagged envelope (Lemmas~\ref{lem:potential}--\ref{lem:envelope}), the joint payment
-(Lemma~\ref{lem:joint}), the bilinear lemmas with their constants, and the uniformity arguments of
-\S\ref{sec:assembly}; and (ii) either the certificate programs have been independently
-re-implemented, or the Lean development has been completed so that the five remaining S8 windows of
-\S\ref{sec:lean} are proved (and the result replayed by a second kernel). The most delicate places, in our own assessment, are:
+\subsection{Independent review}
+The numerical worksheets and the Lean proof use different subdivisions in several
+ranges. Human review of the tagged envelope (Lemmas~\ref{lem:potential}--\ref{lem:envelope}),
+the joint payment (Lemma~\ref{lem:joint}), the bilinear constants and the uniform
+inequalities of \S\ref{sec:assembly} would complement the kernel checks.
+The most delicate parts of the numerical proof are:
 \begin{itemize}
 \item the slabs with tiny margins: $[339,340]$ ($6.0\cdot10^{-5}$), $[468,469]$
 ($1.2\cdot10^{-4}$) and the upper S8 slabs around $[226,228]$ ($1.2\cdot10^{-3}$); since the main
@@ -2195,7 +2176,7 @@ exact prime sums of S9;
 
 \subsection{Possible simplifications}
 The argument was found by successive descent and is far from minimal. The formal plan
-(\file{FORMAL_PROOF_PLAN.md}, \S\S4--5) records several simplifications that have been tested but
+(\shortfile{docs/FORMAL_PROOF_PLAN.md}{FORMAL_PROOF_PLAN.md}, \S\S4--5) records several simplifications that have been tested but
 not adopted: raising the finite seam to $L=32$, $35$ or $40$ removes $13$ to $16$ of the small S9
 slabs (the Lean route already does this); a uniform bound
 $(\log p)V_o(p)\le 2\e^{-\gamma}\exp\bigl(\tfrac{1}{5\log^3T_{\mathrm D}}+\tfrac1{2(T_{\mathrm D}-1)}\bigr)<1.122990804857<1.123$
@@ -2218,29 +2199,23 @@ While compiling this paper from the repository we noticed the following inconsis
 appears to affect the mathematical content, but we list them for the reader who consults the
 sources.
 \begin{enumerate}
-\item \emph{External input.} The Python certificates of S5--S9 and their reports cite
-Vanlalngaia's Corollaries~1 and~20, Rosser--Schoenfeld, and lemmas of \cite{JSTW,DudekJohnston}
-for (P1)--(P4); the task report L0b recommends Vanlalngaia's Corollary~20 as the single input;
-the project overview, the formal plan and the Lean code use Dusart's Theorem~5.6 instead. The note
-\file{EXTERNAL_INPUT.md} shows that each choice yields the constants of
-Proposition~\ref{prop:inputs}; we followed the Lean choice.
-\item \emph{Finite cut-off.} Mathematically $n<11790$ suffices and all $38$ S9 slabs are used; the
-released Lean assembly uses the cut-off $485\,165\,196$ and only the S9 slabs with $L\ge40$; task
-F2b reports a further extension that is not in the released assembly.
+\item \emph{External input.} The original Python certificates cite several explicit
+estimates. The two Lean entry points instead derive the required estimates from
+Hypothesis~\ref{hyp:dusart} or from the two published inequalities in
+Remark~\ref{rem:bklnw}.
+\item \emph{Finite cut-off.} The Python proof uses $n<11790$ and all $38$ S9 slabs.
+The present Lean proof uses its own finite range up to the seam $L=66$ and its own
+S9 interval proofs above it. The older J1 assembly used $L=40$.
 \item \emph{Envelope parameters.} The earlier manuscript describes $72$ layers, grid $1/4096$,
 scale $2^{240}$ and norm bound $<0.980806$; the stage certificates use $64$ layers, grid
 $1/2048$, scale $2^{180}$ and the norm bound $0.99$.
 \item \emph{``Rank separation''.} Early reports (and the brief for this paper) mention an exact
 finite-Fourier rank separation among the remainder tools. The S5 report states that all box and
 rank separations were removed from the final chain; we described the tools actually used.
-\item \emph{Stale status tables.} The project overview \file{README.md} still lists the range
-$3.2\cdot10^{24}<n<1.7\cdot10^{28}$ as open and stages S9/C1 as in progress, and the S7, S8 and S9
-reports each describe later reviews as pending; these are snapshots predating S9 and the reviews
-V8--V9.
-\item \emph{Lean counts.} The skeleton index lists $103$ named theorems of which $67$ were
-placeholders; the V10 review counts $63$ reachable placeholders at its time; the J1 report states
-the present form (all $67$ leaves replaced, $22$ remaining fields). These are successive
-snapshots.
+\item \emph{Historical formalisation counts.} The skeleton index lists $103$ named
+theorems, of which $67$ originally contained placeholders. The J1 assembly exposed
+$22$ remaining fields, and the later merged assembly exposed five S8 intervals.
+Section~\ref{sec:lean} gives the present signatures and their audited dependencies.
 \item \emph{Demonstration slabs.} The S8 report discusses illustrative ledgers on $[130,131]$ with
 $\delta=\frac15$; the frozen plan covers that range by the slab $[130,135]$ with $\delta=0.23$. The
 tables in \S\ref{sec:stages} follow the frozen plans and logs.
@@ -2251,13 +2226,15 @@ in the S5 ledger); we quoted the latter.
 
 \subsection{Items we could not verify from the sources}
 The following statements in this paper rest on something other than the project files we read:
-the titles and page ranges of bibliography entries marked $\dagger$; the content of
+the bibliographic details marked $\dagger$ (supplied by the drafting AI and unverified
+against an original publication); the content of
 \cite{Chen1975}, \cite{Vaaler1985} and of \cite[Theorem~A.6]{GrahamKolesnik} (texts not obtained by
 the project); the journal versions of \cite{Campbell} and \cite{JSTW}; the internal computations
 of \cite{Dusart2018,BKLNW,Vanlalngaia,RosserSchoenfeld}; and the figure $0.511393$ for Greaves'
-weights, which we took from task reports without re-deriving it. We also did not re-run any
-certificate or Lean build while writing; all numbers are transcribed from the logs and reports in
-the repository.
+weights, which we took from task reports without re-deriving it. The tables of the original
+$118$ numerical slabs are transcribed from the frozen verifier logs. The formal audit and the
+independent reciprocal-sum computation are described in \S\ref{sec:lean} and
+Remark~\ref{rem:bklnw}.
 
 \subsection*{Acknowledgements}
 The human author thanks the developers of Arb/python-flint, Lean and Mathlib. The AI systems have
@@ -2271,16 +2248,29 @@ M.~Bordignon, D.~R.~Johnston and V.~Starichkova,
 \emph{An explicit version of Chen's theorem and the linear sieve},
 preprint, arXiv:2207.09452v6 (25 June 2025).
 
+\bibitem{BaylessKinlawLichtman}
+J.~Bayless, P.~Kinlaw and J.~D.~Lichtman,
+\emph{Higher Mertens constants for almost primes},
+J.\ Number Theory \textbf{234} (2022), 448--475.
+\href{https://doi.org/10.1016/j.jnt.2021.06.029}{doi:10.1016/j.jnt.2021.06.029}.
+
+\bibitem{BFKNW}
+S.~Broadbent, A.~Fiori, H.~Kadiri, N.~Ng and K.~Wilk,
+\emph{Bounds for Mertens sums}, preprint (2026).
+\href{https://arxiv.org/abs/2608.01498}{arXiv:2608.01498}.
+
 \bibitem{BKLNW}
 S.~Broadbent, H.~Kadiri, A.~Lumley, N.~Ng and K.~Wilk,
-\emph{Sharper bounds for the Chebyshev function $\theta(x)$}$^\dagger$,
-Math.\ Comp.\ \textbf{90} (2021), no.~331, 2281--2315; arXiv:2002.11068.
+\emph{Sharper bounds for the Chebyshev function $\theta(x)$},
+Math.\ Comp.\ \textbf{90} (2021), no.~331, 2281--2315.
+\href{https://doi.org/10.1090/mcom/3643}{doi:10.1090/mcom/3643}.
 
 \bibitem{Campbell}
 P.~J.~Campbell,
 \emph{On the existence of integers with at most $3$ prime factors between every pair of consecutive squares},
-preprint, arXiv:2603.10356v2 (19 May 2026). (Our notes record a journal version with
-doi:10.1016/j.jnt.2026.07.014; it was not compared with the preprint.)
+J.\ Number Theory \textbf{293} (2027), 488--508.
+\href{https://doi.org/10.1016/j.jnt.2026.07.014}{doi:10.1016/j.jnt.2026.07.014}.
+Theorem numbers refer to \href{https://arxiv.org/abs/2603.10356v2}{arXiv:2603.10356v2}.
 
 \bibitem{Chen1975}
 J.-R.~Chen,
@@ -2295,8 +2285,9 @@ arXiv version.)
 
 \bibitem{Dusart2018}
 P.~Dusart,
-\emph{Explicit estimates of some functions over primes}$^\dagger$,
+\emph{Explicit estimates of some functions over primes},
 Ramanujan J.\ \textbf{45} (2018), no.~1, 227--251.
+\href{https://doi.org/10.1007/s11139-016-9839-4}{doi:10.1007/s11139-016-9839-4}.
 
 \bibitem{GrahamKolesnik}
 S.~W.~Graham and G.~Kolesnik,
@@ -2310,8 +2301,9 @@ Acta Arith.\ \textbf{47} (1986), 71--96$^\dagger$.
 
 \bibitem{IwaniecLaborde1981}
 H.~Iwaniec and M.~Laborde,
-\emph{$P_2$ in short intervals}$^\dagger$,
-Ann.\ Inst.\ Fourier (Grenoble) \textbf{31} (1981), no.~4$^\dagger$, 37--56$^\dagger$.
+\emph{$P_2$ in short intervals},
+Ann.\ Inst.\ Fourier (Grenoble) \textbf{31} (1981), no.~4, 37--56.
+\href{https://doi.org/10.5802/aif.848}{doi:10.5802/aif.848}.
 
 \bibitem{JSTW}
 D.~R.~Johnston, J.~P.~Sorenson, S.~N.~Thomas and J.~E.~Webster,
@@ -2357,19 +2349,15 @@ J.~D.~Vaaler,
 Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{12} (1985), no.~2, 183--216$^\dagger$.
 
 \bibitem{Wu2010}
-J.~Wu, \emph{Almost primes in short intervals}, Sci.\ China Math.\ \textbf{53} (2010)$^\dagger$,
-doi:10.1007/s11425-010-4039-y. (Only the abstract and preview were read; volume and year unverified.)
+J.~Wu, \emph{Almost primes in short intervals}, Sci.\ China Math.\ \textbf{53} (2010), 2511--2524.
+\href{https://doi.org/10.1007/s11425-010-4039-y}{doi:10.1007/s11425-010-4039-y}.
 
 \bibitem{Vanlalngaia}
 R.~Vanlalngaia,
 \emph{Explicit Mertens sums},
 Integers \textbf{17} (2017), Paper~A11.
+\href{https://math.colgate.edu/~integers/r11/r11.pdf}{Journal text}.
 
 \end{thebibliography}
-
-\medskip
-\noindent{\footnotesize $^\dagger$\,Bibliographic detail supplied from the general knowledge of the
-drafting AI system and not checked against the project's source files or the original
-publication.}
 
 \end{document}

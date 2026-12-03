@@ -1,0 +1,3 @@
+LegendreP2.Vanlalngaia.main (h : LegendreP2.Vanlalngaia.Corollary20) : LegendreAlmostPrime
+'LegendreP2.Vanlalngaia.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reachable declarations: 1423699. References to either Dusart56 definition: 0.

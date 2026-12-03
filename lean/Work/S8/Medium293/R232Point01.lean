@@ -1,0 +1,4320 @@
+import RowWheel
+import S8.Medium293.R232Ledger
+import SmoothPrices.Restore
+
+namespace ClosedCusp.Medium293Row232.Point16
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final Q4 Q7 G28 K1Next.SmoothPrices
+noncomputable section
+set_option maxRecDepth 380000
+set_option maxHeartbeats 0
+set_option Elab.async false
+open H25 H25.WheelDomain H25.WheelTables
+def s41_0 := job41.block.steps[0]'(by decide +kernel)
+/-- plan block 41 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b041_0 : PairBlock :=
+  ⟨.square (15477/83200) (37204326923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(74350761911/125000000000), (1911/3200), (1000000000000000001/1000000000000000000), (21/50), (22291/250000), (124919191205953089/125000000000000000), (13860269598015637/500000000000000000), 2, 46945, (20672188873579683/125000000000000000), 20, [((74350761911/250000000000), (-346573590279972143/500000000000000000))]⟩,
+   (15477/83200), 700, (0)⟩
+
+theorem b041_0_check : b041_0.check r 234 = true := by decide +kernel
+
+theorem b041_0_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((37204326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((15477/83200):ℚ)*ℓ)) (Real.exp (((15477/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (15477/83200) (3016/25) (3319/2500) (140986789830599788003632571/250000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (15477/83200) (3016/25) (3319/2500) (140986789830599788003632571/250000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s41_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_0 :=
+  LocalHeight.absolute pe context job41 s41_0 b041_0 (15477/83200) (1000273763414840269/1000000000000000000) ⟨(37204326923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(5077889241462125803/1000000000000000000),(38594273130816417/1000000000000000000)⟩ ⟨(15477/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b041_0_check rfl (b041_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_1 := job41.block.steps[1]'(by decide +kernel)
+theorem s41_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_1 :=
+  LocalHeight.absolute pe context job41 s41_1 b041_0 (15477/83200) (1000273763414840269/1000000000000000000) ⟨(37204326923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(5077889241462125803/1000000000000000000),(41643858425822313/1000000000000000000)⟩ ⟨(15477/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b041_0_check rfl (b041_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_2 := job41.block.steps[2]'(by decide +kernel)
+theorem s41_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_2 :=
+  LocalHeight.absolute pe context job41 s41_2 b041_0 (15477/83200) (1000273763414840269/1000000000000000000) ⟨(37204326923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(5077889241462125803/1000000000000000000),(44934411349367129/1000000000000000000)⟩ ⟨(15477/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b041_0_check rfl (b041_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_3 := job41.block.steps[3]'(by decide +kernel)
+theorem s41_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_3 :=
+  LocalHeight.absolute pe context job41 s41_3 b041_0 (15477/83200) (1000273763414840269/1000000000000000000) ⟨(37204326923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(5077889241462125803/1000000000000000000),(3030310770360407/62500000000000000)⟩ ⟨(15477/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b041_0_check rfl (b041_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_4 := job41.block.steps[4]'(by decide +kernel)
+theorem s41_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_4 :=
+  LocalHeight.absolute pe context job41 s41_4 b041_0 (15477/83200) (1000273763414840269/1000000000000000000) ⟨(37204326923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(5077889241462125803/1000000000000000000),(3269755392967129/62500000000000000)⟩ ⟨(15477/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b041_0_check rfl (b041_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_5 := job41.block.steps[5]'(by decide +kernel)
+theorem s41_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_5 :=
+  LocalHeight.absolute pe context job41 s41_5 b041_0 (15477/83200) (1000273763414840269/1000000000000000000) ⟨(37204326923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(5077889241462125803/1000000000000000000),(2257996862243367/40000000000000000)⟩ ⟨(15477/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b041_0_check rfl (b041_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_6 := job41.block.steps[6]'(by decide +kernel)
+theorem s41_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_6 :=
+  LocalHeight.absolute pe context job41 s41_6 b041_0 (15477/83200) (1000273763414840269/1000000000000000000) ⟨(37204326923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(5077889241462125803/1000000000000000000),(30455199058449223/500000000000000000)⟩ ⟨(15477/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b041_0_check rfl (b041_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_7 := job41.block.steps[7]'(by decide +kernel)
+theorem s41_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_7 :=
+  LocalHeight.absolute pe context job41 s41_7 b041_0 (15477/83200) (1000273763414840269/1000000000000000000) ⟨(37204326923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(5077889241462125803/1000000000000000000),(32861663014651201/500000000000000000)⟩ ⟨(15477/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b041_0_check rfl (b041_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_8 := job41.block.steps[8]'(by decide +kernel)
+/-- plan block 41 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b041_1 : PairBlock :=
+  ⟨.square (15373/83200) (36954326923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(1911/3200), (1919/3200), (1000000000000000001/1000000000000000000), (21/50), (88539/1000000), (49544353273300209/50000000000000000), (5685215575566597/200000000000000000), 1, 43536, (20688511166048031/125000000000000000), 20, [((1911/6400), (-346573590279972143/500000000000000000))]⟩,
+   (15373/83200), 700, (0)⟩
+
+theorem b041_1_check : b041_1.check r 234 = true := by decide +kernel
+
+theorem b041_1_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((36954326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((15373/83200):ℚ)*ℓ)) (Real.exp (((15373/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (15373/83200) (3016/25) (3319/2500) (593019465919985731246539483/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (15373/83200) (3016/25) (3319/2500) (593019465919985731246539483/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s41_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_8 :=
+  LocalHeight.absolute pe context job41 s41_8 b041_1 (15373/83200) (1000273763414840269/1000000000000000000) ⟨(36954326923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(2555163165164272869/500000000000000000),(39088682909768987/1000000000000000000)⟩ ⟨(15373/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b041_1_check rfl (b041_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_9 := job41.block.steps[9]'(by decide +kernel)
+theorem s41_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_9 :=
+  LocalHeight.absolute pe context job41 s41_9 b041_1 (15373/83200) (1000273763414840269/1000000000000000000) ⟨(36954326923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(2555163165164272869/500000000000000000),(10544333686689681/250000000000000000)⟩ ⟨(15373/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b041_1_check rfl (b041_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_10 := job41.block.steps[10]'(by decide +kernel)
+theorem s41_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_10 :=
+  LocalHeight.absolute pe context job41 s41_10 b041_1 (15373/83200) (1000273763414840269/1000000000000000000) ⟨(36954326923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(2555163165164272869/500000000000000000),(22755020557312687/500000000000000000)⟩ ⟨(15373/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b041_1_check rfl (b041_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_11 := job41.block.steps[11]'(by decide +kernel)
+theorem s41_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_11 :=
+  LocalHeight.absolute pe context job41 s41_11 b041_1 (15373/83200) (1000273763414840269/1000000000000000000) ⟨(36954326923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(2555163165164272869/500000000000000000),(49106086353976133/1000000000000000000)⟩ ⟨(15373/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b041_1_check rfl (b041_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_12 := job41.block.steps[12]'(by decide +kernel)
+theorem s41_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_12 :=
+  LocalHeight.absolute pe context job41 s41_12 b041_1 (15373/83200) (1000273763414840269/1000000000000000000) ⟨(36954326923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(2555163165164272869/500000000000000000),(13246569646743391/250000000000000000)⟩ ⟨(15373/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b041_1_check rfl (b041_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_13 := job41.block.steps[13]'(by decide +kernel)
+theorem s41_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_13 :=
+  LocalHeight.absolute pe context job41 s41_13 b041_1 (15373/83200) (1000273763414840269/1000000000000000000) ⟨(36954326923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(2555163165164272869/500000000000000000),(14293267530314221/250000000000000000)⟩ ⟨(15373/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b041_1_check rfl (b041_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_14 := job41.block.steps[14]'(by decide +kernel)
+theorem s41_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_14 :=
+  LocalHeight.absolute pe context job41 s41_14 b041_1 (15373/83200) (1000273763414840269/1000000000000000000) ⟨(36954326923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(2555163165164272869/500000000000000000),(7711335920970317/125000000000000000)⟩ ⟨(15373/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b041_1_check rfl (b041_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_15 := job41.block.steps[15]'(by decide +kernel)
+theorem s41_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_15 :=
+  LocalHeight.absolute pe context job41 s41_15 b041_1 (15373/83200) (1000273763414840269/1000000000000000000) ⟨(36954326923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(2555163165164272869/500000000000000000),(6656527102419931/100000000000000000)⟩ ⟨(15373/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b041_1_check rfl (b041_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_16 := job41.block.steps[16]'(by decide +kernel)
+/-- plan block 41 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b041_2 : PairBlock :=
+  ⟨.square (142071982233333333333333581141/769992704000000000000001331200) (184510816135386827/1000000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(1919/3200), (1875653553/3125000000), (1000000000000000001/1000000000000000000), (21/50), (88409/1000000), (965917137405801/976562500000000), (111621370864733/3906250000000000), 1, 42858, (165543748926760933/1000000000000000000), 20, [((1919/6400), (-346573590279972143/500000000000000000))]⟩,
+   (142071982233333333333333581141/769992704000000000000001331200), 700, (0)⟩
+
+theorem b041_2_check : b041_2.check r 234 = true := by decide +kernel
+
+theorem b041_2_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((184510816135386827/1000000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((142071982233333333333333581141/769992704000000000000001331200):ℚ)*ℓ)) (Real.exp (((142071982233333333333333581141/769992704000000000000001331200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (142071982233333333333333581141/769992704000000000000001331200) (3016/25) (3319/2500) (299636005965338677887617771/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (142071982233333333333333581141/769992704000000000000001331200) (3016/25) (3319/2500) (299636005965338677887617771/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s41_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_16 :=
+  LocalHeight.absolute pe context job41 s41_16 b041_2 (142071982233333333333333581141/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(184510816135386827/1000000000000000000),(3319/2500),(290019783446930719/1000000000000000000),(2558573404618756817/500000000000000000),(792888249065747/12500000000000000)⟩ ⟨(142071982233333333333333581141/769992704000000000000001331200),0,(1242847395841126631/1000000000000000000),(1000000),(3)⟩
+    b041_2_check rfl (b041_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s41_17 := job41.block.steps[17]'(by decide +kernel)
+theorem s41_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job41 s41_17 :=
+  LocalHeight.absolute pe context job41 s41_17 b041_2 (142071982233333333333333581141/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(184510816135386827/1000000000000000000),(3319/2500),(61032517602303469/200000000000000000),(2558573404618756817/500000000000000000),(2669719448383481/40000000000000000)⟩ ⟨(142071982233333333333333581141/769992704000000000000001331200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b041_2_check rfl (b041_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid41 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job41.block.steps, PrimeHeightJob r job41 s := by
+  intro s hs
+  change s∈[s41_0,s41_1,s41_2,s41_3,s41_4,s41_5,s41_6,s41_7,s41_8,s41_9,s41_10,s41_11,s41_12,s41_13,s41_14,s41_15,s41_16,s41_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s41_0_paid pe
+  · exact s41_1_paid pe
+  · exact s41_2_paid pe
+  · exact s41_3_paid pe
+  · exact s41_4_paid pe
+  · exact s41_5_paid pe
+  · exact s41_6_paid pe
+  · exact s41_7_paid pe
+  · exact s41_8_paid pe
+  · exact s41_9_paid pe
+  · exact s41_10_paid pe
+  · exact s41_11_paid pe
+  · exact s41_12_paid pe
+  · exact s41_13_paid pe
+  · exact s41_14_paid pe
+  · exact s41_15_paid pe
+  · exact s41_16_paid pe
+  · exact s41_17_paid pe
+#print axioms paid41
+def s42_0 := job42.block.steps[0]'(by decide +kernel)
+/-- plan block 42 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b042_3 : PairBlock :=
+  ⟨.square (1907/10400) (36673076923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(600209136959/1000000000000), (241/400), (1000000000000000001/1000000000000000000), (21/50), (21959/250000), (245276552761365549/250000000000000000), (29241149079544817/1000000000000000000), 1, 39996, (33141526401696697/200000000000000000), 20, [((600209136959/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (1907/10400), 700, (0)⟩
+
+theorem b042_3_check : b042_3.check r 234 = true := by decide +kernel
+
+theorem b042_3_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((36673076923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((1907/10400):ℚ)*ℓ)) (Real.exp (((1907/10400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (1907/10400) (3016/25) (3319/2500) (4902508244163491603829943/7812500000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (1907/10400) (3016/25) (3319/2500) (4902508244163491603829943/7812500000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s42_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_0 :=
+  LocalHeight.absolute pe context job42 s42_0 b042_3 (1907/10400) (1000273763414840269/1000000000000000000) ⟨(36673076923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(128682924765752237/25000000000000000),(7931267062572637/200000000000000000)⟩ ⟨(1907/10400),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b042_3_check rfl (b042_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_1 := job42.block.steps[1]'(by decide +kernel)
+theorem s42_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_1 :=
+  LocalHeight.absolute pe context job42 s42_1 b042_3 (1907/10400) (1000273763414840269/1000000000000000000) ⟨(36673076923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(128682924765752237/25000000000000000),(42789841069378319/1000000000000000000)⟩ ⟨(1907/10400),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b042_3_check rfl (b042_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_2 := job42.block.steps[2]'(by decide +kernel)
+theorem s42_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_2 :=
+  LocalHeight.absolute pe context job42 s42_2 b042_3 (1907/10400) (1000273763414840269/1000000000000000000) ⟨(36673076923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(128682924765752237/25000000000000000),(23085472778781327/500000000000000000)⟩ ⟨(1907/10400),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b042_3_check rfl (b042_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_3 := job42.block.steps[3]'(by decide +kernel)
+theorem s42_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_3 :=
+  LocalHeight.absolute pe context job42 s42_3 b042_3 (1907/10400) (1000273763414840269/1000000000000000000) ⟨(36673076923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(128682924765752237/25000000000000000),(1556850411514033/31250000000000000)⟩ ⟨(1907/10400),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b042_3_check rfl (b042_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_4 := job42.block.steps[4]'(by decide +kernel)
+theorem s42_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_4 :=
+  LocalHeight.absolute pe context job42 s42_4 b042_3 (1907/10400) (1000273763414840269/1000000000000000000) ⟨(36673076923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(128682924765752237/25000000000000000),(26877877101618419/500000000000000000)⟩ ⟨(1907/10400),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b042_3_check rfl (b042_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_5 := job42.block.steps[5]'(by decide +kernel)
+theorem s42_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_5 :=
+  LocalHeight.absolute pe context job42 s42_5 b042_3 (1907/10400) (1000273763414840269/1000000000000000000) ⟨(36673076923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(128682924765752237/25000000000000000),(58003347025738963/1000000000000000000)⟩ ⟨(1907/10400),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b042_3_check rfl (b042_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_6 := job42.block.steps[6]'(by decide +kernel)
+theorem s42_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_6 :=
+  LocalHeight.absolute pe context job42 s42_6 b042_3 (1907/10400) (1000273763414840269/1000000000000000000) ⟨(36673076923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(128682924765752237/25000000000000000),(7823321233361373/125000000000000000)⟩ ⟨(1907/10400),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b042_3_check rfl (b042_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_7 := job42.block.steps[7]'(by decide +kernel)
+theorem s42_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_7 :=
+  LocalHeight.absolute pe context job42 s42_7 b042_3 (1907/10400) (1000273763414840269/1000000000000000000) ⟨(36673076923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(128682924765752237/25000000000000000),(6753194304399407/100000000000000000)⟩ ⟨(1907/10400),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b042_3_check rfl (b042_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_8 := job42.block.steps[8]'(by decide +kernel)
+/-- plan block 42 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b042_4 : PairBlock :=
+  ⟨.square (947/5200) (36423076923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(241/400), (121/200), (1000000000000000001/1000000000000000000), (21/50), (87211/1000000), (60760957441311177/62500000000000000), (7496347519562941/250000000000000000), 1, 37091, (82949954431742453/500000000000000000), 20, [((241/800), (-346573590279972143/500000000000000000))]⟩,
+   (947/5200), 700, (0)⟩
+
+theorem b042_4_check : b042_4.check r 234 = true := by decide +kernel
+
+theorem b042_4_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((36423076923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((947/5200):ℚ)*ℓ)) (Real.exp (((947/5200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (947/5200) (3016/25) (3319/2500) (131974137962416734679788717/200000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (947/5200) (3016/25) (3319/2500) (131974137962416734679788717/200000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s42_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_8 :=
+  LocalHeight.absolute pe context job42 s42_8 b042_4 (947/5200) (1000273763414840269/1000000000000000000) ⟨(36423076923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(1036130010133092639/200000000000000000),(40171360566698293/1000000000000000000)⟩ ⟨(947/5200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b042_4_check rfl (b042_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_9 := job42.block.steps[9]'(by decide +kernel)
+theorem s42_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_9 :=
+  LocalHeight.absolute pe context job42 s42_9 b042_4 (947/5200) (1000273763414840269/1000000000000000000) ⟨(36423076923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(1036130010133092639/200000000000000000),(8669112365671113/200000000000000000)⟩ ⟨(947/5200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b042_4_check rfl (b042_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_10 := job42.block.steps[10]'(by decide +kernel)
+theorem s42_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_10 :=
+  LocalHeight.absolute pe context job42 s42_10 b042_4 (947/5200) (1000273763414840269/1000000000000000000) ⟨(36423076923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(1036130010133092639/200000000000000000),(46770577439025929/1000000000000000000)⟩ ⟨(947/5200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b042_4_check rfl (b042_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_11 := job42.block.steps[11]'(by decide +kernel)
+theorem s42_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_11 :=
+  LocalHeight.absolute pe context job42 s42_11 b042_4 (947/5200) (1000273763414840269/1000000000000000000) ⟨(36423076923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(1036130010133092639/200000000000000000),(6308278234580763/125000000000000000)⟩ ⟨(947/5200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b042_4_check rfl (b042_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_12 := job42.block.steps[12]'(by decide +kernel)
+theorem s42_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_12 :=
+  LocalHeight.absolute pe context job42 s42_12 b042_4 (947/5200) (1000273763414840269/1000000000000000000) ⟨(36423076923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(1036130010133092639/200000000000000000),(54453891606383101/1000000000000000000)⟩ ⟨(947/5200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b042_4_check rfl (b042_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_13 := job42.block.steps[13]'(by decide +kernel)
+theorem s42_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_13 :=
+  LocalHeight.absolute pe context job42 s42_13 b042_4 (947/5200) (1000273763414840269/1000000000000000000) ⟨(36423076923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(1036130010133092639/200000000000000000),(58756648819501213/1000000000000000000)⟩ ⟨(947/5200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b042_4_check rfl (b042_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_14 := job42.block.steps[14]'(by decide +kernel)
+theorem s42_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_14 :=
+  LocalHeight.absolute pe context job42 s42_14 b042_4 (947/5200) (1000273763414840269/1000000000000000000) ⟨(36423076923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(1036130010133092639/200000000000000000),(63399394949644123/1000000000000000000)⟩ ⟨(947/5200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b042_4_check rfl (b042_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_15 := job42.block.steps[15]'(by decide +kernel)
+theorem s42_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_15 :=
+  LocalHeight.absolute pe context job42 s42_15 b042_4 (947/5200) (1000273763414840269/1000000000000000000) ⟨(36423076923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(1036130010133092639/200000000000000000),(8551124342388683/125000000000000000)⟩ ⟨(947/5200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b042_4_check rfl (b042_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_16 := job42.block.steps[16]'(by decide +kernel)
+/-- plan block 42 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b042_5 : PairBlock :=
+  ⟨.square (46663943633333333333333414747/256664234666666666666667110400) (22726161912438069/125000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(121/200), (75701522329/125000000000), (1000000000000000001/1000000000000000000), (21/50), (43529/500000), (121244327846124051/125000000000000000), (15085224051291983/500000000000000000), 1, 36412, (165949286062203447/1000000000000000000), 20, [((121/400), (-346573590279972143/500000000000000000))]⟩,
+   (46663943633333333333333414747/256664234666666666666667110400), 700, (0)⟩
+
+theorem b042_5_check : b042_5.check r 234 = true := by decide +kernel
+
+theorem b042_5_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((22726161912438069/125000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((46663943633333333333333414747/256664234666666666666667110400):ℚ)*ℓ)) (Real.exp (((46663943633333333333333414747/256664234666666666666667110400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (46663943633333333333333414747/256664234666666666666667110400) (3016/25) (3319/2500) (334021573573078261168698239/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (46663943633333333333333414747/256664234666666666666667110400) (3016/25) (3319/2500) (334021573573078261168698239/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s42_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_16 :=
+  LocalHeight.absolute pe context job42 s42_16 b042_5 (46663943633333333333333414747/256664234666666666666667110400) (1000273763414840269/1000000000000000000) ⟨(22726161912438069/125000000000000000),(3319/2500),(2269594499360569/8000000000000000),(1297219567737947829/250000000000000000),(7974950469448233/125000000000000000)⟩ ⟨(46663943633333333333333414747/256664234666666666666667110400),0,(614614979369411773/500000000000000000),(1000000),(3)⟩
+    b042_5_check rfl (b042_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s42_17 := job42.block.steps[17]'(by decide +kernel)
+theorem s42_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job42 s42_17 :=
+  LocalHeight.absolute pe context job42 s42_17 b042_5 (46663943633333333333333414747/256664234666666666666667110400) (1000273763414840269/1000000000000000000) ⟨(22726161912438069/125000000000000000),(3319/2500),(61032517602303469/200000000000000000),(1297219567737947829/250000000000000000),(68626363702059137/1000000000000000000)⟩ ⟨(46663943633333333333333414747/256664234666666666666667110400),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b042_5_check rfl (b042_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid42 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job42.block.steps, PrimeHeightJob r job42 s := by
+  intro s hs
+  change s∈[s42_0,s42_1,s42_2,s42_3,s42_4,s42_5,s42_6,s42_7,s42_8,s42_9,s42_10,s42_11,s42_12,s42_13,s42_14,s42_15,s42_16,s42_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s42_0_paid pe
+  · exact s42_1_paid pe
+  · exact s42_2_paid pe
+  · exact s42_3_paid pe
+  · exact s42_4_paid pe
+  · exact s42_5_paid pe
+  · exact s42_6_paid pe
+  · exact s42_7_paid pe
+  · exact s42_8_paid pe
+  · exact s42_9_paid pe
+  · exact s42_10_paid pe
+  · exact s42_11_paid pe
+  · exact s42_12_paid pe
+  · exact s42_13_paid pe
+  · exact s42_14_paid pe
+  · exact s42_15_paid pe
+  · exact s42_16_paid pe
+  · exact s42_17_paid pe
+#print axioms paid42
+def s43_0 := job43.block.steps[0]'(by decide +kernel)
+/-- plan block 43 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b043_6 : PairBlock :=
+  ⟨.square (3007/16640) (36141826923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(605612178631/1000000000000), (389/640), (1000000000000000001/1000000000000000000), (21/50), (21627/250000), (240464483993740563/250000000000000000), (30845172002086479/1000000000000000000), 1, 34075, (83067159419857927/500000000000000000), 20, [((605612178631/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (3007/16640), 700, (0)⟩
+
+theorem b043_6_check : b043_6.check r 234 = true := by decide +kernel
+
+theorem b043_6_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((36141826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((3007/16640):ℚ)*ℓ)) (Real.exp (((3007/16640):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (3007/16640) (3016/25) (3319/2500) (349130825713254460977103931/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (3007/16640) (3016/25) (3319/2500) (349130825713254460977103931/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s43_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_0 :=
+  LocalHeight.absolute pe context job43 s43_0 b043_6 (3007/16640) (1000273763414840269/1000000000000000000) ⟨(36141826923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(2609334783678576623/500000000000000000),(40762848166776911/1000000000000000000)⟩ ⟨(3007/16640),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b043_6_check rfl (b043_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_1 := job43.block.steps[1]'(by decide +kernel)
+theorem s43_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_1 :=
+  LocalHeight.absolute pe context job43 s43_1 b043_6 (3007/16640) (1000273763414840269/1000000000000000000) ⟨(36141826923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(2609334783678576623/500000000000000000),(43983786722365437/1000000000000000000)⟩ ⟨(3007/16640),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b043_6_check rfl (b043_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_2 := job43.block.steps[2]'(by decide +kernel)
+theorem s43_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_2 :=
+  LocalHeight.absolute pe context job43 s43_2 b043_6 (3007/16640) (1000273763414840269/1000000000000000000) ⟨(36141826923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(2609334783678576623/500000000000000000),(47459232645457597/1000000000000000000)⟩ ⟨(3007/16640),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b043_6_check rfl (b043_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_3 := job43.block.steps[3]'(by decide +kernel)
+theorem s43_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_3 :=
+  LocalHeight.absolute pe context job43 s43_3 b043_6 (3007/16640) (1000273763414840269/1000000000000000000) ⟨(36141826923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(2609334783678576623/500000000000000000),(51209296223472951/1000000000000000000)⟩ ⟨(3007/16640),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b043_6_check rfl (b043_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_4 := job43.block.steps[4]'(by decide +kernel)
+theorem s43_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_4 :=
+  LocalHeight.absolute pe context job43 s43_4 b043_6 (3007/16640) (1000273763414840269/1000000000000000000) ⟨(36141826923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(2609334783678576623/500000000000000000),(55255676788832249/1000000000000000000)⟩ ⟨(3007/16640),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b043_6_check rfl (b043_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_5 := job43.block.steps[5]'(by decide +kernel)
+theorem s43_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_5 :=
+  LocalHeight.absolute pe context job43 s43_5 b043_6 (3007/16640) (1000273763414840269/1000000000000000000) ⟨(36141826923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(2609334783678576623/500000000000000000),(1490544706994233/25000000000000000)⟩ ⟨(3007/16640),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b043_6_check rfl (b043_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_6 := job43.block.steps[6]'(by decide +kernel)
+theorem s43_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_6 :=
+  LocalHeight.absolute pe context job43 s43_6 b043_6 (3007/16640) (1000273763414840269/1000000000000000000) ⟨(36141826923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(2609334783678576623/500000000000000000),(64332894722521833/1000000000000000000)⟩ ⟨(3007/16640),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b043_6_check rfl (b043_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_7 := job43.block.steps[7]'(by decide +kernel)
+theorem s43_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_7 :=
+  LocalHeight.absolute pe context job43 s43_7 b043_6 (3007/16640) (1000273763414840269/1000000000000000000) ⟨(36141826923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(2609334783678576623/500000000000000000),(8677032052356721/125000000000000000)⟩ ⟨(3007/16640),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b043_6_check rfl (b043_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_8 := job43.block.steps[8]'(by decide +kernel)
+/-- plan block 43 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b043_7 : PairBlock :=
+  ⟨.square (14931/83200) (35891826923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(389/640), (1953/3200), (1000000000000000001/1000000000000000000), (21/50), (85883/1000000), (238109285001354273/250000000000000000), (31630238332881909/1000000000000000000), 1, 31600, (83180104904784407/500000000000000000), 20, [((389/1280), (-346573590279972143/500000000000000000))]⟩,
+   (14931/83200), 700, (0)⟩
+
+theorem b043_7_check : b043_7.check r 234 = true := by decide +kernel
+
+theorem b043_7_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((35891826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((14931/83200):ℚ)*ℓ)) (Real.exp (((14931/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (14931/83200) (3016/25) (3319/2500) (734258067899285908555849073/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (14931/83200) (3016/25) (3319/2500) (734258067899285908555849073/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s43_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_8 :=
+  LocalHeight.absolute pe context job43 s43_8 b043_7 (14931/83200) (1000273763414840269/1000000000000000000) ⟨(35891826923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(5252936240478972131/1000000000000000000),(516245639474453/12500000000000000)⟩ ⟨(14931/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b043_7_check rfl (b043_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_9 := job43.block.steps[9]'(by decide +kernel)
+theorem s43_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_9 :=
+  LocalHeight.absolute pe context job43 s43_9 b043_7 (14931/83200) (1000273763414840269/1000000000000000000) ⟨(35891826923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(5252936240478972131/1000000000000000000),(1782520240791379/40000000000000000)⟩ ⟨(14931/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b043_7_check rfl (b043_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_10 := job43.block.steps[10]'(by decide +kernel)
+theorem s43_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_10 :=
+  LocalHeight.absolute pe context job43 s43_10 b043_7 (14931/83200) (1000273763414840269/1000000000000000000) ⟨(35891826923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(5252936240478972131/1000000000000000000),(48084219838180831/1000000000000000000)⟩ ⟨(14931/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b043_7_check rfl (b043_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_11 := job43.block.steps[11]'(by decide +kernel)
+theorem s43_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_11 :=
+  LocalHeight.absolute pe context job43 s43_11 b043_7 (14931/83200) (1000273763414840269/1000000000000000000) ⟨(35891826923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(5252936240478972131/1000000000000000000),(12970916932870349/250000000000000000)⟩ ⟨(14931/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b043_7_check rfl (b043_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_12 := job43.block.steps[12]'(by decide +kernel)
+theorem s43_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_12 :=
+  LocalHeight.absolute pe context job43 s43_12 b043_7 (14931/83200) (1000273763414840269/1000000000000000000) ⟨(35891826923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(5252936240478972131/1000000000000000000),(55983334789041823/1000000000000000000)⟩ ⟨(14931/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b043_7_check rfl (b043_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_13 := job43.block.steps[13]'(by decide +kernel)
+theorem s43_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_13 :=
+  LocalHeight.absolute pe context job43 s43_13 b043_7 (14931/83200) (1000273763414840269/1000000000000000000) ⟨(35891826923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(5252936240478972131/1000000000000000000),(30203471642775223/500000000000000000)⟩ ⟨(14931/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b043_7_check rfl (b043_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_14 := job43.block.steps[14]'(by decide +kernel)
+theorem s43_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_14 :=
+  LocalHeight.absolute pe context job43 s43_14 b043_7 (14931/83200) (1000273763414840269/1000000000000000000) ⟨(35891826923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(5252936240478972131/1000000000000000000),(65180089947374179/1000000000000000000)⟩ ⟨(14931/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b043_7_check rfl (b043_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_15 := job43.block.steps[15]'(by decide +kernel)
+theorem s43_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_15 :=
+  LocalHeight.absolute pe context job43 s43_15 b043_7 (14931/83200) (1000273763414840269/1000000000000000000) ⟨(35891826923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(5252936240478972131/1000000000000000000),(1758259851630347/25000000000000000)⟩ ⟨(14931/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b043_7_check rfl (b043_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_16 := job43.block.steps[16]'(by decide +kernel)
+/-- plan block 43 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b043_8 : PairBlock :=
+  ⟨.square (137911679566666666666666907341/769992704000000000000001331200) (44776943615905569/250000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(1953/3200), (38188451269/62500000000), (1000000000000000001/1000000000000000000), (21/50), (85707/1000000), (237435309303870579/250000000000000000), (31854896898709807/1000000000000000000), 1, 30936, (1300210788814041/7812500000000000), 20, [((1953/6400), (-346573590279972143/500000000000000000))]⟩,
+   (137911679566666666666666907341/769992704000000000000001331200), 700, (0)⟩
+
+theorem b043_8_check : b043_8.check r 234 = true := by decide +kernel
+
+theorem b043_8_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((44776943615905569/250000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((137911679566666666666666907341/769992704000000000000001331200):ℚ)*ℓ)) (Real.exp (((137911679566666666666666907341/769992704000000000000001331200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (137911679566666666666666907341/769992704000000000000001331200) (3016/25) (3319/2500) (744706306258411325070069201/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (137911679566666666666666907341/769992704000000000000001331200) (3016/25) (3319/2500) (744706306258411325070069201/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s43_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_16 :=
+  LocalHeight.absolute pe context job43 s43_16 b043_8 (137911679566666666666666907341/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(44776943615905569/250000000000000000),(3319/2500),(69379146235336673/250000000000000000),(5262649367560426229/1000000000000000000),(64195490687264491/1000000000000000000)⟩ ⟨(137911679566666666666666907341/769992704000000000000001331200),0,(1215761723054052243/1000000000000000000),(1000000),(3)⟩
+    b043_8_check rfl (b043_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_17 := job43.block.steps[17]'(by decide +kernel)
+theorem s43_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_17 :=
+  LocalHeight.absolute pe context job43 s43_17 b043_8 (137911679566666666666666907341/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(44776943615905569/250000000000000000),(3319/2500),(59888996146878137/200000000000000000),(5262649367560426229/1000000000000000000),(69267995194397009/1000000000000000000)⟩ ⟨(137911679566666666666666907341/769992704000000000000001331200),0,(1262881245110903077/1000000000000000000),(1000000),(3)⟩
+    b043_8_check rfl (b043_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s43_18 := job43.block.steps[18]'(by decide +kernel)
+theorem s43_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job43 s43_18 :=
+  LocalHeight.absolute pe context job43 s43_18 b043_8 (137911679566666666666666907341/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(44776943615905569/250000000000000000),(3319/2500),(61032517602303469/200000000000000000),(5262649367560426229/1000000000000000000),(35295299704223559/500000000000000000)⟩ ⟨(137911679566666666666666907341/769992704000000000000001331200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b043_8_check rfl (b043_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid43 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job43.block.steps, PrimeHeightJob r job43 s := by
+  intro s hs
+  change s∈[s43_0,s43_1,s43_2,s43_3,s43_4,s43_5,s43_6,s43_7,s43_8,s43_9,s43_10,s43_11,s43_12,s43_13,s43_14,s43_15,s43_16,s43_17,s43_18] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s43_0_paid pe
+  · exact s43_1_paid pe
+  · exact s43_2_paid pe
+  · exact s43_3_paid pe
+  · exact s43_4_paid pe
+  · exact s43_5_paid pe
+  · exact s43_6_paid pe
+  · exact s43_7_paid pe
+  · exact s43_8_paid pe
+  · exact s43_9_paid pe
+  · exact s43_10_paid pe
+  · exact s43_11_paid pe
+  · exact s43_12_paid pe
+  · exact s43_13_paid pe
+  · exact s43_14_paid pe
+  · exact s43_15_paid pe
+  · exact s43_16_paid pe
+  · exact s43_17_paid pe
+  · exact s43_18_paid pe
+#print axioms paid43
+def s44_0 := job44.block.steps[0]'(by decide +kernel)
+/-- plan block 44 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b044_9 : PairBlock :=
+  ⟨.square (14801/83200) (35579326923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(611015220303/1000000000000), (1963/3200), (1000000000000000001/1000000000000000000), (21/50), (42551/500000), (235081796271784407/250000000000000000), (32639401242738531/1000000000000000000), 1, 28758, (4166692893697953/25000000000000000), 20, [((611015220303/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (14801/83200), 700, (0)⟩
+
+theorem b044_9_check : b044_9.check r 234 = true := by decide +kernel
+
+theorem b044_9_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((35579326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((14801/83200):ℚ)*ℓ)) (Real.exp (((14801/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (14801/83200) (3016/25) (3319/2500) (390937113001946759011234967/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (14801/83200) (3016/25) (3319/2500) (390937113001946759011234967/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s44_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_0 :=
+  LocalHeight.absolute pe context job44 s44_0 b044_9 (14801/83200) (1000273763414840269/1000000000000000000) ⟨(35579326923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(1059281526721710627/200000000000000000),(4198569827756469/100000000000000000)⟩ ⟨(14801/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b044_9_check rfl (b044_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_1 := job44.block.steps[1]'(by decide +kernel)
+theorem s44_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_1 :=
+  LocalHeight.absolute pe context job44 s44_1 b044_9 (14801/83200) (1000273763414840269/1000000000000000000) ⟨(35579326923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(1059281526721710627/200000000000000000),(11325815549458499/250000000000000000)⟩ ⟨(14801/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b044_9_check rfl (b044_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_2 := job44.block.steps[2]'(by decide +kernel)
+theorem s44_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_2 :=
+  LocalHeight.absolute pe context job44 s44_2 b044_9 (14801/83200) (1000273763414840269/1000000000000000000) ⟨(35579326923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(1059281526721710627/200000000000000000),(48882968486018947/1000000000000000000)⟩ ⟨(14801/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b044_9_check rfl (b044_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_3 := job44.block.steps[3]'(by decide +kernel)
+theorem s44_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_3 :=
+  LocalHeight.absolute pe context job44 s44_3 b044_9 (14801/83200) (1000273763414840269/1000000000000000000) ⟨(35579326923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(1059281526721710627/200000000000000000),(52745530720729611/1000000000000000000)⟩ ⟨(14801/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b044_9_check rfl (b044_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_4 := job44.block.steps[4]'(by decide +kernel)
+theorem s44_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_4 :=
+  LocalHeight.absolute pe context job44 s44_4 b044_9 (14801/83200) (1000273763414840269/1000000000000000000) ⟨(35579326923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(1059281526721710627/200000000000000000),(28456649597774929/500000000000000000)⟩ ⟨(14801/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b044_9_check rfl (b044_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_5 := job44.block.steps[5]'(by decide +kernel)
+theorem s44_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_5 :=
+  LocalHeight.absolute pe context job44 s44_5 b044_9 (14801/83200) (1000273763414840269/1000000000000000000) ⟨(35579326923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(1059281526721710627/200000000000000000),(61410390246564769/1000000000000000000)⟩ ⟨(14801/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b044_9_check rfl (b044_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_6 := job44.block.steps[6]'(by decide +kernel)
+theorem s44_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_6 :=
+  LocalHeight.absolute pe context job44 s44_6 b044_9 (14801/83200) (1000273763414840269/1000000000000000000) ⟨(35579326923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(1059281526721710627/200000000000000000),(16565706449724919/250000000000000000)⟩ ⟨(14801/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b044_9_check rfl (b044_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_7 := job44.block.steps[7]'(by decide +kernel)
+theorem s44_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_7 :=
+  LocalHeight.absolute pe context job44 s44_7 b044_9 (14801/83200) (1000273763414840269/1000000000000000000) ⟨(35579326923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(1059281526721710627/200000000000000000),(71498683939741597/1000000000000000000)⟩ ⟨(14801/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b044_9_check rfl (b044_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_8 := job44.block.steps[8]'(by decide +kernel)
+/-- plan block 44 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b044_10 : PairBlock :=
+  ⟨.square (3671122384684684684684691093/20810613621621621621621657600) (176406253627740001/1000000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(611015220303/1000000000000), (77052282747/125000000000), (1000000000000000001/1000000000000000000), (21/50), (21089/250000), (116049914556595989/125000000000000000), (16816695147801337/500000000000000000), 1, 26283, (83494943332812479/500000000000000000), 20, [((611015220303/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (3671122384684684684684691093/20810613621621621621621657600), 700, (0)⟩
+
+theorem b044_10_check : b044_10.check r 234 = true := by decide +kernel
+
+theorem b044_10_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((176406253627740001/1000000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((3671122384684684684684691093/20810613621621621621621657600):ℚ)*ℓ)) (Real.exp (((3671122384684684684684691093/20810613621621621621621657600):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (3671122384684684684684691093/20810613621621621621621657600) (3016/25) (3319/2500) (103770895066848200637839699/125000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (3671122384684684684684691093/20810613621621621621621657600) (3016/25) (3319/2500) (103770895066848200637839699/125000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s44_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_8 :=
+  LocalHeight.absolute pe context job44 s44_8 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(31882541235620319/200000000000000000),(213541933885121957/40000000000000000),(237164577399909/6250000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(230359151703312107/250000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_9 := job44.block.steps[9]'(by decide +kernel)
+theorem s44_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_9 :=
+  LocalHeight.absolute pe context job44 s44_9 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(43002236010874457/250000000000000000),(213541933885121957/40000000000000000),(4094471965365547/100000000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(191429782207634903/200000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_10 := job44.block.steps[10]'(by decide +kernel)
+theorem s44_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_10 :=
+  LocalHeight.absolute pe context job44 s44_10 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(37120098567178733/200000000000000000),(213541933885121957/40000000000000000),(22090014530942709/500000000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(994245324233401321/1000000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_11 := job44.block.steps[11]'(by decide +kernel)
+theorem s44_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_11 :=
+  LocalHeight.absolute pe context job44 s44_11 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(200265998564676263/1000000000000000000),(213541933885121957/40000000000000000),(4767098137243639/100000000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(2065558981178333/2000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_12 := job44.block.steps[12]'(by decide +kernel)
+theorem s44_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_12 :=
+  LocalHeight.absolute pe context job44 s44_12 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(27011290196686537/125000000000000000),(213541933885121957/40000000000000000),(25718888299370843/500000000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(107280713339439719/100000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_13 := job44.block.steps[13]'(by decide +kernel)
+theorem s44_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_13 :=
+  LocalHeight.absolute pe context job44 s44_13 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(58291256893834461/250000000000000000),(213541933885121957/40000000000000000),(27751105444536737/500000000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(557193067808378411/500000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_14 := job44.block.steps[14]'(by decide +kernel)
+theorem s44_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_14 :=
+  LocalHeight.absolute pe context job44 s44_14 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(31448614685941759/125000000000000000),(213541933885121957/40000000000000000),(2994390132378451/50000000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(23151532472114981/20000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_15 := job44.block.steps[15]'(by decide +kernel)
+theorem s44_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_15 :=
+  LocalHeight.absolute pe context job44 s44_15 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(135734299566210393/500000000000000000),(213541933885121957/40000000000000000),(1009686384701593/15625000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(1202441054039919731/1000000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_16 := job44.block.steps[16]'(by decide +kernel)
+theorem s44_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_16 :=
+  LocalHeight.absolute pe context job44 s44_16 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(292919104111851349/1000000000000000000),(213541933885121957/40000000000000000),(13945194147609841/200000000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(1249044304243889143/1000000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s44_17 := job44.block.steps[17]'(by decide +kernel)
+theorem s44_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job44 s44_17 :=
+  LocalHeight.absolute pe context job44 s44_17 b044_10 (3671122384684684684684691093/20810613621621621621621657600) (1000273763414840269/1000000000000000000) ⟨(176406253627740001/1000000000000000000),(3319/2500),(61032517602303469/200000000000000000),(213541933885121957/40000000000000000),(72640389047187233/1000000000000000000)⟩ ⟨(3671122384684684684684691093/20810613621621621621621657600),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b044_10_check rfl (b044_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid44 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job44.block.steps, PrimeHeightJob r job44 s := by
+  intro s hs
+  change s∈[s44_0,s44_1,s44_2,s44_3,s44_4,s44_5,s44_6,s44_7,s44_8,s44_9,s44_10,s44_11,s44_12,s44_13,s44_14,s44_15,s44_16,s44_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s44_0_paid pe
+  · exact s44_1_paid pe
+  · exact s44_2_paid pe
+  · exact s44_3_paid pe
+  · exact s44_4_paid pe
+  · exact s44_5_paid pe
+  · exact s44_6_paid pe
+  · exact s44_7_paid pe
+  · exact s44_8_paid pe
+  · exact s44_9_paid pe
+  · exact s44_10_paid pe
+  · exact s44_11_paid pe
+  · exact s44_12_paid pe
+  · exact s44_13_paid pe
+  · exact s44_14_paid pe
+  · exact s44_15_paid pe
+  · exact s44_16_paid pe
+  · exact s44_17_paid pe
+#print axioms paid44
+def s45_0 := job45.block.steps[0]'(by decide +kernel)
+/-- plan block 45 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b045_11 : PairBlock :=
+  ⟨.square (729/4160) (35048076923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(24656730479/40000000000), (99/160), (1000000000000000001/1000000000000000000), (21/50), (41887/500000), (57427623561269679/62500000000000000), (8607458812910107/250000000000000000), 1, 24501, (41815578070616033/250000000000000000), 20, [((24656730479/80000000000), (-346573590279972143/500000000000000000))]⟩,
+   (729/4160), 700, (0)⟩
+
+theorem b045_11_check : b045_11.check r 234 = true := by decide +kernel
+
+theorem b045_11_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((35048076923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((729/4160):ℚ)*ℓ)) (Real.exp (((729/4160):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (729/4160) (3016/25) (3319/2500) (87001509142550111504236053/100000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (729/4160) (3016/25) (3319/2500) (87001509142550111504236053/100000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s45_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_0 :=
+  LocalHeight.absolute pe context job45 s45_0 b045_11 (729/4160) (1000273763414840269/1000000000000000000) ⟨(35048076923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(2685991916418147669/500000000000000000),(21595924568226861/500000000000000000)⟩ ⟨(729/4160),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b045_11_check rfl (b045_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_1 := job45.block.steps[1]'(by decide +kernel)
+theorem s45_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_1 :=
+  LocalHeight.absolute pe context job45 s45_1 b045_11 (729/4160) (1000273763414840269/1000000000000000000) ⟨(35048076923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(2685991916418147669/500000000000000000),(11651179726142867/250000000000000000)⟩ ⟨(729/4160),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b045_11_check rfl (b045_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_2 := job45.block.steps[2]'(by decide +kernel)
+theorem s45_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_2 :=
+  LocalHeight.absolute pe context job45 s45_2 b045_11 (729/4160) (1000273763414840269/1000000000000000000) ⟨(35048076923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(2685991916418147669/500000000000000000),(50287261777383903/1000000000000000000)⟩ ⟨(729/4160),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b045_11_check rfl (b045_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_3 := job45.block.steps[3]'(by decide +kernel)
+theorem s45_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_3 :=
+  LocalHeight.absolute pe context job45 s45_3 b045_11 (729/4160) (1000273763414840269/1000000000000000000) ⟨(35048076923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(2685991916418147669/500000000000000000),(54260786386141781/1000000000000000000)⟩ ⟨(729/4160),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b045_11_check rfl (b045_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_4 := job45.block.steps[4]'(by decide +kernel)
+theorem s45_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_4 :=
+  LocalHeight.absolute pe context job45 s45_4 b045_11 (729/4160) (1000273763414840269/1000000000000000000) ⟨(35048076923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(2685991916418147669/500000000000000000),(14637071274015177/250000000000000000)⟩ ⟨(729/4160),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b045_11_check rfl (b045_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_5 := job45.block.steps[5]'(by decide +kernel)
+theorem s45_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_5 :=
+  LocalHeight.absolute pe context job45 s45_5 b045_11 (729/4160) (1000273763414840269/1000000000000000000) ⟨(35048076923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(2685991916418147669/500000000000000000),(15793641762281441/250000000000000000)⟩ ⟨(729/4160),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b045_11_check rfl (b045_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_6 := job45.block.steps[6]'(by decide +kernel)
+theorem s45_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_6 :=
+  LocalHeight.absolute pe context job45 s45_6 b045_11 (729/4160) (1000273763414840269/1000000000000000000) ⟨(35048076923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(2685991916418147669/500000000000000000),(17041600429869013/250000000000000000)⟩ ⟨(729/4160),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b045_11_check rfl (b045_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_7 := job45.block.steps[7]'(by decide +kernel)
+theorem s45_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_7 :=
+  LocalHeight.absolute pe context job45 s45_7 b045_11 (729/4160) (1000273763414840269/1000000000000000000) ⟨(35048076923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(2685991916418147669/500000000000000000),(18388168453009169/250000000000000000)⟩ ⟨(729/4160),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b045_11_check rfl (b045_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_8 := job45.block.steps[8]'(by decide +kernel)
+/-- plan block 45 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b045_12 : PairBlock :=
+  ⟨.square (14861264100000000000000025949/85554744888888888888889036800) (86852366395928863/500000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(24656730479/40000000000), (19431915739/31250000000), (1000000000000000001/1000000000000000000), (21/50), (41503/500000), (56617686816731949/62500000000000000), (8877437727756017/250000000000000000), 1, 22333, (167652622937002557/1000000000000000000), 20, [((24656730479/80000000000), (-346573590279972143/500000000000000000))]⟩,
+   (14861264100000000000000025949/85554744888888888888889036800), 700, (0)⟩
+
+theorem b045_12_check : b045_12.check r 234 = true := by decide +kernel
+
+theorem b045_12_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((86852366395928863/500000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((14861264100000000000000025949/85554744888888888888889036800):ℚ)*ℓ)) (Real.exp (((14861264100000000000000025949/85554744888888888888889036800):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (14861264100000000000000025949/85554744888888888888889036800) (3016/25) (3319/2500) (925435314081046089753114433/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (14861264100000000000000025949/85554744888888888888889036800) (3016/25) (3319/2500) (925435314081046089753114433/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s45_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_8 :=
+  LocalHeight.absolute pe context job45 s45_8 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(31187717331721817/200000000000000000),(2708334311570418909/500000000000000000),(1194159349363891/31250000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(91134075346952629/100000000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_9 := job45.block.steps[9]'(by decide +kernel)
+theorem s45_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_9 :=
+  LocalHeight.absolute pe context job45 s45_9 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(33652062335376701/200000000000000000),(2708334311570418909/500000000000000000),(20616282717064347/500000000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(236665442668064393/250000000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_10 := job45.block.steps[10]'(by decide +kernel)
+theorem s45_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_10 :=
+  LocalHeight.absolute pe context job45 s45_10 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(36311131314256979/200000000000000000),(2708334311570418909/500000000000000000),(22245309707637279/500000000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(491675865827666161/500000000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_11 := job45.block.steps[11]'(by decide +kernel)
+theorem s45_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_11 :=
+  LocalHeight.absolute pe context job45 s45_11 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(24487694174970809/125000000000000000),(2708334311570418909/500000000000000000),(48006113495824819/1000000000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(1021463692848665481/1000000000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_12 := job45.block.steps[12]'(by decide +kernel)
+theorem s45_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_12 :=
+  LocalHeight.absolute pe context job45 s45_12 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(105690506562028491/500000000000000000),(2708334311570418909/500000000000000000),(51799389697478589/1000000000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(1061052767000916219/1000000000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_13 := job45.block.steps[13]'(by decide +kernel)
+theorem s45_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_13 :=
+  LocalHeight.absolute pe context job45 s45_13 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(4561672118870091/20000000000000000),(2708334311570418909/500000000000000000),(27946198698886673/500000000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(551088101438323911/500000000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_14 := job45.block.steps[14]'(by decide +kernel)
+theorem s45_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_14 :=
+  LocalHeight.absolute pe context job45 s45_14 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(123052989791615529/500000000000000000),(2708334311570418909/500000000000000000),(60308820337755523/1000000000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(572446734021163231/500000000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_15 := job45.block.steps[15]'(by decide +kernel)
+theorem s45_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_15 :=
+  LocalHeight.absolute pe context job45 s45_15 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(10622096741424589/40000000000000000),(2708334311570418909/500000000000000000),(65074213665355711/1000000000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(594633167430436799/500000000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_16 := job45.block.steps[16]'(by decide +kernel)
+theorem s45_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_16 :=
+  LocalHeight.absolute pe context job45 s45_16 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(57307089498218101/200000000000000000),(2708334311570418909/500000000000000000),(70216151807454943/1000000000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(77209935613695411/62500000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s45_17 := job45.block.steps[17]'(by decide +kernel)
+theorem s45_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job45 s45_17 :=
+  LocalHeight.absolute pe context job45 s45_17 b045_12 (14861264100000000000000025949/85554744888888888888889036800) (1000273763414840269/1000000000000000000) ⟨(86852366395928863/500000000000000000),(3319/2500),(61032517602303469/200000000000000000),(2708334311570418909/500000000000000000),(74780774223192021/1000000000000000000)⟩ ⟨(14861264100000000000000025949/85554744888888888888889036800),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b045_12_check rfl (b045_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid45 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job45.block.steps, PrimeHeightJob r job45 s := by
+  intro s hs
+  change s∈[s45_0,s45_1,s45_2,s45_3,s45_4,s45_5,s45_6,s45_7,s45_8,s45_9,s45_10,s45_11,s45_12,s45_13,s45_14,s45_15,s45_16,s45_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s45_0_paid pe
+  · exact s45_1_paid pe
+  · exact s45_2_paid pe
+  · exact s45_3_paid pe
+  · exact s45_4_paid pe
+  · exact s45_5_paid pe
+  · exact s45_6_paid pe
+  · exact s45_7_paid pe
+  · exact s45_8_paid pe
+  · exact s45_9_paid pe
+  · exact s45_10_paid pe
+  · exact s45_11_paid pe
+  · exact s45_12_paid pe
+  · exact s45_13_paid pe
+  · exact s45_14_paid pe
+  · exact s45_15_paid pe
+  · exact s45_16_paid pe
+  · exact s45_17_paid pe
+#print axioms paid45
+def s46_0 := job46.block.steps[0]'(by decide +kernel)
+/-- plan block 46 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b046_13 : PairBlock :=
+  ⟨.square (14359/83200) (34516826923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(621821303647/1000000000000), (1997/3200), (1000000000000000001/1000000000000000000), (21/50), (16489/200000), (224040167952734649/250000000000000000), (36319944015755117/1000000000000000000), 1, 20872, (83980797550102963/500000000000000000), 20, [((621821303647/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (14359/83200), 700, (0)⟩
+
+theorem b046_13_check : b046_13.check r 234 = true := by decide +kernel
+
+theorem b046_13_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((34516826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((14359/83200):ℚ)*ℓ)) (Real.exp (((14359/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (14359/83200) (3016/25) (3319/2500) (193618419467980740383274483/200000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (14359/83200) (3016/25) (3319/2500) (193618419467980740383274483/200000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s46_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_0 :=
+  LocalHeight.absolute pe context job46 s46_0 b046_13 (14359/83200) (1000273763414840269/1000000000000000000) ⟨(34516826923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(5449748098069041127/1000000000000000000),(2778170708575531/62500000000000000)⟩ ⟨(14359/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b046_13_check rfl (b046_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_1 := job46.block.steps[1]'(by decide +kernel)
+theorem s46_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_1 :=
+  LocalHeight.absolute pe context job46 s46_1 b046_13 (14359/83200) (1000273763414840269/1000000000000000000) ⟨(34516826923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(5449748098069041127/1000000000000000000),(47963073600495507/1000000000000000000)⟩ ⟨(14359/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b046_13_check rfl (b046_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_2 := job46.block.steps[2]'(by decide +kernel)
+theorem s46_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_2 :=
+  LocalHeight.absolute pe context job46 s46_2 b046_13 (14359/83200) (1000273763414840269/1000000000000000000) ⟨(34516826923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(5449748098069041127/1000000000000000000),(202159956793917/3906250000000000)⟩ ⟨(14359/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b046_13_check rfl (b046_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_3 := job46.block.steps[3]'(by decide +kernel)
+theorem s46_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_3 :=
+  LocalHeight.absolute pe context job46 s46_3 b046_13 (14359/83200) (1000273763414840269/1000000000000000000) ⟨(34516826923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(5449748098069041127/1000000000000000000),(218133933797917/3906250000000000)⟩ ⟨(14359/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b046_13_check rfl (b046_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_4 := job46.block.steps[4]'(by decide +kernel)
+theorem s46_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_4 :=
+  LocalHeight.absolute pe context job46 s46_4 b046_13 (14359/83200) (1000273763414840269/1000000000000000000) ⟨(34516826923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(5449748098069041127/1000000000000000000),(117685059466697/1953125000000000)⟩ ⟨(14359/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b046_13_check rfl (b046_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_5 := job46.block.steps[5]'(by decide +kernel)
+theorem s46_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_5 :=
+  LocalHeight.absolute pe context job46 s46_5 b046_13 (14359/83200) (1000273763414840269/1000000000000000000) ⟨(34516826923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(5449748098069041127/1000000000000000000),(65015871359744201/1000000000000000000)⟩ ⟨(14359/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b046_13_check rfl (b046_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_6 := job46.block.steps[6]'(by decide +kernel)
+theorem s46_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_6 :=
+  LocalHeight.absolute pe context job46 s46_6 b046_13 (14359/83200) (1000273763414840269/1000000000000000000) ⟨(34516826923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(5449748098069041127/1000000000000000000),(35076599747836589/500000000000000000)⟩ ⟨(14359/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b046_13_check rfl (b046_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_7 := job46.block.steps[7]'(by decide +kernel)
+theorem s46_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_7 :=
+  LocalHeight.absolute pe context job46 s46_7 b046_13 (14359/83200) (1000273763414840269/1000000000000000000) ⟨(34516826923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(5449748098069041127/1000000000000000000),(37848230720837043/500000000000000000)⟩ ⟨(14359/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b046_13_check rfl (b046_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_8 := job46.block.steps[8]'(by decide +kernel)
+/-- plan block 46 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b046_14 : PairBlock :=
+  ⟨.square (1694759787179487179487182447/9871701333333333333333350400) (8583929608247301/50000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(621821303647/1000000000000), (625873584901/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (81993/1000000), (111020779397334507/125000000000000000), (18493073534221831/500000000000000000), 1, 19764, (16822652172247027/100000000000000000), 20, [((621821303647/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (1694759787179487179487182447/9871701333333333333333350400), 700, (0)⟩
+
+theorem b046_14_check : b046_14.check r 234 = true := by decide +kernel
+
+theorem b046_14_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((8583929608247301/50000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((1694759787179487179487182447/9871701333333333333333350400):ℚ)*ℓ)) (Real.exp (((1694759787179487179487182447/9871701333333333333333350400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (1694759787179487179487182447/9871701333333333333333350400) (3016/25) (3319/2500) (501997392009465715143290177/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (1694759787179487179487182447/9871701333333333333333350400) (3016/25) (3319/2500) (501997392009465715143290177/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s46_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_8 :=
+  LocalHeight.absolute pe context job46 s46_8 b046_14 (1694759787179487179487182447/9871701333333333333333350400) (1000273763414840269/1000000000000000000) ⟨(8583929608247301/50000000000000000),(3319/2500),(211907336797721009/1000000000000000000),(2738387933920260247/500000000000000000),(53086629743030083/1000000000000000000)⟩ ⟨(1694759787179487179487182447/9871701333333333333333350400),0,(531186459332818579/500000000000000000),(1000000),(3)⟩
+    b046_14_check rfl (b046_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_9 := job46.block.steps[9]'(by decide +kernel)
+theorem s46_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_9 :=
+  LocalHeight.absolute pe context job46 s46_9 b046_14 (1694759787179487179487182447/9871701333333333333333350400) (1000273763414840269/1000000000000000000) ⟨(8583929608247301/50000000000000000),(3319/2500),(228651517884168161/1000000000000000000),(2738387933920260247/500000000000000000),(57281350676807713/1000000000000000000)⟩ ⟨(1694759787179487179487182447/9871701333333333333333350400),0,(1103547519925427691/1000000000000000000),(1000000),(3)⟩
+    b046_14_check rfl (b046_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_10 := job46.block.steps[10]'(by decide +kernel)
+theorem s46_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_10 :=
+  LocalHeight.absolute pe context job46 s46_10 b046_14 (1694759787179487179487182447/9871701333333333333333350400) (1000273763414840269/1000000000000000000) ⟨(8583929608247301/50000000000000000),(3319/2500),(123359382975588277/500000000000000000),(2738387933920260247/500000000000000000),(15451880969097557/250000000000000000)⟩ ⟨(1694759787179487179487182447/9871701333333333333333350400),0,(573158966751132117/500000000000000000),(1000000),(3)⟩
+    b046_14_check rfl (b046_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_11 := job46.block.steps[11]'(by decide +kernel)
+theorem s46_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_11 :=
+  LocalHeight.absolute pe context job46 s46_11 b046_14 (1694759787179487179487182447/9871701333333333333333350400) (1000273763414840269/1000000000000000000) ⟨(8583929608247301/50000000000000000),(3319/2500),(266213625152086019/1000000000000000000),(2738387933920260247/500000000000000000),(3334566977378619/50000000000000000)⟩ ⟨(1694759787179487179487182447/9871701333333333333333350400),0,(74421625538478067/62500000000000000),(1000000),(3)⟩
+    b046_14_check rfl (b046_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_12 := job46.block.steps[12]'(by decide +kernel)
+theorem s46_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_12 :=
+  LocalHeight.absolute pe context job46 s46_12 b046_14 (1694759787179487179487182447/9871701333333333333333350400) (1000273763414840269/1000000000000000000) ⟨(8583929608247301/50000000000000000),(3319/2500),(57449780071159927/200000000000000000),(2738387933920260247/500000000000000000),(71961057355164099/1000000000000000000)⟩ ⟨(1694759787179487179487182447/9871701333333333333333350400),0,(1236895991587746361/1000000000000000000),(1000000),(3)⟩
+    b046_14_check rfl (b046_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s46_13 := job46.block.steps[13]'(by decide +kernel)
+theorem s46_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job46 s46_13 :=
+  LocalHeight.absolute pe context job46 s46_13 b046_14 (1694759787179487179487182447/9871701333333333333333350400) (1000273763414840269/1000000000000000000) ⟨(8583929608247301/50000000000000000),(3319/2500),(61032517602303469/200000000000000000),(2738387933920260247/500000000000000000),(7644876088767153/100000000000000000)⟩ ⟨(1694759787179487179487182447/9871701333333333333333350400),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b046_14_check rfl (b046_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid46 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job46.block.steps, PrimeHeightJob r job46 s := by
+  intro s hs
+  change s∈[s46_0,s46_1,s46_2,s46_3,s46_4,s46_5,s46_6,s46_7,s46_8,s46_9,s46_10,s46_11,s46_12,s46_13] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s46_0_paid pe
+  · exact s46_1_paid pe
+  · exact s46_2_paid pe
+  · exact s46_3_paid pe
+  · exact s46_4_paid pe
+  · exact s46_5_paid pe
+  · exact s46_6_paid pe
+  · exact s46_7_paid pe
+  · exact s46_8_paid pe
+  · exact s46_9_paid pe
+  · exact s46_10_paid pe
+  · exact s46_11_paid pe
+  · exact s46_12_paid pe
+  · exact s46_13_paid pe
+#print axioms paid46
+def s47_0 := job47.block.steps[0]'(by decide +kernel)
+/-- plan block 47 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b047_15 : PairBlock :=
+  ⟨.square (8196949233333333333333347651/48124544000000000000000083200) (85163915873502441/500000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(6258735849/10000000000), (628575105737/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (81317/1000000), (43796773740728361/50000000000000000), (7601075419757213/200000000000000000), 1, 18216, (42162726947183769/250000000000000000), 20, [((6258735849/20000000000), (-346573590279972143/500000000000000000))]⟩,
+   (8196949233333333333333347651/48124544000000000000000083200), 700, (0)⟩
+
+theorem b047_15_check : b047_15.check r 234 = true := by decide +kernel
+
+theorem b047_15_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((85163915873502441/500000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((8196949233333333333333347651/48124544000000000000000083200):ℚ)*ℓ)) (Real.exp (((8196949233333333333333347651/48124544000000000000000083200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (8196949233333333333333347651/48124544000000000000000083200) (3016/25) (3319/2500) (265009671847558765713743137/250000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (8196949233333333333333347651/48124544000000000000000083200) (3016/25) (3319/2500) (265009671847558765713743137/250000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s47_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_0 :=
+  LocalHeight.absolute pe context job47 s47_0 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(160606452461115297/1000000000000000000),(5517593991212074583/1000000000000000000),(20418242881421703/500000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(57805013468926909/62500000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s47_1 := job47.block.steps[1]'(by decide +kernel)
+theorem s47_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_1 :=
+  LocalHeight.absolute pe context job47 s47_1 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(173297016007897139/1000000000000000000),(5517593991212074583/1000000000000000000),(1762529716211277/40000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(960725984363570563/1000000000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s47_2 := job47.block.steps[2]'(by decide +kernel)
+theorem s47_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_2 :=
+  LocalHeight.absolute pe context job47 s47_2 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(186990343769111151/1000000000000000000),(5517593991212074583/1000000000000000000),(4754496717972943/100000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(997961034910392521/1000000000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s47_3 := job47.block.steps[3]'(by decide +kernel)
+theorem s47_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_3 :=
+  LocalHeight.absolute pe context job47 s47_3 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(100882835343503531/500000000000000000),(5517593991212074583/1000000000000000000),(25650902601299193/500000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(518319605906760911/500000000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s47_4 := job47.block.steps[4]'(by decide +kernel)
+theorem s47_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_4 :=
+  LocalHeight.absolute pe context job47 s47_4 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(108854246286760787/500000000000000000),(5517593991212074583/1000000000000000000),(13838873876473293/250000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(269204111652979159/250000000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s47_5 := job47.block.steps[5]'(by decide +kernel)
+theorem s47_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_5 :=
+  LocalHeight.absolute pe context job47 s47_5 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(234911060822435949/1000000000000000000),(5517593991212074583/1000000000000000000),(2389179772993843/40000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(1118550838594459837/1000000000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s47_6 := job47.block.steps[6]'(by decide +kernel)
+theorem s47_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_6 :=
+  LocalHeight.absolute pe context job47 s47_6 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(63368229052992127/250000000000000000),(5517593991212074583/1000000000000000000),(64449111324854997/1000000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(1161902738815879607/1000000000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s47_7 := job47.block.steps[7]'(by decide +kernel)
+theorem s47_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_7 :=
+  LocalHeight.absolute pe context job47 s47_7 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(273501464886592273/1000000000000000000),(5517593991212074583/1000000000000000000),(69541656053091937/1000000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(241386967473778399/200000000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s47_8 := job47.block.steps[8]'(by decide +kernel)
+theorem s47_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_8 :=
+  LocalHeight.absolute pe context job47 s47_8 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(59022519970186707/200000000000000000),(5517593991212074583/1000000000000000000),(18759148990552117/250000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(313428063509691873/250000000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s47_9 := job47.block.steps[9]'(by decide +kernel)
+theorem s47_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job47 s47_9 :=
+  LocalHeight.absolute pe context job47 s47_9 b047_15 (8196949233333333333333347651/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(85163915873502441/500000000000000000),(3319/2500),(61032517602303469/200000000000000000),(5517593991212074583/1000000000000000000),(77591949076279583/1000000000000000000)⟩ ⟨(8196949233333333333333347651/48124544000000000000000083200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b047_15_check rfl (b047_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid47 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job47.block.steps, PrimeHeightJob r job47 s := by
+  intro s hs
+  change s∈[s47_0,s47_1,s47_2,s47_3,s47_4,s47_5,s47_6,s47_7,s47_8,s47_9] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s47_0_paid pe
+  · exact s47_1_paid pe
+  · exact s47_2_paid pe
+  · exact s47_3_paid pe
+  · exact s47_4_paid pe
+  · exact s47_5_paid pe
+  · exact s47_6_paid pe
+  · exact s47_7_paid pe
+  · exact s47_8_paid pe
+  · exact s47_9_paid pe
+#print axioms paid47
+def s48_0 := job48.block.steps[0]'(by decide +kernel)
+/-- plan block 48 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b048_16 : PairBlock :=
+  ⟨.square (14073/83200) (33829326923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(78571888217/125000000000), (2019/3200), (1000000000000000001/1000000000000000000), (21/50), (80727/1000000), (108123195536576271/125000000000000000), (19458934821141243/500000000000000000), 1, 16964, (84525560501892359/500000000000000000), 20, [((78571888217/250000000000), (-346573590279972143/500000000000000000))]⟩,
+   (14073/83200), 700, (0)⟩
+
+theorem b048_16_check : b048_16.check r 234 = true := by decide +kernel
+
+theorem b048_16_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((33829326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((14073/83200):ℚ)*ℓ)) (Real.exp (((14073/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (14073/83200) (3016/25) (3319/2500) (555802701247879738056071463/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (14073/83200) (3016/25) (3319/2500) (555802701247879738056071463/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s48_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_0 :=
+  LocalHeight.absolute pe context job48 s48_0 b048_16 (14073/83200) (1000273763414840269/1000000000000000000) ⟨(33829326923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(27768950374525959/5000000000000000),(4616326081489249/100000000000000000)⟩ ⟨(14073/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b048_16_check rfl (b048_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_1 := job48.block.steps[1]'(by decide +kernel)
+theorem s48_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_1 :=
+  LocalHeight.absolute pe context job48 s48_1 b048_16 (14073/83200) (1000273763414840269/1000000000000000000) ⟨(33829326923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(27768950374525959/5000000000000000),(12452730301032017/250000000000000000)⟩ ⟨(14073/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b048_16_check rfl (b048_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_2 := job48.block.steps[2]'(by decide +kernel)
+theorem s48_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_2 :=
+  LocalHeight.absolute pe context job48 s48_2 b048_16 (14073/83200) (1000273763414840269/1000000000000000000) ⟨(33829326923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(27768950374525959/5000000000000000),(26873403518360551/500000000000000000)⟩ ⟨(14073/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b048_16_check rfl (b048_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_3 := job48.block.steps[3]'(by decide +kernel)
+theorem s48_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_3 :=
+  LocalHeight.absolute pe context job48 s48_3 b048_16 (14073/83200) (1000273763414840269/1000000000000000000) ⟨(33829326923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(27768950374525959/5000000000000000),(57993692885228773/1000000000000000000)⟩ ⟨(14073/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b048_16_check rfl (b048_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_4 := job48.block.steps[4]'(by decide +kernel)
+theorem s48_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_4 :=
+  LocalHeight.absolute pe context job48 s48_4 b048_16 (14073/83200) (1000273763414840269/1000000000000000000) ⟨(33829326923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(27768950374525959/5000000000000000),(31288076444879499/500000000000000000)⟩ ⟨(14073/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b048_16_check rfl (b048_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_5 := job48.block.steps[5]'(by decide +kernel)
+theorem s48_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_5 :=
+  LocalHeight.absolute pe context job48 s48_5 b048_16 (14073/83200) (1000273763414840269/1000000000000000000) ⟨(33829326923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(27768950374525959/5000000000000000),(16880175738385583/250000000000000000)⟩ ⟨(14073/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b048_16_check rfl (b048_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_6 := job48.block.steps[6]'(by decide +kernel)
+theorem s48_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_6 :=
+  LocalHeight.absolute pe context job48 s48_6 b048_16 (14073/83200) (1000273763414840269/1000000000000000000) ⟨(33829326923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(27768950374525959/5000000000000000),(36427977087151823/500000000000000000)⟩ ⟨(14073/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b048_16_check rfl (b048_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_7 := job48.block.steps[7]'(by decide +kernel)
+theorem s48_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_7 :=
+  LocalHeight.absolute pe context job48 s48_7 b048_16 (14073/83200) (1000273763414840269/1000000000000000000) ⟨(33829326923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(27768950374525959/5000000000000000),(78612778399247401/1000000000000000000)⟩ ⟨(14073/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b048_16_check rfl (b048_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_8 := job48.block.steps[8]'(by decide +kernel)
+/-- plan block 48 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b048_17 : PairBlock :=
+  ⟨.square (13969/83200) (33579326923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(2019/3200), (2027/3200), (1000000000000000001/1000000000000000000), (21/50), (40051/500000), (266593496369121/312500000000000), (49885501210293/1250000000000000), 1, 15732, (10594219051542887/62500000000000000), 20, [((2019/6400), (-346573590279972143/500000000000000000))]⟩,
+   (13969/83200), 700, (0)⟩
+
+theorem b048_17_check : b048_17.check r 234 = true := by decide +kernel
+
+theorem b048_17_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((33579326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((13969/83200):ℚ)*ℓ)) (Real.exp (((13969/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (13969/83200) (3016/25) (3319/2500) (1168910298074487445941744417/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (13969/83200) (3016/25) (3319/2500) (1168910298074487445941744417/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s48_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_8 :=
+  LocalHeight.absolute pe context job48 s48_8 b048_17 (13969/83200) (1000273763414840269/1000000000000000000) ⟨(33579326923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(2796307669680411317/500000000000000000),(1872424341924557/40000000000000000)⟩ ⟨(13969/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b048_17_check rfl (b048_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_9 := job48.block.steps[9]'(by decide +kernel)
+theorem s48_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_9 :=
+  LocalHeight.absolute pe context job48 s48_9 b048_17 (13969/83200) (1000273763414840269/1000000000000000000) ⟨(33579326923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(2796307669680411317/500000000000000000),(12627355026202869/250000000000000000)⟩ ⟨(13969/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b048_17_check rfl (b048_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_10 := job48.block.steps[10]'(by decide +kernel)
+theorem s48_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_10 :=
+  LocalHeight.absolute pe context job48 s48_10 b048_17 (13969/83200) (1000273763414840269/1000000000000000000) ⟨(33579326923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(2796307669680411317/500000000000000000),(10900099778459837/200000000000000000)⟩ ⟨(13969/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b048_17_check rfl (b048_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_11 := job48.block.steps[11]'(by decide +kernel)
+theorem s48_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_11 :=
+  LocalHeight.absolute pe context job48 s48_11 b048_17 (13969/83200) (1000273763414840269/1000000000000000000) ⟨(33579326923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(2796307669680411317/500000000000000000),(11761387770225287/200000000000000000)⟩ ⟨(13969/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b048_17_check rfl (b048_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_12 := job48.block.steps[12]'(by decide +kernel)
+theorem s48_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_12 :=
+  LocalHeight.absolute pe context job48 s48_12 b048_17 (13969/83200) (1000273763414840269/1000000000000000000) ⟨(33579326923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(2796307669680411317/500000000000000000),(63453658724741851/1000000000000000000)⟩ ⟨(13969/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b048_17_check rfl (b048_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_13 := job48.block.steps[13]'(by decide +kernel)
+theorem s48_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_13 :=
+  LocalHeight.absolute pe context job48 s48_13 b048_17 (13969/83200) (1000273763414840269/1000000000000000000) ⟨(33579326923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(2796307669680411317/500000000000000000),(6846754624907471/100000000000000000)⟩ ⟨(13969/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b048_17_check rfl (b048_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_14 := job48.block.steps[14]'(by decide +kernel)
+theorem s48_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_14 :=
+  LocalHeight.absolute pe context job48 s48_14 b048_17 (13969/83200) (1000273763414840269/1000000000000000000) ⟨(33579326923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(2796307669680411317/500000000000000000),(9234701716934479/125000000000000000)⟩ ⟨(13969/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b048_17_check rfl (b048_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_15 := job48.block.steps[15]'(by decide +kernel)
+theorem s48_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_15 :=
+  LocalHeight.absolute pe context job48 s48_15 b048_17 (13969/83200) (1000273763414840269/1000000000000000000) ⟨(33579326923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(2796307669680411317/500000000000000000),(4982197871705099/62500000000000000)⟩ ⟨(13969/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b048_17_check rfl (b048_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_16 := job48.block.steps[16]'(by decide +kernel)
+/-- plan block 48 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b048_18 : PairBlock :=
+  ⟨.square (128550998566666666666666891291/769992704000000000000001331200) (83475465351076019/500000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(78571888217/125000000000), (635328907827/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (79629/1000000), (42195143845647021/50000000000000000), (8134952051450993/200000000000000000), 1, 14860, (169876563211680199/1000000000000000000), 20, [((78571888217/250000000000), (-346573590279972143/500000000000000000))]⟩,
+   (128550998566666666666666891291/769992704000000000000001331200), 700, (0)⟩
+
+theorem b048_18_check : b048_18.check r 234 = true := by decide +kernel
+
+theorem b048_18_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((83475465351076019/500000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((128550998566666666666666891291/769992704000000000000001331200):ℚ)*ℓ)) (Real.exp (((128550998566666666666666891291/769992704000000000000001331200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (128550998566666666666666891291/769992704000000000000001331200) (3016/25) (3319/2500) (121421994780891269728099079/100000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (128550998566666666666666891291/769992704000000000000001331200) (3016/25) (3319/2500) (121421994780891269728099079/100000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s48_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_16 :=
+  LocalHeight.absolute pe context job48 s48_16 b048_18 (128550998566666666666666891291/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(83475465351076019/500000000000000000),(3319/2500),(5195133111668617/25000000000000000),(5622351722673172339/1000000000000000000),(2743089859728077/50000000000000000)⟩ ⟨(128550998566666666666666891291/769992704000000000000001331200),0,(526020094004736083/500000000000000000),(1000000),(3)⟩
+    b048_18_check rfl (b048_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_17 := job48.block.steps[17]'(by decide +kernel)
+theorem s48_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_17 :=
+  LocalHeight.absolute pe context job48 s48_17 b048_18 (128550998566666666666666891291/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(83475465351076019/500000000000000000),(3319/2500),(224225378798891339/1000000000000000000),(5622351722673172339/1000000000000000000),(3699799105576793/62500000000000000)⟩ ⟨(128550998566666666666666891291/769992704000000000000001331200),0,(546407160772671287/500000000000000000),(1000000),(3)⟩
+    b048_18_check rfl (b048_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_18 := job48.block.steps[18]'(by decide +kernel)
+theorem s48_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_18 :=
+  LocalHeight.absolute pe context job48 s48_18 b048_18 (128550998566666666666666891291/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(83475465351076019/500000000000000000),(3319/2500),(945089409149443/3906250000000000),(5622351722673172339/1000000000000000000),(63874309904740929/1000000000000000000)⟩ ⟨(128550998566666666666666891291/769992704000000000000001331200),0,(1135168746389995211/1000000000000000000),(1000000),(3)⟩
+    b048_18_check rfl (b048_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_19 := job48.block.steps[19]'(by decide +kernel)
+theorem s48_19_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_19 :=
+  LocalHeight.absolute pe context job48 s48_19 b048_18 (128550998566666666666666891291/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(83475465351076019/500000000000000000),(3319/2500),(52212074945762361/200000000000000000),(5622351722673172339/1000000000000000000),(34460717911490079/500000000000000000)⟩ ⟨(128550998566666666666666891291/769992704000000000000001331200),0,(1179164710212087849/1000000000000000000),(1000000),(3)⟩
+    b048_18_check rfl (b048_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_20 := job48.block.steps[20]'(by decide +kernel)
+theorem s48_20_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_20 :=
+  LocalHeight.absolute pe context job48 s48_20 b048_18 (128550998566666666666666891291/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(83475465351076019/500000000000000000),(3319/2500),(281688457998659157/1000000000000000000),(5622351722673172339/1000000000000000000),(18591842021406333/250000000000000000)⟩ ⟨(128550998566666666666666891291/769992704000000000000001331200),0,(244973166893702569/200000000000000000),(1000000),(3)⟩
+    b048_18_check rfl (b048_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_21 := job48.block.steps[21]'(by decide +kernel)
+theorem s48_21_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_21 :=
+  LocalHeight.absolute pe context job48 s48_21 b048_18 (128550998566666666666666891291/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(83475465351076019/500000000000000000),(3319/2500),(303946500697737321/1000000000000000000),(5622351722673172339/1000000000000000000),(80243618983614877/1000000000000000000)⟩ ⟨(128550998566666666666666891291/769992704000000000000001331200),0,(1272338206405786039/1000000000000000000),(1000000),(3)⟩
+    b048_18_check rfl (b048_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s48_22 := job48.block.steps[22]'(by decide +kernel)
+theorem s48_22_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job48 s48_22 :=
+  LocalHeight.absolute pe context job48 s48_22 b048_18 (128550998566666666666666891291/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(83475465351076019/500000000000000000),(3319/2500),(61032517602303469/200000000000000000),(5622351722673172339/1000000000000000000),(4028233650368907/50000000000000000)⟩ ⟨(128550998566666666666666891291/769992704000000000000001331200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b048_18_check rfl (b048_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid48 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job48.block.steps, PrimeHeightJob r job48 s := by
+  intro s hs
+  change s∈[s48_0,s48_1,s48_2,s48_3,s48_4,s48_5,s48_6,s48_7,s48_8,s48_9,s48_10,s48_11,s48_12,s48_13,s48_14,s48_15,s48_16,s48_17,s48_18,s48_19,s48_20,s48_21,s48_22] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s48_0_paid pe
+  · exact s48_1_paid pe
+  · exact s48_2_paid pe
+  · exact s48_3_paid pe
+  · exact s48_4_paid pe
+  · exact s48_5_paid pe
+  · exact s48_6_paid pe
+  · exact s48_7_paid pe
+  · exact s48_8_paid pe
+  · exact s48_9_paid pe
+  · exact s48_10_paid pe
+  · exact s48_11_paid pe
+  · exact s48_12_paid pe
+  · exact s48_13_paid pe
+  · exact s48_14_paid pe
+  · exact s48_15_paid pe
+  · exact s48_16_paid pe
+  · exact s48_17_paid pe
+  · exact s48_18_paid pe
+  · exact s48_19_paid pe
+  · exact s48_20_paid pe
+  · exact s48_21_paid pe
+  · exact s48_22_paid pe
+#print axioms paid48
+end
+end ClosedCusp.Medium293Row232.Point16
+
+namespace ClosedCusp.Medium293Row232
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final Q4 Q7 G28 K1Next.SmoothPrices
+noncomputable section
+set_option maxRecDepth 380000
+set_option maxHeartbeats 0
+set_option Elab.async false
+def Point16Bank : Ledger.Prices r plan := by
+  refine ⟨[41, 42, 43, 44, 45, 46, 47, 48],?_⟩
+  intro pe j listed b atJob
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at listed
+  rcases listed with rfl | listed
+  · have e : job41=b := Option.some.inj atJob
+    exact e ▸ Point16.paid41 pe
+  rcases listed with rfl | listed
+  · have e : job42=b := Option.some.inj atJob
+    exact e ▸ Point16.paid42 pe
+  rcases listed with rfl | listed
+  · have e : job43=b := Option.some.inj atJob
+    exact e ▸ Point16.paid43 pe
+  rcases listed with rfl | listed
+  · have e : job44=b := Option.some.inj atJob
+    exact e ▸ Point16.paid44 pe
+  rcases listed with rfl | listed
+  · have e : job45=b := Option.some.inj atJob
+    exact e ▸ Point16.paid45 pe
+  rcases listed with rfl | listed
+  · have e : job46=b := Option.some.inj atJob
+    exact e ▸ Point16.paid46 pe
+  rcases listed with rfl | listed
+  · have e : job47=b := Option.some.inj atJob
+    exact e ▸ Point16.paid47 pe
+  subst j
+  have e : job48=b := Option.some.inj atJob
+  exact e ▸ Point16.paid48 pe
+end
+end ClosedCusp.Medium293Row232
+
+namespace ClosedCusp.Medium293Row232.Point24
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final Q4 Q7 G28 K1Next.SmoothPrices
+noncomputable section
+set_option maxRecDepth 380000
+set_option maxHeartbeats 0
+set_option Elab.async false
+open H25 H25.WheelDomain H25.WheelTables
+def s49_0 := job49.block.steps[0]'(by decide +kernel)
+/-- plan block 49 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b049_0 : PairBlock :=
+  ⟨.square (13787/83200) (33141826923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(317664453913/500000000000), (2041/3200), (1000000000000000001/1000000000000000000), (21/50), (2469/31250), (51972525731333769/62500000000000000), (10425824756222077/250000000000000000), 1, 13787, (170395205356574777/1000000000000000000), 20, [((317664453913/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (13787/83200), 700, (0)⟩
+
+theorem b049_0_check : b049_0.check r 234 = true := by decide +kernel
+
+theorem b049_0_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((33141826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((13787/83200):ℚ)*ℓ)) (Real.exp (((13787/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (13787/83200) (3016/25) (3319/2500) (1276393614050862900225453489/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (13787/83200) (3016/25) (3319/2500) (1276393614050862900225453489/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s49_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_0 :=
+  LocalHeight.absolute pe context job49 s49_0 b049_0 (13787/83200) (1000273763414840269/1000000000000000000) ⟨(33141826923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(4529505545031167/800000000000000),(47976697467490139/1000000000000000000)⟩ ⟨(13787/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b049_0_check rfl (b049_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_1 := job49.block.steps[1]'(by decide +kernel)
+theorem s49_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_1 :=
+  LocalHeight.absolute pe context job49 s49_1 b049_0 (13787/83200) (1000273763414840269/1000000000000000000) ⟨(33141826923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(4529505545031167/800000000000000),(25883824658422881/500000000000000000)⟩ ⟨(13787/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b049_0_check rfl (b049_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_2 := job49.block.steps[2]'(by decide +kernel)
+theorem s49_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_2 :=
+  LocalHeight.absolute pe context job49 s49_2 b049_0 (13787/83200) (1000273763414840269/1000000000000000000) ⟨(33141826923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(4529505545031167/800000000000000),(5585814900260407/100000000000000000)⟩ ⟨(13787/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b049_0_check rfl (b049_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_3 := job49.block.steps[3]'(by decide +kernel)
+theorem s49_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_3 :=
+  LocalHeight.absolute pe context job49 s49_3 b049_0 (13787/83200) (1000273763414840269/1000000000000000000) ⟨(33141826923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(4529505545031167/800000000000000),(60271865753459903/1000000000000000000)⟩ ⟨(13787/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b049_0_check rfl (b049_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_4 := job49.block.steps[4]'(by decide +kernel)
+theorem s49_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_4 :=
+  LocalHeight.absolute pe context job49 s49_4 b049_0 (13787/83200) (1000273763414840269/1000000000000000000) ⟨(33141826923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(4529505545031167/800000000000000),(13006867811655337/200000000000000000)⟩ ⟨(13787/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b049_0_check rfl (b049_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_5 := job49.block.steps[5]'(by decide +kernel)
+theorem s49_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_5 :=
+  LocalHeight.absolute pe context job49 s49_5 b049_0 (13787/83200) (1000273763414840269/1000000000000000000) ⟨(33141826923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(4529505545031167/800000000000000),(70173126447543233/1000000000000000000)⟩ ⟨(13787/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b049_0_check rfl (b049_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_6 := job49.block.steps[6]'(by decide +kernel)
+theorem s49_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_6 :=
+  LocalHeight.absolute pe context job49 s49_6 b049_0 (13787/83200) (1000273763414840269/1000000000000000000) ⟨(33141826923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(4529505545031167/800000000000000),(75717962952007549/1000000000000000000)⟩ ⟨(13787/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b049_0_check rfl (b049_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_7 := job49.block.steps[7]'(by decide +kernel)
+theorem s49_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_7 :=
+  LocalHeight.absolute pe context job49 s49_7 b049_0 (13787/83200) (1000273763414840269/1000000000000000000) ⟨(33141826923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(4529505545031167/800000000000000),(81700933161177513/1000000000000000000)⟩ ⟨(13787/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b049_0_check rfl (b049_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_8 := job49.block.steps[8]'(by decide +kernel)
+/-- plan block 49 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b049_1 : PairBlock :=
+  ⟨.square (126470847233333333333333554391/769992704000000000000001331200) (164249409866269763/1000000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(317664453913/500000000000), (640731949499/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (39139/500000), (20416297146442191/25000000000000000), (4294567617852603/100000000000000000), 1, 12625, (42764263919184387/250000000000000000), 20, [((317664453913/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (126470847233333333333333554391/769992704000000000000001331200), 700, (0)⟩
+
+theorem b049_1_check : b049_1.check r 234 = true := by decide +kernel
+
+theorem b049_1_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((164249409866269763/1000000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((126470847233333333333333554391/769992704000000000000001331200):ℚ)*ℓ)) (Real.exp (((126470847233333333333333554391/769992704000000000000001331200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (126470847233333333333333554391/769992704000000000000001331200) (3016/25) (3319/2500) (1353561152720311572364974269/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (126470847233333333333333554391/769992704000000000000001331200) (3016/25) (3319/2500) (1353561152720311572364974269/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s49_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_8 :=
+  LocalHeight.absolute pe context job49 s49_8 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(80904568997549111/500000000000000000),(570906615952160371/100000000000000000),(11011423403399443/250000000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(116042086713233139/125000000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_9 := job49.block.steps[9]'(by decide +kernel)
+theorem s49_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_9 :=
+  LocalHeight.absolute pe context job49 s49_9 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(87297366785900579/500000000000000000),(570906615952160371/100000000000000000),(2970376950251509/62500000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(48215821299437247/50000000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_10 := job49.block.steps[10]'(by decide +kernel)
+theorem s49_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_10 :=
+  LocalHeight.absolute pe context job49 s49_10 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(9419530123178729/50000000000000000),(570906615952160371/100000000000000000),(12820343242980309/250000000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(125211329000631257/125000000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_11 := job49.block.steps[11]'(by decide +kernel)
+theorem s49_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_11 :=
+  LocalHeight.absolute pe context job49 s49_11 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(5081914323892407/25000000000000000),(570906615952160371/100000000000000000),(55333448791377811/1000000000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(65032084853389429/62500000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_12 := job49.block.steps[12]'(by decide +kernel)
+theorem s49_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_12 :=
+  LocalHeight.absolute pe context job49 s49_12 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(219338781087034421/1000000000000000000),(570906615952160371/100000000000000000),(3731606597224509/62500000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(135105092937944019/125000000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_13 := job49.block.steps[13]'(by decide +kernel)
+theorem s49_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_13 :=
+  LocalHeight.absolute pe context job49 s49_13 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(236670169066808193/1000000000000000000),(570906615952160371/100000000000000000),(64423442849753071/1000000000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(1122731105971555607/1000000000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_14 := job49.block.steps[14]'(by decide +kernel)
+theorem s49_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_14 :=
+  LocalHeight.absolute pe context job49 s49_14 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(255371023074508217/1000000000000000000),(570906615952160371/100000000000000000),(34756979672160227/500000000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(14578062770724577/12500000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_15 := job49.block.steps[15]'(by decide +kernel)
+theorem s49_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_15 :=
+  LocalHeight.absolute pe context job49 s49_15 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(27554955355489707/100000000000000000),(570906615952160371/100000000000000000),(37503355377896869/500000000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(1211445414941989491/1000000000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_16 := job49.block.steps[16]'(by decide +kernel)
+theorem s49_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_16 :=
+  LocalHeight.absolute pe context job49 s49_16 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(74330630341475859/250000000000000000),(570906615952160371/100000000000000000),(8093348028899133/100000000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(251679529795134881/200000000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s49_17 := job49.block.steps[17]'(by decide +kernel)
+theorem s49_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job49 s49_17 :=
+  LocalHeight.absolute pe context job49 s49_17 b049_1 (126470847233333333333333554391/769992704000000000000001331200) (1000273763414840269/1000000000000000000) ⟨(164249409866269763/1000000000000000000),(3319/2500),(61032517602303469/200000000000000000),(570906615952160371/100000000000000000),(83067606813992399/1000000000000000000)⟩ ⟨(126470847233333333333333554391/769992704000000000000001331200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b049_1_check rfl (b049_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid49 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job49.block.steps, PrimeHeightJob r job49 s := by
+  intro s hs
+  change s∈[s49_0,s49_1,s49_2,s49_3,s49_4,s49_5,s49_6,s49_7,s49_8,s49_9,s49_10,s49_11,s49_12,s49_13,s49_14,s49_15,s49_16,s49_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s49_0_paid pe
+  · exact s49_1_paid pe
+  · exact s49_2_paid pe
+  · exact s49_3_paid pe
+  · exact s49_4_paid pe
+  · exact s49_5_paid pe
+  · exact s49_6_paid pe
+  · exact s49_7_paid pe
+  · exact s49_8_paid pe
+  · exact s49_9_paid pe
+  · exact s49_10_paid pe
+  · exact s49_11_paid pe
+  · exact s49_12_paid pe
+  · exact s49_13_paid pe
+  · exact s49_14_paid pe
+  · exact s49_15_paid pe
+  · exact s49_16_paid pe
+  · exact s49_17_paid pe
+#print axioms paid49
+def s50_0 := job50.block.steps[0]'(by decide +kernel)
+/-- plan block 50 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b050_2 : PairBlock :=
+  ⟨.square (6783/41600) (32610576923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(320365974749/500000000000), (1029/1600), (1000000000000000001/1000000000000000000), (21/50), (971/12500), (201027200848584183/250000000000000000), (43990933050471939/1000000000000000000), 1, 11746, (171645423252352349/1000000000000000000), 20, [((320365974749/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (6783/41600), 700, (0)⟩
+
+theorem b050_2_check : b050_2.check r 234 = true := by decide +kernel
+
+theorem b050_2_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((32610576923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((6783/41600):ℚ)*ℓ)) (Real.exp (((6783/41600):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (6783/41600) (3016/25) (3319/2500) (710140883207638415024891277/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (6783/41600) (3016/25) (3319/2500) (710140883207638415024891277/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s50_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_0 :=
+  LocalHeight.absolute pe context job50 s50_0 b050_2 (6783/41600) (1000273763414840269/1000000000000000000) ⟨(32610576923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(287416663221981423/50000000000000000),(6181524056564551/125000000000000000)⟩ ⟨(6783/41600),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b050_2_check rfl (b050_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_1 := job50.block.steps[1]'(by decide +kernel)
+theorem s50_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_1 :=
+  LocalHeight.absolute pe context job50 s50_1 b050_2 (6783/41600) (1000273763414840269/1000000000000000000) ⟨(32610576923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(287416663221981423/50000000000000000),(26679866393114633/500000000000000000)⟩ ⟨(6783/41600),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b050_2_check rfl (b050_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_2 := job50.block.steps[2]'(by decide +kernel)
+theorem s50_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_2 :=
+  LocalHeight.absolute pe context job50 s50_2 b050_2 (6783/41600) (1000273763414840269/1000000000000000000) ⟨(32610576923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(287416663221981423/50000000000000000),(57576033373074559/1000000000000000000)⟩ ⟨(6783/41600),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b050_2_check rfl (b050_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_3 := job50.block.steps[3]'(by decide +kernel)
+theorem s50_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_3 :=
+  LocalHeight.absolute pe context job50 s50_3 b050_2 (6783/41600) (1000273763414840269/1000000000000000000) ⟨(32610576923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(287416663221981423/50000000000000000),(12425098274978277/200000000000000000)⟩ ⟨(6783/41600),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b050_2_check rfl (b050_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_4 := job50.block.steps[4]'(by decide +kernel)
+theorem s50_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_4 :=
+  LocalHeight.absolute pe context job50 s50_4 b050_2 (6783/41600) (1000273763414840269/1000000000000000000) ⟨(32610576923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(287416663221981423/50000000000000000),(2681377269297357/40000000000000000)⟩ ⟨(6783/41600),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b050_2_check rfl (b050_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_5 := job50.block.steps[5]'(by decide +kernel)
+theorem s50_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_5 :=
+  LocalHeight.absolute pe context job50 s50_5 b050_2 (6783/41600) (1000273763414840269/1000000000000000000) ⟨(32610576923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(287416663221981423/50000000000000000),(18082814872939911/250000000000000000)⟩ ⟨(6783/41600),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b050_2_check rfl (b050_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_6 := job50.block.steps[6]'(by decide +kernel)
+theorem s50_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_6 :=
+  LocalHeight.absolute pe context job50 s50_6 b050_2 (6783/41600) (1000273763414840269/1000000000000000000) ⟨(32610576923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(287416663221981423/50000000000000000),(1560932483338383/20000000000000000)⟩ ⟨(6783/41600),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b050_2_check rfl (b050_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_7 := job50.block.steps[7]'(by decide +kernel)
+theorem s50_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_7 :=
+  LocalHeight.absolute pe context job50 s50_7 b050_2 (6783/41600) (1000273763414840269/1000000000000000000) ⟨(32610576923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(287416663221981423/50000000000000000),(84213597090014427/1000000000000000000)⟩ ⟨(6783/41600),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b050_2_check rfl (b050_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_8 := job50.block.steps[8]'(by decide +kernel)
+/-- plan block 50 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b050_3 : PairBlock :=
+  ⟨.square (31227683433333333333333387929/192498176000000000000000332800) (20277908654919757/125000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(320365974749/500000000000), (644784230753/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (15453/200000), (49701572011739997/62500000000000000), (11182809329420001/250000000000000000), 1, 11172, (34416007117032587/200000000000000000), 20, [((320365974749/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (31227683433333333333333387929/192498176000000000000000332800), 700, (0)⟩
+
+theorem b050_3_check : b050_3.check r 234 = true := by decide +kernel
+
+theorem b050_3_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((20277908654919757/125000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((31227683433333333333333387929/192498176000000000000000332800):ℚ)*ℓ)) (Real.exp (((31227683433333333333333387929/192498176000000000000000332800):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (31227683433333333333333387929/192498176000000000000000332800) (3016/25) (3319/2500) (18355798569931596659802657/12500000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (31227683433333333333333387929/192498176000000000000000332800) (3016/25) (3319/2500) (18355798569931596659802657/12500000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s50_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_8 :=
+  LocalHeight.absolute pe context job50 s50_8 b050_3 (31227683433333333333333387929/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(20277908654919757/125000000000000000),(3319/2500),(109942459518191311/500000000000000000),(1155175576234849491/200000000000000000),(30631358294747621/500000000000000000)⟩ ⟨(31227683433333333333333387929/192498176000000000000000332800),0,(67636594698664883/62500000000000000),(1000000),(3)⟩
+    b050_3_check rfl (b050_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_9 := job50.block.steps[9]'(by decide +kernel)
+theorem s50_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_9 :=
+  LocalHeight.absolute pe context job50 s50_9 b050_3 (31227683433333333333333387929/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(20277908654919757/125000000000000000),(3319/2500),(118629730469169441/500000000000000000),(1155175576234849491/200000000000000000),(6610348348281609/100000000000000000)⟩ ⟨(31227683433333333333333387929/192498176000000000000000332800),0,(1124127997233402767/1000000000000000000),(1000000),(3)⟩
+    b050_3_check rfl (b050_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_10 := job50.block.steps[10]'(by decide +kernel)
+theorem s50_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_10 :=
+  LocalHeight.absolute pe context job50 s50_10 b050_3 (31227683433333333333333387929/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(20277908654919757/125000000000000000),(3319/2500),(128003439370566729/500000000000000000),(1155175576234849491/200000000000000000),(35663375473886591/500000000000000000)⟩ ⟨(31227683433333333333333387929/192498176000000000000000332800),0,(583848026257949933/500000000000000000),(1000000),(3)⟩
+    b050_3_check rfl (b050_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_11 := job50.block.steps[11]'(by decide +kernel)
+theorem s50_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_11 :=
+  LocalHeight.absolute pe context job50 s50_11 b050_3 (31227683433333333333333387929/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(20277908654919757/125000000000000000),(3319/2500),(138117826162916237/500000000000000000),(1155175576234849491/200000000000000000),(38481371424912753/500000000000000000)⟩ ⟨(31227683433333333333333387929/192498176000000000000000332800),0,(1212952683695243527/1000000000000000000),(1000000),(3)⟩
+    b050_3_check rfl (b050_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_12 := job50.block.steps[12]'(by decide +kernel)
+theorem s50_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_12 :=
+  LocalHeight.absolute pe context job50 s50_12 b050_3 (31227683433333333333333387929/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(20277908654919757/125000000000000000),(3319/2500),(298062833276588207/1000000000000000000),(1155175576234849491/200000000000000000),(3321762849568457/40000000000000000)⟩ ⟨(31227683433333333333333387929/192498176000000000000000332800),0,(629981667623844367/500000000000000000),(1000000),(3)⟩
+    b050_3_check rfl (b050_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s50_13 := job50.block.steps[13]'(by decide +kernel)
+theorem s50_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job50 s50_13 :=
+  LocalHeight.absolute pe context job50 s50_13 b050_3 (31227683433333333333333387929/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(20277908654919757/125000000000000000),(3319/2500),(61032517602303469/200000000000000000),(1155175576234849491/200000000000000000),(17004430522107027/200000000000000000)⟩ ⟨(31227683433333333333333387929/192498176000000000000000332800),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b050_3_check rfl (b050_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid50 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job50.block.steps, PrimeHeightJob r job50 s := by
+  intro s hs
+  change s∈[s50_0,s50_1,s50_2,s50_3,s50_4,s50_5,s50_6,s50_7,s50_8,s50_9,s50_10,s50_11,s50_12,s50_13] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s50_0_paid pe
+  · exact s50_1_paid pe
+  · exact s50_2_paid pe
+  · exact s50_3_paid pe
+  · exact s50_4_paid pe
+  · exact s50_5_paid pe
+  · exact s50_6_paid pe
+  · exact s50_7_paid pe
+  · exact s50_8_paid pe
+  · exact s50_9_paid pe
+  · exact s50_10_paid pe
+  · exact s50_11_paid pe
+  · exact s50_12_paid pe
+  · exact s50_13_paid pe
+#print axioms paid50
+def s51_0 := job51.block.steps[0]'(by decide +kernel)
+/-- plan block 51 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b051_4 : PairBlock :=
+  ⟨.square (13397/83200) (32204326923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(20149507211/31250000000), (2071/3200), (1000000000000000001/1000000000000000000), (21/50), (9583/125000), (4888088917470111/6250000000000000), (1145637027509963/25000000000000000), 1, 10391, (2159365072851639/12500000000000000), 20, [((20149507211/62500000000), (-346573590279972143/500000000000000000))]⟩,
+   (13397/83200), 700, (0)⟩
+
+theorem b051_4_check : b051_4.check r 234 = true := by decide +kernel
+
+theorem b051_4_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((32204326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((13397/83200):ℚ)*ℓ)) (Real.exp (((13397/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (13397/83200) (3016/25) (3319/2500) (1541164982092317194950099949/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (13397/83200) (3016/25) (3319/2500) (1541164982092317194950099949/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s51_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_0 :=
+  LocalHeight.absolute pe context job51 s51_0 b051_4 (13397/83200) (1000273763414840269/1000000000000000000) ⟨(32204326923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(1454061375777713119/250000000000000000),(12656732347851273/250000000000000000)⟩ ⟨(13397/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b051_4_check rfl (b051_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_1 := job51.block.steps[1]'(by decide +kernel)
+theorem s51_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_1 :=
+  LocalHeight.absolute pe context job51 s51_1 b051_4 (13397/83200) (1000273763414840269/1000000000000000000) ⟨(32204326923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(1454061375777713119/250000000000000000),(3414205834638389/62500000000000000)⟩ ⟨(13397/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b051_4_check rfl (b051_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_2 := job51.block.steps[2]'(by decide +kernel)
+theorem s51_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_2 :=
+  LocalHeight.absolute pe context job51 s51_2 b051_4 (13397/83200) (1000273763414840269/1000000000000000000) ⟨(32204326923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(1454061375777713119/250000000000000000),(11788750434127627/200000000000000000)⟩ ⟨(13397/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b051_4_check rfl (b051_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_3 := job51.block.steps[3]'(by decide +kernel)
+theorem s51_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_3 :=
+  LocalHeight.absolute pe context job51 s51_3 b051_4 (13397/83200) (1000273763414840269/1000000000000000000) ⟨(32204326923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(1454061375777713119/250000000000000000),(63601282557148291/1000000000000000000)⟩ ⟨(13397/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b051_4_check rfl (b051_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_4 := job51.block.steps[4]'(by decide +kernel)
+theorem s51_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_4 :=
+  LocalHeight.absolute pe context job51 s51_4 b051_4 (13397/83200) (1000273763414840269/1000000000000000000) ⟨(32204326923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(1454061375777713119/250000000000000000),(34313417401761771/500000000000000000)⟩ ⟨(13397/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b051_4_check rfl (b051_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_5 := job51.block.steps[5]'(by decide +kernel)
+theorem s51_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_5 :=
+  LocalHeight.absolute pe context job51 s51_5 b051_4 (13397/83200) (1000273763414840269/1000000000000000000) ⟨(32204326923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(1454061375777713119/250000000000000000),(7404948871775201/100000000000000000)⟩ ⟨(13397/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b051_4_check rfl (b051_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_6 := job51.block.steps[6]'(by decide +kernel)
+theorem s51_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_6 :=
+  LocalHeight.absolute pe context job51 s51_6 b051_4 (13397/83200) (1000273763414840269/1000000000000000000) ⟨(32204326923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(1454061375777713119/250000000000000000),(15980124378631401/200000000000000000)⟩ ⟨(13397/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b051_4_check rfl (b051_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_7 := job51.block.steps[7]'(by decide +kernel)
+theorem s51_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_7 :=
+  LocalHeight.absolute pe context job51 s51_7 b051_4 (13397/83200) (1000273763414840269/1000000000000000000) ⟨(32204326923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(1454061375777713119/250000000000000000),(86214091271406267/1000000000000000000)⟩ ⟨(13397/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b051_4_check rfl (b051_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_8 := job51.block.steps[8]'(by decide +kernel)
+/-- plan block 51 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b051_5 : PairBlock :=
+  ⟨.square (1279485233333333333333335571/8020757333333333333333347200) (159521748403475781/1000000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(20149507211/31250000000), (81273409053/125000000000), (1000000000000000001/1000000000000000000), (21/50), (37957/500000), (191314107759203619/250000000000000000), (47228630746932127/1000000000000000000), 1, 9492, (173657189566573953/1000000000000000000), 20, [((20149507211/62500000000), (-346573590279972143/500000000000000000))]⟩,
+   (1279485233333333333333335571/8020757333333333333333347200), 700, (0)⟩
+
+theorem b051_5_check : b051_5.check r 234 = true := by decide +kernel
+
+theorem b051_5_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((159521748403475781/1000000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((1279485233333333333333335571/8020757333333333333333347200):ℚ)*ℓ)) (Real.exp (((1279485233333333333333335571/8020757333333333333333347200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (1279485233333333333333335571/8020757333333333333333347200) (3016/25) (3319/2500) (1636981564419400479442967359/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (1279485233333333333333335571/8020757333333333333333347200) (3016/25) (3319/2500) (1636981564419400479442967359/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s51_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_8 :=
+  LocalHeight.absolute pe context job51 s51_8 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(79338452672010727/500000000000000000),(2933715625436068323/500000000000000000),(22810619076724183/500000000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(919307610936750933/1000000000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_9 := job51.block.steps[9]'(by decide +kernel)
+theorem s51_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_9 :=
+  LocalHeight.absolute pe context job51 s51_9 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(42803750696355287/250000000000000000),(2933715625436068323/500000000000000000),(3076629362265337/62500000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(23873435030988329/25000000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_10 := job51.block.steps[10]'(by decide +kernel)
+theorem s51_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_10 :=
+  LocalHeight.absolute pe context job51 s51_10 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(23092977137454199/125000000000000000),(2933715625436068323/500000000000000000),(53115742703744667/1000000000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(495974051251955173/500000000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_11 := job51.block.steps[11]'(by decide +kernel)
+theorem s51_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_11 :=
+  LocalHeight.absolute pe context job51 s51_11 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(199341631289854707/1000000000000000000),(2933715625436068323/500000000000000000),(28656382021235339/500000000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(1030393234974252391/1000000000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_12 := job51.block.steps[12]'(by decide +kernel)
+theorem s51_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_12 :=
+  LocalHeight.absolute pe context job51 s51_12 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(215092914010052643/1000000000000000000),(2933715625436068323/500000000000000000),(61841419417003547/1000000000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(214065678637964741/200000000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_13 := job51.block.steps[13]'(by decide +kernel)
+theorem s51_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_13 :=
+  LocalHeight.absolute pe context job51 s51_13 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(29011101041698527/125000000000000000),(2933715625436068323/500000000000000000),(66727913395971683/1000000000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(8894490611029187/8000000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_14 := job51.block.steps[14]'(by decide +kernel)
+theorem s51_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_14 :=
+  LocalHeight.absolute pe context job51 s51_14 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(250427659142632597/1000000000000000000),(2933715625436068323/500000000000000000),(36000260570959929/500000000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(14436275274590207/12500000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_15 := job51.block.steps[15]'(by decide +kernel)
+theorem s51_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_15 :=
+  LocalHeight.absolute pe context job51 s51_15 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(27021558219006339/100000000000000000),(2933715625436068323/500000000000000000),(38844876011221171/500000000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(1199662792326793399/1000000000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_16 := job51.block.steps[16]'(by decide +kernel)
+theorem s51_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_16 :=
+  LocalHeight.absolute pe context job51 s51_16 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(29156707812665347/100000000000000000),(2933715625436068323/500000000000000000),(16765705229859799/200000000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(1246158364881772097/1000000000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s51_17 := job51.block.steps[17]'(by decide +kernel)
+theorem s51_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job51 s51_17 :=
+  LocalHeight.absolute pe context job51 s51_17 b051_5 (1279485233333333333333335571/8020757333333333333333347200) (1000273763414840269/1000000000000000000) ⟨(159521748403475781/1000000000000000000),(3319/2500),(61032517602303469/200000000000000000),(2933715625436068323/500000000000000000),(87737374717590697/1000000000000000000)⟩ ⟨(1279485233333333333333335571/8020757333333333333333347200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b051_5_check rfl (b051_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid51 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job51.block.steps, PrimeHeightJob r job51 s := by
+  intro s hs
+  change s∈[s51_0,s51_1,s51_2,s51_3,s51_4,s51_5,s51_6,s51_7,s51_8,s51_9,s51_10,s51_11,s51_12,s51_13,s51_14,s51_15,s51_16,s51_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s51_0_paid pe
+  · exact s51_1_paid pe
+  · exact s51_2_paid pe
+  · exact s51_3_paid pe
+  · exact s51_4_paid pe
+  · exact s51_5_paid pe
+  · exact s51_6_paid pe
+  · exact s51_7_paid pe
+  · exact s51_8_paid pe
+  · exact s51_9_paid pe
+  · exact s51_10_paid pe
+  · exact s51_11_paid pe
+  · exact s51_12_paid pe
+  · exact s51_13_paid pe
+  · exact s51_14_paid pe
+  · exact s51_15_paid pe
+  · exact s51_16_paid pe
+  · exact s51_17_paid pe
+#print axioms paid51
+def s52_0 := job52.block.steps[0]'(by decide +kernel)
+/-- plan block 52 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b052_6 : PairBlock :=
+  ⟨.square (1647/10400) (31673076923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(650187272423/1000000000000), (261/400), (1000000000000000001/1000000000000000000), (21/50), (9417/125000), (93991143929996403/125000000000000000), (24169618690001199/500000000000000000), 1, 8853, (174415908961669973/1000000000000000000), 20, [((650187272423/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (1647/10400), 700, (0)⟩
+
+theorem b052_6_check : b052_6.check r 234 = true := by decide +kernel
+
+theorem b052_6_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((31673076923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((1647/10400):ℚ)*ℓ)) (Real.exp (((1647/10400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (1647/10400) (3016/25) (3319/2500) (1714900873059538772850933887/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (1647/10400) (3016/25) (3319/2500) (1714900873059538772850933887/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s52_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_0 :=
+  LocalHeight.absolute pe context job52 s52_0 b052_6 (1647/10400) (1000273763414840269/1000000000000000000) ⟨(31673076923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(2953756523849981801/500000000000000000),(2089094309921393/40000000000000000)⟩ ⟨(1647/10400),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b052_6_check rfl (b052_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_1 := job52.block.steps[1]'(by decide +kernel)
+theorem s52_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_1 :=
+  LocalHeight.absolute pe context job52 s52_1 b052_6 (1647/10400) (1000273763414840269/1000000000000000000) ⟨(31673076923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(2953756523849981801/500000000000000000),(28177090997955631/500000000000000000)⟩ ⟨(1647/10400),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b052_6_check rfl (b052_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_2 := job52.block.steps[2]'(by decide +kernel)
+theorem s52_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_2 :=
+  LocalHeight.absolute pe context job52 s52_2 b052_6 (1647/10400) (1000273763414840269/1000000000000000000) ⟨(31673076923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(2953756523849981801/500000000000000000),(3800443346844147/62500000000000000)⟩ ⟨(1647/10400),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b052_6_check rfl (b052_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_3 := job52.block.steps[3]'(by decide +kernel)
+theorem s52_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_3 :=
+  LocalHeight.absolute pe context job52 s52_3 b052_6 (1647/10400) (1000273763414840269/1000000000000000000) ⟨(31673076923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(2953756523849981801/500000000000000000),(16402964673529849/250000000000000000)⟩ ⟨(1647/10400),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b052_6_check rfl (b052_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_4 := job52.block.steps[4]'(by decide +kernel)
+theorem s52_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_4 :=
+  LocalHeight.absolute pe context job52 s52_4 b052_6 (1647/10400) (1000273763414840269/1000000000000000000) ⟨(31673076923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(2953756523849981801/500000000000000000),(70796279677341023/1000000000000000000)⟩ ⟨(1647/10400),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b052_6_check rfl (b052_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_5 := job52.block.steps[5]'(by decide +kernel)
+theorem s52_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_5 :=
+  LocalHeight.absolute pe context job52 s52_5 b052_6 (1647/10400) (1000273763414840269/1000000000000000000) ⟨(31673076923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(2953756523849981801/500000000000000000),(38195177791857853/500000000000000000)⟩ ⟨(1647/10400),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b052_6_check rfl (b052_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_6 := job52.block.steps[6]'(by decide +kernel)
+theorem s52_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_6 :=
+  LocalHeight.absolute pe context job52 s52_6 b052_6 (1647/10400) (1000273763414840269/1000000000000000000) ⟨(31673076923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(2953756523849981801/500000000000000000),(5151653495072553/62500000000000000)⟩ ⟨(1647/10400),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b052_6_check rfl (b052_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_7 := job52.block.steps[7]'(by decide +kernel)
+theorem s52_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_7 :=
+  LocalHeight.absolute pe context job52 s52_7 b052_6 (1647/10400) (1000273763414840269/1000000000000000000) ⟨(31673076923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(2953756523849981801/500000000000000000),(14230321267773/160000000000000)⟩ ⟨(1647/10400),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b052_6_check rfl (b052_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_8 := job52.block.steps[8]'(by decide +kernel)
+/-- plan block 52 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b052_7 : PairBlock :=
+  ⟨.square (30187607766666666666666719479/192498176000000000000000332800) (78410113783796753/500000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(650187272423/1000000000000), (40974394631/62500000000), (1000000000000000001/1000000000000000000), (21/50), (74563/1000000), (45850907732741589/62500000000000000), (12466364089086137/250000000000000000), 1, 8064, (87760297565161767/500000000000000000), 20, [((650187272423/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (30187607766666666666666719479/192498176000000000000000332800), 700, (0)⟩
+
+theorem b052_7_check : b052_7.check r 234 = true := by decide +kernel
+
+theorem b052_7_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((78410113783796753/500000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((30187607766666666666666719479/192498176000000000000000332800):ℚ)*ℓ)) (Real.exp (((30187607766666666666666719479/192498176000000000000000332800):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (30187607766666666666666719479/192498176000000000000000332800) (3016/25) (3319/2500) (1824837960631269480702634361/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (30187607766666666666666719479/192498176000000000000000332800) (3016/25) (3319/2500) (1824837960631269480702634361/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s52_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_8 :=
+  LocalHeight.absolute pe context job52 s52_8 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(77609410654706159/500000000000000000),(5961933790514885779/1000000000000000000),(46075312452757761/1000000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(909235084244020929/1000000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_9 := job52.block.steps[9]'(by decide +kernel)
+theorem s52_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_9 :=
+  LocalHeight.absolute pe context job52 s52_9 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(167483672971960481/1000000000000000000),(5961933790514885779/1000000000000000000),(9943204693631617/200000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(236118622900080199/250000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_10 := job52.block.steps[10]'(by decide +kernel)
+theorem s52_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_10 :=
+  LocalHeight.absolute pe context job52 s52_10 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(45179412643944671/250000000000000000),(5961933790514885779/1000000000000000000),(26822205405776983/500000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(981079679767702919/1000000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_11 := job52.block.steps[11]'(by decide +kernel)
+theorem s52_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_11 :=
+  LocalHeight.absolute pe context job52 s52_11 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(19499733108371031/100000000000000000),(5961933790514885779/1000000000000000000),(14470801416578903/250000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(1019103582588245291/1000000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_12 := job52.block.steps[12]'(by decide +kernel)
+theorem s52_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_12 :=
+  LocalHeight.absolute pe context job52 s52_12 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(210405342303993129/1000000000000000000),(5961933790514885779/1000000000000000000),(62456935354901251/1000000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(1058601185471608643/1000000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_13 := job52.block.steps[13]'(by decide +kernel)
+theorem s52_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_13 :=
+  LocalHeight.absolute pe context job52 s52_13 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(227030841007027417/1000000000000000000),(5961933790514885779/1000000000000000000),(2695682610540953/40000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(1099629604908054601/1000000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_14 := job52.block.steps[14]'(by decide +kernel)
+theorem s52_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_14 :=
+  LocalHeight.absolute pe context job52 s52_14 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(122485014410634489/500000000000000000),(5961933790514885779/1000000000000000000),(18179287995302869/250000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(285562042765791479/250000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_15 := job52.block.steps[15]'(by decide +kernel)
+theorem s52_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_15 :=
+  LocalHeight.absolute pe context job52 s52_15 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(264326708893422193/1000000000000000000),(5961933790514885779/1000000000000000000),(78463008539384213/1000000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(1186518513573706907/1000000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_16 := job52.block.steps[16]'(by decide +kernel)
+theorem s52_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_16 :=
+  LocalHeight.absolute pe context job52 s52_16 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(142606443266993183/500000000000000000),(5961933790514885779/1000000000000000000),(84662882708087503/1000000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(246500930133738269/200000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s52_17 := job52.block.steps[17]'(by decide +kernel)
+theorem s52_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job52 s52_17 :=
+  LocalHeight.absolute pe context job52 s52_17 b052_7 (30187607766666666666666719479/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(78410113783796753/500000000000000000),(3319/2500),(61032517602303469/200000000000000000),(5961933790514885779/1000000000000000000),(45292386171052049/500000000000000000)⟩ ⟨(30187607766666666666666719479/192498176000000000000000332800),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b052_7_check rfl (b052_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid52 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job52.block.steps, PrimeHeightJob r job52 s := by
+  intro s hs
+  change s∈[s52_0,s52_1,s52_2,s52_3,s52_4,s52_5,s52_6,s52_7,s52_8,s52_9,s52_10,s52_11,s52_12,s52_13,s52_14,s52_15,s52_16,s52_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s52_0_paid pe
+  · exact s52_1_paid pe
+  · exact s52_2_paid pe
+  · exact s52_3_paid pe
+  · exact s52_4_paid pe
+  · exact s52_5_paid pe
+  · exact s52_6_paid pe
+  · exact s52_7_paid pe
+  · exact s52_8_paid pe
+  · exact s52_9_paid pe
+  · exact s52_10_paid pe
+  · exact s52_11_paid pe
+  · exact s52_12_paid pe
+  · exact s52_13_paid pe
+  · exact s52_14_paid pe
+  · exact s52_15_paid pe
+  · exact s52_16_paid pe
+  · exact s52_17_paid pe
+#print axioms paid52
+def s53_0 := job53.block.steps[0]'(by decide +kernel)
+/-- plan block 53 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b053_8 : PairBlock :=
+  ⟨.square (6650575300000000000000011637/42777372444444444444444518400) (9716841696853273/62500000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(131118062819/200000000000), (164572958733/250000000000), (1000000000000000001/1000000000000000000), (21/50), (2309/31250), (89643686991810267/125000000000000000), (25618771002729911/500000000000000000), 1, 7434, (44143298990466671/250000000000000000), 20, [((131118062819/400000000000), (-346573590279972143/500000000000000000))]⟩,
+   (6650575300000000000000011637/42777372444444444444444518400), 700, (0)⟩
+
+theorem b053_8_check : b053_8.check r 234 = true := by decide +kernel
+
+theorem b053_8_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((9716841696853273/62500000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((6650575300000000000000011637/42777372444444444444444518400):ℚ)*ℓ)) (Real.exp (((6650575300000000000000011637/42777372444444444444444518400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (6650575300000000000000011637/42777372444444444444444518400) (3016/25) (3319/2500) (963351038908868050553350757/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (6650575300000000000000011637/42777372444444444444444518400) (3016/25) (3319/2500) (963351038908868050553350757/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s53_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_0 :=
+  LocalHeight.absolute pe context job53 s53_0 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(159468077495438517/1000000000000000000),(1502583973003794567/250000000000000000),(24053977934747263/500000000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(46079831071949649/50000000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s53_1 := job53.block.steps[1]'(by decide +kernel)
+theorem s53_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_1 :=
+  LocalHeight.absolute pe context job53 s53_1 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(43017172652459947/250000000000000000),(1502583973003794567/250000000000000000),(3244329956342149/62500000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(59832195461438089/62500000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s53_2 := job53.block.steps[2]'(by decide +kernel)
+theorem s53_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_2 :=
+  LocalHeight.absolute pe context job53 s53_2 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(92832480184103539/500000000000000000),(1502583973003794567/250000000000000000),(14002742524065121/250000000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(497208991329301459/500000000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s53_3 := job53.block.steps[3]'(by decide +kernel)
+theorem s53_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_3 :=
+  LocalHeight.absolute pe context job53 s53_3 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(200335560097280391/1000000000000000000),(1502583973003794567/250000000000000000),(60436762238675103/1000000000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(1032958840771741533/1000000000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s53_4 := job53.block.steps[4]'(by decide +kernel)
+theorem s53_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_4 :=
+  LocalHeight.absolute pe context job53 s53_4 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(1688792028254543/7812500000000000),(1502583973003794567/250000000000000000),(65212265090513173/1000000000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(536496717344067231/500000000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s53_5 := job53.block.steps[5]'(by decide +kernel)
+theorem s53_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_5 :=
+  LocalHeight.absolute pe context job53 s53_5 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(116623008222031393/500000000000000000),(1502583973003794567/250000000000000000),(70365111576311167/1000000000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(557289828713636093/500000000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s53_6 := job53.block.steps[6]'(by decide +kernel)
+theorem s53_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_6 :=
+  LocalHeight.absolute pe context job53 s53_6 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(15729769113444923/62500000000000000),(1502583973003794567/250000000000000000),(2372659939945009/31250000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(289444411445016523/250000000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s53_7 := job53.block.steps[7]'(by decide +kernel)
+theorem s53_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_7 :=
+  LocalHeight.absolute pe context job53 s53_7 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(271562892581857477/1000000000000000000),(1502583973003794567/250000000000000000),(3276978278613531/40000000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(300662466817787379/250000000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s53_8 := job53.block.steps[8]'(by decide +kernel)
+theorem s53_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_8 :=
+  LocalHeight.absolute pe context job53 s53_8 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(293020848301864053/1000000000000000000),(1502583973003794567/250000000000000000),(88397842755401319/1000000000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(124926121049159421/100000000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s53_9 := job53.block.steps[9]'(by decide +kernel)
+theorem s53_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job53 s53_9 :=
+  LocalHeight.absolute pe context job53 s53_9 b053_8 (6650575300000000000000011637/42777372444444444444444518400) (1000273763414840269/1000000000000000000) ⟨(9716841696853273/62500000000000000),(3319/2500),(61032517602303469/200000000000000000),(1502583973003794567/250000000000000000),(18412146866821981/200000000000000000)⟩ ⟨(6650575300000000000000011637/42777372444444444444444518400),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b053_8_check rfl (b053_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid53 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job53.block.steps, PrimeHeightJob r job53 s := by
+  intro s hs
+  change s∈[s53_0,s53_1,s53_2,s53_3,s53_4,s53_5,s53_6,s53_7,s53_8,s53_9] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s53_0_paid pe
+  · exact s53_1_paid pe
+  · exact s53_2_paid pe
+  · exact s53_3_paid pe
+  · exact s53_4_paid pe
+  · exact s53_5_paid pe
+  · exact s53_6_paid pe
+  · exact s53_7_paid pe
+  · exact s53_8_paid pe
+  · exact s53_9_paid pe
+#print axioms paid53
+def s54_0 := job54.block.steps[0]'(by decide +kernel)
+/-- plan block 54 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b054_9 : PairBlock :=
+  ⟨.square (6419/41600) (30860576923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(658291834931/1000000000000), (1057/1600), (1000000000000000001/1000000000000000000), (21/50), (14661/200000), (43910275632012501/62500000000000000), (13113241455995833/250000000000000000), 1, 6929, (177557058785446051/1000000000000000000), 20, [((658291834931/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (6419/41600), 700, (0)⟩
+
+theorem b054_9_check : b054_9.check r 234 = true := by decide +kernel
+
+theorem b054_9_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((30860576923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((6419/41600):ℚ)*ℓ)) (Real.exp (((6419/41600):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (6419/41600) (3016/25) (3319/2500) (2019241499598402095993211733/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (6419/41600) (3016/25) (3319/2500) (2019241499598402095993211733/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s54_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_0 :=
+  LocalHeight.absolute pe context job54 s54_0 b054_9 (6419/41600) (1000273763414840269/1000000000000000000) ⟨(30860576923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(6052775245701238749/1000000000000000000),(13706479451348597/250000000000000000)⟩ ⟨(6419/41600),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b054_9_check rfl (b054_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_1 := job54.block.steps[1]'(by decide +kernel)
+theorem s54_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_1 :=
+  LocalHeight.absolute pe context job54 s54_1 b054_9 (6419/41600) (1000273763414840269/1000000000000000000) ⟨(30860576923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(6052775245701238749/1000000000000000000),(59158071235459409/1000000000000000000)⟩ ⟨(6419/41600),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b054_9_check rfl (b054_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_2 := job54.block.steps[2]'(by decide +kernel)
+theorem s54_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_2 :=
+  LocalHeight.absolute pe context job54 s54_2 b054_9 (6419/41600) (1000273763414840269/1000000000000000000) ⟨(30860576923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(6052775245701238749/1000000000000000000),(31916268184710193/500000000000000000)⟩ ⟨(6419/41600),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b054_9_check rfl (b054_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_3 := job54.block.steps[3]'(by decide +kernel)
+theorem s54_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_3 :=
+  LocalHeight.absolute pe context job54 s54_3 b054_9 (6419/41600) (1000273763414840269/1000000000000000000) ⟨(30860576923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(6052775245701238749/1000000000000000000),(68876361488118653/1000000000000000000)⟩ ⟨(6419/41600),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b054_9_check rfl (b054_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_4 := job54.block.steps[4]'(by decide +kernel)
+theorem s54_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_4 :=
+  LocalHeight.absolute pe context job54 s54_4 b054_9 (6419/41600) (1000273763414840269/1000000000000000000) ⟨(30860576923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(6052775245701238749/1000000000000000000),(74318732133517923/1000000000000000000)⟩ ⟨(6419/41600),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b054_9_check rfl (b054_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_5 := job54.block.steps[5]'(by decide +kernel)
+theorem s54_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_5 :=
+  LocalHeight.absolute pe context job54 s54_5 b054_9 (6419/41600) (1000273763414840269/1000000000000000000) ⟨(30860576923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(6052775245701238749/1000000000000000000),(80191139987648277/1000000000000000000)⟩ ⟨(6419/41600),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b054_9_check rfl (b054_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_6 := job54.block.steps[6]'(by decide +kernel)
+theorem s54_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_6 :=
+  LocalHeight.absolute pe context job54 s54_6 b054_9 (6419/41600) (1000273763414840269/1000000000000000000) ⟨(30860576923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(6052775245701238749/1000000000000000000),(86527565095777223/1000000000000000000)⟩ ⟨(6419/41600),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b054_9_check rfl (b054_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_7 := job54.block.steps[7]'(by decide +kernel)
+theorem s54_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_7 :=
+  LocalHeight.absolute pe context job54 s54_7 b054_9 (6419/41600) (1000273763414840269/1000000000000000000) ⟨(30860576923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(6052775245701238749/1000000000000000000),(5835292030513891/62500000000000000)⟩ ⟨(6419/41600),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b054_9_check rfl (b054_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_8 := job54.block.steps[8]'(by decide +kernel)
+/-- plan block 54 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b054_10 : PairBlock :=
+  ⟨.square (58815102033333333333333436283/384996352000000000000000665600) (152767946313770093/1000000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(658291834931/1000000000000), (165923719151/250000000000), (1000000000000000001/1000000000000000000), (21/50), (72537/1000000), (170705431582159929/250000000000000000), (54098189472613357/1000000000000000000), 1, 6316, (178965915621487059/1000000000000000000), 20, [((658291834931/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (58815102033333333333333436283/384996352000000000000000665600), 700, (0)⟩
+
+theorem b054_10_check : b054_10.check r 234 = true := by decide +kernel
+
+theorem b054_10_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((152767946313770093/1000000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((58815102033333333333333436283/384996352000000000000000665600):ℚ)*ℓ)) (Real.exp (((58815102033333333333333436283/384996352000000000000000665600):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (58815102033333333333333436283/384996352000000000000000665600) (3016/25) (3319/2500) (2147806161565394450228397359/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (58815102033333333333333436283/384996352000000000000000665600) (3016/25) (3319/2500) (2147806161565394450228397359/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s54_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_8 :=
+  LocalHeight.absolute pe context job54 s54_8 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(9749546953467777/62500000000000000),(3054768365496267691/500000000000000000),(12156219835664361/250000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(4557495074359497/5000000000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_9 := job54.block.steps[9]'(by decide +kernel)
+theorem s54_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_9 :=
+  LocalHeight.absolute pe context job54 s54_9 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(168318756171908017/1000000000000000000),(3054768365496267691/500000000000000000),(2623352413523591/50000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(189365233168737917/200000000000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_10 := job54.block.steps[10]'(by decide +kernel)
+theorem s54_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_10 :=
+  LocalHeight.absolute pe context job54 s54_10 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(181618719147131831/1000000000000000000),(3054768365496267691/500000000000000000),(28306406015089709/500000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(983522498323546511/1000000000000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_11 := job54.block.steps[11]'(by decide +kernel)
+theorem s54_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_11 :=
+  LocalHeight.absolute pe context job54 s54_11 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(195969598961128283/1000000000000000000),(3054768365496267691/500000000000000000),(30543079814994953/500000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(510820538977523193/500000000000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_12 := job54.block.steps[12]'(by decide +kernel)
+theorem s54_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_12 :=
+  LocalHeight.absolute pe context job54 s54_12 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(26431804426140797/125000000000000000),(3054768365496267691/500000000000000000),(32956487803073563/500000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(4145457136943771/3906250000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_13 := job54.block.steps[13]'(by decide +kernel)
+theorem s54_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_13 :=
+  LocalHeight.absolute pe context job54 s54_13 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(45632565960459489/200000000000000000),(3054768365496267691/500000000000000000),(14224237960192961/200000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(6889797527109247/6250000000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_14 := job54.block.steps[14]'(by decide +kernel)
+theorem s54_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_14 :=
+  LocalHeight.absolute pe context job54 s54_14 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(49238292687186939/200000000000000000),(3054768365496267691/500000000000000000),(38370469487900983/500000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(1145092287688139931/1000000000000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_15 := job54.block.steps[15]'(by decide +kernel)
+theorem s54_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_15 :=
+  LocalHeight.absolute pe context job54 s54_15 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(132822328512592953/500000000000000000),(3054768365496267691/500000000000000000),(10350592649266729/125000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(1189472860199758823/1000000000000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_16 := job54.block.steps[16]'(by decide +kernel)
+theorem s54_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_16 :=
+  LocalHeight.absolute pe context job54 s54_16 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(143317487172726459/500000000000000000),(3054768365496267691/500000000000000000),(89347683983766769/1000000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(77223343718886407/62500000000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s54_17 := job54.block.steps[17]'(by decide +kernel)
+theorem s54_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job54 s54_17 :=
+  LocalHeight.absolute pe context job54 s54_17 b054_10 (58815102033333333333333436283/384996352000000000000000665600) (1000273763414840269/1000000000000000000) ⟨(152767946313770093/1000000000000000000),(3319/2500),(61032517602303469/200000000000000000),(3054768365496267691/500000000000000000),(95122971436350113/1000000000000000000)⟩ ⟨(58815102033333333333333436283/384996352000000000000000665600),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b054_10_check rfl (b054_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid54 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job54.block.steps, PrimeHeightJob r job54 s := by
+  intro s hs
+  change s∈[s54_0,s54_1,s54_2,s54_3,s54_4,s54_5,s54_6,s54_7,s54_8,s54_9,s54_10,s54_11,s54_12,s54_13,s54_14,s54_15,s54_16,s54_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s54_0_paid pe
+  · exact s54_1_paid pe
+  · exact s54_2_paid pe
+  · exact s54_3_paid pe
+  · exact s54_4_paid pe
+  · exact s54_5_paid pe
+  · exact s54_6_paid pe
+  · exact s54_7_paid pe
+  · exact s54_8_paid pe
+  · exact s54_9_paid pe
+  · exact s54_10_paid pe
+  · exact s54_11_paid pe
+  · exact s54_12_paid pe
+  · exact s54_13_paid pe
+  · exact s54_14_paid pe
+  · exact s54_15_paid pe
+  · exact s54_16_paid pe
+  · exact s54_17_paid pe
+#print axioms paid54
+def s55_0 := job55.block.steps[0]'(by decide +kernel)
+/-- plan block 55 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b055_11 : PairBlock :=
+  ⟨.square (7341967966666666666666679521/48124544000000000000000083200) (76280909453050263/500000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(663694876603/1000000000000), (671799439111/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (17147/250000), (142773501226349607/250000000000000000), (63408832924550131/1000000000000000000), 1, 3922, (94394339823036119/500000000000000000), 20, [((663694876603/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (7341967966666666666666679521/48124544000000000000000083200), 700, (0)⟩
+
+theorem b055_11_check : b055_11.check r 234 = true := by decide +kernel
+
+theorem b055_11_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((76280909453050263/500000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((7341967966666666666666679521/48124544000000000000000083200):ℚ)*ℓ)) (Real.exp (((7341967966666666666666679521/48124544000000000000000083200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (7341967966666666666666679521/48124544000000000000000083200) (3016/25) (3319/2500) (2165683468279627440790407039/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (7341967966666666666666679521/48124544000000000000000083200) (3016/25) (3319/2500) (2165683468279627440790407039/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s55_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_0 :=
+  LocalHeight.absolute pe context job55 s55_0 b055_11 (7341967966666666666666679521/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(76280909453050263/500000000000000000),(3319/2500),(69940078000131601/250000000000000000),(3058620217360071913/500000000000000000),(21856174172415871/250000000000000000)⟩ ⟨(7341967966666666666666679521/48124544000000000000000083200),0,(610333278918743707/500000000000000000),(1000000),(3)⟩
+    b055_11_check rfl (b055_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_1 := job55.block.steps[1]'(by decide +kernel)
+theorem s55_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_1 :=
+  LocalHeight.absolute pe context job55 s55_1 b055_11 (7341967966666666666666679521/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(76280909453050263/500000000000000000),(3319/2500),(12074639972230877/40000000000000000),(3058620217360071913/500000000000000000),(94332692301900283/1000000000000000000)⟩ ⟨(7341967966666666666666679521/48124544000000000000000083200),0,(1267976177564285213/1000000000000000000),(1000000),(3)⟩
+    b055_11_check rfl (b055_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_2 := job55.block.steps[2]'(by decide +kernel)
+/-- plan block 55 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b055_12 : PairBlock :=
+  ⟨.square (12617/83200) (30329326923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(663694876603/1000000000000), (2131/3200), (1000000000000000001/1000000000000000000), (21/50), (71977/1000000), (83504590938316419/125000000000000000), (27665136353894527/500000000000000000), 1, 5903, (90041373105894473/500000000000000000), 20, [((663694876603/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (12617/83200), 700, (0)⟩
+
+theorem b055_12_check : b055_12.check r 234 = true := by decide +kernel
+
+theorem b055_12_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((30329326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((12617/83200):ℚ)*ℓ)) (Real.exp (((12617/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (12617/83200) (3016/25) (3319/2500) (2246871068844417364257134011/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (12617/83200) (3016/25) (3319/2500) (2246871068844417364257134011/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s55_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_2 :=
+  LocalHeight.absolute pe context job55 s55_2 b055_12 (12617/83200) (1000273763414840269/1000000000000000000) ⟨(30329326923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(6151680014560189399/1000000000000000000),(65934452530107543/1000000000000000000)⟩ ⟨(12617/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b055_12_check rfl (b055_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_3 := job55.block.steps[3]'(by decide +kernel)
+theorem s55_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_3 :=
+  LocalHeight.absolute pe context job55 s55_3 b055_12 (12617/83200) (1000273763414840269/1000000000000000000) ⟨(30329326923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(6151680014560189399/1000000000000000000),(71144363756794941/1000000000000000000)⟩ ⟨(12617/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b055_12_check rfl (b055_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_4 := job55.block.steps[4]'(by decide +kernel)
+theorem s55_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_4 :=
+  LocalHeight.absolute pe context job55 s55_4 b055_12 (12617/83200) (1000273763414840269/1000000000000000000) ⟨(30329326923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(6151680014560189399/1000000000000000000),(9595743007132583/125000000000000000)⟩ ⟨(12617/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b055_12_check rfl (b055_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_5 := job55.block.steps[5]'(by decide +kernel)
+theorem s55_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_5 :=
+  LocalHeight.absolute pe context job55 s55_5 b055_12 (12617/83200) (1000273763414840269/1000000000000000000) ⟨(30329326923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(6151680014560189399/1000000000000000000),(20707930522496699/250000000000000000)⟩ ⟨(12617/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b055_12_check rfl (b055_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_6 := job55.block.steps[6]'(by decide +kernel)
+theorem s55_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_6 :=
+  LocalHeight.absolute pe context job55 s55_6 b055_12 (12617/83200) (1000273763414840269/1000000000000000000) ⟨(30329326923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(6151680014560189399/1000000000000000000),(17875359363242917/200000000000000000)⟩ ⟨(12617/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b055_12_check rfl (b055_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_7 := job55.block.steps[7]'(by decide +kernel)
+theorem s55_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_7 :=
+  LocalHeight.absolute pe context job55 s55_7 b055_12 (12617/83200) (1000273763414840269/1000000000000000000) ⟨(30329326923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(6151680014560189399/1000000000000000000),(12054880074279793/125000000000000000)⟩ ⟨(12617/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b055_12_check rfl (b055_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_8 := job55.block.steps[8]'(by decide +kernel)
+/-- plan block 55 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b055_13 : PairBlock :=
+  ⟨.square (12513/83200) (30079326923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(2131/3200), (2139/3200), (1000000000000000001/1000000000000000000), (21/50), (8919/125000), (162784410410906259/250000000000000000), (56738529863031247/1000000000000000000), 1, 5474, (36284875181183333/200000000000000000), 20, [((2131/6400), (-346573590279972143/500000000000000000))]⟩,
+   (12513/83200), 700, (0)⟩
+
+theorem b055_13_check : b055_13.check r 234 = true := by decide +kernel
+
+theorem b055_13_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((30079326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((12513/83200):ℚ)*ℓ)) (Real.exp (((12513/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (12513/83200) (3016/25) (3319/2500) (2362700581448360871458798753/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (12513/83200) (3016/25) (3319/2500) (2362700581448360871458798753/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s55_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_8 :=
+  LocalHeight.absolute pe context job55 s55_8 b055_13 (12513/83200) (1000273763414840269/1000000000000000000) ⟨(30079326923076923/200000000000000000),(3319/2500),(35839720788848557/200000000000000000),(1549837635147484861/250000000000000000),(57511836434376493/1000000000000000000)⟩ ⟨(12513/83200),0,(488473839756835423/500000000000000000),(1000000),(3)⟩
+    b055_13_check rfl (b055_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_9 := job55.block.steps[9]'(by decide +kernel)
+theorem s55_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_9 :=
+  LocalHeight.absolute pe context job55 s55_9 b055_13 (12513/83200) (1000273763414840269/1000000000000000000) ⟨(30079326923076923/200000000000000000),(3319/2500),(24169781833513927/125000000000000000),(1549837635147484861/250000000000000000),(1939256931789669/31250000000000000)⟩ ⟨(12513/83200),0,(31712857423994877/31250000000000000),(1000000),(3)⟩
+    b055_13_check rfl (b055_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_10 := job55.block.steps[10]'(by decide +kernel)
+theorem s55_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_10 :=
+  LocalHeight.absolute pe context job55 s55_10 b055_13 (12513/83200) (1000273763414840269/1000000000000000000) ⟨(30079326923076923/200000000000000000),(3319/2500),(208636751768061957/1000000000000000000),(1549837635147484861/250000000000000000),(2092490272974217/31250000000000000)⟩ ⟨(12513/83200),0,(210828537784369037/200000000000000000),(1000000),(3)⟩
+    b055_13_check rfl (b055_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_11 := job55.block.steps[11]'(by decide +kernel)
+theorem s55_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_11 :=
+  LocalHeight.absolute pe context job55 s55_11 b055_13 (12513/83200) (1000273763414840269/1000000000000000000) ⟨(30079326923076923/200000000000000000),(3319/2500),(112561251297606851/500000000000000000),(1549837635147484861/250000000000000000),(72250610562691219/1000000000000000000)⟩ ⟨(12513/83200),0,(273749577377299143/250000000000000000),(1000000),(3)⟩
+    b055_13_check rfl (b055_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_12 := job55.block.steps[12]'(by decide +kernel)
+theorem s55_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_12 :=
+  LocalHeight.absolute pe context job55 s55_12 b055_13 (12513/83200) (1000273763414840269/1000000000000000000) ⟨(30079326923076923/200000000000000000),(3319/2500),(121455450071117573/500000000000000000),(1549837635147484861/250000000000000000),(19489900659960219/250000000000000000)⟩ ⟨(12513/83200),0,(1137437379615402769/1000000000000000000),(1000000),(3)⟩
+    b055_13_check rfl (b055_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_13 := job55.block.steps[13]'(by decide +kernel)
+theorem s55_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_13 :=
+  LocalHeight.absolute pe context job55 s55_13 b055_13 (12513/83200) (1000273763414840269/1000000000000000000) ⟨(30079326923076923/200000000000000000),(3319/2500),(262104875024454559/1000000000000000000),(1549837635147484861/250000000000000000),(84119699424385043/1000000000000000000)⟩ ⟨(12513/83200),0,(236304253862501131/200000000000000000),(1000000),(3)⟩
+    b055_13_check rfl (b055_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_14 := job55.block.steps[14]'(by decide +kernel)
+theorem s55_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_14 :=
+  LocalHeight.absolute pe context job55 s55_14 b055_13 (12513/83200) (1000273763414840269/1000000000000000000) ⟨(30079326923076923/200000000000000000),(3319/2500),(70703872769149759/250000000000000000),(1549837635147484861/250000000000000000),(90766545642097291/1000000000000000000)⟩ ⟨(12513/83200),0,(306828431801198581/250000000000000000),(1000000),(3)⟩
+    b055_13_check rfl (b055_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_15 := job55.block.steps[15]'(by decide +kernel)
+theorem s55_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_15 :=
+  LocalHeight.absolute pe context job55 s55_15 b055_13 (12513/83200) (1000273763414840269/1000000000000000000) ⟨(30079326923076923/200000000000000000),(3319/2500),(61032517602303469/200000000000000000),(1549837635147484861/250000000000000000),(24484650635266933/250000000000000000)⟩ ⟨(12513/83200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b055_13_check rfl (b055_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_16 := job55.block.steps[16]'(by decide +kernel)
+/-- plan block 55 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b055_14 : PairBlock :=
+  ⟨.square (7156873566666666666666679201/48124544000000000000000083200) (3717891626498667/25000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(663694876603/1000000000000), (671799439111/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (70511/1000000), (156929370065270937/250000000000000000), (58690209978243021/1000000000000000000), 1, 4946, (183401216042258481/1000000000000000000), 20, [((663694876603/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (7156873566666666666666679201/48124544000000000000000083200), 700, (0)⟩
+
+theorem b055_14_check : b055_14.check r 234 = true := by decide +kernel
+
+theorem b055_14_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((3717891626498667/25000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((7156873566666666666666679201/48124544000000000000000083200):ℚ)*ℓ)) (Real.exp (((7156873566666666666666679201/48124544000000000000000083200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (7156873566666666666666679201/48124544000000000000000083200) (3016/25) (3319/2500) (315991844699355234005461389/125000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (7156873566666666666666679201/48124544000000000000000083200) (3016/25) (3319/2500) (315991844699355234005461389/125000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s55_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_16 :=
+  LocalHeight.absolute pe context job55 s55_16 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(145290212547042167/1000000000000000000),(3132316892550324987/500000000000000000),(9523193885615343/200000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(109959355903921917/125000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_17 := job55.block.steps[17]'(by decide +kernel)
+theorem s55_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_17 :=
+  LocalHeight.absolute pe context job55 s55_17 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(78385270030329323/500000000000000000),(3132316892550324987/500000000000000000),(25689208900890161/500000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(456884291262931747/500000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_18 := job55.block.steps[18]'(by decide +kernel)
+theorem s55_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_18 :=
+  LocalHeight.absolute pe context job55 s55_18 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(169158003144589099/1000000000000000000),(3132316892550324987/500000000000000000),(11087632353265817/200000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(474591847794249883/500000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_19 := job55.block.steps[19]'(by decide +kernel)
+theorem s55_19_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_19 :=
+  LocalHeight.absolute pe context job55 s55_19 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(45631070124516283/250000000000000000),(3132316892550324987/500000000000000000),(14954673146450879/250000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(123246424915460081/125000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_20 := job55.block.steps[20]'(by decide +kernel)
+theorem s55_20_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_20 :=
+  LocalHeight.absolute pe context job55 s55_20 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(49236678655487573/250000000000000000),(3132316892550324987/500000000000000000),(16136339430576889/250000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(102418489150465691/100000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_21 := job55.block.steps[21]'(by decide +kernel)
+theorem s55_21_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_21 :=
+  LocalHeight.absolute pe context job55 s55_21 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(10625437967632779/50000000000000000),(3132316892550324987/500000000000000000),(17411376876570891/250000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(212775886340299139/200000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_22 := job55.block.steps[22]'(by decide +kernel)
+theorem s55_22_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_22 :=
+  LocalHeight.absolute pe context job55 s55_22 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(57325115689657293/250000000000000000),(3132316892550324987/500000000000000000),(7514865339620571/100000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(552556210595277579/500000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_23 := job55.block.steps[23]'(by decide +kernel)
+theorem s55_23_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_23 :=
+  LocalHeight.absolute pe context job55 s55_23 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(247418988193648043/1000000000000000000),(3132316892550324987/500000000000000000),(81086638743404189/1000000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(573971742980513349/500000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_24 := job55.block.steps[24]'(by decide +kernel)
+theorem s55_24_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_24 :=
+  LocalHeight.absolute pe context job55 s55_24 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(266969176521929311/1000000000000000000),(3132316892550324987/500000000000000000),(43746911525066091/500000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(298108640734644621/250000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_25 := job55.block.steps[25]'(by decide +kernel)
+theorem s55_25_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_25 :=
+  LocalHeight.absolute pe context job55 s55_25 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(8791020287119/30517578125000),(3132316892550324987/500000000000000000),(94407280787064737/1000000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(1238649989550786101/1000000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s55_26 := job55.block.steps[26]'(by decide +kernel)
+theorem s55_26_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job55 s55_26 :=
+  LocalHeight.absolute pe context job55 s55_26 b055_14 (7156873566666666666666679201/48124544000000000000000083200) (1000273763414840269/1000000000000000000) ⟨(3717891626498667/25000000000000000),(3319/2500),(61032517602303469/200000000000000000),(3132316892550324987/500000000000000000),(100010951919038921/1000000000000000000)⟩ ⟨(7156873566666666666666679201/48124544000000000000000083200),0,(1274880972614058617/1000000000000000000),(1000000),(3)⟩
+    b055_14_check rfl (b055_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid55 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job55.block.steps, PrimeHeightJob r job55 s := by
+  intro s hs
+  change s∈[s55_0,s55_1,s55_2,s55_3,s55_4,s55_5,s55_6,s55_7,s55_8,s55_9,s55_10,s55_11,s55_12,s55_13,s55_14,s55_15,s55_16,s55_17,s55_18,s55_19,s55_20,s55_21,s55_22,s55_23,s55_24,s55_25,s55_26] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s55_0_paid pe
+  · exact s55_1_paid pe
+  · exact s55_2_paid pe
+  · exact s55_3_paid pe
+  · exact s55_4_paid pe
+  · exact s55_5_paid pe
+  · exact s55_6_paid pe
+  · exact s55_7_paid pe
+  · exact s55_8_paid pe
+  · exact s55_9_paid pe
+  · exact s55_10_paid pe
+  · exact s55_11_paid pe
+  · exact s55_12_paid pe
+  · exact s55_13_paid pe
+  · exact s55_14_paid pe
+  · exact s55_15_paid pe
+  · exact s55_16_paid pe
+  · exact s55_17_paid pe
+  · exact s55_18_paid pe
+  · exact s55_19_paid pe
+  · exact s55_20_paid pe
+  · exact s55_21_paid pe
+  · exact s55_22_paid pe
+  · exact s55_23_paid pe
+  · exact s55_24_paid pe
+  · exact s55_25_paid pe
+  · exact s55_26_paid pe
+#print axioms paid55
+def s56_0 := job56.block.steps[0]'(by decide +kernel)
+/-- plan block 56 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b056_15 : PairBlock :=
+  ⟨.square (12279/83200) (29516826923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(67179943911/100000000000), (2157/3200), (1000000000000000001/1000000000000000000), (21/50), (13989/200000), (30575183246800491/50000000000000000), (12008272251066503/200000000000000000), 1, 4620, (184851984623277173/1000000000000000000), 20, [((67179943911/200000000000), (-346573590279972143/500000000000000000))]⟩,
+   (12279/83200), 700, (0)⟩
+
+theorem b056_15_check : b056_15.check r 234 = true := by decide +kernel
+
+theorem b056_15_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((29516826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((12279/83200):ℚ)*ℓ)) (Real.exp (((12279/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (12279/83200) (3016/25) (3319/2500) (529123913542978222083352673/200000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (12279/83200) (3016/25) (3319/2500) (529123913542978222083352673/200000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s56_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_0 :=
+  LocalHeight.absolute pe context job56 s56_0 b056_15 (12279/83200) (1000273763414840269/1000000000000000000) ⟨(29516826923076923/200000000000000000),(3319/2500),(179162762432184709/1000000000000000000),(6309358453927177689/1000000000000000000),(29778951406455709/500000000000000000)⟩ ⟨(12279/83200),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b056_15_check rfl (b056_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_1 := job56.block.steps[1]'(by decide +kernel)
+theorem s56_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_1 :=
+  LocalHeight.absolute pe context job56 s56_1 b056_15 (12279/83200) (1000273763414840269/1000000000000000000) ⟨(29516826923076923/200000000000000000),(3319/2500),(1933195810843687/10000000000000000),(6309358453927177689/1000000000000000000),(32131980624081019/500000000000000000)⟩ ⟨(12279/83200),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b056_15_check rfl (b056_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_2 := job56.block.steps[2]'(by decide +kernel)
+theorem s56_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_2 :=
+  LocalHeight.absolute pe context job56 s56_2 b056_15 (12279/83200) (1000273763414840269/1000000000000000000) ⟨(29516826923076923/200000000000000000),(3319/2500),(41719004466435079/200000000000000000),(6309358453927177689/1000000000000000000),(17335469015247/250000000000000)⟩ ⟨(12279/83200),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b056_15_check rfl (b056_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_3 := job56.block.steps[3]'(by decide +kernel)
+theorem s56_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_3 :=
+  LocalHeight.absolute pe context job56 s56_3 b056_15 (12279/83200) (1000273763414840269/1000000000000000000) ⟨(29516826923076923/200000000000000000),(3319/2500),(112538737922185073/500000000000000000),(6309358453927177689/1000000000000000000),(37410515024818353/500000000000000000)⟩ ⟨(12279/83200),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b056_15_check rfl (b056_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_4 := job56.block.steps[4]'(by decide +kernel)
+theorem s56_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_4 :=
+  LocalHeight.absolute pe context job56 s56_4 b056_15 (12279/83200) (1000273763414840269/1000000000000000000) ⟨(29516826923076923/200000000000000000),(3319/2500),(121431157767034683/500000000000000000),(6309358453927177689/1000000000000000000),(8073312773892773/100000000000000000)⟩ ⟨(12279/83200),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b056_15_check rfl (b056_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_5 := job56.block.steps[5]'(by decide +kernel)
+theorem s56_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_5 :=
+  LocalHeight.absolute pe context job56 s56_5 b056_15 (12279/83200) (1000273763414840269/1000000000000000000) ⟨(29516826923076923/200000000000000000),(3319/2500),(65513112857362341/250000000000000000),(6309358453927177689/1000000000000000000),(696899030680123/8000000000000000)⟩ ⟨(12279/83200),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b056_15_check rfl (b056_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_6 := job56.block.steps[6]'(by decide +kernel)
+theorem s56_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_6 :=
+  LocalHeight.absolute pe context job56 s56_6 b056_15 (12279/83200) (1000273763414840269/1000000000000000000) ⟨(29516826923076923/200000000000000000),(3319/2500),(8836216410980003/31250000000000000),(6309358453927177689/1000000000000000000),(23498924044027207/250000000000000000)⟩ ⟨(12279/83200),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b056_15_check rfl (b056_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_7 := job56.block.steps[7]'(by decide +kernel)
+theorem s56_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_7 :=
+  LocalHeight.absolute pe context job56 s56_7 b056_15 (12279/83200) (1000273763414840269/1000000000000000000) ⟨(29516826923076923/200000000000000000),(3319/2500),(152550776221754921/500000000000000000),(6309358453927177689/1000000000000000000),(101422909324570051/1000000000000000000)⟩ ⟨(12279/83200),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b056_15_check rfl (b056_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_8 := job56.block.steps[8]'(by decide +kernel)
+/-- plan block 56 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b056_16 : PairBlock :=
+  ⟨.square (28107456433333333333333382579/192498176000000000000000332800) (29202828844812881/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(67179943911/100000000000), (677202480783/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (1729/25000), (73549578044196807/125000000000000000), (30983473985267731/500000000000000000), 1, 4202, (187048900786183159/1000000000000000000), 20, [((67179943911/200000000000), (-346573590279972143/500000000000000000))]⟩,
+   (28107456433333333333333382579/192498176000000000000000332800), 700, (0)⟩
+
+theorem b056_16_check : b056_16.check r 234 = true := by decide +kernel
+
+theorem b056_16_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((29202828844812881/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((28107456433333333333333382579/192498176000000000000000332800):ℚ)*ℓ)) (Real.exp (((28107456433333333333333382579/192498176000000000000000332800):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (28107456433333333333333382579/192498176000000000000000332800) (3016/25) (3319/2500) (2818034978478467734954551881/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (28107456433333333333333382579/192498176000000000000000332800) (3016/25) (3319/2500) (2818034978478467734954551881/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s56_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_8 :=
+  LocalHeight.absolute pe context job56 s56_8 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(153323329570740159/1000000000000000000),(3186240957826906463/500000000000000000),(51992602246234927/1000000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(180751348999677727/200000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_9 := job56.block.steps[9]'(by decide +kernel)
+theorem s56_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_9 :=
+  LocalHeight.absolute pe context job56 s56_9 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(165438406065520121/1000000000000000000),(3186240957826906463/500000000000000000),(14025219232613753/250000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(938783827256748233/1000000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_10 := job56.block.steps[10]'(by decide +kernel)
+theorem s56_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_10 :=
+  LocalHeight.absolute pe context job56 s56_10 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(89255386894243137/500000000000000000),(3186240957826906463/500000000000000000),(30266886599179343/500000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(975168461199589121/1000000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_11 := job56.block.steps[11]'(by decide +kernel)
+theorem s56_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_11 :=
+  LocalHeight.absolute pe context job56 s56_11 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(1926160745645959/10000000000000000),(3186240957826906463/500000000000000000),(3265847075949271/50000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(506481630865535791/500000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_12 := job56.block.steps[12]'(by decide +kernel)
+theorem s56_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_12 :=
+  LocalHeight.absolute pe context job56 s56_12 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(20783592717285579/100000000000000000),(3186240957826906463/500000000000000000),(70478059172267789/1000000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(420889153184719/400000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_13 := job56.block.steps[13]'(by decide +kernel)
+theorem s56_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_13 :=
+  LocalHeight.absolute pe context job56 s56_13 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(56064599906113291/250000000000000000),(3186240957826906463/500000000000000000),(38023495200291151/500000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(1093004097242745277/1000000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_14 := job56.block.steps[14]'(by decide +kernel)
+theorem s56_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_14 :=
+  LocalHeight.absolute pe context job56 s56_14 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(120989259379331339/500000000000000000),(3186240957826906463/500000000000000000),(20513989803729761/250000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(141920734657792363/125000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_15 := job56.block.steps[15]'(by decide +kernel)
+theorem s56_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_15 :=
+  LocalHeight.absolute pe context job56 s56_15 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(261098820105250467/1000000000000000000),(3186240957826906463/500000000000000000),(44269867927797053/500000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(294842370331342417/250000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_16 := job56.block.steps[16]'(by decide +kernel)
+theorem s56_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_16 :=
+  LocalHeight.absolute pe context job56 s56_16 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(28172994119509383/100000000000000000),(3186240957826906463/500000000000000000),(95535837986439297/1000000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(153134817742136277/125000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_17 := job56.block.steps[17]'(by decide +kernel)
+theorem s56_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_17 :=
+  LocalHeight.absolute pe context job56 s56_17 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(151995630876071759/500000000000000000),(3186240957826906463/500000000000000000),(20616949557331463/200000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(636279578910290099/500000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s56_18 := job56.block.steps[18]'(by decide +kernel)
+theorem s56_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job56 s56_18 :=
+  LocalHeight.absolute pe context job56 s56_18 b056_16 (28107456433333333333333382579/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(29202828844812881/200000000000000000),(3319/2500),(152550776221754921/500000000000000000),(3186240957826906463/500000000000000000),(103461252148097447/1000000000000000000)⟩ ⟨(28107456433333333333333382579/192498176000000000000000332800),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b056_16_check rfl (b056_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid56 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job56.block.steps, PrimeHeightJob r job56 s := by
+  intro s hs
+  change s∈[s56_0,s56_1,s56_2,s56_3,s56_4,s56_5,s56_6,s56_7,s56_8,s56_9,s56_10,s56_11,s56_12,s56_13,s56_14,s56_15,s56_16,s56_17,s56_18] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s56_0_paid pe
+  · exact s56_1_paid pe
+  · exact s56_2_paid pe
+  · exact s56_3_paid pe
+  · exact s56_4_paid pe
+  · exact s56_5_paid pe
+  · exact s56_6_paid pe
+  · exact s56_7_paid pe
+  · exact s56_8_paid pe
+  · exact s56_9_paid pe
+  · exact s56_10_paid pe
+  · exact s56_11_paid pe
+  · exact s56_12_paid pe
+  · exact s56_13_paid pe
+  · exact s56_14_paid pe
+  · exact s56_15_paid pe
+  · exact s56_16_paid pe
+  · exact s56_17_paid pe
+  · exact s56_18_paid pe
+#print axioms paid56
+end
+end ClosedCusp.Medium293Row232.Point24
+
+namespace ClosedCusp.Medium293Row232
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final Q4 Q7 G28 K1Next.SmoothPrices
+noncomputable section
+set_option maxRecDepth 380000
+set_option maxHeartbeats 0
+set_option Elab.async false
+def Point24Bank : Ledger.Prices r plan := by
+  refine ⟨[49, 50, 51, 52, 53, 54, 55, 56],?_⟩
+  intro pe j listed b atJob
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at listed
+  rcases listed with rfl | listed
+  · have e : job49=b := Option.some.inj atJob
+    exact e ▸ Point24.paid49 pe
+  rcases listed with rfl | listed
+  · have e : job50=b := Option.some.inj atJob
+    exact e ▸ Point24.paid50 pe
+  rcases listed with rfl | listed
+  · have e : job51=b := Option.some.inj atJob
+    exact e ▸ Point24.paid51 pe
+  rcases listed with rfl | listed
+  · have e : job52=b := Option.some.inj atJob
+    exact e ▸ Point24.paid52 pe
+  rcases listed with rfl | listed
+  · have e : job53=b := Option.some.inj atJob
+    exact e ▸ Point24.paid53 pe
+  rcases listed with rfl | listed
+  · have e : job54=b := Option.some.inj atJob
+    exact e ▸ Point24.paid54 pe
+  rcases listed with rfl | listed
+  · have e : job55=b := Option.some.inj atJob
+    exact e ▸ Point24.paid55 pe
+  subst j
+  have e : job56=b := Option.some.inj atJob
+  exact e ▸ Point24.paid56 pe
+end
+end ClosedCusp.Medium293Row232
+
+namespace ClosedCusp.Medium293Row232.Point32
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final Q4 Q7 G28 K1Next.SmoothPrices
+noncomputable section
+set_option maxRecDepth 380000
+set_option maxHeartbeats 0
+set_option Elab.async false
+open H25 H25.WheelDomain H25.WheelTables
+def s57_0 := job57.block.steps[0]'(by decide +kernel)
+/-- plan block 57 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b057_0 : PairBlock :=
+  ⟨.square (118685952991452991452991661/822641777777777777777779200) (144274161849720591/1000000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(338601240391/500000000000), (136521104491/200000000000), (1000000000000000001/1000000000000000000), (21/50), (67329/1000000), (132894636035389053/250000000000000000), (66701787988203649/1000000000000000000), 1, 3369, (48274467735270201/250000000000000000), 20, [((338601240391/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (118685952991452991452991661/822641777777777777777779200), 700, (0)⟩
+
+theorem b057_0_check : b057_0.check r 234 = true := by decide +kernel
+
+theorem b057_0_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((144274161849720591/1000000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((118685952991452991452991661/822641777777777777777779200):ℚ)*ℓ)) (Real.exp (((118685952991452991452991661/822641777777777777777779200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (118685952991452991452991661/822641777777777777777779200) (3016/25) (3319/2500) (755569096113652333381010697/250000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (118685952991452991452991661/822641777777777777777779200) (3016/25) (3319/2500) (755569096113652333381010697/250000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s57_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_0 :=
+  LocalHeight.absolute pe context job57 s57_0 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(14063455755941197/100000000000000000),(1288786455356353203/200000000000000000),(24382276178305621/500000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(865552582067132243/1000000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_1 := job57.block.steps[1]'(by decide +kernel)
+theorem s57_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_1 :=
+  LocalHeight.absolute pe context job57 s57_1 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(75873505700331639/500000000000000000),(1288786455356353203/200000000000000000),(52617757760433831/1000000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(224774744471310101/250000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_2 := job57.block.steps[2]'(by decide +kernel)
+theorem s57_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_2 :=
+  LocalHeight.absolute pe context job57 s57_2 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(6549501308540061/40000000000000000),(1288786455356353203/200000000000000000),(14193857515029247/250000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(58371596132820657/62500000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_3 := job57.block.steps[3]'(by decide +kernel)
+theorem s57_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_3 :=
+  LocalHeight.absolute pe context job57 s57_3 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(2208443791713103/12500000000000000),(1288786455356353203/200000000000000000),(61261627171333469/1000000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(970142653521259803/1000000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_4 := job57.block.steps[4]'(by decide +kernel)
+theorem s57_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_4 :=
+  LocalHeight.absolute pe context job57 s57_4 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(95317893711077857/500000000000000000),(1288786455356353203/200000000000000000),(66102307982618389/1000000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(503871333905966897/500000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_5 := job57.block.steps[5]'(by decide +kernel)
+theorem s57_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_5 :=
+  LocalHeight.absolute pe context job57 s57_5 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(51424791156155363/250000000000000000),(1288786455356353203/200000000000000000),(71325482563636327/1000000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(1046799953432269929/1000000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_6 := job57.block.steps[6]'(by decide +kernel)
+theorem s57_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_6 :=
+  LocalHeight.absolute pe context job57 s57_6 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(221952797527824489/1000000000000000000),(1288786455356353203/200000000000000000),(19240343560595881/250000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(43494839605632347/40000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_7 := job57.block.steps[7]'(by decide +kernel)
+theorem s57_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_7 :=
+  LocalHeight.absolute pe context job57 s57_7 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(239490735999473489/1000000000000000000),(1288786455356353203/200000000000000000),(20760648622291789/250000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(1129514446693472011/1000000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_8 := job57.block.steps[8]'(by decide +kernel)
+theorem s57_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_8 :=
+  LocalHeight.absolute pe context job57 s57_8 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(129207230700435881/500000000000000000),(1288786455356353203/200000000000000000),(89604331619308689/1000000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(1173291265682975997/1000000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_9 := job57.block.steps[9]'(by decide +kernel)
+theorem s57_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_9 :=
+  LocalHeight.absolute pe context job57 s57_9 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(139416736898853263/500000000000000000),(1288786455356353203/200000000000000000),(19336910881295771/200000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(152345593958297693/125000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_10 := job57.block.steps[10]'(by decide +kernel)
+theorem s57_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_10 :=
+  LocalHeight.absolute pe context job57 s57_10 b057_0 (118685952991452991452991661/822641777777777777777779200) (1000273763414840269/1000000000000000000) ⟨(144274161849720591/1000000000000000000),(3319/2500),(75216481392548343/250000000000000000),(1288786455356353203/200000000000000000),(26081057946212629/250000000000000000)⟩ ⟨(118685952991452991452991661/822641777777777777777779200),0,(1266000662708222419/1000000000000000000),(1000000),(2)⟩
+    b057_0_check rfl (b057_0_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_11 := job57.block.steps[11]'(by decide +kernel)
+/-- plan block 57 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b057_1 : PairBlock :=
+  ⟨.square (1532634366666666666666669353/10694343111111111111111129600) (14331262338818213/100000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(338601240391/500000000000), (136521104491/200000000000), (1000000000000000001/1000000000000000000), (21/50), (6781/100000), (136728003527691351/250000000000000000), (65423998824102883/1000000000000000000), 1, 3570, (47843287388756977/250000000000000000), 20, [((338601240391/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (1532634366666666666666669353/10694343111111111111111129600), 700, (0)⟩
+
+theorem b057_1_check : b057_1.check r 234 = true := by decide +kernel
+
+theorem b057_1_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((14331262338818213/100000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((1532634366666666666666669353/10694343111111111111111129600):ℚ)*ℓ)) (Real.exp (((1532634366666666666666669353/10694343111111111111111129600):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (1532634366666666666666669353/10694343111111111111111129600) (3016/25) (3319/2500) (1570713230645985022104188643/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (1532634366666666666666669353/10694343111111111111111129600) (3016/25) (3319/2500) (1570713230645985022104188643/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s57_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_11 :=
+  LocalHeight.absolute pe context job57 s57_11 b057_1 (1532634366666666666666669353/10694343111111111111111129600) (1000273763414840269/1000000000000000000) ⟨(14331262338818213/100000000000000000),(3319/2500),(203306508729658763/1000000000000000000),(64841083876716397/10000000000000000),(35688541020266141/500000000000000000)⟩ ⟨(1532634366666666666666669353/10694343111111111111111129600),0,(260173512720727233/250000000000000000),(1000000),(2)⟩
+    b057_1_check rfl (b057_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_12 := job57.block.steps[12]'(by decide +kernel)
+theorem s57_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_12 :=
+  LocalHeight.absolute pe context job57 s57_12 b057_1 (1532634366666666666666669353/10694343111111111111111129600) (1000273763414840269/1000000000000000000) ⟨(14331262338818213/100000000000000000),(3319/2500),(109685541140893867/500000000000000000),(64841083876716397/10000000000000000),(4813565683160323/62500000000000000)⟩ ⟨(1532634366666666666666669353/10694343111111111111111129600),0,(1081028439896100877/1000000000000000000),(1000000),(2)⟩
+    b057_1_check rfl (b057_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_13 := job57.block.steps[13]'(by decide +kernel)
+theorem s57_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_13 :=
+  LocalHeight.absolute pe context job57 s57_13 b057_1 (1532634366666666666666669353/10694343111111111111111129600) (1000273763414840269/1000000000000000000) ⟨(14331262338818213/100000000000000000),(3319/2500),(236705022589680161/1000000000000000000),(64841083876716397/10000000000000000),(10387833819462051/125000000000000000)⟩ ⟨(1532634366666666666666669353/10694343111111111111111129600),0,(1122926076951008149/1000000000000000000),(1000000),(2)⟩
+    b057_1_check rfl (b057_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_14 := job57.block.steps[14]'(by decide +kernel)
+theorem s57_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_14 :=
+  LocalHeight.absolute pe context job57 s57_14 b057_1 (1532634366666666666666669353/10694343111111111111111129600) (1000273763414840269/1000000000000000000) ⟨(14331262338818213/100000000000000000),(3319/2500),(255408630601593951/1000000000000000000),(64841083876716397/10000000000000000),(89669154687768731/1000000000000000000)⟩ ⟨(1532634366666666666666669353/10694343111111111111111129600),0,(583223774583476431/500000000000000000),(1000000),(2)⟩
+    b057_1_check rfl (b057_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_15 := job57.block.steps[15]'(by decide +kernel)
+theorem s57_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_15 :=
+  LocalHeight.absolute pe context job57 s57_15 b057_1 (1532634366666666666666669353/10694343111111111111111129600) (1000273763414840269/1000000000000000000) ⟨(14331262338818213/100000000000000000),(3319/2500),(275590132698035617/1000000000000000000),(64841083876716397/10000000000000000),(96754499568459943/1000000000000000000)⟩ ⟨(1532634366666666666666669353/10694343111111111111111129600),0,(1211655791850448029/1000000000000000000),(1000000),(2)⟩
+    b057_1_check rfl (b057_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_16 := job57.block.steps[16]'(by decide +kernel)
+theorem s57_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_16 :=
+  LocalHeight.absolute pe context job57 s57_16 b057_1 (1532634366666666666666669353/10694343111111111111111129600) (1000273763414840269/1000000000000000000) ⟨(14331262338818213/100000000000000000),(3319/2500),(148683153465932433/500000000000000000),(64841083876716397/10000000000000000),(52199851885188209/500000000000000000)⟩ ⟨(1532634366666666666666669353/10694343111111111111111129600),0,(314654044876090409/250000000000000000),(1000000),(2)⟩
+    b057_1_check rfl (b057_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s57_17 := job57.block.steps[17]'(by decide +kernel)
+theorem s57_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job57 s57_17 :=
+  LocalHeight.absolute pe context job57 s57_17 b057_1 (1532634366666666666666669353/10694343111111111111111129600) (1000273763414840269/1000000000000000000) ⟨(14331262338818213/100000000000000000),(3319/2500),(152550776221754921/500000000000000000),(64841083876716397/10000000000000000),(107115402627920167/1000000000000000000)⟩ ⟨(1532634366666666666666669353/10694343111111111111111129600),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b057_1_check rfl (b057_1_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid57 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job57.block.steps, PrimeHeightJob r job57 s := by
+  intro s hs
+  change s∈[s57_0,s57_1,s57_2,s57_3,s57_4,s57_5,s57_6,s57_7,s57_8,s57_9,s57_10,s57_11,s57_12,s57_13,s57_14,s57_15,s57_16,s57_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s57_0_paid pe
+  · exact s57_1_paid pe
+  · exact s57_2_paid pe
+  · exact s57_3_paid pe
+  · exact s57_4_paid pe
+  · exact s57_5_paid pe
+  · exact s57_6_paid pe
+  · exact s57_7_paid pe
+  · exact s57_8_paid pe
+  · exact s57_9_paid pe
+  · exact s57_10_paid pe
+  · exact s57_11_paid pe
+  · exact s57_12_paid pe
+  · exact s57_13_paid pe
+  · exact s57_14_paid pe
+  · exact s57_15_paid pe
+  · exact s57_16_paid pe
+  · exact s57_17_paid pe
+#print axioms paid57
+def s58_0 := job58.block.steps[0]'(by decide +kernel)
+/-- plan block 58 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b058_2 : PairBlock :=
+  ⟨.square (214631366666666666666667043/1503892000000000000000002600) (142717274024109887/1000000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(341302761227/500000000000), (346705802899/500000000000), (1000000000000000001/1000000000000000000), (21/50), (3919/62500), (11498982335420283/31250000000000000), (10042005888193239/125000000000000000), 1, 1928, (216499890641974149/1000000000000000000), 20, [((341302761227/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (214631366666666666666667043/1503892000000000000000002600), 700, (0)⟩
+
+theorem b058_2_check : b058_2.check r 234 = true := by decide +kernel
+
+theorem b058_2_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((142717274024109887/1000000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((214631366666666666666667043/1503892000000000000000002600):ℚ)*ℓ)) (Real.exp (((214631366666666666666667043/1503892000000000000000002600):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (214631366666666666666667043/1503892000000000000000002600) (3016/25) (3319/2500) (321754281149614857949503529/100000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (214631366666666666666667043/1503892000000000000000002600) (3016/25) (3319/2500) (321754281149614857949503529/100000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s58_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_0 :=
+  LocalHeight.absolute pe context job58 s58_0 b058_2 (214631366666666666666667043/1503892000000000000000002600) (1000273763414840269/1000000000000000000) ⟨(142717274024109887/1000000000000000000),(3319/2500),(120072906501503327/500000000000000000),(325461802772033059/50000000000000000),(84964985099285059/1000000000000000000)⟩ ⟨(214631366666666666666667043/1503892000000000000000002600),0,(565529083741872697/500000000000000000),(1000000),(2)⟩
+    b058_2_check rfl (b058_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_1 := job58.block.steps[1]'(by decide +kernel)
+theorem s58_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_1 :=
+  LocalHeight.absolute pe context job58 s58_1 b058_2 (214631366666666666666667043/1503892000000000000000002600) (1000273763414840269/1000000000000000000) ⟨(142717274024109887/1000000000000000000),(3319/2500),(129560650155968583/500000000000000000),(325461802772033059/50000000000000000),(91678622852506133/1000000000000000000)⟩ ⟨(214631366666666666666667043/1503892000000000000000002600),0,(293723704192738233/250000000000000000),(1000000),(2)⟩
+    b058_2_check rfl (b058_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_2 := job58.block.steps[2]'(by decide +kernel)
+theorem s58_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_2 :=
+  LocalHeight.absolute pe context job58 s58_2 b058_2 (214631366666666666666667043/1503892000000000000000002600) (1000273763414840269/1000000000000000000) ⟨(142717274024109887/1000000000000000000),(3319/2500),(279596164662294067/1000000000000000000),(325461802772033059/50000000000000000),(98922748921929531/1000000000000000000)⟩ ⟨(214631366666666666666667043/1503892000000000000000002600),0,(1220430451906964969/1000000000000000000),(1000000),(2)⟩
+    b058_2_check rfl (b058_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_3 := job58.block.steps[3]'(by decide +kernel)
+theorem s58_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_3 :=
+  LocalHeight.absolute pe context job58 s58_3 b058_2 (214631366666666666666667043/1503892000000000000000002600) (1000273763414840269/1000000000000000000) ⟨(142717274024109887/1000000000000000000),(3319/2500),(150844440807754289/500000000000000000),(325461802772033059/50000000000000000),(21347856130026079/200000000000000000)⟩ ⟨(214631366666666666666667043/1503892000000000000000002600),0,(31693273020716049/25000000000000000),(1000000),(2)⟩
+    b058_2_check rfl (b058_2_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_4 := job58.block.steps[4]'(by decide +kernel)
+/-- plan block 58 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b058_3 : PairBlock :=
+  ⟨.square (426370633333333333333334081/3007784000000000000000005200) (5670229422502857/40000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(341302761227/500000000000), (346705802899/500000000000), (1000000000000000001/1000000000000000000), (21/50), (12637/200000), (96608790263800989/250000000000000000), (78797069912066337/1000000000000000000), 1, 2043, (8534648891170873/40000000000000000), 20, [((341302761227/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (426370633333333333333334081/3007784000000000000000005200), 700, (0)⟩
+
+theorem b058_3_check : b058_3.check r 234 = true := by decide +kernel
+
+theorem b058_3_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((5670229422502857/40000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((426370633333333333333334081/3007784000000000000000005200):ℚ)*ℓ)) (Real.exp (((426370633333333333333334081/3007784000000000000000005200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (426370633333333333333334081/3007784000000000000000005200) (3016/25) (3319/2500) (836097765608369562646513643/250000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (426370633333333333333334081/3007784000000000000000005200) (3016/25) (3319/2500) (836097765608369562646513643/250000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s58_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_4 :=
+  LocalHeight.absolute pe context job58 s58_4 b058_3 (426370633333333333333334081/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(5670229422502857/40000000000000000),(3319/2500),(203862611319521391/1000000000000000000),(3275116592150521099/500000000000000000),(18259660137157867/250000000000000000)⟩ ⟨(426370633333333333333334081/3007784000000000000000005200),0,(1042116379784823151/1000000000000000000),(1000000),(2)⟩
+    b058_3_check rfl (b058_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_5 := job58.block.steps[5]'(by decide +kernel)
+theorem s58_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_5 :=
+  LocalHeight.absolute pe context job58 s58_5 b058_3 (426370633333333333333334081/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(5670229422502857/40000000000000000),(3319/2500),(21997112616508557/100000000000000000),(3275116592150521099/500000000000000000),(78809900015790039/1000000000000000000)⟩ ⟨(426370633333333333333334081/3007784000000000000000005200),0,(270626473571460749/250000000000000000),(1000000),(2)⟩
+    b058_3_check rfl (b058_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_6 := job58.block.steps[6]'(by decide +kernel)
+theorem s58_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_6 :=
+  LocalHeight.absolute pe context job58 s58_6 b058_3 (426370633333333333333334081/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(5670229422502857/40000000000000000),(3319/2500),(59338119963666117/250000000000000000),(3275116592150521099/500000000000000000),(85037184343037431/1000000000000000000)⟩ ⟨(426370633333333333333334081/3007784000000000000000005200),0,(224892158667643363/200000000000000000),(1000000),(2)⟩
+    b058_3_check rfl (b058_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_7 := job58.block.steps[7]'(by decide +kernel)
+theorem s58_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_7 :=
+  LocalHeight.absolute pe context job58 s58_7 b058_3 (426370633333333333333334081/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(5670229422502857/40000000000000000),(3319/2500),(1600670298055371/6250000000000000),(3275116592150521099/500000000000000000),(91756527029508873/1000000000000000000)⟩ ⟨(426370633333333333333334081/3007784000000000000000005200),0,(1168041746866401257/1000000000000000000),(1000000),(2)⟩
+    b058_3_check rfl (b058_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_8 := job58.block.steps[8]'(by decide +kernel)
+theorem s58_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_8 :=
+  LocalHeight.absolute pe context job58 s58_8 b058_3 (426370633333333333333334081/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(5670229422502857/40000000000000000),(3319/2500),(276343952078888551/1000000000000000000),(3275116592150521099/500000000000000000),(99006808816175651/1000000000000000000)⟩ ⟨(426370633333333333333334081/3007784000000000000000005200),0,(303327944047834789/250000000000000000),(1000000),(2)⟩
+    b058_3_check rfl (b058_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_9 := job58.block.steps[9]'(by decide +kernel)
+theorem s58_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_9 :=
+  LocalHeight.absolute pe context job58 s58_9 b058_3 (426370633333333333333334081/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(5670229422502857/40000000000000000),(3319/2500),(149089845249820637/500000000000000000),(3275116592150521099/500000000000000000),(53414991332498473/500000000000000000)⟩ ⟨(426370633333333333333334081/3007784000000000000000005200),0,(1260336345164006907/1000000000000000000),(1000000),(2)⟩
+    b058_3_check rfl (b058_3_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_10 := job58.block.steps[10]'(by decide +kernel)
+/-- plan block 58 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b058_4 : PairBlock :=
+  ⟨.square (105869633333333333333333519/751946000000000000000001300) (35198549275258241/250000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(341302761227/500000000000), (346705802899/500000000000), (1000000000000000001/1000000000000000000), (21/50), (31833/500000), (101137276461847227/250000000000000000), (77287574512717591/1000000000000000000), 1, 2166, (105199013337072031/500000000000000000), 20, [((341302761227/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (105869633333333333333333519/751946000000000000000001300), 700, (0)⟩
+
+theorem b058_4_check : b058_4.check r 234 = true := by decide +kernel
+
+theorem b058_4_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((35198549275258241/250000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((105869633333333333333333519/751946000000000000000001300):ℚ)*ℓ)) (Real.exp (((105869633333333333333333519/751946000000000000000001300):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (105869633333333333333333519/751946000000000000000001300) (3016/25) (3319/2500) (695248034526319643942541237/200000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (105869633333333333333333519/751946000000000000000001300) (3016/25) (3319/2500) (695248034526319643942541237/200000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s58_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_10 :=
+  LocalHeight.absolute pe context job58 s58_10 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(100745658942074037/500000000000000000),(1318350002180212453/200000000000000000),(73106498155873909/1000000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(207207559231109673/200000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_11 := job58.block.steps[11]'(by decide +kernel)
+theorem s58_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_11 :=
+  LocalHeight.absolute pe context job58 s58_11 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(108706230682965613/500000000000000000),(1318350002180212453/200000000000000000),(78883119495258947/1000000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(1076191721766111513/1000000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_12 := job58.block.steps[12]'(by decide +kernel)
+theorem s58_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_12 :=
+  LocalHeight.absolute pe context job58 s58_12 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(117295819128967213/500000000000000000),(1318350002180212453/200000000000000000),(21279047342809079/250000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(1117901901161933831/1000000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_13 := job58.block.steps[13]'(by decide +kernel)
+theorem s58_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_13 :=
+  LocalHeight.absolute pe context job58 s58_13 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(253128253986849587/1000000000000000000),(1318350002180212453/200000000000000000),(2870055461262053/31250000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(145153581298066341/125000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_14 := job58.block.steps[14]'(by decide +kernel)
+theorem s58_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_14 :=
+  LocalHeight.absolute pe context job58 s58_14 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(34141196081327031/125000000000000000),(1318350002180212453/200000000000000000),(99098792526394109/1000000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(75389663947274459/62500000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_15 := job58.block.steps[15]'(by decide +kernel)
+theorem s58_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_15 :=
+  LocalHeight.absolute pe context job58 s58_15 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(294711317667237849/1000000000000000000),(1318350002180212453/200000000000000000),(10692923460822789/100000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(250596980296590209/200000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_16 := job58.block.steps[16]'(by decide +kernel)
+theorem s58_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_16 :=
+  LocalHeight.absolute pe context job58 s58_16 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(31799838146510987/100000000000000000),(1318350002180212453/200000000000000000),(14422301375236397/125000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(260309417953208567/200000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_17 := job58.block.steps[17]'(by decide +kernel)
+theorem s58_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_17 :=
+  LocalHeight.absolute pe context job58 s58_17 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(171562754044974809/500000000000000000),(1318350002180212453/200000000000000000),(124495211941758253/1000000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(675995706282461379/500000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_18 := job58.block.steps[18]'(by decide +kernel)
+theorem s58_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_18 :=
+  LocalHeight.absolute pe context job58 s58_18 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(723121275214089/1953125000000000),(1318350002180212453/200000000000000000),(134332390798563357/1000000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(1404390816146239093/1000000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_19 := job58.block.steps[19]'(by decide +kernel)
+theorem s58_19_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_19 :=
+  LocalHeight.absolute pe context job58 s58_19 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(399493019928478763/1000000000000000000),(1318350002180212453/200000000000000000),(144946869331006139/1000000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(145882107396979403/100000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_20 := job58.block.steps[20]'(by decide +kernel)
+theorem s58_20_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_20 :=
+  LocalHeight.absolute pe context job58 s58_20 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(215529784789781027/500000000000000000),(1318350002180212453/200000000000000000),(156400067057277887/1000000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(1515360896262638521/1000000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_21 := job58.block.steps[21]'(by decide +kernel)
+theorem s58_21_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_21 :=
+  LocalHeight.absolute pe context job58 s58_21 b058_4 (105869633333333333333333519/751946000000000000000001300) (1000273763414840269/1000000000000000000) ⟨(35198549275258241/250000000000000000),(3319/2500),(465120398247216649/1000000000000000000),(1318350002180212453/200000000000000000),(168758256652380679/1000000000000000000)⟩ ⟨(105869633333333333333333519/751946000000000000000001300),0,(196761505479994019/125000000000000000),(1000000),(2)⟩
+    b058_4_check rfl (b058_4_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_22 := job58.block.steps[22]'(by decide +kernel)
+/-- plan block 58 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b058_5 : PairBlock :=
+  ⟨.square (414802233333333333333334061/3007784000000000000000005200) (137909581716417579/1000000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(341302761227/500000000000), (346705802899/500000000000), (1000000000000000001/1000000000000000000), (21/50), (16277/250000), (114200045852652207/250000000000000000), (72933318049115931/1000000000000000000), 1, 2577, (202606679771427761/1000000000000000000), 20, [((341302761227/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (414802233333333333333334061/3007784000000000000000005200), 700, (0)⟩
+
+theorem b058_5_check : b058_5.check r 234 = true := by decide +kernel
+
+theorem b058_5_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((137909581716417579/1000000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((414802233333333333333334061/3007784000000000000000005200):ℚ)*ℓ)) (Real.exp (((414802233333333333333334061/3007784000000000000000005200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (414802233333333333333334061/3007784000000000000000005200) (3016/25) (3319/2500) (3903803364409077580682326319/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (414802233333333333333334061/3007784000000000000000005200) (3016/25) (3319/2500) (3903803364409077580682326319/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s58_22_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_22 :=
+  LocalHeight.absolute pe context job58 s58_22 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(123266205989171391/1000000000000000000),(3359759705671154553/500000000000000000),(46473802688795887/1000000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(810344045428627279/1000000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_23 := job58.block.steps[23]'(by decide +kernel)
+theorem s58_23_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_23 :=
+  LocalHeight.absolute pe context job58 s58_23 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(66503136534038351/500000000000000000),(3359759705671154553/500000000000000000),(25073000508675161/500000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(420875356434302099/500000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_24 := job58.block.steps[24]'(by decide +kernel)
+theorem s58_24_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_24 :=
+  LocalHeight.absolute pe context job58 s58_24 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(35878991596881517/250000000000000000),(3359759705671154553/500000000000000000),(54108363691924349/1000000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(874374614846490957/1000000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_25 := job58.block.steps[25]'(by decide +kernel)
+theorem s58_25_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_25 :=
+  LocalHeight.absolute pe context job58 s58_25 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(19357012392193167/125000000000000000),(3359759705671154553/500000000000000000),(58383818490423177/1000000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(454131463983263261/500000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_26 := job58.block.steps[26]'(by decide +kernel)
+theorem s58_26_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_26 :=
+  LocalHeight.absolute pe context job58 s58_26 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(33418457951005467/200000000000000000),(3359759705671154553/500000000000000000),(62997104864056753/1000000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(37738586290644227/40000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_27 := job58.block.steps[27]'(by decide +kernel)
+theorem s58_27_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_27 :=
+  LocalHeight.absolute pe context job58 s58_27 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(180295341617634509/1000000000000000000),(3359759705671154553/500000000000000000),(67974917089466267/1000000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(245007676770182809/250000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_28 := job58.block.steps[28]'(by decide +kernel)
+theorem s58_28_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_28 :=
+  LocalHeight.absolute pe context job58 s58_28 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(97270826369896891/500000000000000000),(3359759705671154553/500000000000000000),(73346058732234037/1000000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(127251744331936689/125000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_29 := job58.block.steps[29]'(by decide +kernel)
+theorem s58_29_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_29 :=
+  LocalHeight.absolute pe context job58 s58_29 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(52478414460361173/250000000000000000),(3359759705671154553/500000000000000000),(39570804657781491/500000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(1057469326609524689/1000000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_30 := job58.block.steps[30]'(by decide +kernel)
+theorem s58_30_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_30 :=
+  LocalHeight.absolute pe context job58 s58_30 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(113250152673761599/500000000000000000),(3359759705671154553/500000000000000000),(85395104158535739/1000000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(274613469591000373/250000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_31 := job58.block.steps[31]'(by decide +kernel)
+theorem s58_31_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_31 :=
+  LocalHeight.absolute pe context job58 s58_31 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(61099393019571621/250000000000000000),(3359759705671154553/500000000000000000),(92142728424567837/1000000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(570513438324277471/500000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_32 := job58.block.steps[32]'(by decide +kernel)
+theorem s58_32_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_32 :=
+  LocalHeight.absolute pe context job58 s58_32 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(263709018608677969/1000000000000000000),(3359759705671154553/500000000000000000),(24855881625723763/250000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(1185249885205397661/1000000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_33 := job58.block.steps[33]'(by decide +kernel)
+theorem s58_33_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_33 :=
+  LocalHeight.absolute pe context job58 s58_33 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(56909277702051743/200000000000000000),(3359759705671154553/500000000000000000),(3352488372958063/31250000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(615593426907551657/500000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s58_34 := job58.block.steps[34]'(by decide +kernel)
+theorem s58_34_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job58 s58_34 :=
+  LocalHeight.absolute pe context job58 s58_34 b058_5 (414802233333333333333334061/3007784000000000000000005200) (1000273763414840269/1000000000000000000) ⟨(137909581716417579/1000000000000000000),(3319/2500),(152550776221754921/500000000000000000),(3359759705671154553/500000000000000000),(115029332123279551/1000000000000000000)⟩ ⟨(414802233333333333333334061/3007784000000000000000005200),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b058_5_check rfl (b058_5_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid58 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job58.block.steps, PrimeHeightJob r job58 s := by
+  intro s hs
+  change s∈[s58_0,s58_1,s58_2,s58_3,s58_4,s58_5,s58_6,s58_7,s58_8,s58_9,s58_10,s58_11,s58_12,s58_13,s58_14,s58_15,s58_16,s58_17,s58_18,s58_19,s58_20,s58_21,s58_22,s58_23,s58_24,s58_25,s58_26,s58_27,s58_28,s58_29,s58_30,s58_31,s58_32,s58_33,s58_34] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s58_0_paid pe
+  · exact s58_1_paid pe
+  · exact s58_2_paid pe
+  · exact s58_3_paid pe
+  · exact s58_4_paid pe
+  · exact s58_5_paid pe
+  · exact s58_6_paid pe
+  · exact s58_7_paid pe
+  · exact s58_8_paid pe
+  · exact s58_9_paid pe
+  · exact s58_10_paid pe
+  · exact s58_11_paid pe
+  · exact s58_12_paid pe
+  · exact s58_13_paid pe
+  · exact s58_14_paid pe
+  · exact s58_15_paid pe
+  · exact s58_16_paid pe
+  · exact s58_17_paid pe
+  · exact s58_18_paid pe
+  · exact s58_19_paid pe
+  · exact s58_20_paid pe
+  · exact s58_21_paid pe
+  · exact s58_22_paid pe
+  · exact s58_23_paid pe
+  · exact s58_24_paid pe
+  · exact s58_25_paid pe
+  · exact s58_26_paid pe
+  · exact s58_27_paid pe
+  · exact s58_28_paid pe
+  · exact s58_29_paid pe
+  · exact s58_30_paid pe
+  · exact s58_31_paid pe
+  · exact s58_32_paid pe
+  · exact s58_33_paid pe
+  · exact s58_34_paid pe
+#print axioms paid58
+def s59_0 := job59.block.steps[0]'(by decide +kernel)
+/-- plan block 59 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b059_6 : PairBlock :=
+  ⟨.square (13123822433333333333333356367/96249088000000000000000166400) (218164310225291/1600000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(693411605797/1000000000000), (352108844571/500000000000), (1000000000000000001/1000000000000000000), (21/50), (15121/250000), (4342910956164369/15625000000000000), (5489863014611877/62500000000000000), 1, 1475, (233885362349115371/1000000000000000000), 20, [((693411605797/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (13123822433333333333333356367/96249088000000000000000166400), 700, (0)⟩
+
+theorem b059_6_check : b059_6.check r 234 = true := by decide +kernel
+
+theorem b059_6_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((218164310225291/1600000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((13123822433333333333333356367/96249088000000000000000166400):ℚ)*ℓ)) (Real.exp (((13123822433333333333333356367/96249088000000000000000166400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (13123822433333333333333356367/96249088000000000000000166400) (3016/25) (3319/2500) (4156024418301360729948048411/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (13123822433333333333333356367/96249088000000000000000166400) (3016/25) (3319/2500) (4156024418301360729948048411/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s59_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_0 :=
+  LocalHeight.absolute pe context job59 s59_0 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(3597713110197339/25000000000000000),(6790559103207304997/1000000000000000000),(27704450876856709/500000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(175113926600527021/200000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_1 := job59.block.steps[1]'(by decide +kernel)
+theorem s59_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_1 :=
+  LocalHeight.absolute pe context job59 s59_1 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(77639837864003597/500000000000000000),(6790559103207304997/1000000000000000000),(59787120548709451/1000000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(454752130841062649/500000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_2 := job59.block.steps[2]'(by decide +kernel)
+theorem s59_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_2 :=
+  LocalHeight.absolute pe context job59 s59_2 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(20943666986895067/125000000000000000),(6790559103207304997/1000000000000000000),(64511290972598253/1000000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(29523565675082147/31250000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_3 := job59.block.steps[3]'(by decide +kernel)
+theorem s59_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_3 :=
+  LocalHeight.absolute pe context job59 s59_3 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(180788501954901701/1000000000000000000),(6790559103207304997/1000000000000000000),(69608748920440697/1000000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(196274025334241439/200000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_4 := job59.block.steps[4]'(by decide +kernel)
+theorem s59_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_4 :=
+  LocalHeight.absolute pe context job59 s59_4 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(195073780892506353/1000000000000000000),(6790559103207304997/1000000000000000000),(18777247568673953/250000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(203881057280181813/200000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_5 := job59.block.steps[5]'(by decide +kernel)
+theorem s59_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_5 :=
+  LocalHeight.absolute pe context job59 s59_5 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(105243916455456387/500000000000000000),(6790559103207304997/1000000000000000000),(20260960394979019/250000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(211782916495945659/200000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_6 := job59.block.steps[6]'(by decide +kernel)
+theorem s59_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_6 :=
+  LocalHeight.absolute pe context job59 s59_6 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(227119849734938371/1000000000000000000),(6790559103207304997/1000000000000000000),(21861911050890953/250000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(549977574153581203/500000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_7 := job59.block.steps[7]'(by decide +kernel)
+theorem s59_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_7 :=
+  LocalHeight.absolute pe context job59 s59_7 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(61266517677358151/250000000000000000),(6790559103207304997/1000000000000000000),(47178726524287537/500000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(228517266322676941/200000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_8 := job59.block.steps[8]'(by decide +kernel)
+theorem s59_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_8 :=
+  LocalHeight.absolute pe context job59 s59_8 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(132215169838855911/500000000000000000),(6790559103207304997/1000000000000000000),(25453312741874887/250000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(29671744507012611/25000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_9 := job59.block.steps[9]'(by decide +kernel)
+theorem s59_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_9 :=
+  LocalHeight.absolute pe context job59 s59_9 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(285324705862592101/1000000000000000000),(6790559103207304997/1000000000000000000),(21971636023780079/200000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(49314781259600753/40000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_10 := job59.block.steps[10]'(by decide +kernel)
+theorem s59_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_10 :=
+  LocalHeight.absolute pe context job59 s59_10 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(153935036113476207/500000000000000000),(6790559103207304997/1000000000000000000),(59269395802366267/500000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(160081513040671353/125000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_11 := job59.block.steps[11]'(by decide +kernel)
+theorem s59_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_11 :=
+  LocalHeight.absolute pe context job59 s59_11 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(332196895065495567/1000000000000000000),(6790559103207304997/1000000000000000000),(127905314833198729/1000000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(332571648990880731/250000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_12 := job59.block.steps[12]'(by decide +kernel)
+theorem s59_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_12 :=
+  LocalHeight.absolute pe context job59 s59_12 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(358445938875818061/1000000000000000000),(6790559103207304997/1000000000000000000),(138011948165722157/1000000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(172730597699330893/125000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_13 := job59.block.steps[13]'(by decide +kernel)
+theorem s59_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_13 :=
+  LocalHeight.absolute pe context job59 s59_13 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(3094152727014141/8000000000000000),(6790559103207304997/1000000000000000000),(148917172529832341/1000000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(1435401218214422477/1000000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_14 := job59.block.steps[14]'(by decide +kernel)
+theorem s59_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_14 :=
+  LocalHeight.absolute pe context job59 s59_14 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(208665119943604957/500000000000000000),(6790559103207304997/1000000000000000000),(80342044906325567/500000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(1491033352439031551/1000000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_15 := job59.block.steps[15]'(by decide +kernel)
+theorem s59_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_15 :=
+  LocalHeight.absolute pe context job59 s59_15 b059_6 (13123822433333333333333356367/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(218164310225291/1600000000000000),(3319/2500),(450306224650739939/1000000000000000000),(6790559103207304997/1000000000000000000),(173380787993055543/1000000000000000000)⟩ ⟨(13123822433333333333333356367/96249088000000000000000166400),0,(1548821632498764609/1000000000000000000),(1000000),(2)⟩
+    b059_6_check rfl (b059_6_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_16 := job59.block.steps[16]'(by decide +kernel)
+/-- plan block 59 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b059_7 : PairBlock :=
+  ⟨.square (5587/41600) (26860576923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(1117/1600), (1121/1600), (1000000000000000001/1000000000000000000), (21/50), (12661/200000), (24436692938867319/62500000000000000), (19604435687044227/250000000000000000), 1, 2073, (42521677516048603/200000000000000000), 20, [((1117/3200), (-346573590279972143/500000000000000000))]⟩,
+   (5587/41600), 700, (0)⟩
+
+theorem b059_7_check : b059_7.check r 234 = true := by decide +kernel
+
+theorem b059_7_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((26860576923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((5587/41600):ℚ)*ℓ)) (Real.exp (((5587/41600):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (5587/41600) (3016/25) (3319/2500) (4513119557590468377342362933/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (5587/41600) (3016/25) (3319/2500) (4513119557590468377342362933/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s59_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_16 :=
+  LocalHeight.absolute pe context job59 s59_16 b059_7 (5587/41600) (1000273763414840269/1000000000000000000) ⟨(26860576923076923/200000000000000000),(3319/2500),(179162762432184709/1000000000000000000),(1377282702045748133/200000000000000000),(70942758896415529/1000000000000000000)⟩ ⟨(5587/41600),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b059_7_check rfl (b059_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_17 := job59.block.steps[17]'(by decide +kernel)
+theorem s59_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_17 :=
+  LocalHeight.absolute pe context job59 s59_17 b059_7 (5587/41600) (1000273763414840269/1000000000000000000) ⟨(26860576923076923/200000000000000000),(3319/2500),(1933195810843687/10000000000000000),(1377282702045748133/200000000000000000),(76548409081466209/1000000000000000000)⟩ ⟨(5587/41600),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b059_7_check rfl (b059_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_18 := job59.block.steps[18]'(by decide +kernel)
+theorem s59_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_18 :=
+  LocalHeight.absolute pe context job59 s59_18 b059_7 (5587/41600) (1000273763414840269/1000000000000000000) ⟨(26860576923076923/200000000000000000),(3319/2500),(41719004466435079/200000000000000000),(1377282702045748133/200000000000000000),(82596998256851903/1000000000000000000)⟩ ⟨(5587/41600),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b059_7_check rfl (b059_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_19 := job59.block.steps[19]'(by decide +kernel)
+theorem s59_19_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_19 :=
+  LocalHeight.absolute pe context job59 s59_19 b059_7 (5587/41600) (1000273763414840269/1000000000000000000) ⟨(26860576923076923/200000000000000000),(3319/2500),(112538737922185073/500000000000000000),(1377282702045748133/200000000000000000),(89123525921771157/1000000000000000000)⟩ ⟨(5587/41600),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b059_7_check rfl (b059_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_20 := job59.block.steps[20]'(by decide +kernel)
+theorem s59_20_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_20 :=
+  LocalHeight.absolute pe context job59 s59_20 b059_7 (5587/41600) (1000273763414840269/1000000000000000000) ⟨(26860576923076923/200000000000000000),(3319/2500),(121431157767034683/500000000000000000),(1377282702045748133/200000000000000000),(96165757114178141/1000000000000000000)⟩ ⟨(5587/41600),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b059_7_check rfl (b059_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_21 := job59.block.steps[21]'(by decide +kernel)
+theorem s59_21_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_21 :=
+  LocalHeight.absolute pe context job59 s59_21 b059_7 (5587/41600) (1000273763414840269/1000000000000000000) ⟨(26860576923076923/200000000000000000),(3319/2500),(65513112857362341/250000000000000000),(1377282702045748133/200000000000000000),(20752888186808219/200000000000000000)⟩ ⟨(5587/41600),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b059_7_check rfl (b059_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_22 := job59.block.steps[22]'(by decide +kernel)
+theorem s59_22_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_22 :=
+  LocalHeight.absolute pe context job59 s59_22 b059_7 (5587/41600) (1000273763414840269/1000000000000000000) ⟨(26860576923076923/200000000000000000),(3319/2500),(8836216410980003/31250000000000000),(1377282702045748133/200000000000000000),(27990886583387249/250000000000000000)⟩ ⟨(5587/41600),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b059_7_check rfl (b059_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_23 := job59.block.steps[23]'(by decide +kernel)
+theorem s59_23_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_23 :=
+  LocalHeight.absolute pe context job59 s59_23 b059_7 (5587/41600) (1000273763414840269/1000000000000000000) ⟨(26860576923076923/200000000000000000),(3319/2500),(152550776221754921/500000000000000000),(1377282702045748133/200000000000000000),(30202629134660163/250000000000000000)⟩ ⟨(5587/41600),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b059_7_check rfl (b059_7_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_24 := job59.block.steps[24]'(by decide +kernel)
+/-- plan block 59 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b059_8 : PairBlock :=
+  ⟨.square (12753633633333333333333355727/96249088000000000000000166400) (132506540044653029/1000000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(693411605797/1000000000000), (352108844571/500000000000), (1000000000000000001/1000000000000000000), (21/50), (62407/1000000), (3563846155495809/10000000000000000), (3252051281501397/40000000000000000), 1, 1860, (109271952952066981/500000000000000000), 20, [((693411605797/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (12753633633333333333333355727/96249088000000000000000166400), 700, (0)⟩
+
+theorem b059_8_check : b059_8.check r 234 = true := by decide +kernel
+
+theorem b059_8_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((132506540044653029/1000000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((12753633633333333333333355727/96249088000000000000000166400):ℚ)*ℓ)) (Real.exp (((12753633633333333333333355727/96249088000000000000000166400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (12753633633333333333333355727/96249088000000000000000166400) (3016/25) (3319/2500) (4851197663148234753394895961/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (12753633633333333333333355727/96249088000000000000000166400) (3016/25) (3319/2500) (4851197663148234753394895961/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s59_24_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_24 :=
+  LocalHeight.absolute pe context job59 s59_24 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(137328772551515521/1000000000000000000),(6972668003929322567/1000000000000000000),(13936913623054011/250000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(427659579083344103/500000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_25 := job59.block.steps[25]'(by decide +kernel)
+theorem s59_25_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_25 :=
+  LocalHeight.absolute pe context job59 s59_25 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(148180014753559083/1000000000000000000),(6972668003929322567/1000000000000000000),(12030528070196059/200000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(444234467556408217/500000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_26 := job59.block.steps[26]'(by decide +kernel)
+theorem s59_26_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_26 :=
+  LocalHeight.absolute pe context job59 s59_26 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(31977736878305293/200000000000000000),(6972668003929322567/1000000000000000000),(64905692878964189/1000000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(230725876160798239/250000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_27 := job59.block.steps[27]'(by decide +kernel)
+theorem s59_27_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_27 :=
+  LocalHeight.absolute pe context job59 s59_27 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(34504506480134679/200000000000000000),(6972668003929322567/1000000000000000000),(35017157547181287/500000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(958672661722870537/1000000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_28 := job59.block.steps[28]'(by decide +kernel)
+theorem s59_28_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_28 :=
+  LocalHeight.absolute pe context job59 s59_28 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(186154663159632511/1000000000000000000),(6972668003929322567/1000000000000000000),(18892045802064381/250000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(995828131230395377/1000000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_29 := job59.block.steps[29]'(by decide +kernel)
+theorem s59_29_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_29 :=
+  LocalHeight.absolute pe context job59 s59_29 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(200863957500898479/1000000000000000000),(6972668003929322567/1000000000000000000),(81539318342765463/1000000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(1034423642755853223/1000000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_30 := job59.block.steps[30]'(by decide +kernel)
+theorem s59_30_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_30 :=
+  LocalHeight.absolute pe context job59 s59_30 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(6772985285816597/31250000000000000),(6972668003929322567/1000000000000000000),(87982271817755339/1000000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(1074515008297878423/1000000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_31 := job59.block.steps[31]'(by decide +kernel)
+theorem s59_31_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_31 :=
+  LocalHeight.absolute pe context job59 s59_31 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(46772243441477873/200000000000000000),(6972668003929322567/1000000000000000000),(94934325078279139/1000000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(558080101485990809/500000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_32 := job59.block.steps[32]'(by decide +kernel)
+theorem s59_32_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_32 :=
+  LocalHeight.absolute pe context job59 s59_32 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(126170058802050419/500000000000000000),(6972668003929322567/1000000000000000000),(25608926354893233/250000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(289854862211726587/250000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_33 := job59.block.steps[33]'(by decide +kernel)
+theorem s59_33_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_33 :=
+  LocalHeight.absolute pe context job59 s59_33 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(68069789117688163/250000000000000000),(6972668003929322567/1000000000000000000),(110529818757897571/1000000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(301088825507562057/250000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_34 := job59.block.steps[34]'(by decide +kernel)
+theorem s59_34_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_34 :=
+  LocalHeight.absolute pe context job59 s59_34 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(293793708873264809/1000000000000000000),(6972668003929322567/1000000000000000000),(5963175039706101/50000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(1251032743129269001/1000000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s59_35 := job59.block.steps[35]'(by decide +kernel)
+theorem s59_35_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job59 s59_35 :=
+  LocalHeight.absolute pe context job59 s59_35 b059_8 (12753633633333333333333355727/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(132506540044653029/1000000000000000000),(3319/2500),(152550776221754921/500000000000000000),(6972668003929322567/1000000000000000000),(15481730098001791/125000000000000000)⟩ ⟨(12753633633333333333333355727/96249088000000000000000166400),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b059_8_check rfl (b059_8_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid59 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job59.block.steps, PrimeHeightJob r job59 s := by
+  intro s hs
+  change s∈[s59_0,s59_1,s59_2,s59_3,s59_4,s59_5,s59_6,s59_7,s59_8,s59_9,s59_10,s59_11,s59_12,s59_13,s59_14,s59_15,s59_16,s59_17,s59_18,s59_19,s59_20,s59_21,s59_22,s59_23,s59_24,s59_25,s59_26,s59_27,s59_28,s59_29,s59_30,s59_31,s59_32,s59_33,s59_34,s59_35] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s59_0_paid pe
+  · exact s59_1_paid pe
+  · exact s59_2_paid pe
+  · exact s59_3_paid pe
+  · exact s59_4_paid pe
+  · exact s59_5_paid pe
+  · exact s59_6_paid pe
+  · exact s59_7_paid pe
+  · exact s59_8_paid pe
+  · exact s59_9_paid pe
+  · exact s59_10_paid pe
+  · exact s59_11_paid pe
+  · exact s59_12_paid pe
+  · exact s59_13_paid pe
+  · exact s59_14_paid pe
+  · exact s59_15_paid pe
+  · exact s59_16_paid pe
+  · exact s59_17_paid pe
+  · exact s59_18_paid pe
+  · exact s59_19_paid pe
+  · exact s59_20_paid pe
+  · exact s59_21_paid pe
+  · exact s59_22_paid pe
+  · exact s59_23_paid pe
+  · exact s59_24_paid pe
+  · exact s59_25_paid pe
+  · exact s59_26_paid pe
+  · exact s59_27_paid pe
+  · exact s59_28_paid pe
+  · exact s59_29_paid pe
+  · exact s59_30_paid pe
+  · exact s59_31_paid pe
+  · exact s59_32_paid pe
+  · exact s59_33_paid pe
+  · exact s59_34_paid pe
+  · exact s59_35_paid pe
+#print axioms paid59
+def s60_0 := job60.block.steps[0]'(by decide +kernel)
+/-- plan block 60 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b060_9 : PairBlock :=
+  ⟨.square (2100630766666666666666670357/16041514666666666666666694400) (32737413054760581/250000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(704217689141/1000000000000), (143004754497/200000000000), (1000000000000000001/1000000000000000000), (21/50), (28891/500000), (39240695167102173/250000000000000000), (97919768277632609/1000000000000000000), 1, 1065, (131712796983225823/500000000000000000), 20, [((704217689141/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (2100630766666666666666670357/16041514666666666666666694400), 700, (0)⟩
+
+theorem b060_9_check : b060_9.check r 234 = true := by decide +kernel
+
+theorem b060_9_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((32737413054760581/250000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((2100630766666666666666670357/16041514666666666666666694400):ℚ)*ℓ)) (Real.exp (((2100630766666666666666670357/16041514666666666666666694400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (2100630766666666666666670357/16041514666666666666666694400) (3016/25) (3319/2500) (1291157242310439601414746609/250000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (2100630766666666666666670357/16041514666666666666666694400) (3016/25) (3319/2500) (1291157242310439601414746609/250000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s60_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_0 :=
+  LocalHeight.absolute pe context job60 s60_0 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(74292665153171517/500000000000000000),(7049191645291658583/1000000000000000000),(30823745723704061/500000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(88968321614362641/100000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_1 := job60.block.steps[1]'(by decide +kernel)
+theorem s60_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_1 :=
+  LocalHeight.absolute pe context job60 s60_1 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(160326026570266487/1000000000000000000),(7049191645291658583/1000000000000000000),(66518661912383287/1000000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(924164847808572143/1000000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_2 := job60.block.steps[2]'(by decide +kernel)
+theorem s60_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_2 :=
+  LocalHeight.absolute pe context job60 s60_2 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(86497215919008143/500000000000000000),(7049191645291658583/1000000000000000000),(717747353335329/10000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(479991445509725349/500000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_3 := job60.block.steps[3]'(by decide +kernel)
+theorem s60_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_3 :=
+  LocalHeight.absolute pe context job60 s60_3 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(186663850450019417/1000000000000000000),(7049191645291658583/1000000000000000000),(77446125404390593/1000000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(498594570673906619/500000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_4 := job60.block.steps[4]'(by decide +kernel)
+theorem s60_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_4 :=
+  LocalHeight.absolute pe context job60 s60_4 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(201413379000850739/1000000000000000000),(7049191645291658583/1000000000000000000),(83565649002823913/1000000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(1035837401816613509/1000000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_5 := job60.block.steps[5]'(by decide +kernel)
+theorem s60_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_5 :=
+  LocalHeight.absolute pe context job60 s60_5 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(43465672804603953/200000000000000000),(7049191645291658583/1000000000000000000),(22542179020576513/250000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(537991780351703161/500000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_6 := job60.block.steps[6]'(by decide +kernel)
+theorem s60_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_6 :=
+  LocalHeight.absolute pe context job60 s60_6 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(234500895835339183/1000000000000000000),(7049191645291658583/1000000000000000000),(19458706913547143/200000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(223537134471796053/200000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_7 := job60.block.steps[7]'(by decide +kernel)
+theorem s60_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_7 :=
+  LocalHeight.absolute pe context job60 s60_7 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(253030341413474677/1000000000000000000),(7049191645291658583/1000000000000000000),(104981331441412403/1000000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(18140688143098351/15625000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_8 := job60.block.steps[8]'(by decide +kernel)
+theorem s60_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_8 :=
+  LocalHeight.absolute pe context job60 s60_8 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(273023919366073123/1000000000000000000),(7049191645291658583/1000000000000000000),(14159573912307109/125000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(301500327176279673/250000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_9 := job60.block.steps[9]'(by decide +kernel)
+theorem s60_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_9 :=
+  LocalHeight.absolute pe context job60 s60_9 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(294597320343505631/1000000000000000000),(7049191645291658583/1000000000000000000),(61113656876025809/500000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(1252742544416481307/1000000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_10 := job60.block.steps[10]'(by decide +kernel)
+theorem s60_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_10 :=
+  LocalHeight.absolute pe context job60 s60_10 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(317875376469152671/1000000000000000000),(7049191645291658583/1000000000000000000),(13188529117794863/100000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(325323834904479219/250000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_11 := job60.block.steps[11]'(by decide +kernel)
+theorem s60_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_11 :=
+  LocalHeight.absolute pe context job60 s60_11 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(342992783666822179/1000000000000000000),(7049191645291658583/1000000000000000000),(711532042026913/5000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(1351729905285582273/1000000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_12 := job60.block.steps[12]'(by decide +kernel)
+theorem s60_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_12 :=
+  LocalHeight.absolute pe context job60 s60_12 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(14803795242558767/40000000000000000),(7049191645291658583/1000000000000000000),(153550966088518273/1000000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(87757448348536481/62500000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_13 := job60.block.steps[13]'(by decide +kernel)
+theorem s60_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_13 :=
+  LocalHeight.absolute pe context job60 s60_13 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(199669245990324119/500000000000000000),(7049191645291658583/1000000000000000000),(1325472237036683/8000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(1458538903294334887/1000000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_14 := job60.block.steps[14]'(by decide +kernel)
+theorem s60_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_14 :=
+  LocalHeight.absolute pe context job60 s60_14 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(215446415685244777/500000000000000000),(7049191645291658583/1000000000000000000),(178775805672706733/1000000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(1515067789441457753/1000000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_15 := job60.block.steps[15]'(by decide +kernel)
+theorem s60_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_15 :=
+  LocalHeight.absolute pe context job60 s60_15 b060_9 (2100630766666666666666670357/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(32737413054760581/250000000000000000),(3319/2500),(464940484964506161/1000000000000000000),(7049191645291658583/1000000000000000000),(96451024173479909/500000000000000000)⟩ ⟨(2100630766666666666666670357/16041514666666666666666694400),0,(1573787577018646567/1000000000000000000),(1000000),(2)⟩
+    b060_9_check rfl (b060_9_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_16 := job60.block.steps[16]'(by decide +kernel)
+/-- plan block 60 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b060_10 : PairBlock :=
+  ⟨.square (10719/83200) (25766826923076923/200000000000000000) (3319/2500) (1000273763414840269/1000000000000000000),
+   ⟨(2269/3200), (2277/3200), (1000000000000000001/1000000000000000000), (21/50), (6057/100000), (17599080514002129/62500000000000000), (21883639828665957/250000000000000000), 1, 1490, (116565233401323113/500000000000000000), 20, [((2269/6400), (-346573590279972143/500000000000000000))]⟩,
+   (10719/83200), 700, (0)⟩
+
+theorem b060_10_check : b060_10.check r 234 = true := by decide +kernel
+
+theorem b060_10_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((25766826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((3319/2500):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((10719/83200):ℚ)*ℓ)) (Real.exp (((10719/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (10719/83200) (3016/25) (3319/2500) (1405806160373302894298847003/250000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (10719/83200) (3016/25) (3319/2500) (1405806160373302894298847003/250000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s60_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_16 :=
+  LocalHeight.absolute pe context job60 s60_16 b060_10 (10719/83200) (1000273763414840269/1000000000000000000) ⟨(25766826923076923/200000000000000000),(3319/2500),(179162762432184709/1000000000000000000),(1431181087544134483/200000000000000000),(7660005171582333/100000000000000000)⟩ ⟨(10719/83200),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b060_10_check rfl (b060_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_17 := job60.block.steps[17]'(by decide +kernel)
+theorem s60_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_17 :=
+  LocalHeight.absolute pe context job60 s60_17 b060_10 (10719/83200) (1000273763414840269/1000000000000000000) ⟨(25766826923076923/200000000000000000),(3319/2500),(1933195810843687/10000000000000000),(1431181087544134483/200000000000000000),(82652721512647263/1000000000000000000)⟩ ⟨(10719/83200),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b060_10_check rfl (b060_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_18 := job60.block.steps[18]'(by decide +kernel)
+theorem s60_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_18 :=
+  LocalHeight.absolute pe context job60 s60_18 b060_10 (10719/83200) (1000273763414840269/1000000000000000000) ⟨(25766826923076923/200000000000000000),(3319/2500),(41719004466435079/200000000000000000),(1431181087544134483/200000000000000000),(3567346089421003/40000000000000000)⟩ ⟨(10719/83200),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b060_10_check rfl (b060_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_19 := job60.block.steps[19]'(by decide +kernel)
+theorem s60_19_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_19 :=
+  LocalHeight.absolute pe context job60 s60_19 b060_10 (10719/83200) (1000273763414840269/1000000000000000000) ⟨(25766826923076923/200000000000000000),(3319/2500),(112538737922185073/500000000000000000),(1431181087544134483/200000000000000000),(96230634400223863/1000000000000000000)⟩ ⟨(10719/83200),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b060_10_check rfl (b060_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_20 := job60.block.steps[20]'(by decide +kernel)
+theorem s60_20_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_20 :=
+  LocalHeight.absolute pe context job60 s60_20 b060_10 (10719/83200) (1000273763414840269/1000000000000000000) ⟨(25766826923076923/200000000000000000),(3319/2500),(121431157767034683/500000000000000000),(1431181087544134483/200000000000000000),(103834444597693007/1000000000000000000)⟩ ⟨(10719/83200),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b060_10_check rfl (b060_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_21 := job60.block.steps[21]'(by decide +kernel)
+theorem s60_21_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_21 :=
+  LocalHeight.absolute pe context job60 s60_21 b060_10 (10719/83200) (1000273763414840269/1000000000000000000) ⟨(25766826923076923/200000000000000000),(3319/2500),(65513112857362341/250000000000000000),(1431181087544134483/200000000000000000),(179262530309351/1600000000000000)⟩ ⟨(10719/83200),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b060_10_check rfl (b060_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_22 := job60.block.steps[22]'(by decide +kernel)
+theorem s60_22_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_22 :=
+  LocalHeight.absolute pe context job60 s60_22 b060_10 (10719/83200) (1000273763414840269/1000000000000000000) ⟨(25766826923076923/200000000000000000),(3319/2500),(8836216410980003/31250000000000000),(1431181087544134483/200000000000000000),(120892020170224429/1000000000000000000)⟩ ⟨(10719/83200),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b060_10_check rfl (b060_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_23 := job60.block.steps[23]'(by decide +kernel)
+theorem s60_23_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_23 :=
+  LocalHeight.absolute pe context job60 s60_23 b060_10 (10719/83200) (1000273763414840269/1000000000000000000) ⟨(25766826923076923/200000000000000000),(3319/2500),(152550776221754921/500000000000000000),(1431181087544134483/200000000000000000),(65222243669626853/500000000000000000)⟩ ⟨(10719/83200),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b060_10_check rfl (b060_10_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_24 := job60.block.steps[24]'(by decide +kernel)
+/-- plan block 60 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b060_11 : PairBlock :=
+  ⟨.square (2038932633333333333333336917/16041514666666666666666694400) (63551749186444239/500000000000000000) (1659/1250) (1000273763414840269/1000000000000000000),
+   ⟨(704217689141/1000000000000), (143004754497/200000000000), (1000000000000000001/1000000000000000000), (21/50), (11941/200000), (15275261747759127/62500000000000000), (22658246084080291/250000000000000000), 1, 1343, (60325653171545247/250000000000000000), 20, [((704217689141/2000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (2038932633333333333333336917/16041514666666666666666694400), 700, (0)⟩
+
+theorem b060_11_check : b060_11.check r 234 = true := by decide +kernel
+
+theorem b060_11_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((63551749186444239/500000000000000000):ℚ):ℝ)*ℓ + (((1659/1250):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((2038932633333333333333336917/16041514666666666666666694400):ℚ)*ℓ)) (Real.exp (((2038932633333333333333336917/16041514666666666666666694400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (2038932633333333333333336917/16041514666666666666666694400) (3016/25) (1659/1250) (6028510293703606105336452437/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (2038932633333333333333336917/16041514666666666666666694400) (3016/25) (1659/1250) (6028510293703606105336452437/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s60_24_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_24 :=
+  LocalHeight.absolute pe context job60 s60_24 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(28358349325152759/200000000000000000),(724580994755796681/100000000000000000),(62154101806529501/1000000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(434553158757567407/500000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_25 := job60.block.steps[25]'(by decide +kernel)
+theorem s60_25_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_25 :=
+  LocalHeight.absolute pe context job60 s60_25 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(19124454690528291/125000000000000000),(724580994755796681/100000000000000000),(67065302860919773/1000000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(45139522308701089/50000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_26 := job60.block.steps[26]'(by decide +kernel)
+theorem s60_26_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_26 :=
+  LocalHeight.absolute pe context job60 s60_26 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(82542410466334011/500000000000000000),(724580994755796681/100000000000000000),(578916559595993/8000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(29305627418567241/31250000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_27 := job60.block.steps[27]'(by decide +kernel)
+theorem s60_27_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_27 :=
+  LocalHeight.absolute pe context job60 s60_27 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(89064624793813641/500000000000000000),(724580994755796681/100000000000000000),(39041283350614943/500000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(974125808801328483/1000000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_28 := job60.block.steps[28]'(by decide +kernel)
+theorem s60_28_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_28 :=
+  LocalHeight.absolute pe context job60 s60_28 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(48051100911925629/250000000000000000),(724580994755796681/100000000000000000),(84252379678437019/1000000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(505940099521866929/500000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_29 := job60.block.steps[29]'(by decide +kernel)
+theorem s60_29_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_29 :=
+  LocalHeight.absolute pe context job60 s60_29 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(8295669098049119/40000000000000000),(724580994755796681/100000000000000000),(45454854914289713/500000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(210219568759133381/200000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_30 := job60.block.steps[30]'(by decide +kernel)
+theorem s60_30_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_30 :=
+  LocalHeight.absolute pe context job60 s60_30 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(22377910078502281/100000000000000000),(724580994755796681/100000000000000000),(98093079063874677/1000000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(1091835454706975651/1000000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_31 := job60.block.steps[31]'(by decide +kernel)
+theorem s60_31_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_31 :=
+  LocalHeight.absolute pe context job60 s60_31 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(241461347391158383/1000000000000000000),(724580994755796681/100000000000000000),(52922026582063769/500000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(1134151941412347769/1000000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_32 := job60.block.steps[32]'(by decide +kernel)
+theorem s60_32_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_32 :=
+  LocalHeight.absolute pe context job60 s60_32 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(260540783654162569/1000000000000000000),(724580994755796681/100000000000000000),(114207482292565111/1000000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(235621699343810373/200000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_33 := job60.block.steps[33]'(by decide +kernel)
+theorem s60_33_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_33 :=
+  LocalHeight.absolute pe context job60 s60_33 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(281127810643579511/1000000000000000000),(724580994755796681/100000000000000000),(123231760516397157/1000000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(48950747403852689/40000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_34 := job60.block.steps[34]'(by decide +kernel)
+theorem s60_34_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_34 :=
+  LocalHeight.absolute pe context job60 s60_34 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(303341552937674283/1000000000000000000),(724580994755796681/100000000000000000),(132969105833788893/1000000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(127119853459431427/100000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s60_35 := job60.block.steps[35]'(by decide +kernel)
+theorem s60_35_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job60 s60_35 :=
+  LocalHeight.absolute pe context job60 s60_35 b060_11 (2038932633333333333333336917/16041514666666666666666694400) (1000273763414840269/1000000000000000000) ⟨(63551749186444239/500000000000000000),(1659/1250),(152550776221754921/500000000000000000),(724580994755796681/100000000000000000),(66870298882609451/500000000000000000)⟩ ⟨(2038932633333333333333336917/16041514666666666666666694400),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b060_11_check rfl (b060_11_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid60 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job60.block.steps, PrimeHeightJob r job60 s := by
+  intro s hs
+  change s∈[s60_0,s60_1,s60_2,s60_3,s60_4,s60_5,s60_6,s60_7,s60_8,s60_9,s60_10,s60_11,s60_12,s60_13,s60_14,s60_15,s60_16,s60_17,s60_18,s60_19,s60_20,s60_21,s60_22,s60_23,s60_24,s60_25,s60_26,s60_27,s60_28,s60_29,s60_30,s60_31,s60_32,s60_33,s60_34,s60_35] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s60_0_paid pe
+  · exact s60_1_paid pe
+  · exact s60_2_paid pe
+  · exact s60_3_paid pe
+  · exact s60_4_paid pe
+  · exact s60_5_paid pe
+  · exact s60_6_paid pe
+  · exact s60_7_paid pe
+  · exact s60_8_paid pe
+  · exact s60_9_paid pe
+  · exact s60_10_paid pe
+  · exact s60_11_paid pe
+  · exact s60_12_paid pe
+  · exact s60_13_paid pe
+  · exact s60_14_paid pe
+  · exact s60_15_paid pe
+  · exact s60_16_paid pe
+  · exact s60_17_paid pe
+  · exact s60_18_paid pe
+  · exact s60_19_paid pe
+  · exact s60_20_paid pe
+  · exact s60_21_paid pe
+  · exact s60_22_paid pe
+  · exact s60_23_paid pe
+  · exact s60_24_paid pe
+  · exact s60_25_paid pe
+  · exact s60_26_paid pe
+  · exact s60_27_paid pe
+  · exact s60_28_paid pe
+  · exact s60_29_paid pe
+  · exact s60_30_paid pe
+  · exact s60_31_paid pe
+  · exact s60_32_paid pe
+  · exact s60_33_paid pe
+  · exact s60_34_paid pe
+  · exact s60_35_paid pe
+#print axioms paid60
+def s61_0 := job61.block.steps[0]'(by decide +kernel)
+/-- plan block 61 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b061_12 : PairBlock :=
+  ⟨.square (1309/10400) (25173076923076923/200000000000000000) (1659/1250) (1000273763414840269/1000000000000000000),
+   ⟨(178755943121/250000000000), (287/400), (1000000000000000001/1000000000000000000), (21/50), (29543/500000), (27123992100107883/125000000000000000), (46458669299964039/500000000000000000), 1, 1246, (247824360849512531/1000000000000000000), 20, [((178755943121/500000000000), (-346573590279972143/500000000000000000))]⟩,
+   (1309/10400), 700, (0)⟩
+
+theorem b061_12_check : b061_12.check r 234 = true := by decide +kernel
+
+theorem b061_12_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((25173076923076923/200000000000000000):ℚ):ℝ)*ℓ + (((1659/1250):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((1309/10400):ℚ)*ℓ)) (Real.exp (((1309/10400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (1309/10400) (3016/25) (1659/1250) (6336259513956524064419284849/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (1309/10400) (3016/25) (1659/1250) (6336259513956524064419284849/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s61_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_0 :=
+  LocalHeight.absolute pe context job61 s61_0 b061_12 (1309/10400) (1000273763414840269/1000000000000000000) ⟨(25173076923076923/200000000000000000),(1659/1250),(179162762432184709/1000000000000000000),(7311401532221721517/1000000000000000000),(19990729447207029/250000000000000000)⟩ ⟨(1309/10400),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b061_12_check rfl (b061_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_1 := job61.block.steps[1]'(by decide +kernel)
+theorem s61_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_1 :=
+  LocalHeight.absolute pe context job61 s61_1 b061_12 (1309/10400) (1000273763414840269/1000000000000000000) ⟨(25173076923076923/200000000000000000),(1659/1250),(1933195810843687/10000000000000000),(7311401532221721517/1000000000000000000),(86281309572190021/1000000000000000000)⟩ ⟨(1309/10400),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b061_12_check rfl (b061_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_2 := job61.block.steps[2]'(by decide +kernel)
+theorem s61_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_2 :=
+  LocalHeight.absolute pe context job61 s61_2 b061_12 (1309/10400) (1000273763414840269/1000000000000000000) ⟨(25173076923076923/200000000000000000),(1659/1250),(41719004466435079/200000000000000000),(7311401532221721517/1000000000000000000),(93098958709235347/1000000000000000000)⟩ ⟨(1309/10400),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b061_12_check rfl (b061_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_3 := job61.block.steps[3]'(by decide +kernel)
+theorem s61_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_3 :=
+  LocalHeight.absolute pe context job61 s61_3 b061_12 (1309/10400) (1000273763414840269/1000000000000000000) ⟨(25173076923076923/200000000000000000),(1659/1250),(112538737922185073/500000000000000000),(7311401532221721517/1000000000000000000),(4018212591218049/40000000000000000)⟩ ⟨(1309/10400),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b061_12_check rfl (b061_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_4 := job61.block.steps[4]'(by decide +kernel)
+theorem s61_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_4 :=
+  LocalHeight.absolute pe context job61 s61_4 b061_12 (1309/10400) (1000273763414840269/1000000000000000000) ⟨(25173076923076923/200000000000000000),(1659/1250),(121431157767034683/500000000000000000),(7311401532221721517/1000000000000000000),(108392944535033731/1000000000000000000)⟩ ⟨(1309/10400),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b061_12_check rfl (b061_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_5 := job61.block.steps[5]'(by decide +kernel)
+theorem s61_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_5 :=
+  LocalHeight.absolute pe context job61 s61_5 b061_12 (1309/10400) (1000273763414840269/1000000000000000000) ⟨(25173076923076923/200000000000000000),(1659/1250),(65513112857362341/250000000000000000),(7311401532221721517/1000000000000000000),(116957778198722841/1000000000000000000)⟩ ⟨(1309/10400),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b061_12_check rfl (b061_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_6 := job61.block.steps[6]'(by decide +kernel)
+theorem s61_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_6 :=
+  LocalHeight.absolute pe context job61 s61_6 b061_12 (1309/10400) (1000273763414840269/1000000000000000000) ⟨(25173076923076923/200000000000000000),(1659/1250),(8836216410980003/31250000000000000),(7311401532221721517/1000000000000000000),(25239875048805253/200000000000000000)⟩ ⟨(1309/10400),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b061_12_check rfl (b061_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_7 := job61.block.steps[7]'(by decide +kernel)
+theorem s61_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_7 :=
+  LocalHeight.absolute pe context job61 s61_7 b061_12 (1309/10400) (1000273763414840269/1000000000000000000) ⟨(25173076923076923/200000000000000000),(1659/1250),(152550776221754921/500000000000000000),(7311401532221721517/1000000000000000000),(68085605580341221/500000000000000000)⟩ ⟨(1309/10400),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b061_12_check rfl (b061_12_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_8 := job61.block.steps[8]'(by decide +kernel)
+/-- plan block 61 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b061_13 : PairBlock :=
+  ⟨.square (81/650) (24923076923076923/200000000000000000) (1659/1250) (1000273763414840269/1000000000000000000),
+   ⟨(287/400), (18/25), (1000000000000000001/1000000000000000000), (21/50), (58461/1000000), (4715323296229227/25000000000000000), (9528225567923591/100000000000000000), 1, 1156, (127463369212871851/500000000000000000), 20, [((287/800), (-346573590279972143/500000000000000000))]⟩,
+   (81/650), 700, (0)⟩
+
+theorem b061_13_check : b061_13.check r 234 = true := by decide +kernel
+
+theorem b061_13_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((24923076923076923/200000000000000000):ℚ):ℝ)*ℓ + (((1659/1250):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((81/650):ℚ)*ℓ)) (Real.exp (((81/650):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (81/650) (3016/25) (1659/1250) (6662903023417504281452486687/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (81/650) (3016/25) (1659/1250) (6662903023417504281452486687/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s61_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_8 :=
+  LocalHeight.absolute pe context job61 s61_8 b061_13 (81/650) (1000273763414840269/1000000000000000000) ⟨(24923076923076923/200000000000000000),(1659/1250),(179162762432184709/1000000000000000000),(7378838597001892031/1000000000000000000),(40721886018972859/500000000000000000)⟩ ⟨(81/650),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b061_13_check rfl (b061_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_9 := job61.block.steps[9]'(by decide +kernel)
+theorem s61_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_9 :=
+  LocalHeight.absolute pe context job61 s61_9 b061_13 (81/650) (1000273763414840269/1000000000000000000) ⟨(24923076923076923/200000000000000000),(1659/1250),(1933195810843687/10000000000000000),(7378838597001892031/1000000000000000000),(21969793944020649/250000000000000000)⟩ ⟨(81/650),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b061_13_check rfl (b061_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_10 := job61.block.steps[10]'(by decide +kernel)
+theorem s61_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_10 :=
+  LocalHeight.absolute pe context job61 s61_10 b061_13 (81/650) (1000273763414840269/1000000000000000000) ⟨(24923076923076923/200000000000000000),(1659/1250),(41719004466435079/200000000000000000),(7378838597001892031/1000000000000000000),(18964616549158583/200000000000000000)⟩ ⟨(81/650),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b061_13_check rfl (b061_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_11 := job61.block.steps[11]'(by decide +kernel)
+theorem s61_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_11 :=
+  LocalHeight.absolute pe context job61 s61_11 b061_13 (81/650) (1000273763414840269/1000000000000000000) ⟨(24923076923076923/200000000000000000),(1659/1250),(112538737922185073/500000000000000000),(7378838597001892031/1000000000000000000),(10231567310469263/100000000000000000)⟩ ⟨(81/650),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b061_13_check rfl (b061_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_12 := job61.block.steps[12]'(by decide +kernel)
+theorem s61_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_12 :=
+  LocalHeight.absolute pe context job61 s61_12 b061_13 (81/650) (1000273763414840269/1000000000000000000) ⟨(24923076923076923/200000000000000000),(1659/1250),(121431157767034683/500000000000000000),(7378838597001892031/1000000000000000000),(110400301906771599/1000000000000000000)⟩ ⟨(81/650),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b061_13_check rfl (b061_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_13 := job61.block.steps[13]'(by decide +kernel)
+theorem s61_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_13 :=
+  LocalHeight.absolute pe context job61 s61_13 b061_13 (81/650) (1000273763414840269/1000000000000000000) ⟨(24923076923076923/200000000000000000),(1659/1250),(65513112857362341/250000000000000000),(7378838597001892031/1000000000000000000),(119123749971667959/1000000000000000000)⟩ ⟨(81/650),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b061_13_check rfl (b061_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_14 := job61.block.steps[14]'(by decide +kernel)
+theorem s61_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_14 :=
+  LocalHeight.absolute pe context job61 s61_14 b061_13 (81/650) (1000273763414840269/1000000000000000000) ⟨(24923076923076923/200000000000000000),(1659/1250),(8836216410980003/31250000000000000),(7378838597001892031/1000000000000000000),(8033530911047527/62500000000000000)⟩ ⟨(81/650),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b061_13_check rfl (b061_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_15 := job61.block.steps[15]'(by decide +kernel)
+theorem s61_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_15 :=
+  LocalHeight.absolute pe context job61 s61_15 b061_13 (81/650) (1000273763414840269/1000000000000000000) ⟨(24923076923076923/200000000000000000),(1659/1250),(152550776221754921/500000000000000000),(7378838597001892031/1000000000000000000),(69346500769204377/500000000000000000)⟩ ⟨(81/650),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b061_13_check rfl (b061_13_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_16 := job61.block.steps[16]'(by decide +kernel)
+/-- plan block 61 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b061_14 : PairBlock :=
+  ⟨.square (23947153766666666666666708779/192498176000000000000000332800) (124401977537006203/1000000000000000000) (1659/1250) (1000273763414840269/1000000000000000000),
+   ⟨(18/25), (720426814157/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (29177/500000), (45920633942262483/250000000000000000), (95693122019245839/1000000000000000000), 1, 1141, (1601421786294797/6250000000000000), 20, [((9/25), (-346573590279972143/500000000000000000))]⟩,
+   (23947153766666666666666708779/192498176000000000000000332800), 700, (0)⟩
+
+theorem b061_14_check : b061_14.check r 234 = true := by decide +kernel
+
+theorem b061_14_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((124401977537006203/1000000000000000000):ℚ):ℝ)*ℓ + (((1659/1250):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((23947153766666666666666708779/192498176000000000000000332800):ℚ)*ℓ)) (Real.exp (((23947153766666666666666708779/192498176000000000000000332800):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (23947153766666666666666708779/192498176000000000000000332800) (3016/25) (1659/1250) (3360164423692982683384284389/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (23947153766666666666666708779/192498176000000000000000332800) (3016/25) (1659/1250) (3360164423692982683384284389/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s61_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_16 :=
+  LocalHeight.absolute pe context job61 s61_16 b061_14 (23947153766666666666666708779/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(124401977537006203/1000000000000000000),(1659/1250),(37091344672268749/125000000000000000),(1478095270682486073/200000000000000000),(33828332878666553/250000000000000000)⟩ ⟨(23947153766666666666666708779/192498176000000000000000332800),0,(314317616035776101/250000000000000000),(1000000),(2)⟩
+    b061_14_check rfl (b061_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s61_17 := job61.block.steps[17]'(by decide +kernel)
+theorem s61_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job61 s61_17 :=
+  LocalHeight.absolute pe context job61 s61_17 b061_14 (23947153766666666666666708779/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(124401977537006203/1000000000000000000),(1659/1250),(152550776221754921/500000000000000000),(1478095270682486073/200000000000000000),(69565264949625289/500000000000000000)⟩ ⟨(23947153766666666666666708779/192498176000000000000000332800),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b061_14_check rfl (b061_14_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid61 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job61.block.steps, PrimeHeightJob r job61 s := by
+  intro s hs
+  change s∈[s61_0,s61_1,s61_2,s61_3,s61_4,s61_5,s61_6,s61_7,s61_8,s61_9,s61_10,s61_11,s61_12,s61_13,s61_14,s61_15,s61_16,s61_17] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s61_0_paid pe
+  · exact s61_1_paid pe
+  · exact s61_2_paid pe
+  · exact s61_3_paid pe
+  · exact s61_4_paid pe
+  · exact s61_5_paid pe
+  · exact s61_6_paid pe
+  · exact s61_7_paid pe
+  · exact s61_8_paid pe
+  · exact s61_9_paid pe
+  · exact s61_10_paid pe
+  · exact s61_11_paid pe
+  · exact s61_12_paid pe
+  · exact s61_13_paid pe
+  · exact s61_14_paid pe
+  · exact s61_15_paid pe
+  · exact s61_16_paid pe
+  · exact s61_17_paid pe
+#print axioms paid61
+def s62_0 := job62.block.steps[0]'(by decide +kernel)
+/-- plan block 62 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b062_15 : PairBlock :=
+  ⟨.square (10251/83200) (24641826923076923/200000000000000000) (1659/1250) (1000273763414840269/1000000000000000000),
+   ⟨(180106703539/250000000000), (2313/3200), (1000000000000000001/1000000000000000000), (21/50), (28879/500000), (38957045330774121/250000000000000000), (98014318223075293/1000000000000000000), 1, 1062, (164832832626463/625000000000000), 20, [((180106703539/500000000000), (-346573590279972143/500000000000000000))]⟩,
+   (10251/83200), 700, (0)⟩
+
+theorem b062_15_check : b062_15.check r 234 = true := by decide +kernel
+
+theorem b062_15_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((24641826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((1659/1250):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((10251/83200):ℚ)*ℓ)) (Real.exp (((10251/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (10251/83200) (3016/25) (1659/1250) (1762636884868722984286934951/250000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (10251/83200) (3016/25) (1659/1250) (1762636884868722984286934951/250000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s62_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_0 :=
+  LocalHeight.absolute pe context job62 s62_0 b062_15 (10251/83200) (1000273763414840269/1000000000000000000) ⟨(24641826923076923/200000000000000000),(1659/1250),(179162762432184709/1000000000000000000),(7456207876722559141/1000000000000000000),(83159440471932179/1000000000000000000)⟩ ⟨(10251/83200),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b062_15_check rfl (b062_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_1 := job62.block.steps[1]'(by decide +kernel)
+theorem s62_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_1 :=
+  LocalHeight.absolute pe context job62 s62_1 b062_15 (10251/83200) (1000273763414840269/1000000000000000000) ⟨(24641826923076923/200000000000000000),(1659/1250),(1933195810843687/10000000000000000),(7456207876722559141/1000000000000000000),(89730410365432487/1000000000000000000)⟩ ⟨(10251/83200),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b062_15_check rfl (b062_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_2 := job62.block.steps[2]'(by decide +kernel)
+theorem s62_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_2 :=
+  LocalHeight.absolute pe context job62 s62_2 b062_15 (10251/83200) (1000273763414840269/1000000000000000000) ⟨(24641826923076923/200000000000000000),(1659/1250),(41719004466435079/200000000000000000),(7456207876722559141/1000000000000000000),(96820595456825579/1000000000000000000)⟩ ⟨(10251/83200),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b062_15_check rfl (b062_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_3 := job62.block.steps[3]'(by decide +kernel)
+theorem s62_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_3 :=
+  LocalHeight.absolute pe context job62 s62_3 b062_15 (10251/83200) (1000273763414840269/1000000000000000000) ⟨(24641826923076923/200000000000000000),(1659/1250),(112538737922185073/500000000000000000),(7456207876722559141/1000000000000000000),(52235511163033627/500000000000000000)⟩ ⟨(10251/83200),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b062_15_check rfl (b062_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_4 := job62.block.steps[4]'(by decide +kernel)
+theorem s62_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_4 :=
+  LocalHeight.absolute pe context job62 s62_4 b062_15 (10251/83200) (1000273763414840269/1000000000000000000) ⟨(24641826923076923/200000000000000000),(1659/1250),(121431157767034683/500000000000000000),(7456207876722559141/1000000000000000000),(112725959330838041/1000000000000000000)⟩ ⟨(10251/83200),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b062_15_check rfl (b062_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_5 := job62.block.steps[5]'(by decide +kernel)
+theorem s62_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_5 :=
+  LocalHeight.absolute pe context job62 s62_5 b062_15 (10251/83200) (1000273763414840269/1000000000000000000) ⟨(24641826923076923/200000000000000000),(1659/1250),(65513112857362341/250000000000000000),(7456207876722559141/1000000000000000000),(121633172760549403/1000000000000000000)⟩ ⟨(10251/83200),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b062_15_check rfl (b062_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_6 := job62.block.steps[6]'(by decide +kernel)
+theorem s62_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_6 :=
+  LocalHeight.absolute pe context job62 s62_6 b062_15 (10251/83200) (1000273763414840269/1000000000000000000) ⟨(24641826923076923/200000000000000000),(1659/1250),(8836216410980003/31250000000000000),(7456207876722559141/1000000000000000000),(5249768129229961/40000000000000000)⟩ ⟨(10251/83200),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b062_15_check rfl (b062_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_7 := job62.block.steps[7]'(by decide +kernel)
+theorem s62_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_7 :=
+  LocalHeight.absolute pe context job62 s62_7 b062_15 (10251/83200) (1000273763414840269/1000000000000000000) ⟨(24641826923076923/200000000000000000),(1659/1250),(152550776221754921/500000000000000000),(7456207876722559141/1000000000000000000),(28322932783450233/200000000000000000)⟩ ⟨(10251/83200),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b062_15_check rfl (b062_15_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_8 := job62.block.steps[8]'(by decide +kernel)
+/-- plan block 62 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b062_16 : PairBlock :=
+  ⟨.square (10147/83200) (24391826923076923/200000000000000000) (1659/1250) (1000273763414840269/1000000000000000000),
+   ⟨(2313/3200), (2321/3200), (1000000000000000001/1000000000000000000), (21/50), (57133/1000000), (49176736857753/390625000000000), (157045254380749/1562500000000000), 1, 984, (272425463652920067/1000000000000000000), 20, [((2313/6400), (-346573590279972143/500000000000000000))]⟩,
+   (10147/83200), 700, (0)⟩
+
+theorem b062_16_check : b062_16.check r 234 = true := by decide +kernel
+
+theorem b062_16_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((24391826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((1659/1250):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((10147/83200):ℚ)*ℓ)) (Real.exp (((10147/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (10147/83200) (3016/25) (1659/1250) (741401364859539645748780437/100000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (10147/83200) (3016/25) (1659/1250) (741401364859539645748780437/100000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s62_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_8 :=
+  LocalHeight.absolute pe context job62 s62_8 b062_16 (10147/83200) (1000273763414840269/1000000000000000000) ⟨(24391826923076923/200000000000000000),(1659/1250),(179162762432184709/1000000000000000000),(1881588866338069011/250000000000000000),(84730402677095847/1000000000000000000)⟩ ⟨(10147/83200),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b062_16_check rfl (b062_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_9 := job62.block.steps[9]'(by decide +kernel)
+theorem s62_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_9 :=
+  LocalHeight.absolute pe context job62 s62_9 b062_16 (10147/83200) (1000273763414840269/1000000000000000000) ⟨(24391826923076923/200000000000000000),(1659/1250),(1933195810843687/10000000000000000),(1881588866338069011/250000000000000000),(45712752271404859/500000000000000000)⟩ ⟨(10147/83200),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b062_16_check rfl (b062_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_10 := job62.block.steps[10]'(by decide +kernel)
+theorem s62_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_10 :=
+  LocalHeight.absolute pe context job62 s62_10 b062_16 (10147/83200) (1000273763414840269/1000000000000000000) ⟨(24391826923076923/200000000000000000),(1659/1250),(41719004466435079/200000000000000000),(1881588866338069011/250000000000000000),(98649630083332609/1000000000000000000)⟩ ⟨(10147/83200),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b062_16_check rfl (b062_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_11 := job62.block.steps[11]'(by decide +kernel)
+theorem s62_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_11 :=
+  LocalHeight.absolute pe context job62 s62_11 b062_16 (10147/83200) (1000273763414840269/1000000000000000000) ⟨(24391826923076923/200000000000000000),(1659/1250),(112538737922185073/500000000000000000),(1881588866338069011/250000000000000000),(53222290455184197/500000000000000000)⟩ ⟨(10147/83200),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b062_16_check rfl (b062_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_12 := job62.block.steps[12]'(by decide +kernel)
+theorem s62_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_12 :=
+  LocalHeight.absolute pe context job62 s62_12 b062_16 (10147/83200) (1000273763414840269/1000000000000000000) ⟨(24391826923076923/200000000000000000),(1659/1250),(121431157767034683/500000000000000000),(1881588866338069011/250000000000000000),(7178466353353757/62500000000000000)⟩ ⟨(10147/83200),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b062_16_check rfl (b062_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_13 := job62.block.steps[13]'(by decide +kernel)
+theorem s62_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_13 :=
+  LocalHeight.absolute pe context job62 s62_13 b062_16 (10147/83200) (1000273763414840269/1000000000000000000) ⟨(24391826923076923/200000000000000000),(1659/1250),(65513112857362341/250000000000000000),(1881588866338069011/250000000000000000),(123930940953992929/1000000000000000000)⟩ ⟨(10147/83200),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b062_16_check rfl (b062_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_14 := job62.block.steps[14]'(by decide +kernel)
+theorem s62_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_14 :=
+  LocalHeight.absolute pe context job62 s62_14 b062_16 (10147/83200) (1000273763414840269/1000000000000000000) ⟨(24391826923076923/200000000000000000),(1659/1250),(8836216410980003/31250000000000000),(1881588866338069011/250000000000000000),(33430883269739221/250000000000000000)⟩ ⟨(10147/83200),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b062_16_check rfl (b062_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_15 := job62.block.steps[15]'(by decide +kernel)
+theorem s62_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_15 :=
+  LocalHeight.absolute pe context job62 s62_15 b062_16 (10147/83200) (1000273763414840269/1000000000000000000) ⟨(24391826923076923/200000000000000000),(1659/1250),(152550776221754921/500000000000000000),(1881588866338069011/250000000000000000),(144289901791008201/1000000000000000000)⟩ ⟨(10147/83200),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b062_16_check rfl (b062_16_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_16 := job62.block.steps[16]'(by decide +kernel)
+/-- plan block 62 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b062_17 : PairBlock :=
+  ⟨.square (10043/83200) (24141826923076923/200000000000000000) (1659/1250) (1000273763414840269/1000000000000000000),
+   ⟨(2321/3200), (2329/3200), (1000000000000000001/1000000000000000000), (21/50), (14127/250000), (5949674493886107/62500000000000000), (25766775168704631/250000000000000000), 1, 913, (281746758841371883/1000000000000000000), 20, [((2321/6400), (-346573590279972143/500000000000000000))]⟩,
+   (10043/83200), 700, (0)⟩
+
+theorem b062_17_check : b062_17.check r 234 = true := by decide +kernel
+
+theorem b062_17_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((24141826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((1659/1250):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((10043/83200):ℚ)*ℓ)) (Real.exp (((10043/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (10043/83200) (3016/25) (1659/1250) (1949054242730936871993333663/250000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (10043/83200) (3016/25) (1659/1250) (1949054242730936871993333663/250000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s62_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_16 :=
+  LocalHeight.absolute pe context job62 s62_16 b062_17 (10043/83200) (1000273763414840269/1000000000000000000) ⟨(24141826923076923/200000000000000000),(1659/1250),(179162762432184709/1000000000000000000),(3798917739288030751/500000000000000000),(10793288064143369/125000000000000000)⟩ ⟨(10043/83200),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b062_17_check rfl (b062_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_17 := job62.block.steps[17]'(by decide +kernel)
+theorem s62_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_17 :=
+  LocalHeight.absolute pe context job62 s62_17 b062_17 (10043/83200) (1000273763414840269/1000000000000000000) ⟨(24141826923076923/200000000000000000),(1659/1250),(1933195810843687/10000000000000000),(3798917739288030751/500000000000000000),(46584544662240269/500000000000000000)⟩ ⟨(10043/83200),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b062_17_check rfl (b062_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_18 := job62.block.steps[18]'(by decide +kernel)
+theorem s62_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_18 :=
+  LocalHeight.absolute pe context job62 s62_18 b062_17 (10043/83200) (1000273763414840269/1000000000000000000) ⟨(24141826923076923/200000000000000000),(1659/1250),(41719004466435079/200000000000000000),(3798917739288030751/500000000000000000),(20106197374622691/200000000000000000)⟩ ⟨(10043/83200),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b062_17_check rfl (b062_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_19 := job62.block.steps[19]'(by decide +kernel)
+theorem s62_19_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_19 :=
+  LocalHeight.absolute pe context job62 s62_19 b062_17 (10043/83200) (1000273763414840269/1000000000000000000) ⟨(24141826923076923/200000000000000000),(1659/1250),(112538737922185073/500000000000000000),(3798917739288030751/500000000000000000),(54237297986697147/500000000000000000)⟩ ⟨(10043/83200),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b062_17_check rfl (b062_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_20 := job62.block.steps[20]'(by decide +kernel)
+theorem s62_20_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_20 :=
+  LocalHeight.absolute pe context job62 s62_20 b062_17 (10043/83200) (1000273763414840269/1000000000000000000) ⟨(24141826923076923/200000000000000000),(1659/1250),(121431157767034683/500000000000000000),(3798917739288030751/500000000000000000),(117045881449892431/1000000000000000000)⟩ ⟨(10043/83200),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b062_17_check rfl (b062_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_21 := job62.block.steps[21]'(by decide +kernel)
+theorem s62_21_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_21 :=
+  LocalHeight.absolute pe context job62 s62_21 b062_17 (10043/83200) (1000273763414840269/1000000000000000000) ⟨(24141826923076923/200000000000000000),(1659/1250),(65513112857362341/250000000000000000),(3798917739288030751/500000000000000000),(126294440107824193/1000000000000000000)⟩ ⟨(10043/83200),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b062_17_check rfl (b062_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_22 := job62.block.steps[22]'(by decide +kernel)
+theorem s62_22_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_22 :=
+  LocalHeight.absolute pe context job62 s62_22 b062_17 (10043/83200) (1000273763414840269/1000000000000000000) ⟨(24141826923076923/200000000000000000),(1659/1250),(8836216410980003/31250000000000000),(3798917739288030751/500000000000000000),(13627378771953749/100000000000000000)⟩ ⟨(10043/83200),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b062_17_check rfl (b062_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_23 := job62.block.steps[23]'(by decide +kernel)
+theorem s62_23_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_23 :=
+  LocalHeight.absolute pe context job62 s62_23 b062_17 (10043/83200) (1000273763414840269/1000000000000000000) ⟨(24141826923076923/200000000000000000),(1659/1250),(152550776221754921/500000000000000000),(3798917739288030751/500000000000000000),(18380208585958849/125000000000000000)⟩ ⟨(10043/83200),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b062_17_check rfl (b062_17_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_24 := job62.block.steps[24]'(by decide +kernel)
+/-- plan block 62 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b062_18 : PairBlock :=
+  ⟨.square (9939/83200) (23891826923076923/200000000000000000) (6633/5000) (1000273763414840269/1000000000000000000),
+   ⟨(2329/3200), (2337/3200), (1000000000000000001/1000000000000000000), (21/50), (55883/1000000), (3185791285525209/50000000000000000), (21138069571491597/200000000000000000), 1, 847, (145974295651280479/500000000000000000), 20, [((2329/6400), (-346573590279972143/500000000000000000))]⟩,
+   (9939/83200), 700, (0)⟩
+
+theorem b062_18_check : b062_18.check r 234 = true := by decide +kernel
+
+theorem b062_18_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((23891826923076923/200000000000000000):ℚ):ℝ)*ℓ + (((6633/5000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((9939/83200):ℚ)*ℓ)) (Real.exp (((9939/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (9939/83200) (3016/25) (6633/5000) (4099061718697710109652777511/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (9939/83200) (3016/25) (6633/5000) (4099061718697710109652777511/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s62_24_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_24 :=
+  LocalHeight.absolute pe context job62 s62_24 b062_18 (9939/83200) (1000273763414840269/1000000000000000000) ⟨(23891826923076923/200000000000000000),(6633/5000),(179162762432184709/1000000000000000000),(1917744097475868629/250000000000000000),(550097419795397/6250000000000000)⟩ ⟨(9939/83200),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b062_18_check rfl (b062_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_25 := job62.block.steps[25]'(by decide +kernel)
+theorem s62_25_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_25 :=
+  LocalHeight.absolute pe context job62 s62_25 b062_18 (9939/83200) (1000273763414840269/1000000000000000000) ⟨(23891826923076923/200000000000000000),(6633/5000),(1933195810843687/10000000000000000),(1917744097475868629/250000000000000000),(23742568222722283/250000000000000000)⟩ ⟨(9939/83200),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b062_18_check rfl (b062_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_26 := job62.block.steps[26]'(by decide +kernel)
+theorem s62_26_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_26 :=
+  LocalHeight.absolute pe context job62 s62_26 b062_18 (9939/83200) (1000273763414840269/1000000000000000000) ⟨(23891826923076923/200000000000000000),(6633/5000),(41719004466435079/200000000000000000),(1917744097475868629/250000000000000000),(102474493703367639/1000000000000000000)⟩ ⟨(9939/83200),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b062_18_check rfl (b062_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_27 := job62.block.steps[27]'(by decide +kernel)
+theorem s62_27_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_27 :=
+  LocalHeight.absolute pe context job62 s62_27 b062_18 (9939/83200) (1000273763414840269/1000000000000000000) ⟨(23891826923076923/200000000000000000),(6633/5000),(112538737922185073/500000000000000000),(1917744097475868629/250000000000000000),(27642917989258873/250000000000000000)⟩ ⟨(9939/83200),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b062_18_check rfl (b062_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_28 := job62.block.steps[28]'(by decide +kernel)
+theorem s62_28_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_28 :=
+  LocalHeight.absolute pe context job62 s62_28 b062_18 (9939/83200) (1000273763414840269/1000000000000000000) ⟨(23891826923076923/200000000000000000),(6633/5000),(121431157767034683/500000000000000000),(1917744097475868629/250000000000000000),(29827165271889703/250000000000000000)⟩ ⟨(9939/83200),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b062_18_check rfl (b062_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_29 := job62.block.steps[29]'(by decide +kernel)
+theorem s62_29_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_29 :=
+  LocalHeight.absolute pe context job62 s62_29 b062_18 (9939/83200) (1000273763414840269/1000000000000000000) ⟨(23891826923076923/200000000000000000),(6633/5000),(65513112857362341/250000000000000000),(1917744097475868629/250000000000000000),(32184004181552599/250000000000000000)⟩ ⟨(9939/83200),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b062_18_check rfl (b062_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_30 := job62.block.steps[30]'(by decide +kernel)
+theorem s62_30_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_30 :=
+  LocalHeight.absolute pe context job62 s62_30 b062_18 (9939/83200) (1000273763414840269/1000000000000000000) ⟨(23891826923076923/200000000000000000),(6633/5000),(8836216410980003/31250000000000000),(1917744097475868629/250000000000000000),(138908289234496381/1000000000000000000)⟩ ⟨(9939/83200),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b062_18_check rfl (b062_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_31 := job62.block.steps[31]'(by decide +kernel)
+theorem s62_31_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_31 :=
+  LocalHeight.absolute pe context job62 s62_31 b062_18 (9939/83200) (1000273763414840269/1000000000000000000) ⟨(23891826923076923/200000000000000000),(6633/5000),(152550776221754921/500000000000000000),(1917744097475868629/250000000000000000),(149884339353852131/1000000000000000000)⟩ ⟨(9939/83200),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b062_18_check rfl (b062_18_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_32 := job62.block.steps[32]'(by decide +kernel)
+/-- plan block 62 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b062_19 : PairBlock :=
+  ⟨.square (195786992307692307692308037/1645283555555555555555558400) (29749733966310413/250000000000000000) (6633/5000) (1000273763414840269/1000000000000000000),
+   ⟨(2337/3200), (731232897501/1000000000000), (1000000000000000001/1000000000000000000), (21/50), (55653/1000000), (12982741340536533/250000000000000000), (106672419553154489/1000000000000000000), 1, 823, (296103877783579477/1000000000000000000), 20, [((2337/6400), (-346573590279972143/500000000000000000))]⟩,
+   (195786992307692307692308037/1645283555555555555555558400), 700, (0)⟩
+
+theorem b062_19_check : b062_19.check r 234 = true := by decide +kernel
+
+theorem b062_19_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((29749733966310413/250000000000000000):ℚ):ℝ)*ℓ + (((6633/5000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((195786992307692307692308037/1645283555555555555555558400):ℚ)*ℓ)) (Real.exp (((195786992307692307692308037/1645283555555555555555558400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (195786992307692307692308037/1645283555555555555555558400) (3016/25) (6633/5000) (4175625736846175464908182913/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (195786992307692307692308037/1645283555555555555555558400) (3016/25) (6633/5000) (4175625736846175464908182913/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s62_32_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_32 :=
+  LocalHeight.absolute pe context job62 s62_32 b062_19 (195786992307692307692308037/1645283555555555555555558400) (1000273763414840269/1000000000000000000) ⟨(29749733966310413/250000000000000000),(6633/5000),(263145403480869509/1000000000000000000),(240567256397407873/31250000000000000),(1301898441029387/10000000000000000)⟩ ⟨(195786992307692307692308037/1645283555555555555555558400),0,(295995653314376337/250000000000000000),(1000000),(2)⟩
+    b062_19_check rfl (b062_19_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_33 := job62.block.steps[33]'(by decide +kernel)
+theorem s62_33_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_33 :=
+  LocalHeight.absolute pe context job62 s62_33 b062_19 (195786992307692307692308037/1645283555555555555555558400) (1000273763414840269/1000000000000000000) ⟨(29749733966310413/250000000000000000),(6633/5000),(283938238474382893/1000000000000000000),(240567256397407873/31250000000000000),(28095398599299747/200000000000000000)⟩ ⟨(195786992307692307692308037/1645283555555555555555558400),0,(122987046595299161/100000000000000000),(1000000),(2)⟩
+    b062_19_check rfl (b062_19_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s62_34 := job62.block.steps[34]'(by decide +kernel)
+theorem s62_34_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job62 s62_34 :=
+  LocalHeight.absolute pe context job62 s62_34 b062_19 (195786992307692307692308037/1645283555555555555555558400) (1000273763414840269/1000000000000000000) ⟨(29749733966310413/250000000000000000),(6633/5000),(152550776221754921/500000000000000000),(240567256397407873/31250000000000000),(37736858617666127/250000000000000000)⟩ ⟨(195786992307692307692308037/1645283555555555555555558400),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b062_19_check rfl (b062_19_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid62 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job62.block.steps, PrimeHeightJob r job62 s := by
+  intro s hs
+  change s∈[s62_0,s62_1,s62_2,s62_3,s62_4,s62_5,s62_6,s62_7,s62_8,s62_9,s62_10,s62_11,s62_12,s62_13,s62_14,s62_15,s62_16,s62_17,s62_18,s62_19,s62_20,s62_21,s62_22,s62_23,s62_24,s62_25,s62_26,s62_27,s62_28,s62_29,s62_30,s62_31,s62_32,s62_33,s62_34] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s62_0_paid pe
+  · exact s62_1_paid pe
+  · exact s62_2_paid pe
+  · exact s62_3_paid pe
+  · exact s62_4_paid pe
+  · exact s62_5_paid pe
+  · exact s62_6_paid pe
+  · exact s62_7_paid pe
+  · exact s62_8_paid pe
+  · exact s62_9_paid pe
+  · exact s62_10_paid pe
+  · exact s62_11_paid pe
+  · exact s62_12_paid pe
+  · exact s62_13_paid pe
+  · exact s62_14_paid pe
+  · exact s62_15_paid pe
+  · exact s62_16_paid pe
+  · exact s62_17_paid pe
+  · exact s62_18_paid pe
+  · exact s62_19_paid pe
+  · exact s62_20_paid pe
+  · exact s62_21_paid pe
+  · exact s62_22_paid pe
+  · exact s62_23_paid pe
+  · exact s62_24_paid pe
+  · exact s62_25_paid pe
+  · exact s62_26_paid pe
+  · exact s62_27_paid pe
+  · exact s62_28_paid pe
+  · exact s62_29_paid pe
+  · exact s62_30_paid pe
+  · exact s62_31_paid pe
+  · exact s62_32_paid pe
+  · exact s62_33_paid pe
+  · exact s62_34_paid pe
+#print axioms paid62
+def s63_0 := job63.block.steps[0]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_20 : PairBlock :=
+  ⟨.square (9809/83200) (23579326923076923/200000000000000000) (6633/5000) (1000273763414840269/1000000000000000000),
+   ⟨(292493159/400000000), (2347/3200), (1000000000000000001/1000000000000000000), (21/50), (27551/500000), (5812803220201923/250000000000000000), (109062398926599359/1000000000000000000), 1, 770, (153146621136464911/500000000000000000), 20, [((292493159/800000000), (-346573590279972143/500000000000000000))]⟩,
+   (9809/83200), 700, (0)⟩
+
+theorem b063_20_check : b063_20.check r 234 = true := by decide +kernel
+
+theorem b063_20_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((23579326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((6633/5000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((9809/83200):ℚ)*ℓ)) (Real.exp (((9809/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (9809/83200) (3016/25) (6633/5000) (8729766409835531591811201909/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (9809/83200) (3016/25) (6633/5000) (8729766409835531591811201909/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_0 :=
+  LocalHeight.absolute pe context job63 s63_0 b063_20 (9809/83200) (1000273763414840269/1000000000000000000) ⟨(23579326923076923/200000000000000000),(6633/5000),(179162762432184709/1000000000000000000),(7764035345885764763/1000000000000000000),(90162452166520891/1000000000000000000)⟩ ⟨(9809/83200),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b063_20_check rfl (b063_20_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_1 := job63.block.steps[1]'(by decide +kernel)
+theorem s63_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_1 :=
+  LocalHeight.absolute pe context job63 s63_1 b063_20 (9809/83200) (1000273763414840269/1000000000000000000) ⟨(23579326923076923/200000000000000000),(6633/5000),(1933195810843687/10000000000000000),(7764035345885764763/1000000000000000000),(97286775699100871/1000000000000000000)⟩ ⟨(9809/83200),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b063_20_check rfl (b063_20_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_2 := job63.block.steps[2]'(by decide +kernel)
+theorem s63_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_2 :=
+  LocalHeight.absolute pe context job63 s63_2 b063_20 (9809/83200) (1000273763414840269/1000000000000000000) ⟨(23579326923076923/200000000000000000),(6633/5000),(41719004466435079/200000000000000000),(7764035345885764763/1000000000000000000),(10497403851047433/100000000000000000)⟩ ⟨(9809/83200),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b063_20_check rfl (b063_20_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_3 := job63.block.steps[3]'(by decide +kernel)
+theorem s63_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_3 :=
+  LocalHeight.absolute pe context job63 s63_3 b063_20 (9809/83200) (1000273763414840269/1000000000000000000) ⟨(23579326923076923/200000000000000000),(6633/5000),(112538737922185073/500000000000000000),(7764035345885764763/1000000000000000000),(28317180526367241/250000000000000000)⟩ ⟨(9809/83200),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b063_20_check rfl (b063_20_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_4 := job63.block.steps[4]'(by decide +kernel)
+theorem s63_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_4 :=
+  LocalHeight.absolute pe context job63 s63_4 b063_20 (9809/83200) (1000273763414840269/1000000000000000000) ⟨(23579326923076923/200000000000000000),(6633/5000),(121431157767034683/500000000000000000),(7764035345885764763/1000000000000000000),(30554705690697499/250000000000000000)⟩ ⟨(9809/83200),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b063_20_check rfl (b063_20_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_5 := job63.block.steps[5]'(by decide +kernel)
+theorem s63_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_5 :=
+  LocalHeight.absolute pe context job63 s63_5 b063_20 (9809/83200) (1000273763414840269/1000000000000000000) ⟨(23579326923076923/200000000000000000),(6633/5000),(65513112857362341/250000000000000000),(7764035345885764763/1000000000000000000),(65938064630116667/500000000000000000)⟩ ⟨(9809/83200),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b063_20_check rfl (b063_20_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_6 := job63.block.steps[6]'(by decide +kernel)
+theorem s63_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_6 :=
+  LocalHeight.absolute pe context job63 s63_6 b063_20 (9809/83200) (1000273763414840269/1000000000000000000) ⟨(23579326923076923/200000000000000000),(6633/5000),(8836216410980003/31250000000000000),(7764035345885764763/1000000000000000000),(71148261272389807/500000000000000000)⟩ ⟨(9809/83200),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b063_20_check rfl (b063_20_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_7 := job63.block.steps[7]'(by decide +kernel)
+theorem s63_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_7 :=
+  LocalHeight.absolute pe context job63 s63_7 b063_20 (9809/83200) (1000273763414840269/1000000000000000000) ⟨(23579326923076923/200000000000000000),(6633/5000),(152550776221754921/500000000000000000),(7764035345885764763/1000000000000000000),(153540299081577297/1000000000000000000)⟩ ⟨(9809/83200),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b063_20_check rfl (b063_20_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_8 := job63.block.steps[8]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_21 : PairBlock :=
+  ⟨.square (1941/16640) (23329326923076923/200000000000000000) (6633/5000) (1000273763414840269/1000000000000000000),
+   ⟨(2347/3200), (471/640), (1000000000000000001/1000000000000000000), (21/50), (54477/1000000), (-2514712413096639/250000000000000000), (111838237471032213/1000000000000000000), 1, 714, (318885788144167061/1000000000000000000), 20, [((2347/6400), (-346573590279972143/500000000000000000))]⟩,
+   (1941/16640), 700, (0)⟩
+
+theorem b063_21_check : b063_21.check r 234 = true := by decide +kernel
+
+theorem b063_21_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((23329326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((6633/5000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((1941/16640):ℚ)*ℓ)) (Real.exp (((1941/16640):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (1941/16640) (3016/25) (6633/5000) (9179798724737150213475803753/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (1941/16640) (3016/25) (6633/5000) (9179798724737150213475803753/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_8 :=
+  LocalHeight.absolute pe context job63 s63_8 b063_21 (1941/16640) (1000273763414840269/1000000000000000000) ⟨(23329326923076923/200000000000000000),(6633/5000),(179162762432184709/1000000000000000000),(7840124096638807769/1000000000000000000),(18387401939656817/200000000000000000)⟩ ⟨(1941/16640),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b063_21_check rfl (b063_21_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_9 := job63.block.steps[9]'(by decide +kernel)
+theorem s63_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_9 :=
+  LocalHeight.absolute pe context job63 s63_9 b063_21 (1941/16640) (1000273763414840269/1000000000000000000) ⟨(23329326923076923/200000000000000000),(6633/5000),(1933195810843687/10000000000000000),(7840124096638807769/1000000000000000000),(99201552598013797/1000000000000000000)⟩ ⟨(1941/16640),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b063_21_check rfl (b063_21_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_10 := job63.block.steps[10]'(by decide +kernel)
+theorem s63_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_10 :=
+  LocalHeight.absolute pe context job63 s63_10 b063_21 (1941/16640) (1000273763414840269/1000000000000000000) ⟨(23329326923076923/200000000000000000),(6633/5000),(41719004466435079/200000000000000000),(7840124096638807769/1000000000000000000),(5352005721173771/50000000000000000)⟩ ⟨(1941/16640),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b063_21_check rfl (b063_21_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_11 := job63.block.steps[11]'(by decide +kernel)
+theorem s63_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_11 :=
+  LocalHeight.absolute pe context job63 s63_11 b063_21 (1941/16640) (1000273763414840269/1000000000000000000) ⟨(23329326923076923/200000000000000000),(6633/5000),(112538737922185073/500000000000000000),(7840124096638807769/1000000000000000000),(4619922086187233/40000000000000000)⟩ ⟨(1941/16640),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b063_21_check rfl (b063_21_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_12 := job63.block.steps[12]'(by decide +kernel)
+theorem s63_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_12 :=
+  LocalHeight.absolute pe context job63 s63_12 b063_21 (1941/16640) (1000273763414840269/1000000000000000000) ⟨(23329326923076923/200000000000000000),(6633/5000),(121431157767034683/500000000000000000),(7840124096638807769/1000000000000000000),(124624306722524991/1000000000000000000)⟩ ⟨(1941/16640),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b063_21_check rfl (b063_21_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_13 := job63.block.steps[13]'(by decide +kernel)
+theorem s63_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_13 :=
+  LocalHeight.absolute pe context job63 s63_13 b063_21 (1941/16640) (1000273763414840269/1000000000000000000) ⟨(23329326923076923/200000000000000000),(6633/5000),(65513112857362341/250000000000000000),(7840124096638807769/1000000000000000000),(4202240193753927/31250000000000000)⟩ ⟨(1941/16640),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b063_21_check rfl (b063_21_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_14 := job63.block.steps[14]'(by decide +kernel)
+theorem s63_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_14 :=
+  LocalHeight.absolute pe context job63 s63_14 b063_21 (1941/16640) (1000273763414840269/1000000000000000000) ⟨(23329326923076923/200000000000000000),(6633/5000),(8836216410980003/31250000000000000),(7840124096638807769/1000000000000000000),(145097171370958201/1000000000000000000)⟩ ⟨(1941/16640),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b063_21_check rfl (b063_21_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_15 := job63.block.steps[15]'(by decide +kernel)
+theorem s63_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_15 :=
+  LocalHeight.absolute pe context job63 s63_15 b063_21 (1941/16640) (1000273763414840269/1000000000000000000) ⟨(23329326923076923/200000000000000000),(6633/5000),(152550776221754921/500000000000000000),(7840124096638807769/1000000000000000000),(156562245441922167/1000000000000000000)⟩ ⟨(1941/16640),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b063_21_check rfl (b063_21_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_16 := job63.block.steps[16]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_22 : PairBlock :=
+  ⟨.square (9601/83200) (23079326923076923/200000000000000000) (6633/5000) (1000273763414840269/1000000000000000000),
+   ⟨(471/640), (2363/3200), (1000000000000000001/1000000000000000000), (21/50), (13463/250000), (-172721541061149/3906250000000000), (1791948847020383/15625000000000000), 1, 662, (41589042498845699/125000000000000000), 20, [((471/1280), (-346573590279972143/500000000000000000))]⟩,
+   (9601/83200), 700, (0)⟩
+
+theorem b063_22_check : b063_22.check r 234 = true := by decide +kernel
+
+theorem b063_22_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((23079326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((6633/5000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((9601/83200):ℚ)*ℓ)) (Real.exp (((9601/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (9601/83200) (3016/25) (6633/5000) (9653030868242146709008367459/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (9601/83200) (3016/25) (6633/5000) (9653030868242146709008367459/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_16 :=
+  LocalHeight.absolute pe context job63 s63_16 b063_22 (9601/83200) (1000273763414840269/1000000000000000000) ⟨(23079326923076923/200000000000000000),(6633/5000),(179162762432184709/1000000000000000000),(7917718970755096837/1000000000000000000),(3750579086222007/40000000000000000)⟩ ⟨(9601/83200),0,(488473839756835423/500000000000000000),(1000000),(2)⟩
+    b063_22_check rfl (b063_22_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_17 := job63.block.steps[17]'(by decide +kernel)
+theorem s63_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_17 :=
+  LocalHeight.absolute pe context job63 s63_17 b063_22 (9601/83200) (1000273763414840269/1000000000000000000) ⟨(23079326923076923/200000000000000000),(6633/5000),(1933195810843687/10000000000000000),(7917718970755096837/1000000000000000000),(10117342018080863/100000000000000000)⟩ ⟨(9601/83200),0,(31712857423994877/31250000000000000),(1000000),(2)⟩
+    b063_22_check rfl (b063_22_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_18 := job63.block.steps[18]'(by decide +kernel)
+theorem s63_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_18 :=
+  LocalHeight.absolute pe context job63 s63_18 b063_22 (9601/83200) (1000273763414840269/1000000000000000000) ⟨(23079326923076923/200000000000000000),(6633/5000),(41719004466435079/200000000000000000),(7917718970755096837/1000000000000000000),(54583896063865347/500000000000000000)⟩ ⟨(9601/83200),0,(210828537784369037/200000000000000000),(1000000),(2)⟩
+    b063_22_check rfl (b063_22_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_19 := job63.block.steps[19]'(by decide +kernel)
+theorem s63_19_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_19 :=
+  LocalHeight.absolute pe context job63 s63_19 b063_22 (9601/83200) (1000273763414840269/1000000000000000000) ⟨(23079326923076923/200000000000000000),(6633/5000),(112538737922185073/500000000000000000),(7917718970755096837/1000000000000000000),(14724231444317681/125000000000000000)⟩ ⟨(9601/83200),0,(273749577377299143/250000000000000000),(1000000),(2)⟩
+    b063_22_check rfl (b063_22_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_20 := job63.block.steps[20]'(by decide +kernel)
+theorem s63_20_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_20 :=
+  LocalHeight.absolute pe context job63 s63_20 b063_22 (9601/83200) (1000273763414840269/1000000000000000000) ⟨(23079326923076923/200000000000000000),(6633/5000),(121431157767034683/500000000000000000),(7917718970755096837/1000000000000000000),(127101512209925271/1000000000000000000)⟩ ⟨(9601/83200),0,(1137437379615402769/1000000000000000000),(1000000),(2)⟩
+    b063_22_check rfl (b063_22_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_21 := job63.block.steps[21]'(by decide +kernel)
+theorem s63_21_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_21 :=
+  LocalHeight.absolute pe context job63 s63_21 b063_22 (9601/83200) (1000273763414840269/1000000000000000000) ⟨(23079326923076923/200000000000000000),(6633/5000),(65513112857362341/250000000000000000),(7917718970755096837/1000000000000000000),(137144631853469159/1000000000000000000)⟩ ⟨(9601/83200),0,(236304253862501131/200000000000000000),(1000000),(2)⟩
+    b063_22_check rfl (b063_22_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_22 := job63.block.steps[22]'(by decide +kernel)
+theorem s63_22_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_22 :=
+  LocalHeight.absolute pe context job63 s63_22 b063_22 (9601/83200) (1000273763414840269/1000000000000000000) ⟨(23079326923076923/200000000000000000),(6633/5000),(8836216410980003/31250000000000000),(7917718970755096837/1000000000000000000),(147981323897693429/1000000000000000000)⟩ ⟨(9601/83200),0,(306828431801198581/250000000000000000),(1000000),(2)⟩
+    b063_22_check rfl (b063_22_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_23 := job63.block.steps[23]'(by decide +kernel)
+theorem s63_23_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_23 :=
+  LocalHeight.absolute pe context job63 s63_23 b063_22 (9601/83200) (1000273763414840269/1000000000000000000) ⟨(23079326923076923/200000000000000000),(6633/5000),(152550776221754921/500000000000000000),(7917718970755096837/1000000000000000000),(159674293674952299/1000000000000000000)⟩ ⟨(9601/83200),0,(1274880972614058617/1000000000000000000),(1000000),(2)⟩
+    b063_22_check rfl (b063_22_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_24 := job63.block.steps[24]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_23 : PairBlock :=
+  ⟨.square (9497/83200) (22829326923076923/200000000000000000) (53/40) (1000273763414840269/1000000000000000000),
+   ⟨(2363/3200), (2371/3200), (1000000000000000001/1000000000000000000), (21/50), (53227/1000000), (-9905494978090857/125000000000000000), (58801831659363619/500000000000000000), 1, 614, (347815297312766737/1000000000000000000), 20, [((2363/6400), (-346573590279972143/500000000000000000))]⟩,
+   (9497/83200), 700, (0)⟩
+
+theorem b063_23_check : b063_23.check r 234 = true := by decide +kernel
+
+theorem b063_23_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((22829326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((53/40):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((9497/83200):ℚ)*ℓ)) (Real.exp (((9497/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (9497/83200) (3016/25) (53/40) (10150658825681805059844028593/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (9497/83200) (3016/25) (53/40) (10150658825681805059844028593/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_24_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_24 :=
+  LocalHeight.absolute pe context job63 s63_24 b063_23 (9497/83200) (1000273763414840269/1000000000000000000) ⟨(22829326923076923/200000000000000000),(53/40),(89583839812821869/500000000000000000),(3998853057431752411/500000000000000000),(9566988114039041/100000000000000000)⟩ ⟨(9497/83200),0,(488473839756835423/500000000000000000),(956130),(2)⟩
+    b063_23_check rfl (b063_23_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_25 := job63.block.steps[25]'(by decide +kernel)
+theorem s63_25_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_25 :=
+  LocalHeight.absolute pe context job63 s63_25 b063_23 (9497/83200) (1000273763414840269/1000000000000000000) ⟨(22829326923076923/200000000000000000),(53/40),(1933248868173609/10000000000000000),(3998853057431752411/500000000000000000),(51614691282325339/500000000000000000)⟩ ⟨(9497/83200),0,(31712857423994877/31250000000000000),(956130),(2)⟩
+    b063_23_check rfl (b063_23_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_26 := job63.block.steps[26]'(by decide +kernel)
+theorem s63_26_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_26 :=
+  LocalHeight.absolute pe context job63 s63_26 b063_23 (9497/83200) (1000273763414840269/1000000000000000000) ⟨(22829326923076923/200000000000000000),(53/40),(208600747305743973/1000000000000000000),(3998853057431752411/500000000000000000),(13923276188983461/125000000000000000)⟩ ⟨(9497/83200),0,(210828537784369037/200000000000000000),(956130),(2)⟩
+    b063_23_check rfl (b063_23_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_27 := job63.block.steps[27]'(by decide +kernel)
+theorem s63_27_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_27 :=
+  LocalHeight.absolute pe context job63 s63_27 b063_23 (9497/83200) (1000273763414840269/1000000000000000000) ⟨(22829326923076923/200000000000000000),(53/40),(112541826592724007/500000000000000000),(3998853057431752411/500000000000000000),(12018756056834377/100000000000000000)⟩ ⟨(9497/83200),0,(273749577377299143/250000000000000000),(956130),(2)⟩
+    b063_23_check rfl (b063_23_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_28 := job63.block.steps[28]'(by decide +kernel)
+theorem s63_28_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_28 :=
+  LocalHeight.absolute pe context job63 s63_28 b063_23 (9497/83200) (1000273763414840269/1000000000000000000) ⟨(22829326923076923/200000000000000000),(53/40),(242868980987164513/1000000000000000000),(3998853057431752411/500000000000000000),(129684363788591341/1000000000000000000)⟩ ⟨(9497/83200),0,(1137437379615402769/1000000000000000000),(956130),(2)⟩
+    b063_23_check rfl (b063_23_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_29 := job63.block.steps[29]'(by decide +kernel)
+theorem s63_29_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_29 :=
+  LocalHeight.absolute pe context job63 s63_29 b063_23 (9497/83200) (1000273763414840269/1000000000000000000) ⟨(22829326923076923/200000000000000000),(53/40),(13102982178173827/50000000000000000),(3998853057431752411/500000000000000000),(17491446423118233/125000000000000000)⟩ ⟨(9497/83200),0,(236304253862501131/200000000000000000),(956130),(2)⟩
+    b063_23_check rfl (b063_23_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_30 := job63.block.steps[30]'(by decide +kernel)
+theorem s63_30_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_30 :=
+  LocalHeight.absolute pe context job63 s63_30 b063_23 (9497/83200) (1000273763414840269/1000000000000000000) ⟨(22829326923076923/200000000000000000),(53/40),(141383342791407807/500000000000000000),(3998853057431752411/500000000000000000),(150988477702527591/1000000000000000000)⟩ ⟨(9497/83200),0,(306828431801198581/250000000000000000),(956130),(2)⟩
+    b063_23_check rfl (b063_23_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_31 := job63.block.steps[31]'(by decide +kernel)
+theorem s63_31_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_31 :=
+  LocalHeight.absolute pe context job63 s63_31 b063_23 (9497/83200) (1000273763414840269/1000000000000000000) ⟨(22829326923076923/200000000000000000),(53/40),(305109926077280881/1000000000000000000),(3998853057431752411/500000000000000000),(16291906231947937/100000000000000000)⟩ ⟨(9497/83200),0,(1274880972614058617/1000000000000000000),(956130),(2)⟩
+    b063_23_check rfl (b063_23_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_32 := job63.block.steps[32]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_24 : PairBlock :=
+  ⟨.square (9393/83200) (22579326923076923/200000000000000000) (53/40) (1000273763414840269/1000000000000000000),
+   ⟨(2371/3200), (2379/3200), (1000000000000000001/1000000000000000000), (21/50), (26301/500000), (-899708694705897/7812500000000000), (3768652898235299/31250000000000000), 1, 570, (22761999032717651/62500000000000000), 20, [((2371/6400), (-346573590279972143/500000000000000000))]⟩,
+   (9393/83200), 700, (0)⟩
+
+theorem b063_24_check : b063_24.check r 234 = true := by decide +kernel
+
+theorem b063_24_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((22579326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((53/40):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((9393/83200):ℚ)*ℓ)) (Real.exp (((9393/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (9393/83200) (3016/25) (53/40) (333560632412268273632264081/31250000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (9393/83200) (3016/25) (53/40) (333560632412268273632264081/31250000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_32_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_32 :=
+  LocalHeight.absolute pe context job63 s63_32 b063_24 (9393/83200) (1000273763414840269/1000000000000000000) ⟨(22579326923076923/200000000000000000),(53/40),(179185923453377431/1000000000000000000),(8078467627290388837/1000000000000000000),(48810131056106561/500000000000000000)⟩ ⟨(9393/83200),0,(488473839756835423/500000000000000000),(822291),(2)⟩
+    b063_24_check rfl (b063_24_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_33 := job63.block.steps[33]'(by decide +kernel)
+theorem s63_33_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_33 :=
+  LocalHeight.absolute pe context job63 s63_33 b063_24 (9393/83200) (1000273763414840269/1000000000000000000) ⟨(22579326923076923/200000000000000000),(53/40),(1933445722089399/10000000000000000),(8078467627290388837/1000000000000000000),(52666937930315061/500000000000000000)⟩ ⟨(9393/83200),0,(31712857423994877/31250000000000000),(822291),(2)⟩
+    b063_24_check rfl (b063_24_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_34 := job63.block.steps[34]'(by decide +kernel)
+theorem s63_34_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_34 :=
+  LocalHeight.absolute pe context job63 s63_34 b063_24 (9393/83200) (1000273763414840269/1000000000000000000) ⟨(22579326923076923/200000000000000000),(53/40),(104310994084265967/500000000000000000),(8078467627290388837/1000000000000000000),(28414248138026999/250000000000000000)⟩ ⟨(9393/83200),0,(210828537784369037/200000000000000000),(822291),(2)⟩
+    b063_24_check rfl (b063_24_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_35 := job63.block.steps[35]'(by decide +kernel)
+theorem s63_35_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_35 :=
+  LocalHeight.absolute pe context job63 s63_35 b063_24 (9393/83200) (1000273763414840269/1000000000000000000) ⟨(22579326923076923/200000000000000000),(53/40),(225106572427372481/1000000000000000000),(8078467627290388837/1000000000000000000),(61318886495176271/500000000000000000)⟩ ⟨(9393/83200),0,(273749577377299143/250000000000000000),(822291),(2)⟩
+    b063_24_check rfl (b063_24_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_36 := job63.block.steps[36]'(by decide +kernel)
+theorem s63_36_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_36 :=
+  LocalHeight.absolute pe context job63 s63_36 b063_24 (9393/83200) (1000273763414840269/1000000000000000000) ⟨(22579326923076923/200000000000000000),(53/40),(48578742245582039/200000000000000000),(8078467627290388837/1000000000000000000),(16541022934794231/125000000000000000)⟩ ⟨(9393/83200),0,(1137437379615402769/1000000000000000000),(822291),(2)⟩
+    b063_24_check rfl (b063_24_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_37 := job63.block.steps[37]'(by decide +kernel)
+theorem s63_37_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_37 :=
+  LocalHeight.absolute pe context job63 s63_37 b063_24 (9393/83200) (1000273763414840269/1000000000000000000) ⟨(22579326923076923/200000000000000000),(53/40),(52417265580374919/200000000000000000),(8078467627290388837/1000000000000000000),(142784296515710421/1000000000000000000)⟩ ⟨(9393/83200),0,(236304253862501131/200000000000000000),(822291),(2)⟩
+    b063_24_check rfl (b063_24_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_38 := job63.block.steps[38]'(by decide +kernel)
+theorem s63_38_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_38 :=
+  LocalHeight.absolute pe context job63 s63_38 b063_24 (9393/83200) (1000273763414840269/1000000000000000000) ⟨(22579326923076923/200000000000000000),(53/40),(552334918798573/1953125000000000),(8078467627290388837/1000000000000000000),(77033307628005279/500000000000000000)⟩ ⟨(9393/83200),0,(306828431801198581/250000000000000000),(822291),(2)⟩
+    b063_24_check rfl (b063_24_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_39 := job63.block.steps[39]'(by decide +kernel)
+theorem s63_39_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_39 :=
+  LocalHeight.absolute pe context job63 s63_39 b063_24 (9393/83200) (1000273763414840269/1000000000000000000) ⟨(22579326923076923/200000000000000000),(53/40),(61028198805923859/200000000000000000),(8078467627290388837/1000000000000000000),(33248084720341607/200000000000000000)⟩ ⟨(9393/83200),0,(1274880972614058617/1000000000000000000),(822291),(2)⟩
+    b063_24_check rfl (b063_24_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_40 := job63.block.steps[40]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_25 : PairBlock :=
+  ⟨.square (9289/83200) (22329326923076923/200000000000000000) (53/40) (1000273763414840269/1000000000000000000),
+   ⟨(2379/3200), (2387/3200), (1000000000000000001/1000000000000000000), (21/50), (51977/1000000), (-1187466127472913/7812500000000000), (3864572042490971/31250000000000000), 0, 528, (191327033221360601/500000000000000000), 20, [((2379/6400), (-346573590279972143/500000000000000000))]⟩,
+   (9289/83200), 700, (0)⟩
+
+theorem b063_25_check : b063_25.check r 234 = true := by decide +kernel
+
+theorem b063_25_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((22329326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((53/40):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((9289/83200):ℚ)*ℓ)) (Real.exp (((9289/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (9289/83200) (3016/25) (53/40) (89793580608897021350082343/8000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (9289/83200) (3016/25) (53/40) (89793580608897021350082343/8000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_40_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_40 :=
+  LocalHeight.absolute pe context job63 s63_40 b063_25 (9289/83200) (1000273763414840269/1000000000000000000) ⟨(22329326923076923/200000000000000000),(53/40),(35841427527724837/200000000000000000),(8160876851610436867/1000000000000000000),(9963234216917747/100000000000000000)⟩ ⟨(9289/83200),0,(488473839756835423/500000000000000000),(707186),(2)⟩
+    b063_25_check rfl (b063_25_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_41 := job63.block.steps[41]'(by decide +kernel)
+theorem s63_41_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_41 :=
+  LocalHeight.absolute pe context job63 s63_41 b063_25 (9289/83200) (1000273763414840269/1000000000000000000) ⟨(22329326923076923/200000000000000000),(53/40),(48341865666339149/250000000000000000),(8160876851610436867/1000000000000000000),(107504943488970537/1000000000000000000)⟩ ⟨(9289/83200),0,(31712857423994877/31250000000000000),(707186),(2)⟩
+    b063_25_check rfl (b063_25_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_42 := job63.block.steps[42]'(by decide +kernel)
+theorem s63_42_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_42 :=
+  LocalHeight.absolute pe context job63 s63_42 b063_25 (9289/83200) (1000273763414840269/1000000000000000000) ⟨(22329326923076923/200000000000000000),(53/40),(208646687349239089/1000000000000000000),(8160876851610436867/1000000000000000000),(115999610397015741/1000000000000000000)⟩ ⟨(9289/83200),0,(210828537784369037/200000000000000000),(707186),(2)⟩
+    b063_25_check rfl (b063_25_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_43 := job63.block.steps[43]'(by decide +kernel)
+theorem s63_43_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_43 :=
+  LocalHeight.absolute pe context job63 s63_43 b063_25 (9289/83200) (1000273763414840269/1000000000000000000) ⟨(22329326923076923/200000000000000000),(53/40),(225133223251475741/1000000000000000000),(8160876851610436867/1000000000000000000),(125165496353569551/1000000000000000000)⟩ ⟨(9289/83200),0,(273749577377299143/250000000000000000),(707186),(2)⟩
+    b063_25_check rfl (b063_25_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_44 := job63.block.steps[44]'(by decide +kernel)
+theorem s63_44_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_44 :=
+  LocalHeight.absolute pe context job63 s63_44 b063_25 (9289/83200) (1000273763414840269/1000000000000000000) ⟨(22329326923076923/200000000000000000),(53/40),(121461233953743047/500000000000000000),(8160876851610436867/1000000000000000000),(3376390968861063/25000000000000000)⟩ ⟨(9289/83200),0,(1137437379615402769/1000000000000000000),(707186),(2)⟩
+    b063_25_check rfl (b063_25_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_45 := job63.block.steps[45]'(by decide +kernel)
+theorem s63_45_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_45 :=
+  LocalHeight.absolute pe context job63 s63_45 b063_25 (9289/83200) (1000273763414840269/1000000000000000000) ⟨(22329326923076923/200000000000000000),(53/40),(13105867841715093/50000000000000000),(8160876851610436867/1000000000000000000),(145727265826084789/1000000000000000000)⟩ ⟨(9289/83200),0,(236304253862501131/200000000000000000),(707186),(2)⟩
+    b063_25_check rfl (b063_25_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_46 := job63.block.steps[46]'(by decide +kernel)
+theorem s63_46_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_46 :=
+  LocalHeight.absolute pe context job63 s63_46 b063_25 (9289/83200) (1000273763414840269/1000000000000000000) ⟨(22329326923076923/200000000000000000),(53/40),(14141447957783457/50000000000000000),(8160876851610436867/1000000000000000000),(15724212777045437/100000000000000000)⟩ ⟨(9289/83200),0,(306828431801198581/250000000000000000),(707186),(2)⟩
+    b063_25_check rfl (b063_25_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_47 := job63.block.steps[47]'(by decide +kernel)
+theorem s63_47_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_47 :=
+  LocalHeight.absolute pe context job63 s63_47 b063_25 (9289/83200) (1000273763414840269/1000000000000000000) ⟨(22329326923076923/200000000000000000),(53/40),(152588560145687803/500000000000000000),(8160876851610436867/1000000000000000000),(169666854075801739/1000000000000000000)⟩ ⟨(9289/83200),0,(1274880972614058617/1000000000000000000),(707186),(2)⟩
+    b063_25_check rfl (b063_25_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_48 := job63.block.steps[48]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_26 : PairBlock :=
+  ⟨.square (1837/16640) (22079326923076923/200000000000000000) (53/40) (1000273763414840269/1000000000000000000),
+   ⟨(2387/3200), (479/640), (1000000000000000001/1000000000000000000), (21/50), (6419/125000), (-23720760254312319/125000000000000000), (63406920084770773/500000000000000000), 0, 490, (201285770175726603/500000000000000000), 20, [((2387/6400), (-346573590279972143/500000000000000000))]⟩,
+   (1837/16640), 700, (0)⟩
+
+theorem b063_26_check : b063_26.check r 234 = true := by decide +kernel
+
+theorem b063_26_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((22079326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((53/40):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((1837/16640):ℚ)*ℓ)) (Real.exp (((1837/16640):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (1837/16640) (3016/25) (53/40) (2950705372806564987910646479/250000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (1837/16640) (3016/25) (53/40) (2950705372806564987910646479/250000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_48_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_48 :=
+  LocalHeight.absolute pe context job63 s63_48 b063_26 (1837/16640) (1000273763414840269/1000000000000000000) ⟨(22079326923076923/200000000000000000),(53/40),(7169272225244119/40000000000000000),(2061246183230352907/250000000000000000),(25427246642238797/250000000000000000)⟩ ⟨(1837/16640),0,(488473839756835423/500000000000000000),(608194),(2)⟩
+    b063_26_check rfl (b063_26_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_49 := job63.block.steps[49]'(by decide +kernel)
+theorem s63_49_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_49 :=
+  LocalHeight.absolute pe context job63 s63_49 b063_26 (1837/16640) (1000273763414840269/1000000000000000000) ⟨(22079326923076923/200000000000000000),(53/40),(193394079836846107/1000000000000000000),(2061246183230352907/250000000000000000),(21949135422008839/200000000000000000)⟩ ⟨(1837/16640),0,(31712857423994877/31250000000000000),(608194),(2)⟩
+    b063_26_check rfl (b063_26_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_50 := job63.block.steps[50]'(by decide +kernel)
+theorem s63_50_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_50 :=
+  LocalHeight.absolute pe context job63 s63_50 b063_26 (1837/16640) (1000273763414840269/1000000000000000000) ⟨(22079326923076923/200000000000000000),(53/40),(208675407717088691/1000000000000000000),(2061246183230352907/250000000000000000),(14802174874902259/125000000000000000)⟩ ⟨(1837/16640),0,(210828537784369037/200000000000000000),(608194),(2)⟩
+    b063_26_check rfl (b063_26_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_51 := job63.block.steps[51]'(by decide +kernel)
+theorem s63_51_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_51 :=
+  LocalHeight.absolute pe context job63 s63_51 b063_26 (1837/16640) (1000273763414840269/1000000000000000000) ⟨(22079326923076923/200000000000000000),(53/40),(225164213002950329/1000000000000000000),(2061246183230352907/250000000000000000),(127774330206001553/1000000000000000000)⟩ ⟨(1837/16640),0,(273749577377299143/250000000000000000),(608194),(2)⟩
+    b063_26_check rfl (b063_26_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_52 := job63.block.steps[52]'(by decide +kernel)
+theorem s63_52_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_52 :=
+  LocalHeight.absolute pe context job63 s63_52 b063_26 (1837/16640) (1000273763414840269/1000000000000000000) ⟨(22079326923076923/200000000000000000),(53/40),(60738976590347627/250000000000000000),(2061246183230352907/250000000000000000),(68935306794317133/500000000000000000)⟩ ⟨(1837/16640),0,(1137437379615402769/1000000000000000000),(608194),(2)⟩
+    b063_26_check rfl (b063_26_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_53 := job63.block.steps[53]'(by decide +kernel)
+theorem s63_53_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_53 :=
+  LocalHeight.absolute pe context job63 s63_53 b063_26 (1837/16640) (1000273763414840269/1000000000000000000) ⟨(22079326923076923/200000000000000000),(53/40),(3276917968482369/12500000000000000),(2061246183230352907/250000000000000000),(74382335092896791/500000000000000000)⟩ ⟨(1837/16640),0,(236304253862501131/200000000000000000),(608194),(2)⟩
+    b063_26_check rfl (b063_26_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_54 := job63.block.steps[54]'(by decide +kernel)
+theorem s63_54_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_54 :=
+  LocalHeight.absolute pe context job63 s63_54 b063_26 (1837/16640) (1000273763414840269/1000000000000000000) ⟨(22079326923076923/200000000000000000),(53/40),(4419810793234983/15625000000000000),(2061246183230352907/250000000000000000),(160519537263540287/1000000000000000000)⟩ ⟨(1837/16640),0,(306828431801198581/250000000000000000),(608194),(2)⟩
+    b063_26_check rfl (b063_26_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_55 := job63.block.steps[55]'(by decide +kernel)
+theorem s63_55_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_55 :=
+  LocalHeight.absolute pe context job63 s63_55 b063_26 (1837/16640) (1000273763414840269/1000000000000000000) ⟨(22079326923076923/200000000000000000),(53/40),(61043825628667063/200000000000000000),(2061246183230352907/250000000000000000),(86601616536779363/500000000000000000)⟩ ⟨(1837/16640),0,(1274880972614058617/1000000000000000000),(608194),(2)⟩
+    b063_26_check rfl (b063_26_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_56 := job63.block.steps[56]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_27 : PairBlock :=
+  ⟨.square (9081/83200) (21829326923076923/200000000000000000) (53/40) (1000273763414840269/1000000000000000000),
+   ⟨(479/640), (2403/3200), (1000000000000000001/1000000000000000000), (21/50), (50727/1000000), (-7140557072423649/31250000000000000), (16255185690807883/125000000000000000), 0, 454, (425003869223700043/1000000000000000000), 20, [((479/1280), (-346573590279972143/500000000000000000))]⟩,
+   (9081/83200), 700, (0)⟩
+
+theorem b063_27_check : b063_27.check r 234 = true := by decide +kernel
+
+theorem b063_27_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((21829326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((53/40):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((9081/83200):ℚ)*ℓ)) (Real.exp (((9081/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (9081/83200) (3016/25) (53/40) (6205637160656874538900706003/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (9081/83200) (3016/25) (53/40) (6205637160656874538900706003/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_56_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_56 :=
+  LocalHeight.absolute pe context job63 s63_56 b063_27 (9081/83200) (1000273763414840269/1000000000000000000) ⟨(21829326923076923/200000000000000000),(53/40),(17926049004038579/100000000000000000),(8330844338399472161/1000000000000000000),(103853266020516237/1000000000000000000)⟩ ⟨(9081/83200),0,(488473839756835423/500000000000000000),(523059),(2)⟩
+    b063_27_check rfl (b063_27_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_57 := job63.block.steps[57]'(by decide +kernel)
+theorem s63_57_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_57 :=
+  LocalHeight.absolute pe context job63 s63_57 b063_27 (9081/83200) (1000273763414840269/1000000000000000000) ⟨(21829326923076923/200000000000000000),(53/40),(96712515394216483/500000000000000000),(8330844338399472161/1000000000000000000),(112059390069568957/1000000000000000000)⟩ ⟨(9081/83200),0,(31712857423994877/31250000000000000),(523059),(2)⟩
+    b063_27_check rfl (b063_27_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_58 := job63.block.steps[58]'(by decide +kernel)
+theorem s63_58_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_58 :=
+  LocalHeight.absolute pe context job63 s63_58 b063_27 (9081/83200) (1000273763414840269/1000000000000000000) ⟨(21829326923076923/200000000000000000),(53/40),(208708804305273129/1000000000000000000),(8330844338399472161/1000000000000000000),(60456966756746537/500000000000000000)⟩ ⟨(9081/83200),0,(210828537784369037/200000000000000000),(523059),(2)⟩
+    b063_27_check rfl (b063_27_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_59 := job63.block.steps[59]'(by decide +kernel)
+theorem s63_59_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_59 :=
+  LocalHeight.absolute pe context job63 s63_59 b063_27 (9081/83200) (1000273763414840269/1000000000000000000) ⟨(21829326923076923/200000000000000000),(53/40),(112600124236717181/500000000000000000),(8330844338399472161/1000000000000000000),(65234066099364327/500000000000000000)⟩ ⟨(9081/83200),0,(273749577377299143/250000000000000000),(523059),(2)⟩
+    b063_27_check rfl (b063_27_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_60 := job63.block.steps[60]'(by decide +kernel)
+theorem s63_60_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_60 :=
+  LocalHeight.absolute pe context job63 s63_60 b063_27 (9081/83200) (1000273763414840269/1000000000000000000) ⟨(21829326923076923/200000000000000000),(53/40),(242994789229479731/1000000000000000000),(8330844338399472161/1000000000000000000),(140777270450186937/1000000000000000000)⟩ ⟨(9081/83200),0,(1137437379615402769/1000000000000000000),(523059),(2)⟩
+    b063_27_check rfl (b063_27_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_61 := job63.block.steps[61]'(by decide +kernel)
+theorem s63_61_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_61 :=
+  LocalHeight.absolute pe context job63 s63_61 b063_27 (9081/83200) (1000273763414840269/1000000000000000000) ⟨(21829326923076923/200000000000000000),(53/40),(2621953927357441/10000000000000000),(8330844338399472161/1000000000000000000),(151901000967945143/1000000000000000000)⟩ ⟨(9081/83200),0,(236304253862501131/200000000000000000),(523059),(2)⟩
+    b063_27_check rfl (b063_27_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_62 := job63.block.steps[62]'(by decide +kernel)
+theorem s63_62_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_62 :=
+  LocalHeight.absolute pe context job63 s63_62 b063_27 (9081/83200) (1000273763414840269/1000000000000000000) ⟨(21829326923076923/200000000000000000),(53/40),(4420518143480657/15625000000000000),(8330844338399472161/1000000000000000000),(163903690001066019/1000000000000000000)⟩ ⟨(9081/83200),0,(306828431801198581/250000000000000000),(523059),(2)⟩
+    b063_27_check rfl (b063_27_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_63 := job63.block.steps[63]'(by decide +kernel)
+theorem s63_63_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_63 :=
+  LocalHeight.absolute pe context job63 s63_63 b063_27 (9081/83200) (1000273763414840269/1000000000000000000) ⟨(21829326923076923/200000000000000000),(53/40),(38158496958741549/125000000000000000),(8330844338399472161/1000000000000000000),(88427394897926327/500000000000000000)⟩ ⟨(9081/83200),0,(1274880972614058617/1000000000000000000),(523059),(2)⟩
+    b063_27_check rfl (b063_27_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_64 := job63.block.steps[64]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_28 : PairBlock :=
+  ⟨.square (21197115566666666666666704069/192498176000000000000000332800) (4404637177791579/40000000000000000) (53/40) (1000273763414840269/1000000000000000000),
+   ⟨(2403/3200), (188211266047/250000000000), (1000000000000000001/1000000000000000000), (21/50), (6161/125000), (-80365750017301467/250000000000000000), (137788583339100489/1000000000000000000), 0, 382, (30306067432175539/62500000000000000), 20, [((2403/6400), (-346573590279972143/500000000000000000))]⟩,
+   (21197115566666666666666704069/192498176000000000000000332800), 700, (0)⟩
+
+theorem b063_28_check : b063_28.check r 234 = true := by decide +kernel
+
+theorem b063_28_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((4404637177791579/40000000000000000):ℚ):ℝ)*ℓ + (((53/40):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((21197115566666666666666704069/192498176000000000000000332800):ℚ)*ℓ)) (Real.exp (((21197115566666666666666704069/192498176000000000000000332800):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (21197115566666666666666704069/192498176000000000000000332800) (3016/25) (53/40) (9325630945693330415990643/781250000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (21197115566666666666666704069/192498176000000000000000332800) (3016/25) (53/40) (9325630945693330415990643/781250000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_64_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_64 :=
+  LocalHeight.absolute pe context job63 s63_64 b063_28 (21197115566666666666666704069/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(4404637177791579/40000000000000000),(53/40),(21115622986813133/40000000000000000),(1652822254684226343/200000000000000000),(30095336063991007/100000000000000000)⟩ ⟨(21197115566666666666666704069/192498176000000000000000332800),0,(838297884051653549/500000000000000000),(587943),(2)⟩
+    b063_28_check rfl (b063_28_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_65 := job63.block.steps[65]'(by decide +kernel)
+theorem s63_65_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_65 :=
+  LocalHeight.absolute pe context job63 s63_65 b063_28 (21197115566666666666666704069/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(4404637177791579/40000000000000000),(53/40),(569602652740310899/1000000000000000000),(1652822254684226343/200000000000000000),(20295853060866323/62500000000000000)⟩ ⟨(21197115566666666666666704069/192498176000000000000000332800),0,(1741575928094784493/1000000000000000000),(587943),(2)⟩
+    b063_28_check rfl (b063_28_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_66 := job63.block.steps[66]'(by decide +kernel)
+theorem s63_66_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_66 :=
+  LocalHeight.absolute pe context job63 s63_66 b063_28 (21197115566666666666666704069/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(4404637177791579/40000000000000000),(53/40),(614610674212963431/1000000000000000000),(1652822254684226343/200000000000000000),(350392973022992309/1000000000000000000)⟩ ⟨(21197115566666666666666704069/192498176000000000000000332800),0,(904537268619754659/500000000000000000),(587943),(2)⟩
+    b063_28_check rfl (b063_28_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_67 := job63.block.steps[67]'(by decide +kernel)
+/-- plan block 63 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b063_29 : PairBlock :=
+  ⟨.square (20826926766666666666666703429/192498176000000000000000332800) (13524106565214069/125000000000000000) (1177241368660741623/1000000000000000000) (1000273763414840269/1000000000000000000),
+   ⟨(2403/3200), (188211266047/250000000000), (1000000000000000001/1000000000000000000), (21/50), (201/4000), (-1293599251278591/5000000000000000), (2651199750426197/20000000000000000), 0, 429, (443161062831170517/1000000000000000000), 20, [((2403/6400), (-346573590279972143/500000000000000000))]⟩,
+   (20826926766666666666666703429/192498176000000000000000332800), 700, (0)⟩
+
+theorem b063_29_check : b063_29.check r 234 = true := by decide +kernel
+
+theorem b063_29_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((13524106565214069/125000000000000000):ℚ):ℝ)*ℓ + (((1177241368660741623/1000000000000000000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((20826926766666666666666703429/192498176000000000000000332800):ℚ)*ℓ)) (Real.exp (((20826926766666666666666703429/192498176000000000000000332800):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (20826926766666666666666703429/192498176000000000000000332800) (3016/25) (147155171082592702881206044011/125000000000000000000000000000) (6448276305802432372931318663/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (20826926766666666666666703429/192498176000000000000000332800) (3016/25) (147155171082592702881206044011/125000000000000000000000000000) (6448276305802432372931318663/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s63_67_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_67 :=
+  LocalHeight.absolute pe context job63 s63_67 b063_29 (20826926766666666666666703429/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(13524106565214069/125000000000000000),(1177241368660741623/1000000000000000000),(260162016131494841/1000000000000000000),(2121021252445440653/250000000000000000),(156342140058081459/1000000000000000000)⟩ ⟨(20826926766666666666666703429/192498176000000000000000332800),0,(235369772072084561/200000000000000000),(466207),(2)⟩
+    b063_29_check rfl (b063_29_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_68 := job63.block.steps[68]'(by decide +kernel)
+theorem s63_68_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_68 :=
+  LocalHeight.absolute pe context job63 s63_68 b063_29 (20826926766666666666666703429/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(13524106565214069/125000000000000000),(1177241368660741623/1000000000000000000),(56143822845600969/200000000000000000),(2121021252445440653/250000000000000000),(84347876231541579/500000000000000000)⟩ ⟨(20826926766666666666666703429/192498176000000000000000332800),0,(12224602287575403/10000000000000000),(466207),(2)⟩
+    b063_29_check rfl (b063_29_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_69 := job63.block.steps[69]'(by decide +kernel)
+theorem s63_69_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_69 :=
+  LocalHeight.absolute pe context job63 s63_69 b063_29 (20826926766666666666666703429/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(13524106565214069/125000000000000000),(1177241368660741623/1000000000000000000),(302900562752118937/1000000000000000000),(2121021252445440653/250000000000000000),(45506376093664703/250000000000000000)⟩ ⟨(20826926766666666666666703429/192498176000000000000000332800),0,(1269839366149582447/1000000000000000000),(466207),(2)⟩
+    b063_29_check rfl (b063_29_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s63_70 := job63.block.steps[70]'(by decide +kernel)
+theorem s63_70_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job63 s63_70 :=
+  LocalHeight.absolute pe context job63 s63_70 b063_29 (20826926766666666666666703429/192498176000000000000000332800) (1000273763414840269/1000000000000000000) ⟨(13524106565214069/125000000000000000),(1177241368660741623/1000000000000000000),(305310532055793527/1000000000000000000),(2121021252445440653/250000000000000000),(18347375483032999/100000000000000000)⟩ ⟨(20826926766666666666666703429/192498176000000000000000332800),0,(1274880972614058617/1000000000000000000),(466207),(2)⟩
+    b063_29_check rfl (b063_29_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid63 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job63.block.steps, PrimeHeightJob r job63 s := by
+  intro s hs
+  change s∈[s63_0,s63_1,s63_2,s63_3,s63_4,s63_5,s63_6,s63_7,s63_8,s63_9,s63_10,s63_11,s63_12,s63_13,s63_14,s63_15,s63_16,s63_17,s63_18,s63_19,s63_20,s63_21,s63_22,s63_23,s63_24,s63_25,s63_26,s63_27,s63_28,s63_29,s63_30,s63_31,s63_32,s63_33,s63_34,s63_35,s63_36,s63_37,s63_38,s63_39,s63_40,s63_41,s63_42,s63_43,s63_44,s63_45,s63_46,s63_47,s63_48,s63_49,s63_50,s63_51,s63_52,s63_53,s63_54,s63_55,s63_56,s63_57,s63_58,s63_59,s63_60,s63_61,s63_62,s63_63,s63_64,s63_65,s63_66,s63_67,s63_68,s63_69,s63_70] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s63_0_paid pe
+  · exact s63_1_paid pe
+  · exact s63_2_paid pe
+  · exact s63_3_paid pe
+  · exact s63_4_paid pe
+  · exact s63_5_paid pe
+  · exact s63_6_paid pe
+  · exact s63_7_paid pe
+  · exact s63_8_paid pe
+  · exact s63_9_paid pe
+  · exact s63_10_paid pe
+  · exact s63_11_paid pe
+  · exact s63_12_paid pe
+  · exact s63_13_paid pe
+  · exact s63_14_paid pe
+  · exact s63_15_paid pe
+  · exact s63_16_paid pe
+  · exact s63_17_paid pe
+  · exact s63_18_paid pe
+  · exact s63_19_paid pe
+  · exact s63_20_paid pe
+  · exact s63_21_paid pe
+  · exact s63_22_paid pe
+  · exact s63_23_paid pe
+  · exact s63_24_paid pe
+  · exact s63_25_paid pe
+  · exact s63_26_paid pe
+  · exact s63_27_paid pe
+  · exact s63_28_paid pe
+  · exact s63_29_paid pe
+  · exact s63_30_paid pe
+  · exact s63_31_paid pe
+  · exact s63_32_paid pe
+  · exact s63_33_paid pe
+  · exact s63_34_paid pe
+  · exact s63_35_paid pe
+  · exact s63_36_paid pe
+  · exact s63_37_paid pe
+  · exact s63_38_paid pe
+  · exact s63_39_paid pe
+  · exact s63_40_paid pe
+  · exact s63_41_paid pe
+  · exact s63_42_paid pe
+  · exact s63_43_paid pe
+  · exact s63_44_paid pe
+  · exact s63_45_paid pe
+  · exact s63_46_paid pe
+  · exact s63_47_paid pe
+  · exact s63_48_paid pe
+  · exact s63_49_paid pe
+  · exact s63_50_paid pe
+  · exact s63_51_paid pe
+  · exact s63_52_paid pe
+  · exact s63_53_paid pe
+  · exact s63_54_paid pe
+  · exact s63_55_paid pe
+  · exact s63_56_paid pe
+  · exact s63_57_paid pe
+  · exact s63_58_paid pe
+  · exact s63_59_paid pe
+  · exact s63_60_paid pe
+  · exact s63_61_paid pe
+  · exact s63_62_paid pe
+  · exact s63_63_paid pe
+  · exact s63_64_paid pe
+  · exact s63_65_paid pe
+  · exact s63_66_paid pe
+  · exact s63_67_paid pe
+  · exact s63_68_paid pe
+  · exact s63_69_paid pe
+  · exact s63_70_paid pe
+#print axioms paid63
+def s69_0 := job69.block.steps[0]'(by decide +kernel)
+/-- plan block 69 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b069_30 : PairBlock :=
+  ⟨.square (7781/83200) (18704326923076923/200000000000000000) (1052823203008500953/1000000000000000000) (1000273763414840269/1000000000000000000),
+   ⟨(389930136273/500000000000), (2503/3200), (1000000000000000001/1000000000000000000), (21/50), (21457/500000), (-201137117841690627/250000000000000000), (178045705947230209/1000000000000000000), 0, 177, (513005146217881541/500000000000000000), 20, [((389930136273/1000000000000), (-346573590279972143/500000000000000000))]⟩,
+   (7781/83200), 700, (0)⟩
+
+theorem b069_30_check : b069_30.check r 234 = true := by decide +kernel
+
+theorem b069_30_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((18704326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((1052823203008500953/1000000000000000000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((7781/83200):ℚ)*ℓ)) (Real.exp (((7781/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (7781/83200) (3016/25) (131602900376062619134711899099/125000000000000000000000000000) (11632366541312460288429366967/500000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (7781/83200) (3016/25) (131602900376062619134711899099/125000000000000000000000000000) (11632366541312460288429366967/500000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s69_0_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_0 :=
+  LocalHeight.absolute pe context job69 s69_0 b069_30 (7781/83200) (1000273763414840269/1000000000000000000) ⟨(18704326923076923/200000000000000000),(1052823203008500953/1000000000000000000),(11275404123574771/62500000000000000),(9787223049804323553/1000000000000000000),(4508413861191031/31250000000000000)⟩ ⟨(7781/83200),0,(488473839756835423/500000000000000000),(79415),(2)⟩
+    b069_30_check rfl (b069_30_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_1 := job69.block.steps[1]'(by decide +kernel)
+theorem s69_1_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_1 :=
+  LocalHeight.absolute pe context job69 s69_1 b069_30 (7781/83200) (1000273763414840269/1000000000000000000) ⟨(18704326923076923/200000000000000000),(1052823203008500953/1000000000000000000),(4866538943998483/25000000000000000),(9787223049804323553/1000000000000000000),(31133779530297087/200000000000000000)⟩ ⟨(7781/83200),0,(31712857423994877/31250000000000000),(79415),(2)⟩
+    b069_30_check rfl (b069_30_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_2 := job69.block.steps[2]'(by decide +kernel)
+theorem s69_2_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_2 :=
+  LocalHeight.absolute pe context job69 s69_2 b069_30 (7781/83200) (1000273763414840269/1000000000000000000) ⟨(18704326923076923/200000000000000000),(1052823203008500953/1000000000000000000),(1312768983371553/6250000000000000),(9787223049804323553/1000000000000000000),(33593862556390889/200000000000000000)⟩ ⟨(7781/83200),0,(210828537784369037/200000000000000000),(79415),(2)⟩
+    b069_30_check rfl (b069_30_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_3 := job69.block.steps[3]'(by decide +kernel)
+theorem s69_3_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_3 :=
+  LocalHeight.absolute pe context job69 s69_3 b069_30 (7781/83200) (1000273763414840269/1000000000000000000) ⟨(18704326923076923/200000000000000000),(1052823203008500953/1000000000000000000),(4532798159273777/20000000000000000),(9787223049804323553/1000000000000000000),(36248332791059399/200000000000000000)⟩ ⟨(7781/83200),0,(273749577377299143/250000000000000000),(79415),(2)⟩
+    b069_30_check rfl (b069_30_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_4 := job69.block.steps[4]'(by decide +kernel)
+theorem s69_4_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_4 :=
+  LocalHeight.absolute pe context job69 s69_4 b069_30 (7781/83200) (1000273763414840269/1000000000000000000) ⟨(18704326923076923/200000000000000000),(1052823203008500953/1000000000000000000),(122274102803935929/500000000000000000),(9787223049804323553/1000000000000000000),(195562750178816239/1000000000000000000)⟩ ⟨(7781/83200),0,(1137437379615402769/1000000000000000000),(79415),(2)⟩
+    b069_30_check rfl (b069_30_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_5 := job69.block.steps[5]'(by decide +kernel)
+theorem s69_5_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_5 :=
+  LocalHeight.absolute pe context job69 s69_5 b069_30 (7781/83200) (1000273763414840269/1000000000000000000) ⟨(18704326923076923/200000000000000000),(1052823203008500953/1000000000000000000),(263871554676114007/1000000000000000000),(9787223049804323553/1000000000000000000),(26376929856298877/125000000000000000)⟩ ⟨(7781/83200),0,(236304253862501131/200000000000000000),(79415),(2)⟩
+    b069_30_check rfl (b069_30_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_6 := job69.block.steps[6]'(by decide +kernel)
+theorem s69_6_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_6 :=
+  LocalHeight.absolute pe context job69 s69_6 b069_30 (7781/83200) (1000273763414840269/1000000000000000000) ⟨(18704326923076923/200000000000000000),(1052823203008500953/1000000000000000000),(284721767612708807/1000000000000000000),(9787223049804323553/1000000000000000000),(56922286315400803/250000000000000000)⟩ ⟨(7781/83200),0,(306828431801198581/250000000000000000),(79415),(2)⟩
+    b069_30_check rfl (b069_30_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_7 := job69.block.steps[7]'(by decide +kernel)
+theorem s69_7_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_7 :=
+  LocalHeight.absolute pe context job69 s69_7 b069_30 (7781/83200) (1000273763414840269/1000000000000000000) ⟨(18704326923076923/200000000000000000),(1052823203008500953/1000000000000000000),(15360974594629847/50000000000000000),(9787223049804323553/1000000000000000000),(3838755468586489/15625000000000000)⟩ ⟨(7781/83200),0,(1274880972614058617/1000000000000000000),(79415),(2)⟩
+    b069_30_check rfl (b069_30_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_8 := job69.block.steps[8]'(by decide +kernel)
+/-- plan block 69 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b069_31 : PairBlock :=
+  ⟨.square (7677/83200) (18454326923076923/200000000000000000) (259607806993799963/250000000000000000) (1000273763414840269/1000000000000000000),
+   ⟨(2503/3200), (2511/3200), (1000000000000000001/1000000000000000000), (21/50), (42289/1000000), (-214731889406500083/250000000000000000), (182577296468833361/1000000000000000000), 0, 164, (224326664492975739/200000000000000000), 20, [((2503/6400), (-346573590279972143/500000000000000000))]⟩,
+   (7677/83200), 700, (0)⟩
+
+theorem b069_31_check : b069_31.check r 234 = true := by decide +kernel
+
+theorem b069_31_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((18454326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((259607806993799963/250000000000000000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((7677/83200):ℚ)*ℓ)) (Real.exp (((7677/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (7677/83200) (3016/25) (5192156139875999261115792729/5000000000000000000000000000) (489281286708000246294735757/20000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (7677/83200) (3016/25) (5192156139875999261115792729/5000000000000000000000000000) (489281286708000246294735757/20000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s69_8_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_8 :=
+  LocalHeight.absolute pe context job69 s69_8 b069_31 (7677/83200) (1000273763414840269/1000000000000000000) ⟨(18454326923076923/200000000000000000),(259607806993799963/250000000000000000),(36125332409556499/200000000000000000),(2480017247176530277/250000000000000000),(148393235317892899/1000000000000000000)⟩ ⟨(7677/83200),0,(488473839756835423/500000000000000000),(68298),(2)⟩
+    b069_31_check rfl (b069_31_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_9 := job69.block.steps[9]'(by decide +kernel)
+theorem s69_9_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_9 :=
+  LocalHeight.absolute pe context job69 s69_9 b069_31 (7677/83200) (1000273763414840269/1000000000000000000) ⟨(18454326923076923/200000000000000000),(259607806993799963/250000000000000000),(97449576479270611/500000000000000000),(2480017247176530277/250000000000000000),(160118752903621371/1000000000000000000)⟩ ⟨(7677/83200),0,(31712857423994877/31250000000000000),(68298),(2)⟩
+    b069_31_check rfl (b069_31_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_10 := job69.block.steps[10]'(by decide +kernel)
+theorem s69_10_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_10 :=
+  LocalHeight.absolute pe context job69 s69_10 b069_31 (7677/83200) (1000273763414840269/1000000000000000000) ⟨(18454326923076923/200000000000000000),(259607806993799963/250000000000000000),(42059881296935241/200000000000000000),(2480017247176530277/250000000000000000),(43192695031697963/250000000000000000)⟩ ⟨(7677/83200),0,(210828537784369037/200000000000000000),(68298),(2)⟩
+    b069_31_check rfl (b069_31_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_11 := job69.block.steps[11]'(by decide +kernel)
+theorem s69_11_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_11 :=
+  LocalHeight.absolute pe context job69 s69_11 b069_31 (7677/83200) (1000273763414840269/1000000000000000000) ⟨(18454326923076923/200000000000000000),(259607806993799963/250000000000000000),(113458267253769837/500000000000000000),(2480017247176530277/250000000000000000),(11651407909879317/62500000000000000)⟩ ⟨(7677/83200),0,(273749577377299143/250000000000000000),(68298),(2)⟩
+    b069_31_check rfl (b069_31_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_12 := job69.block.steps[12]'(by decide +kernel)
+theorem s69_12_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_12 :=
+  LocalHeight.absolute pe context job69 s69_12 b069_31 (7677/83200) (1000273763414840269/1000000000000000000) ⟨(18454326923076923/200000000000000000),(259607806993799963/250000000000000000),(244846690219562861/1000000000000000000),(2480017247176530277/250000000000000000),(201152986533888479/1000000000000000000)⟩ ⟨(7677/83200),0,(1137437379615402769/1000000000000000000),(68298),(2)⟩
+    b069_31_check rfl (b069_31_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_13 := job69.block.steps[13]'(by decide +kernel)
+theorem s69_13_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_13 :=
+  LocalHeight.absolute pe context job69 s69_13 b069_31 (7677/83200) (1000273763414840269/1000000000000000000) ⟨(18454326923076923/200000000000000000),(259607806993799963/250000000000000000),(264193624504179291/1000000000000000000),(2480017247176530277/250000000000000000),(108523698124268739/500000000000000000)⟩ ⟨(7677/83200),0,(236304253862501131/200000000000000000),(68298),(2)⟩
+    b069_31_check rfl (b069_31_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_14 := job69.block.steps[14]'(by decide +kernel)
+theorem s69_14_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_14 :=
+  LocalHeight.absolute pe context job69 s69_14 b069_31 (7677/83200) (1000273763414840269/1000000000000000000) ⟨(18454326923076923/200000000000000000),(259607806993799963/250000000000000000),(285069286278955441/1000000000000000000),(2480017247176530277/250000000000000000),(234197726964063923/1000000000000000000)⟩ ⟨(7677/83200),0,(306828431801198581/250000000000000000),(68298),(2)⟩
+    b069_31_check rfl (b069_31_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_15 := job69.block.steps[15]'(by decide +kernel)
+theorem s69_15_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_15 :=
+  LocalHeight.absolute pe context job69 s69_15 b069_31 (7677/83200) (1000273763414840269/1000000000000000000) ⟨(18454326923076923/200000000000000000),(259607806993799963/250000000000000000),(307594470275748557/1000000000000000000),(2480017247176530277/250000000000000000),(252703217191916983/1000000000000000000)⟩ ⟨(7677/83200),0,(1274880972614058617/1000000000000000000),(68298),(2)⟩
+    b069_31_check rfl (b069_31_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_16 := job69.block.steps[16]'(by decide +kernel)
+/-- plan block 69 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b069_32 : PairBlock :=
+  ⟨.square (7573/83200) (18204326923076923/200000000000000000) (31978041419800847/31250000000000000) (1000273763414840269/1000000000000000000),
+   ⟨(2511/3200), (2519/3200), (1000000000000000001/1000000000000000000), (21/50), (651/15625), (-714602102809983/781250000000000), (585075700936661/3125000000000000), 0, 152, (1228991475934993671/1000000000000000000), 20, [((2511/6400), (-346573590279972143/500000000000000000))]⟩,
+   (7573/83200), 700, (0)⟩
+
+theorem b069_32_check : b069_32.check r 234 = true := by decide +kernel
+
+theorem b069_32_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((18204326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((31978041419800847/31250000000000000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((7573/83200):ℚ)*ℓ)) (Real.exp (((7573/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (7573/83200) (3016/25) (255824331358406776078811896227/250000000000000000000000000000) (25725222880531074640396034591/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (7573/83200) (3016/25) (255824331358406776078811896227/250000000000000000000000000000) (25725222880531074640396034591/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s69_16_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_16 :=
+  LocalHeight.absolute pe context job69 s69_16 b069_32 (7573/83200) (1000273763414840269/1000000000000000000) ⟨(18204326923076923/200000000000000000),(31978041419800847/31250000000000000),(180882786215653641/1000000000000000000),(10057187587510404673/1000000000000000000),(152740358778795629/1000000000000000000)⟩ ⟨(7573/83200),0,(488473839756835423/500000000000000000),(58738),(2)⟩
+    b069_32_check rfl (b069_32_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_17 := job69.block.steps[17]'(by decide +kernel)
+theorem s69_17_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_17 :=
+  LocalHeight.absolute pe context job69 s69_17 b069_32 (7573/83200) (1000273763414840269/1000000000000000000) ⟨(18204326923076923/200000000000000000),(31978041419800847/31250000000000000),(9758775758388819/50000000000000000),(10057187587510404673/1000000000000000000),(164809370948215557/1000000000000000000)⟩ ⟨(7573/83200),0,(31712857423994877/31250000000000000),(58738),(2)⟩
+    b069_32_check rfl (b069_32_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_18 := job69.block.steps[18]'(by decide +kernel)
+theorem s69_18_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_18 :=
+  LocalHeight.absolute pe context job69 s69_18 b069_32 (7573/83200) (1000273763414840269/1000000000000000000) ⟨(18204326923076923/200000000000000000),(31978041419800847/31250000000000000),(13162350367184321/62500000000000000),(10057187587510404673/1000000000000000000),(88916017251484073/500000000000000000)⟩ ⟨(7573/83200),0,(210828537784369037/200000000000000000),(58738),(2)⟩
+    b069_32_check rfl (b069_32_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_19 := job69.block.steps[19]'(by decide +kernel)
+theorem s69_19_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_19 :=
+  LocalHeight.absolute pe context job69 s69_19 b069_32 (7573/83200) (1000273763414840269/1000000000000000000) ⟨(18204326923076923/200000000000000000),(31978041419800847/31250000000000000),(45447659315396393/200000000000000000),(10057187587510404673/1000000000000000000),(95941851830140909/500000000000000000)⟩ ⟨(7573/83200),0,(273749577377299143/250000000000000000),(58738),(2)⟩
+    b069_32_check rfl (b069_32_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_20 := job69.block.steps[20]'(by decide +kernel)
+theorem s69_20_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_20 :=
+  LocalHeight.absolute pe context job69 s69_20 b069_32 (7573/83200) (1000273763414840269/1000000000000000000) ⟨(18204326923076923/200000000000000000),(31978041419800847/31250000000000000),(122596938404584997/500000000000000000),(10057187587510404673/1000000000000000000),(41409137373134319/200000000000000000)⟩ ⟨(7573/83200),0,(1137437379615402769/1000000000000000000),(58738),(2)⟩
+    b069_32_check rfl (b069_32_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_21 := job69.block.steps[21]'(by decide +kernel)
+theorem s69_21_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_21 :=
+  LocalHeight.absolute pe context job69 s69_21 b069_32 (7573/83200) (1000273763414840269/1000000000000000000) ⟨(18204326923076923/200000000000000000),(31978041419800847/31250000000000000),(264568244571149773/1000000000000000000),(10057187587510404673/1000000000000000000),(223405717275359243/1000000000000000000)⟩ ⟨(7573/83200),0,(236304253862501131/200000000000000000),(58738),(2)⟩
+    b069_32_check rfl (b069_32_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_22 := job69.block.steps[22]'(by decide +kernel)
+theorem s69_22_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_22 :=
+  LocalHeight.absolute pe context job69 s69_22 b069_32 (7573/83200) (1000273763414840269/1000000000000000000) ⟨(18204326923076923/200000000000000000),(31978041419800847/31250000000000000),(57094701504260347/200000000000000000),(10057187587510404673/1000000000000000000),(24105846041457867/100000000000000000)⟩ ⟨(7573/83200),0,(306828431801198581/250000000000000000),(58738),(2)⟩
+    b069_32_check rfl (b069_32_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_23 := job69.block.steps[23]'(by decide +kernel)
+theorem s69_23_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_23 :=
+  LocalHeight.absolute pe context job69 s69_23 b069_32 (7573/83200) (1000273763414840269/1000000000000000000) ⟨(18204326923076923/200000000000000000),(31978041419800847/31250000000000000),(154015315837722181/500000000000000000),(10057187587510404673/1000000000000000000),(10404242477971033/40000000000000000)⟩ ⟨(7573/83200),0,(1274880972614058617/1000000000000000000),(58738),(2)⟩
+    b069_32_check rfl (b069_32_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_24 := job69.block.steps[24]'(by decide +kernel)
+/-- plan block 69 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b069_33 : PairBlock :=
+  ⟨.square (7469/83200) (17954326923076923/200000000000000000) (1007383247928082119/1000000000000000000) (1000273763414840269/1000000000000000000),
+   ⟨(2519/3200), (2527/3200), (1000000000000000001/1000000000000000000), (21/50), (41039/1000000), (-242968274959419891/250000000000000000), (191989424986473297/1000000000000000000), 0, 141, (1348703465107562959/1000000000000000000), 20, [((2519/6400), (-346573590279972143/500000000000000000))]⟩,
+   (7469/83200), 700, (0)⟩
+
+theorem b069_33_check : b069_33.check r 234 = true := by decide +kernel
+
+theorem b069_33_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((17954326923076923/200000000000000000):ℚ):ℝ)*ℓ + (((1007383247928082119/1000000000000000000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((7469/83200):ℚ)*ℓ)) (Real.exp (((7469/83200):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (7469/83200) (3016/25) (50369162396404105992968160687/50000000000000000000000000000) (5410279201198631335677279771/200000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (7469/83200) (3016/25) (50369162396404105992968160687/50000000000000000000000000000) (5410279201198631335677279771/200000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s69_24_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_24 :=
+  LocalHeight.absolute pe context job69 s69_24 b069_33 (7469/83200) (1000273763414840269/1000000000000000000) ⟨(17954326923076923/200000000000000000),(1007383247928082119/1000000000000000000),(22647594041744159/125000000000000000),(2039763358133611689/200000000000000000),(31466335536947369/200000000000000000)⟩ ⟨(7469/83200),0,(488473839756835423/500000000000000000),(50516),(2)⟩
+    b069_33_check rfl (b069_33_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_25 := job69.block.steps[25]'(by decide +kernel)
+theorem s69_25_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_25 :=
+  LocalHeight.absolute pe context job69 s69_25 b069_33 (7469/83200) (1000273763414840269/1000000000000000000) ⟨(17954326923076923/200000000000000000),(1007383247928082119/1000000000000000000),(195497025532904979/1000000000000000000),(2039763358133611689/200000000000000000),(169763479913002601/1000000000000000000)⟩ ⟨(7469/83200),0,(31712857423994877/31250000000000000),(50516),(2)⟩
+    b069_33_check rfl (b069_33_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_26 := job69.block.steps[26]'(by decide +kernel)
+theorem s69_26_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_26 :=
+  LocalHeight.absolute pe context job69 s69_26 b069_33 (7469/83200) (1000273763414840269/1000000000000000000) ⟨(17954326923076923/200000000000000000),(1007383247928082119/1000000000000000000),(105472260435721363/500000000000000000),(2039763358133611689/200000000000000000),(45794399983965063/250000000000000000)⟩ ⟨(7469/83200),0,(210828537784369037/200000000000000000),(50516),(2)⟩
+    b069_33_check rfl (b069_33_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_27 := job69.block.steps[27]'(by decide +kernel)
+theorem s69_27_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_27 :=
+  LocalHeight.absolute pe context job69 s69_27 b069_33 (7469/83200) (1000273763414840269/1000000000000000000) ⟨(17954326923076923/200000000000000000),(1007383247928082119/1000000000000000000),(56903155897623807/250000000000000000),(2039763358133611689/200000000000000000),(197651657090542971/1000000000000000000)⟩ ⟨(7469/83200),0,(273749577377299143/250000000000000000),(50516),(2)⟩
+    b069_33_check rfl (b069_33_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_28 := job69.block.steps[28]'(by decide +kernel)
+theorem s69_28_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_28 :=
+  LocalHeight.absolute pe context job69 s69_28 b069_33 (7469/83200) (1000273763414840269/1000000000000000000) ⟨(17954326923076923/200000000000000000),(1007383247928082119/1000000000000000000),(245597781841993641/1000000000000000000),(2039763358133611689/200000000000000000),(213269403924478929/1000000000000000000)⟩ ⟨(7469/83200),0,(1137437379615402769/1000000000000000000),(50516),(2)⟩
+    b069_33_check rfl (b069_33_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_29 := job69.block.steps[29]'(by decide +kernel)
+theorem s69_29_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_29 :=
+  LocalHeight.absolute pe context job69 s69_29 b069_33 (7469/83200) (1000273763414840269/1000000000000000000) ⟨(17954326923076923/200000000000000000),(1007383247928082119/1000000000000000000),(265004064775545711/1000000000000000000),(2039763358133611689/200000000000000000),(11506060541011981/50000000000000000)⟩ ⟨(7469/83200),0,(236304253862501131/200000000000000000),(50516),(2)⟩
+    b069_33_check rfl (b069_33_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_30 := job69.block.steps[30]'(by decide +kernel)
+theorem s69_30_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_30 :=
+  LocalHeight.absolute pe context job69 s69_30 b069_33 (7469/83200) (1000273763414840269/1000000000000000000) ⟨(17954326923076923/200000000000000000),(1007383247928082119/1000000000000000000),(71485941180794703/250000000000000000),(2039763358133611689/200000000000000000),(387975920177917/1562500000000000)⟩ ⟨(7469/83200),0,(306828431801198581/250000000000000000),(50516),(2)⟩
+    b069_33_check rfl (b069_33_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_31 := job69.block.steps[31]'(by decide +kernel)
+theorem s69_31_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_31 :=
+  LocalHeight.absolute pe context job69 s69_31 b069_33 (7469/83200) (1000273763414840269/1000000000000000000) ⟨(17954326923076923/200000000000000000),(1007383247928082119/1000000000000000000),(77134511741656989/250000000000000000),(2039763358133611689/200000000000000000),(267924754332388243/1000000000000000000)⟩ ⟨(7469/83200),0,(1274880972614058617/1000000000000000000),(50516),(2)⟩
+    b069_33_check rfl (b069_33_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_32 := job69.block.steps[32]'(by decide +kernel)
+/-- plan block 69 (absolute), plan cells all; engine pair fee 0, Lean charge ≤ 0. -/
+def b069_34 : PairBlock :=
+  ⟨.square (8593330966666666666666681927/96249088000000000000000166400) (714257653364293/8000000000000000) (200186201435162253/200000000000000000) (1000273763414840269/1000000000000000000),
+   ⟨(2527/3200), (79066635589/100000000000), (1000000000000000001/1000000000000000000), (21/50), (20397/500000), (-62167728456775719/62500000000000000), (48472576152258573/250000000000000000), 0, 137, (1398541452551610959/1000000000000000000), 20, [((2527/6400), (-346573590279972143/500000000000000000))]⟩,
+   (8593330966666666666666681927/96249088000000000000000166400), 700, (0)⟩
+
+theorem b069_34_check : b069_34.check r 234 = true := by decide +kernel
+
+theorem b069_34_gram (pe : LegendreInputs.PrimeEstimates) : ∀ ℓ : ℝ, ((ellLo r : ℚ) : ℝ) ≤ ℓ →
+    (((714257653364293/8000000000000000):ℚ):ℝ)*ℓ + (((200186201435162253/200000000000000000):ℚ):ℝ) ≤ gram (gramSupport (Real.exp (((8593330966666666666666681927/96249088000000000000000166400):ℚ)*ℓ)) (Real.exp (((8593330966666666666666681927/96249088000000000000000166400):ℚ)*ℓ))) := by
+  intro ℓ hl
+  have e1 : ellLo r = (3016/25) := by decide +kernel
+  have hok : Q5.RestrictedCheck.FloorOK (8593330966666666666666681927/96249088000000000000000166400) (3016/25) (250232751793952816287292036691/250000000000000000000000000000) (27589082735349061237569321103/1000000000000000000000000000000) := by decide +kernel
+  have h := Q5.RestrictedCheck.slab_full (8593330966666666666666681927/96249088000000000000000166400) (3016/25) (250232751793952816287292036691/250000000000000000000000000000) (27589082735349061237569321103/1000000000000000000000000000000) hok (by norm_num) (by norm_num) ℓ
+    (by rw [← e1]; exact hl)
+  exact gram_round_le h (by decide +kernel) (by decide +kernel) (le_trans (by rw [e1]; norm_num) hl)
+
+theorem s69_32_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_32 :=
+  LocalHeight.absolute pe context job69 s69_32 b069_34 (8593330966666666666666681927/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(714257653364293/8000000000000000),(200186201435162253/200000000000000000),(262537934376246327/1000000000000000000),(1281944316685063873/125000000000000000),(115261814908375443/500000000000000000)⟩ ⟨(8593330966666666666666681927/96249088000000000000000166400),0,(1175590570807932907/1000000000000000000),(47619),(2)⟩
+    b069_34_check rfl (b069_34_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_33 := job69.block.steps[33]'(by decide +kernel)
+theorem s69_33_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_33 :=
+  LocalHeight.absolute pe context job69 s69_33 b069_34 (8593330966666666666666681927/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(714257653364293/8000000000000000),(200186201435162253/200000000000000000),(141641384636448447/500000000000000000),(1281944316685063873/125000000000000000),(248738805660527039/1000000000000000000)⟩ ⟨(8593330966666666666666681927/96249088000000000000000166400),0,(152644146427917429/125000000000000000),(47619),(2)⟩
+    b069_34_check rfl (b069_34_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_34 := job69.block.steps[34]'(by decide +kernel)
+theorem s69_34_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_34 :=
+  LocalHeight.absolute pe context job69 s69_34 b069_34 (8593330966666666666666681927/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(714257653364293/8000000000000000),(200186201435162253/200000000000000000),(477604357666339/1562500000000000),(1281944316685063873/125000000000000000),(268393281376873463/1000000000000000000)⟩ ⟨(8593330966666666666666681927/96249088000000000000000166400),0,(1268481650930928913/1000000000000000000),(47619),(2)⟩
+    b069_34_check rfl (b069_34_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+def s69_35 := job69.block.steps[35]'(by decide +kernel)
+theorem s69_35_paid (pe : LegendreInputs.PrimeEstimates) : PrimeHeightJob r job69 s69_35 :=
+  LocalHeight.absolute pe context job69 s69_35 b069_34 (8593330966666666666666681927/96249088000000000000000166400) (1000273763414840269/1000000000000000000) ⟨(714257653364293/8000000000000000),(200186201435162253/200000000000000000),(154379332575808807/500000000000000000),(1281944316685063873/125000000000000000),(271108129182284961/1000000000000000000)⟩ ⟨(8593330966666666666666681927/96249088000000000000000166400),0,(1274880972614058617/1000000000000000000),(47619),(2)⟩
+    b069_34_check rfl (b069_34_gram pe) rfl (by decide +kernel) (by decide +kernel) rfl rfl (by decide +kernel)
+theorem paid69 (pe : LegendreInputs.PrimeEstimates) : ∀ s∈job69.block.steps, PrimeHeightJob r job69 s := by
+  intro s hs
+  change s∈[s69_0,s69_1,s69_2,s69_3,s69_4,s69_5,s69_6,s69_7,s69_8,s69_9,s69_10,s69_11,s69_12,s69_13,s69_14,s69_15,s69_16,s69_17,s69_18,s69_19,s69_20,s69_21,s69_22,s69_23,s69_24,s69_25,s69_26,s69_27,s69_28,s69_29,s69_30,s69_31,s69_32,s69_33,s69_34,s69_35] at hs
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact s69_0_paid pe
+  · exact s69_1_paid pe
+  · exact s69_2_paid pe
+  · exact s69_3_paid pe
+  · exact s69_4_paid pe
+  · exact s69_5_paid pe
+  · exact s69_6_paid pe
+  · exact s69_7_paid pe
+  · exact s69_8_paid pe
+  · exact s69_9_paid pe
+  · exact s69_10_paid pe
+  · exact s69_11_paid pe
+  · exact s69_12_paid pe
+  · exact s69_13_paid pe
+  · exact s69_14_paid pe
+  · exact s69_15_paid pe
+  · exact s69_16_paid pe
+  · exact s69_17_paid pe
+  · exact s69_18_paid pe
+  · exact s69_19_paid pe
+  · exact s69_20_paid pe
+  · exact s69_21_paid pe
+  · exact s69_22_paid pe
+  · exact s69_23_paid pe
+  · exact s69_24_paid pe
+  · exact s69_25_paid pe
+  · exact s69_26_paid pe
+  · exact s69_27_paid pe
+  · exact s69_28_paid pe
+  · exact s69_29_paid pe
+  · exact s69_30_paid pe
+  · exact s69_31_paid pe
+  · exact s69_32_paid pe
+  · exact s69_33_paid pe
+  · exact s69_34_paid pe
+  · exact s69_35_paid pe
+#print axioms paid69
+end
+end ClosedCusp.Medium293Row232.Point32
+
+namespace ClosedCusp.Medium293Row232
+open LegendreP2.Skeleton LegendreP2.Proofs LegendreP2.Final Q4 Q7 G28 K1Next.SmoothPrices
+noncomputable section
+set_option maxRecDepth 380000
+set_option maxHeartbeats 0
+set_option Elab.async false
+def Point32Bank : Ledger.Prices r plan := by
+  refine ⟨[57, 58, 59, 60, 61, 62, 63, 69],?_⟩
+  intro pe j listed b atJob
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at listed
+  rcases listed with rfl | listed
+  · have e : job57=b := Option.some.inj atJob
+    exact e ▸ Point32.paid57 pe
+  rcases listed with rfl | listed
+  · have e : job58=b := Option.some.inj atJob
+    exact e ▸ Point32.paid58 pe
+  rcases listed with rfl | listed
+  · have e : job59=b := Option.some.inj atJob
+    exact e ▸ Point32.paid59 pe
+  rcases listed with rfl | listed
+  · have e : job60=b := Option.some.inj atJob
+    exact e ▸ Point32.paid60 pe
+  rcases listed with rfl | listed
+  · have e : job61=b := Option.some.inj atJob
+    exact e ▸ Point32.paid61 pe
+  rcases listed with rfl | listed
+  · have e : job62=b := Option.some.inj atJob
+    exact e ▸ Point32.paid62 pe
+  rcases listed with rfl | listed
+  · have e : job63=b := Option.some.inj atJob
+    exact e ▸ Point32.paid63 pe
+  subst j
+  have e : job69=b := Option.some.inj atJob
+  exact e ▸ Point32.paid69 pe
+end
+end ClosedCusp.Medium293Row232

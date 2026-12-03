@@ -1,84 +1,24 @@
 # Status of the Lean formalization
 
-## 0. Update of 2026-12-03 (current state)
+## Current theorem, 2026-12-03
 
-The current entry point is `lean/LegendreP2/Final/Merged.lean`:
+The Dusart and Vanlalngaia entry points both prove `LegendreAlmostPrime`. Each takes one published number-theoretic hypothesis. For every positive natural number `n`, the conclusion gives a witness strictly between its square and the next square with at most two prime factors counted with multiplicity.
 
-```lean
-theorem main (h : LegendreInputs.Dusart56)
-    (gap161to184 : Paid 161 184) (gap190to198 : Paid 190 198) (gap200to230 : Paid 200 230)
-    (gap232to254 : Paid 232 254) (gap258to265 : Paid 258 265) : LegendreAlmostPrime
-```
+| Lean theorem | Explicit input | Reachable declarations |
+|---|---|---:|
+| `LegendreP2.S8Progress.main` | `LegendreInputs.Dusart56` | 1,423,725 |
+| `LegendreP2.Vanlalngaia.main` | `LegendreP2.Vanlalngaia.Corollary20` | 1,423,699 |
 
-with
+All five S8 windows have passed Lean type, axiom and dependency checks. Both entry points use precisely `propext`, `Classical.choice` and `Quot.sound`. The second proof was also checked for references to either project definition of `Dusart56`; the count was zero. The proofs compile with Lean 4.35.0 and Mathlib at revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. [Source build](../lean/README.md) · [Audit programs, window logs and independent arithmetic verification](lean-audit/README.md)
 
-```lean
-def ConsecutiveSquares.WindowUnion.Paid : ℚ → ℚ → Prop :=
-  fun a b => ∀ (n : ℕ), 1 ≤ n → ↑a ≤ Skeleton.logX n → Skeleton.logX n ≤ ↑b → Skeleton.Good n
--- logX n = Real.log (n ^ 2);  Good n = ∃ a, n ^ 2 < a ∧ a < (n + 1) ^ 2 ∧ cardFactors a ≤ 2
-```
+The current entry points were compiled from their sources against previously built dependencies. An empty-cache rebuild of the complete final tree and an independent second-kernel replay of either final theorem remain unverified. The previously completed 14,499-job Lake build was for `LegendreP2.Final.Merged`, the intermediate theorem that still took five explicit window hypotheses. Its attempted independent-kernel replay stopped before completion.
 
-(`Paid` in `Merged.lean` is an abbreviation of this.) Writing L = log(n²):
+## Historical assembly records
 
-| Range of L | In Lean |
-|---|---|
-| L ≤ 161 (finite range, S9 and the start of S8) | proved |
-| (161,184) | **open** (hypothesis `gap161to184`) |
-| [184,190] | proved |
-| (190,198) | **open** (hypothesis `gap190to198`) |
-| [198,200] | proved |
-| (200,230) | **open** (hypothesis `gap200to230`) |
-| [230,232] | proved |
-| (232,254) | **open** (hypothesis `gap232to254`) |
-| [254,258] | proved |
-| (258,265) | **open** (hypothesis `gap258to265`) |
-| [265,339] | proved |
-| L ≥ 339, including the infinite range | proved |
+The rest of this document records the earlier `LegendreP2.Assembly.main_modulo` reduction and related component checks as of 2026-11-30. That reduction still had a 22-field numerical certificate argument. Its independent verification covered a different proof from the two final theorems above. The archive preserves the module inventory, development targets and commands used at that time.
 
-How it is built. Every window theorem in `lean/Work/` is proved for an arbitrary
-`pe : LegendreInputs.PrimeEstimates`; `Merged.fromEstimates` joins them, and `Merged.main` instantiates
-`pe` with `Assembly.derive h`, the prime estimates derived in Lean from `Dusart56` (task F8, unchanged).
-The window proofs establish the statement on their ranges directly; they do not replay the Python
-certificates one by one, and for several ranges they use their own row tables and numerical bookkeeping.
-
-Audit (2026-12-02):
-
-- built from source: `lake build LegendreP2.Final.Merged`, about 14,500 jobs, exit 0;
-- `#print axioms LegendreP2.Merged.main`: `[propext, Classical.choice, Quot.sound]`;
-- a traversal of all 938,465 constants used by the proof of `main` found none whose name refers to RH, GRH,
-  zeta zeros or to any library outside Mathlib;
-- the sources under `lean/Work/` contain no `sorry`, `axiom`, `native_decide`, `ofReduceBool`, `unsafe`,
-  `implemented_by` or `extern`.
-
-Not done:
-
-- Lean proofs of the five windows above;
-- an independent second-kernel replay of `Merged.main`. Its closure was exported (936,763 declarations,
-  only the three standard axioms), but the replay with con-ron was stopped before completion.
-
-Everything below this section describes the state of 2026-11-30 (the reduction `main_modulo`) and is kept
-for the record.
-
-**The formalization is not complete.** The target `theorem main (h : Dusart56) : LegendreAlmostPrime` has
-not been proved in Lean. What exists, compiles and has been audited is
-
-```lean
-theorem main_modulo (h : LegendreInputs.Dusart56) (rest : Remaining) : LegendreAlmostPrime
-```
-
-where `Remaining` is a structure with 22 explicitly listed fields (numerical-certificate statements for
-individual sieve rows and cells). None of the 22 fields is supplied inside the assembly project. Two of
-them (`s5Roots`, `s5Marks`) have since been proved in a separate directory of this tree (`Proofs/H27b`) but
-are not yet wired into the assembly; the other 20 are open, with partial progress described below.
-All general lemmas (sieve identities, weights, Fourier estimates, prime estimates, row geometry, ledger
-and assembly) are proved without `sorry`.
-
-Everything below is dated 2026-11-30. Lean `v4.35.0`, Mathlib revision
-`56a005855ea17e0b0958f73ec801ae140b0a1679`. Paths starting with `lean/` and `docs/` are relative to the
-repository root. The per-task reports cited as `docs/task_reports/<name>.md` are in Chinese and are the
-primary record; local paths inside them refer to the original working tree. Statements quoted in code
-blocks are copied from the Lean sources. Where a fact comes only from a report and was not re-derived
-from the sources for this document, it is marked "as reported in".
+<details>
+<summary>November 2026 assembly, outstanding obligations at that date and checker reports</summary>
 
 ## 1. Statements
 
@@ -571,3 +511,5 @@ added `Proofs/H25` and `Proofs/H27b`:
 
 Raw outputs: `docs/AXIOMS_main_modulo.txt`, `docs/FORBIDDEN_SCAN.txt`. The release tree itself (without
 build outputs) was not built from scratch, and `Proofs/H25` was not rebuilt.
+
+</details>

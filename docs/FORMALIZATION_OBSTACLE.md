@@ -1,8 +1,6 @@
-# Why the remaining numerical cells are hard to replay in the Lean kernel
+# Historical note on verification of numerical cells
 
-Status date: 2026-11-30. Audience: readers who know Lean 4 / Mathlib and explicit sieve theory.
-
-This note describes one specific obstacle. The Lean 4 development proves the general lemmas of the argument and assembles the main theorem *modulo* a record of numerical-certificate hypotheses. What is missing is the replay, inside the Lean kernel, of the numerical "cells" that the Python/Arb certificates check in seconds. The note explains, using only figures taken from the project's task reports, why that replay is not a matter of compute time alone.
+This note records the 2026-11-30 stage. The early assembly still required explicit numerical-certificate arguments. The five remaining S8 windows were subsequently proved and both public entry points now accept only a published analytic estimate. The figures and engineering limits below refer to the earlier approach. [Current theorem and verification evidence](lean-audit/README.md)
 
 **Source convention.** Every figure is followed by a tag in square brackets naming the report it comes from. The reports are in Chinese; identical copies are shipped in `docs/task_reports/<TASK>.md` (the originals are `tasks/<TASK>/REPORT.md` in the working tree).
 

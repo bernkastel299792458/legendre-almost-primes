@@ -7,7 +7,7 @@
 在任务根运行以下 PowerShell 命令。脚本只生成找到的证书，遇到同名文件会比对内容。`build_h25.py` 串行取得编译槽，直接调用单线程 Lean。
 
 ```powershell
-$py = 'D:\UGit\AI4S\.venv\Scripts\python.exe'
+$py = (Get-Command python).Source
 $dir = 'lean/LegendreP2/Proofs/H25'
 $env:H25_LEAN_MEMORY_MB = '6000'
 & $py -X utf8 -B "$dir/wheel_square.py" --rows 20 19 18 --emit
