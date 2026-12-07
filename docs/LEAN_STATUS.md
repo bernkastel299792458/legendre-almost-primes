@@ -11,7 +11,7 @@ The Dusart and Vanlalngaia entry points both prove `LegendreAlmostPrime`. Each t
 
 All five S8 windows have passed Lean type, axiom and dependency checks. Both entry points use precisely `propext`, `Classical.choice` and `Quot.sound`. The second proof was also checked for references to either project definition of `Dusart56`; the count was zero. The proofs compile with Lean 4.35.0 and Mathlib at revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. [Source build](../lean/README.md) · [Audit programs, window logs and independent arithmetic verification](lean-audit/README.md)
 
-The current entry points were compiled from their sources against previously built dependencies. An empty-cache rebuild of the complete final tree and an independent second-kernel replay of either final theorem remain unverified. The previously completed 14,499-job Lake build was for `LegendreP2.Final.Merged`, the intermediate theorem that still took five explicit window hypotheses. Its attempted independent-kernel replay stopped before completion.
+On 2026-12-06 the complete final tree was rebuilt from source on a separate machine with a freshly installed toolchain (6,756 project modules, 15,803 Lake jobs, no errors); both type checks and all audit counts matched the recorded logs ([record](lean-audit/logs/rebuild-2026-12-06.md)). An independent second-kernel replay of either final theorem remains unverified. The previously completed 14,499-job Lake build was for `LegendreP2.Final.Merged`, the intermediate theorem that still took five explicit window hypotheses. Its attempted independent-kernel replay stopped before completion.
 
 ## Historical assembly records
 

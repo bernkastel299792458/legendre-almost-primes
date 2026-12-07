@@ -195,7 +195,8 @@ exploratory scripts), neither of which has been checked by a human.
 \item Lean~4 with Mathlib proves the statement for every $n\ge1$ from
 Hypothesis~\ref{hyp:dusart}. The proof covers each of the five previously outstanding
 S8 intervals. A second entry point takes two inequalities from Vanlalngaia's
-Corollary~20. An independent kernel has checked a smaller, earlier assembly. Replay
+Corollary~20. A from-scratch rebuild on a separate machine reproduced the build and all
+recorded audit counts. An independent kernel has checked a smaller, earlier assembly. Replay
 of the full theorem closures by a second kernel remains outstanding (\S\ref{sec:lean}).
 \item Several margins are small (the smallest is about $6.0\times10^{-5}$ in normalised units, on
 the slab $L\in[339,340]$). A single mis-stated lemma or a wrong rounding direction could invalidate
@@ -440,6 +441,11 @@ $\log\log x+M\pm1/(5\log^3x)$ are increasing on this range. Bounds on
 $18\,644$ half-open subintervals verified both inequalities, including both sides of each
 prime jump. The script \file{docs/lean-audit/finite.py} reproduces this check.
 These calculations and the partial summation are external to Lean.
+Taking a published explicit estimate as a stated premise agrees with current practice in
+formal number theory: Google DeepMind's \emph{Formal Papers} collection states a
+short-interval prime result of the same paper \cite{Dusart2018} as an unproved
+``megatheorem'' backed by a Lean axiom. Here the estimate is a hypothesis of the theorem
+and no axiom is added.
 A further check is the coefficient $0.199916579111\ldots$ at the same threshold
 in \cite[\S1.3, after (41)]{BFKNW}.
 
@@ -2147,8 +2153,11 @@ An independent kernel previously accepted the $74\,925$-declaration closure of t
 historical \texttt{main\_modulo} assembly. That theorem took $22$ additional
 certificate obligations. The two complete entry points above have been checked by
 Lean's kernel. The commands and the checks for both entry points are in
-\file{docs/lean-audit/README.md}. Independent-kernel replay of their full
-closures remains outstanding.
+\file{docs/lean-audit/README.md}. On 2026-12-06 the complete final tree was rebuilt
+from source on a separate machine with a freshly installed toolchain ($6\,756$ project
+modules, $15\,803$ build jobs, no errors), and the type checks and all audit counts
+matched the recorded logs. That rebuild used the same kernel; independent-kernel replay
+of the full closures remains outstanding.
 
 %======================================================================
 \section{Discussion and open ends}\label{sec:discussion}

@@ -26,7 +26,7 @@ $$
 
 项目用 Mathlib 的 `ArithmeticFunction.cardFactors` 定义式中的 $\Omega$，即按重数计算的素因子个数。对于一个有限的起始范围，Lean 核验了区间内确有符合条件的整数。对所有更大的 $n$，Lean 核验了覆盖整个范围的筛法估计。主定理只取 Dusart 估计这一个数论前提。另一份 Lean 证明从 Vanlalngaia 推论 20 中的两条估计出发，也得到同一结论。[定理的精确陈述](lean/LegendreP2/Statement.lean) · [两份证明的类型与公理核验](docs/lean-audit/README.md)
 
-Mathlib 是项目唯一的直接外部依赖。Lean 的公理报告只列出 `propext`、`Classical.choice` 和 `Quot.sound`。发布的证明入口已使用先前编译的依赖重新编译。最终源码树的空缓存全量构建，以及由第二个独立内核重放最终定理，仍待完成。[依赖配置](lean/lakefile.toml) · [构建与内核核验记录](docs/lean-audit/README.md#build-and-independent-kernel-coverage)
+Mathlib 是项目唯一的直接外部依赖。Lean 的公理报告只列出 `propext`、`Classical.choice` 和 `Quot.sound`。2026 年 12 月 6 日，最终源码树在另一台机器上用全新安装的工具链从源码完整重建：6,756 个项目模块、15,803 个 Lake 任务，零报错。类型检查和三个审计程序的结果与存档逐项一致。这次重建使用的仍是 Lean 自带的同一内核。由第二个独立内核重放最终定理，仍待完成。[依赖配置](lean/lakefile.toml) · [构建与内核核验记录](docs/lean-audit/README.md#build-and-independent-kernel-coverage) · [重建记录](docs/lean-audit/logs/rebuild-2026-12-06.md)
 
 ## 为什么证明需要 Dusart 第 5.6 定理
 
@@ -42,6 +42,8 @@ $$
 Dusart 的这条估计发表于同行评审期刊 *The Ramanujan Journal*。后续论文直接采用了本证明所需的常数和起点。Lagarias 和 Sun 在引理 4.1 中使用了同一不等式。Bayless、Kinlaw 和 Lichtman 在引理 8.2 中使用了它，并指出 Broadbent 等人证明的无条件切比雪夫函数界为这条估计提供了依据。[Lagarias 与 Sun](https://link.springer.com/article/10.1007/s11139-024-00893-8) · [Bayless 等人，式 (40) 与脚注 2](https://arxiv.org/pdf/2103.09866#page=18) · [Broadbent 等人发表于《Mathematics of Computation》的论文](https://doi.org/10.1090/mcom/3643)
 
 我们还在 Lean 之外复核了不等式的整个适用范围。从 $2{,}278{,}383$ 到 $767{,}135{,}587$，用分段素数筛和严格区间算术核验了 18,644 个子区间，覆盖其中的每个实数 $x$，包括倒数和在素数处发生跳跃的位置。从同一端点直到无穷，将已发表的切比雪夫函数界代入分部求和公式，得到的误差系数小于 $19/96$，比 Dusart 所需的 $1/5$ 还小。[完整推导](docs/lean-audit/RECONSTRUCTION.md) · [有限区间核验程序](docs/lean-audit/finite.py) · [运行结果](docs/lean-audit/logs/finite.txt)
+
+把已发表的显式估计作为明示前提，是目前形式化数论的通行做法。Google DeepMind 的 Formal Papers 项目把同一篇 Dusart 论文中的短区间素数结论写成 `megatheorem`，即由 Lean 公理支撑、未经证明的陈述。把这类显式估计本身形式化，仍是进行中的工作，例如 PrimeNumberTheoremAnd 蓝图的显式估计章节。本项目把该估计写在定理类型的前提中，没有引入任何公理。[Formal Papers 中的 Dusart 结论](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Prime/ShortIntervalGaps.lean#L300) · [Formal Papers 对 megatheorem 的说明](https://github.com/google-deepmind/formal-papers#readme) · [PrimeNumberTheoremAnd 显式估计章节](https://alexkontorovich.github.io/PrimeNumberTheoremAnd/blueprint/explicit-chapter.html)
 
 ## 如何复现
 
