@@ -12,9 +12,9 @@ Classical work on short intervals already gives a $P_2$ between consecutive squa
 
 ## What this project proves
 
-Our manuscript gives a proof of the **two-factor bound for every positive integer** $n$. The argument uses unconditional estimates for primes and requires neither the Riemann hypothesis (RH) nor its generalized form (GRH). The manuscript was prepared and checked by AI systems under human direction and awaits independent human peer review. [Manuscript](paper/main.pdf) · [Review records](reviews/)
+Our manuscript gives a proof of the **two-factor bound for every positive integer** $n$. The argument uses unconditional estimates for primes and requires neither the Riemann hypothesis (RH) nor its generalized form (GRH). The manuscript is by Codex, Claude and Bernkastel and awaits independent human peer review. [Manuscript](paper/main.pdf) · [Review records](reviews/)
 
-The proof assigns a weight to each candidate between the two squares. The weights are chosen so that a positive total guarantees a candidate with at most two prime factors, counting repetitions. The difficulty is to keep the error in that total smaller than the main term on an interval containing only $2n$ integers. We construct explicit Greaves-type weights and bound the combined error by summing over two variables together, exploiting the fact that one ranges over primes. Together with rigorous numerical bounds, this gives a positive lower bound for every $n\ge 11{,}790$. For each of the remaining $11{,}789$ intervals, the finite verification finds a prime witness. [Proof and sieve construction](paper/main.tex) · [Numerical certificates](docs/COMPUTATIONAL_EVIDENCE.md)
+The proof assigns a weight to each candidate between the two squares. The weights are chosen so that a positive total guarantees a candidate with at most two prime factors, counting repetitions. The difficulty is to keep the error in that total smaller than the main term on an interval containing only $2n$ integers. We construct explicit Greaves-type weights and bound the combined error by summing over two variables together, exploiting the fact that one ranges over primes. Lean checks these sieve bounds uniformly on intervals of $\log(n^2)$ covering every $n\ge \lceil e^{33}\rceil$, and checks an explicit witness for every smaller $n$. A separate ball-arithmetic computation of the same method, run outside Lean, serves as a numerical cross-check. [Proof and sieve construction](paper/main.tex) · [Numerical cross-check](docs/COMPUTATIONAL_EVIDENCE.md)
 
 ## What Lean verified
 
@@ -48,7 +48,7 @@ Taking such a published explicit estimate as a stated premise is current practic
 ## Reproducing the results
 
 - **Lean proof.** Use the pinned Lean and Mathlib versions, restore the generated sources for the finite range, then build and run the theorem checks. [Build instructions](lean/README.md) · [Audit instructions](docs/lean-audit/README.md)
-- **Numerical certificates.** The repository gives commands, software versions and archived results for all 118 intervals in the manuscript's sieve calculation. [Computational evidence](docs/COMPUTATIONAL_EVIDENCE.md) · [Certificate files](certificates/)
+- **Numerical cross-check.** The repository gives commands, software versions and archived results for all 118 intervals of the ball-arithmetic cross-check. [Computational evidence](docs/COMPUTATIONAL_EVIDENCE.md) · [Certificate files](certificates/)
 
 ## Contributors and licence
 
