@@ -1,0 +1,9 @@
+def LegendreInputs.Dusart56 : Prop :=
+∀ (x : ℝ), 2278383 ≤ x → LegendreInputs.reciprocalBound (1 / 5) x
+def LegendreInputs.reciprocalBound : ℝ → ℝ → Prop :=
+fun c x => |LegendreInputs.primeH x - LegendreInputs.center x| ≤ c / Real.log x ^ 3
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapAuditedTail.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapAggregate.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapAggregate.dusart56' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed

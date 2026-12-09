@@ -1,0 +1,3 @@
+'GapAggregate.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapAggregate.dusart56' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall_seconds=9.58 peak_rss_kib=8461784

@@ -1,0 +1,2 @@
+legendreAlmostPrime_of_checked_dusart : LegendreAlmostPrime
+'legendreAlmostPrime_of_checked_dusart' depends on axioms: [propext, Classical.choice, Quot.sound]

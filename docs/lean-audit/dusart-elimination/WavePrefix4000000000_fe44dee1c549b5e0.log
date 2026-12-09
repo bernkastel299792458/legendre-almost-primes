@@ -1,0 +1,3 @@
+'WavePrefix4000000000_fe44dee1c549b5e0.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePrefix4000000000_fe44dee1c549b5e0.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall_seconds=8.72 peak_rss_kib=7519692

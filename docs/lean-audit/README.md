@@ -65,4 +65,27 @@ Since $L>20$, this bounds $|E(x)|L^3$ by a number strictly below $19/96<1/5$. To
 
 The two final entry points passed targeted Lean source builds and the closure audits above using compiled dependencies. The release check recompiles the entry-point modules against existing dependency objects. On 2026-12-06 a from-scratch rebuild of the entire final tree (commit `b1137da`) on a separate machine, with a freshly installed toolchain, completed with no errors and reproduced both type checks and all seven audit counts above. Mathlib was taken from its official prebuilt cache. That rebuild used the same Lean kernel; a full second-kernel replay of either final proof remains unverified. [Release source inventory](logs/source-inventory.txt) · [Release entry-point check](logs/published-entrypoints.txt) · [Rebuild of 2026-12-06](logs/rebuild-2026-12-06.md) · [Instructions for an independent source build](../../lean/README.md)
 
+## Discharging the Dusart premise (additional result)
+
+The Dusart premise can also be discharged in Lean, at the cost of depending on Alpöge's Lean proof of the Riemann hypothesis. A check of 2026-12-08 proves `GapAggregate.dusart56 : LegendreInputs.Dusart56` as a theorem, for the same definition of the premise as above. It splits the domain at $B=4{,}000{,}000{,}000$.
+
+- For $2{,}278{,}383\le x<B$, chained interval certificates are checked by the Lean kernel. The final prefix joins the last spans and ends exactly at $B$.
+- For $x\ge B$, the bound follows from Schoenfeld's explicit form of the Riemann hypothesis. That route takes the theorem `riemannHypothesis : RiemannHypothesis`, with Mathlib's definition, from Alpöge's Lean library.
+
+Applying the main theorem gives `legendreAlmostPrime_of_checked_dusart : LegendreAlmostPrime`, which has no hypotheses. Its axiom report lists exactly `propext`, `Classical.choice` and `Quot.sound`.
+
+This is an additional result, and the main theorem above is unchanged. It imports a Lean library outside Mathlib. The human-readable account of that proof of the Riemann hypothesis is still being written. Dusart's estimate itself has a published unconditional proof, so the gain is a formal statement with no premise, not a more reliable mathematical input.
+
+So far this directory holds only the top-level Lean files, logs and checksums. The full sources of the extension and an independent replay are still pending. [Records](dusart-elimination/) · [Lean community statement on the Riemann hypothesis proof](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Independent checks of the GRH library](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
+
+| File | Content |
+|---|---|
+| [FinalMain.lean](dusart-elimination/FinalMain.lean) · [log](dusart-elimination/FinalMain.log) | Composition with the main theorem and axiom report |
+| [final-definition-audit.log](dusart-elimination/final-definition-audit.log) | Printed definitions of the premise and axiom reports |
+| [GapAggregate.lean](dusart-elimination/GapAggregate.lean) · [log](dusart-elimination/GapAggregate.log) · [checksums](dusart-elimination/GapAggregate.receipt.json) | Splitting of the domain at $B$ |
+| [WavePrefix4000000000_fe44dee1c549b5e0.lean](dusart-elimination/WavePrefix4000000000_fe44dee1c549b5e0.lean) · [log](dusart-elimination/WavePrefix4000000000_fe44dee1c549b5e0.log) · [checkpoint](dusart-elimination/complete.json) | Last certified finite prefix |
+| [SmoothedFinal.lean](dusart-elimination/SmoothedFinal.lean) · [log](dusart-elimination/SmoothedFinal.log) | Tail $x\ge B$ from the Riemann hypothesis |
+
+## Earlier checks
+
 Two earlier checks used different targets. The five-premise predecessor `LegendreP2.Merged.main` completed a source build with 14,499 Lake jobs. Its exported closure contained 936,763 declarations. The independent con-ron replay stopped before completion. The older J1 reduction `main_modulo`, with a 22-field certificate argument, belongs to a 74,925-declaration export accepted by con-ron. These are historical checks of the respective predecessor theorems. [Historical build and checker records](../LEAN_STATUS.md)

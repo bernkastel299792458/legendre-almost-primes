@@ -28,6 +28,8 @@ $$
 
 Mathlib 是项目唯一的直接外部依赖。Lean 的公理报告只列出 `propext`、`Classical.choice` 和 `Quot.sound`。2026 年 12 月 6 日，最终源码树在另一台机器上用全新安装的工具链从源码完整重建：6,756 个项目模块、15,803 个 Lake 任务，零报错。类型检查和三个审计程序的结果与存档逐项一致。这次重建使用的仍是 Lean 自带的同一内核。由第二个独立内核重放最终定理，仍待完成。[依赖配置](lean/lakefile.toml) · [构建与内核核验记录](docs/lean-audit/README.md#build-and-independent-kernel-coverage) · [重建记录](docs/lean-audit/logs/rebuild-2026-12-06.md)
 
+**附加结果。** Dusart 前提也可以在 Lean 中消去，代价是依赖 Alpöge 的 Lean 黎曼猜想证明。2026 年 12 月 8 日的一次核验把这一前提证明为 Lean 定理。对 $2{,}278{,}383\le x<4\cdot10^9$，由 Lean 内核核验的区间证书逐段覆盖。对更大的 $x$，估计由 Schoenfeld 给出的黎曼猜想显式形式推出，其中用到 Alpöge 库中的 `riemannHypothesis` 定理。与主定理组合后，`LegendreAlmostPrime` 不再带任何前提，公理仍是同样三个。上文的主定理保持不变。这一扩展导入了 Mathlib 之外的库，那份黎曼猜想证明的人类可读版本仍在撰写中，而 Dusart 的估计本身已有发表的无条件证明。仓库目前收录这次核验的顶层文件和日志，完整源码与独立重放仍待完成。[记录与说明](docs/lean-audit/README.md#discharging-the-dusart-premise-additional-result) · [Lean 社区声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
 ## 为什么证明需要 Dusart 第 5.6 定理
 
 筛法用到 $1/p$，是因为对于素数 $p$，每 $p$ 个连续整数中恰有一个是它的倍数。把两个端点处的素数倒数和相减，就能估计这段范围内所有素数的总权重。Dusart 的定理给出每个端点的明确误差。将它与有限素数表结合，就能推出证明所需的素数求和、乘积和计数估计。具体地，对每个实数 $x\ge 2{,}278{,}383$，都有
